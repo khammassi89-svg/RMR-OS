@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, staticFile, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { Audio } from "@remotion/media";
 import "./fonts";
 import { Boy, Wolf } from "./Characters";
 import { hillPath, Pine } from "./Scenery";
@@ -30,6 +31,7 @@ export const MeetScene: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#7FC6D8 0%, #BFE3D6 60%, #E9F0C8 100%)" }}>
+      <Audio name="Sound" src={staticFile("audio/meet.wav")} />
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute" }}>
         <circle cx={1740} cy={360} r={80} fill="#FFF6CF" opacity={0.9} />
         <path d={hillPath(620, 40, 420, 2, frame * 0.2)} fill="#8DBFA4" />

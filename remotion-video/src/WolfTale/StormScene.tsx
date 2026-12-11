@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, staticFile, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { Audio } from "@remotion/media";
 import "./fonts";
 import { Boy, Wolf } from "./Characters";
 import { hillPath, House, Pine, Snow } from "./Scenery";
@@ -24,6 +25,7 @@ export const StormScene: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#0E1630 0%, #22355E 60%, #3C5682 100%)" }}>
+      <Audio name="Sound" src={staticFile("audio/storm.wav")} />
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute" }}>
         <g transform={`translate(${pan * 0.3} 0)`}>
           <path d={hillPath(640, 50, 420, 9, 0, -200, 3200)} fill="#2E4470" />

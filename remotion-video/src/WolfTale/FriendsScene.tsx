@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, staticFile, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { Audio } from "@remotion/media";
 import "./fonts";
 import { Boy, Wolf } from "./Characters";
 import { hillPath, Pine } from "./Scenery";
@@ -14,6 +15,7 @@ export const FriendsScene: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#F7B267 0%, #F7D08A 45%, #FBE7B5 100%)" }}>
+      <Audio name="Sound" src={staticFile("audio/friends.wav")} />
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute" }}>
         <circle cx={1560} cy={440} r={130} fill="#FFF1C1" opacity={0.95} />
         <path d={hillPath(560, 60, 520, 3, scroll * 0.12)} fill="#D9A27A" />

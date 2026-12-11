@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, staticFile, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { Audio } from "@remotion/media";
 import "./fonts";
 import { Boy, Wolf } from "./Characters";
 import { hillPath, House, Snow, Stars } from "./Scenery";
@@ -15,6 +16,7 @@ export const EndScene: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#0F1638 0%, #26306A 60%, #49508A 100%)" }}>
+      <Audio name="Sound" src={staticFile("audio/end.wav")} />
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute" }}>
         <Stars n={80} seed="end" frame={frame} maxY={650} />
         <circle cx={1480} cy={300} r={230} fill="rgba(255,240,200,.1)" />
