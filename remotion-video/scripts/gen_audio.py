@@ -13,6 +13,7 @@ from audio_kit import Mix, SR, _lp, _bp
 
 FPS = 30
 OUT = Path(__file__).resolve().parent.parent / "public" / "audio"
+os.chdir(Path(__file__).resolve().parent.parent / "out") if (Path(__file__).resolve().parent.parent / "out").is_dir() else None  # keep the sound kit cache out of the project root
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -107,30 +108,30 @@ howl(m, 30 / FPS, d=2.3, g=0.32, pan=0.35)
 music_part(m, "sad", 0, 4, gain=0.8)
 m.write(str(OUT / "title.wav"))
 
-# ---------------- Meet (270 frames) ----------------
-D = 270 / FPS
+# ---------------- Meet (390 frames) ----------------
+D = 390 / FPS
 m = Mix(D, seed=2)
 m.air_bed([(0, 0.6), (D, 0.6)])
 m.wind_bed([(0, 0.12), (D, 0.12)])
-for t, p in ((0.6, -0.6), (2.4, 0.5), (5.1, -0.3), (7.6, 0.6)):
+for t, p in ((0.6, -0.6), (2.4, 0.5), (5.1, -0.3), (11.2, 0.6)):
     bird(m, t, 0.045, p)
 ease_walk = bezier(0.3, 0, 0.4, 1)
 boy_x = lambda f: interp(f, 0, 110, 260, 905, ease_walk)
 for t in plants(lambda f: boy_x(f) / 34, 0, 116, lambda f: f < 112):
     grass(m, t, 0.2, (boy_x(t * FPS) - 960) / 1200)
 whimper(m, 108 / FPS, 0.09, 0.2)
-whimper(m, 128 / FPS, 0.08, 0.2)
-creak(m, 140 / FPS, 0.4, 0.15)
-m.sfx("cloth2", 132 / FPS, 0.8, 2400, 0.12, -0.1, 0.2)
-m.sfx("impactsoft-medium-001", 186 / FPS, 0.7, 1200, 0.18, 0.2, 0.3)
-m.sfx("cloth3", 194 / FPS, 0.9, 2600, 0.12, 0.2, 0.2)
-yip(m, 206 / FPS, 0.11, 0.2)
-yip(m, 222 / FPS, 0.09, 0.15, 1250)
-pup_x = lambda f: interp(f, 218, 250, 1150, 1080, ease_walk)
-for t in plants(lambda f: pup_x(f) / 24, 216, 252):
+whimper(m, 160 / FPS, 0.08, 0.2)
+creak(m, 216 / FPS, 0.4, 0.15)
+m.sfx("cloth2", 208 / FPS, 0.8, 2400, 0.12, -0.1, 0.2)
+m.sfx("impactsoft-medium-001", 262 / FPS, 0.7, 1200, 0.18, 0.2, 0.3)
+m.sfx("cloth3", 292 / FPS, 0.9, 2600, 0.12, 0.2, 0.2)
+yip(m, 304 / FPS, 0.11, 0.2)
+yip(m, 320 / FPS, 0.09, 0.15, 1250)
+pup_x = lambda f: interp(f, 316, 348, 1150, 1080, ease_walk)
+for t in plants(lambda f: pup_x(f) / 24, 314, 350):
     grass(m, t, 0.07, 0.15, 1.2)
-music_part(m, "sad", 0, 4.6, gain=0.55)
-music_part(m, "warm", 6.2, D, gain=0.9)
+music_part(m, "sad", 0, 7.4, gain=0.55)
+music_part(m, "warm", 9.0, D, gain=0.9)
 m.write(str(OUT / "meet.wav"))
 
 # ---------------- Friends (240 frames) ----------------
@@ -151,36 +152,36 @@ bird(m, 3.2, 0.035, 0.6)
 music_part(m, "hopeful", 0, D, gain=1.1, bpm=96)
 m.write(str(OUT / "friends.wav"))
 
-# ---------------- Storm (300 frames) ----------------
-D = 300 / FPS
+# ---------------- Storm (375 frames) ----------------
+D = 375 / FPS
 m = Mix(D, seed=5)
-m.wind_bed([(0, 1.0), (5, 1.0), (7, 0.7), (D, 0.6)])
-m.drone([(0, 0.3), (2.2, 0.55), (4.5, 0.4), (6, 0.1), (D, 0)])
+m.wind_bed([(0, 1.0), (7.5, 1.0), (9.5, 0.7), (D, 0.6)])
+m.drone([(0, 0.3), (4.8, 0.55), (7, 0.4), (8.5, 0.1), (D, 0)])
 for k in range(5):
     m.sfx("cloth1", 0.4 + k * 0.9, 0.7, 2000, 0.05, -0.2, 0.2)
-m.heart(2.4, 0.3); m.heart(2.85, 0.3); m.heart(3.4, 0.28); m.heart(3.85, 0.26)
-m.nb(76 / FPS, 70, 240, 1.1, 0.3, 0.6, 0.12, 0.5)
+m.heart(3.8, 0.3); m.heart(4.25, 0.3); m.heart(4.8, 0.28); m.heart(5.25, 0.26)
+m.nb(152 / FPS, 70, 240, 1.1, 0.3, 0.6, 0.12, 0.5)
 ease_storm = bezier(0.4, 0, 0.6, 1)
-wolf_in = lambda f: interp(f, 104, 158, 1720, 1000, bezier(0.2, 0, 0.4, 1))
-for t in plants(lambda f: wolf_in(f) / 26 * 2, 104, 160):
+wolf_in = lambda f: interp(f, 182, 236, 1720, 1000, bezier(0.2, 0, 0.4, 1))
+for t in plants(lambda f: wolf_in(f) / 26 * 2, 182, 238):
     snowstep(m, t, 0.1, 0.5)
-yip(m, 150 / FPS, 0.06, 0.1, 800)
-boy_x = lambda f: interp(f, 176, 300, 700, 1480, ease_storm)
-for t in plants(lambda f: boy_x(f) / 32, 176, 300):
+yip(m, 232 / FPS, 0.06, 0.1, 800)
+boy_x = lambda f: interp(f, 250, 374, 700, 1480, ease_storm)
+for t in plants(lambda f: boy_x(f) / 32, 250, 374):
     snowstep(m, t, 0.2, -0.15)
-wolf_out = lambda f: interp(f, 168, 300, 1000, 1820, ease_storm)
-for t in plants(lambda f: wolf_out(f) / 26 * 2, 168, 300):
+wolf_out = lambda f: interp(f, 242, 374, 1000, 1820, ease_storm)
+for t in plants(lambda f: wolf_out(f) / 26 * 2, 242, 374):
     snowstep(m, t, 0.08, 0.3)
-music_part(m, "tense", 0, 5.4, gain=0.8)
-music_part(m, "warm", 5.6, D, gain=0.85)
+music_part(m, "tense", 0, 7.9, gain=0.8)
+music_part(m, "warm", 8.0, D, gain=0.85)
 m.write(str(OUT / "storm.wav"))
 
-# ---------------- End (240 frames) ----------------
-D = 240 / FPS
+# ---------------- End (290 frames) ----------------
+D = 290 / FPS
 m = Mix(D, seed=6)
 m.wind_bed([(0, 0.3), (D, 0.25)])
 howl(m, 42 / FPS, d=3.2, g=0.3, pan=0.5, top=700)
-m.sfx("cloth4", 150 / FPS, 0.9, 2600, 0.08, -0.4, 0.2)
+m.sfx("cloth4", 200 / FPS, 0.9, 2600, 0.08, -0.4, 0.2)
 music_part(m, "warm", 0, D, gain=1.0)
 m.write(str(OUT / "end.wav"))
 print("written to", OUT)

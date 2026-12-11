@@ -10,22 +10,23 @@ const GROUND = 870;
 export const StormScene: React.FC = () => {
   const frame = useCurrentFrame();
   const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-  const pan = interpolate(frame, [170, 300], [0, -760], { ...c, easing: Easing.bezier(0.4, 0, 0.6, 1) });
-  const boyX = interpolate(frame, [176, 300], [700, 1480], { ...c, easing: Easing.bezier(0.4, 0, 0.6, 1) });
-  const boyWalk = interpolate(frame, [172, 184], [0, 1], c);
-  const turned = frame >= 166;
+  const pan = interpolate(frame, [244, 374], [0, -760], { ...c, easing: Easing.bezier(0.4, 0, 0.6, 1) });
+  const boyX = interpolate(frame, [250, 374], [700, 1480], { ...c, easing: Easing.bezier(0.4, 0, 0.6, 1) });
+  const boyWalk = interpolate(frame, [246, 258], [0, 1], c);
+  const turned = frame >= 240;
   const wolfX = turned
-    ? interpolate(frame, [168, 300], [1000, 1820], { ...c, easing: Easing.bezier(0.4, 0, 0.6, 1) })
-    : interpolate(frame, [104, 158], [1720, 1000], { ...c, easing: Easing.bezier(0.2, 0, 0.4, 1) });
+    ? interpolate(frame, [242, 374], [1000, 1820], { ...c, easing: Easing.bezier(0.4, 0, 0.6, 1) })
+    : interpolate(frame, [182, 236], [1720, 1000], { ...c, easing: Easing.bezier(0.2, 0, 0.4, 1) });
   const wolfWalk = turned
-    ? interpolate(frame, [168, 178], [0, 1], c)
-    : interpolate(frame, [104, 112, 150, 160], [0, 1, 1, 0], c);
-  const eyes = interpolate(frame, [70, 95, 104, 118], [0, 1, 1, 0], c);
-  const wolfShow = interpolate(frame, [100, 130], [0.15, 1], c);
+    ? interpolate(frame, [242, 252], [0, 1], c)
+    : interpolate(frame, [182, 190, 228, 238], [0, 1, 1, 0], c);
+  const eyes = interpolate(frame, [150, 170, 180, 195], [0, 1, 1, 0], c);
+  const wolfShow = interpolate(frame, [178, 208], [0.15, 1], c);
 
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#0E1630 0%, #22355E 60%, #3C5682 100%)" }}>
-      <Audio name="Sound" src={staticFile("audio/storm.wav")} />
+      <Audio name="Sound" src={staticFile("audio/storm.wav")} volume={(f) => interpolate(f, [3, 13, 319, 331], [1, 0.42, 0.42, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      <Audio name="Narration" from={9} volume={0.72} src={staticFile("audio/vo4.wav")} />
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute" }}>
         <g transform={`translate(${pan * 0.3} 0)`}>
           <path d={hillPath(640, 50, 420, 9, 0, -200, 3200)} fill="#2E4470" />
@@ -34,7 +35,7 @@ export const StormScene: React.FC = () => {
           {[150, 520, 1300, 1900, 2700].map((px, i) => (
             <Pine key={px} x={px} y={GROUND - 40 + (i % 2) * 20} s={1.1} color="#1C2C4D" snow />
           ))}
-          <House x={2420} y={GROUND} s={1} light={interpolate(frame, [200, 260], [0.3, 1], c)} snow />
+          <House x={2420} y={GROUND} s={1} light={interpolate(frame, [270, 330], [0.3, 1], c)} snow />
           <rect x={-200} y={GROUND - 20} width={3600} height={300} fill="#D8E4F0" />
           <path d={hillPath(GROUND - 16, 6, 120, 2, 0, -200, 3400)} fill="#E8F0F8" />
           <Wolf
@@ -44,7 +45,7 @@ export const StormScene: React.FC = () => {
             flip={!turned}
             phase={wolfX / 26}
             walking={wolfWalk}
-            wag={frame > 140 ? frame / 5 : 0}
+            wag={frame > 215 ? frame / 5 : 0}
             glow={1}
             opacity={wolfShow}
           />
@@ -62,8 +63,8 @@ export const StormScene: React.FC = () => {
             s={1.05}
             phase={boyX / 32}
             walking={boyWalk}
-            mood={frame < 150 ? "worried" : "calm"}
-            shiver={frame < 150 ? frame : 0}
+            mood={frame < 230 ? "worried" : "calm"}
+            shiver={frame < 230 ? frame : 0}
           />
         </g>
         <rect x={0} y={0} width={1920} height={1080} fill="url(#vig)" />
@@ -91,7 +92,7 @@ export const StormScene: React.FC = () => {
           padding: "18px 30px",
           borderRadius: 24,
           backgroundColor: "rgba(10,15,35,0.6)",
-          opacity: interpolate(frame, [12, 26, 132, 145], [0, 1, 1, 0], {
+          opacity: interpolate(frame, [12, 26, 140, 152], [0, 1, 1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
@@ -115,7 +116,7 @@ export const StormScene: React.FC = () => {
           padding: "18px 30px",
           borderRadius: 24,
           backgroundColor: "rgba(10,15,35,0.6)",
-          opacity: interpolate(frame, [152, 166, 286, 298], [0, 1, 1, 0], {
+          opacity: interpolate(frame, [196, 210, 358, 372], [0, 1, 1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),

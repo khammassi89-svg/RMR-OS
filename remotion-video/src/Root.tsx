@@ -13,12 +13,12 @@ export const RemotionRoot: React.FC = () => {
       <MyComposition />
       <Folder name="WolfTale-Scenes">
         <Composition id="WolfTale-Title" component={TitleScene} width={1920} height={1080} fps={30} durationInFrames={120} />
-        <Composition id="WolfTale-Meet" component={MeetScene} width={1920} height={1080} fps={30} durationInFrames={270} />
+        <Composition id="WolfTale-Meet" component={MeetScene} width={1920} height={1080} fps={30} durationInFrames={390} />
         <Composition id="WolfTale-Friends" component={FriendsScene} width={1920} height={1080} fps={30} durationInFrames={240} />
-        <Composition id="WolfTale-Storm" component={StormScene} width={1920} height={1080} fps={30} durationInFrames={300} />
-        <Composition id="WolfTale-End" component={EndScene} width={1920} height={1080} fps={30} durationInFrames={240} />
+        <Composition id="WolfTale-Storm" component={StormScene} width={1920} height={1080} fps={30} durationInFrames={375} />
+        <Composition id="WolfTale-End" component={EndScene} width={1920} height={1080} fps={30} durationInFrames={290} />
       </Folder>
-      <Composition id="WolfTale" component={WolfTale} width={1920} height={1080} fps={30} durationInFrames={1090} />
+      <Composition id="WolfTale" component={WolfTale} width={1920} height={1080} fps={30} durationInFrames={1335} />
     </>
   );
 };

@@ -16,22 +16,23 @@ export const MeetScene: React.FC = () => {
   const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   const boyX = interpolate(frame, [0, 110], [260, 905], { ...c, easing: Easing.bezier(0.3, 0, 0.4, 1) });
   const walking = interpolate(frame, [0, 8, 96, 112], [0.4, 1, 1, 0], c);
-  const ang = interpolate(frame, [140, 185], [A0, 0.6], { ...c, easing: Easing.bezier(0.5, 0, 0.3, 1) });
+  const ang = interpolate(frame, [216, 261], [A0, 0.6], { ...c, easing: Easing.bezier(0.5, 0, 0.3, 1) });
   const end: [number, number] = [PIVOT[0] - Math.cos(ang) * BLEN, PIVOT[1] - Math.sin(ang) * BLEN];
-  const reaching = frame >= 122;
-  const reach = interpolate(frame, [114, 132], [0, 1], c);
+  const reaching = frame >= 198;
+  const reach = interpolate(frame, [190, 208], [0, 1], c);
   const handLocal: [number, number] = [
     ((end[0] - boyX) / BS) * reach + 40 * (1 - reach),
     ((end[1] - GROUND) / BS) * reach - 110 * (1 - reach),
   ];
-  const lie = interpolate(frame, [192, 214], [1, 0], c);
-  const pupX = interpolate(frame, [218, 250], [1150, 1080], { ...c, easing: Easing.bezier(0.3, 0, 0.4, 1) });
-  const pupWalk = interpolate(frame, [216, 222, 244, 252], [0, 1, 1, 0], c);
-  const mood = frame < 112 ? "calm" : frame < 196 ? "worried" : "happy";
+  const lie = interpolate(frame, [290, 312], [1, 0], c);
+  const pupX = interpolate(frame, [316, 348], [1150, 1080], { ...c, easing: Easing.bezier(0.3, 0, 0.4, 1) });
+  const pupWalk = interpolate(frame, [314, 320, 342, 350], [0, 1, 1, 0], c);
+  const mood = frame < 112 ? "calm" : frame < 294 ? "worried" : "happy";
 
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#7FC6D8 0%, #BFE3D6 60%, #E9F0C8 100%)" }}>
-      <Audio name="Sound" src={staticFile("audio/meet.wav")} />
+      <Audio name="Sound" src={staticFile("audio/meet.wav")} volume={(f) => interpolate(f, [6, 16, 342, 354], [1, 0.42, 0.42, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      <Audio name="Narration" from={12} volume={0.72} src={staticFile("audio/vo2.wav")} />
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute" }}>
         <circle cx={1740} cy={360} r={80} fill="#FFF6CF" opacity={0.9} />
         <path d={hillPath(620, 40, 420, 2, frame * 0.2)} fill="#8DBFA4" />
@@ -54,7 +55,7 @@ export const MeetScene: React.FC = () => {
           lie={lie}
           phase={pupX / 24}
           walking={pupWalk}
-          wag={frame > 200 ? frame / 3 : 0}
+          wag={frame > 298 ? frame / 3 : 0}
           body="#8C8FA2"
           belly="#E1E3EA"
         />
@@ -89,7 +90,7 @@ export const MeetScene: React.FC = () => {
           padding: "18px 30px",
           borderRadius: 24,
           backgroundColor: "rgba(20,30,50,0.55)",
-          opacity: interpolate(frame, [15, 30, 128, 140], [0, 1, 1, 0], {
+          opacity: interpolate(frame, [15, 30, 200, 212], [0, 1, 1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
@@ -113,7 +114,7 @@ export const MeetScene: React.FC = () => {
           padding: "18px 30px",
           borderRadius: 24,
           backgroundColor: "rgba(20,30,50,0.55)",
-          opacity: interpolate(frame, [146, 160, 255, 268], [0, 1, 1, 0], {
+          opacity: interpolate(frame, [216, 230, 372, 386], [0, 1, 1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
