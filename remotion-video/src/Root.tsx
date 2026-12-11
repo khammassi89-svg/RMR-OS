@@ -6,6 +6,8 @@ import { MeetScene } from "./WolfTale/MeetScene";
 import { FriendsScene } from "./WolfTale/FriendsScene";
 import { StormScene } from "./WolfTale/StormScene";
 import { EndScene } from "./WolfTale/EndScene";
+import { GroundStop } from "./GroundStop/GroundStop";
+import { TOTAL } from "./GroundStop/timing";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -19,6 +21,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="WolfTale-End" component={EndScene} width={1920} height={1080} fps={30} durationInFrames={290} />
       </Folder>
       <Composition id="WolfTale" component={WolfTale} width={1920} height={1080} fps={30} durationInFrames={1335} />
+      <Composition id="GroundStop" component={GroundStop} width={1920} height={1080} fps={30} durationInFrames={TOTAL} />
     </>
   );
 };

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوم وقفت سماء أمريكا</title>
+<meta name="claude:search" content="A short Arabic documentary film page about the nationwide US flight ground stop of 13 November 2026, with a Saudi-dialect narrated video. Viewers play the 94-second film, follow a timeline of the afternoon, and read the narration script. Dark airport-night look with an amber departures-board accent, like a news explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07101f;--band:#0d1b33;--ink:#e8eef8;--dim:#93a3bf;--amber:#ffb43a;--red:#ff4d4d;--green:#38e08c;--line:#1f2f4d}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f6fa;--band:#e6ebf3;--ink:#0d1626;--dim:#4b5a73;--amber:#b86e00;--red:#c42020;--green:#127a46;--line:#cbd4e2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Cairo,"Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 18px}
+h1{font:400 clamp(36px,6vw,58px)/1.1 Lalezar,Cairo,sans-serif;margin:0}
+.sub{color:var(--dim);margin:6px 0 0}
+.film{background:#000;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0008}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:26px 0}
+.fact{background:var(--band);border-radius:12px;padding:16px 18px}
+.fact b{display:block;font:700 34px/1.2 Cairo,sans-serif;direction:ltr;text-align:right}
+.fact span{color:var(--dim);font-size:15px}
+.red b{color:var(--red)}.amber b{color:var(--amber)}.green b{color:var(--green)}
+section{border-top:1px solid var(--line);padding:26px 0}
+h2{font-size:26px;margin:0 0 14px;line-height:1.3}
+.tl{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.row time{direction:ltr;text-align:right;font:700 18px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.bar{background:var(--band);border-radius:8px;padding:10px 14px;border-inline-start:6px solid var(--c,var(--amber))}
+.script p{background:var(--band);border-radius:12px;padding:16px 20px;margin:0 0 12px}
+.script small{display:block;color:var(--dim);font-size:13px}
+.src a{color:var(--amber)}
+footer{color:var(--dim);font-size:14px;padding:20px 0 40px}
+@media(max-width:600px){.row{grid-template-columns:86px minmax(0,1fr)}.row time{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>يوم وقفت سماء أمريكا</h1>
+<p class="sub">فيلم قصير بصوت سعودي عن إيقاف كل الإقلاعات في أمريكا يوم الجمعة ١٣ نوفمبر ٢٠٢٦</p>
+</header>
+
+<div class="film"><video src="ground-stop.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+
+<div class="facts">
+<div class="fact red"><b>4h 21m</b><span>من ٣:٥٤ العصر إلى ٨:١٥ الليل</span></div>
+<div class="fact amber"><b>+7,000</b><span>رحلة تكنسلت يوم الجمعة</span></div>
+<div class="fact amber"><b>300K–400K</b><span>راكب عالق، تقدير خبير طيران</span></div>
+<div class="fact green"><b>$50B</b><span>طلب وزير النقل لتجديد النظام</span></div>
+</div>
+
+<section>
+<h2>وش صار خلال العصر</h2>
+<div class="tl" id="tl"></div>
+</section>
+
+<section class="script">
+<h2>نص التعليق الصوتي</h2>
+<div id="vo"></div>
+</section>
+
+<section class="src">
+<h2>المصدر</h2>
+<p>كل المعلومات من تقرير <a href="https://www.nbcnews.com/news/us-news/faa-orders-nationwide-ground-stop-departing-flights-reasons-safety-rcna609247">NBC News</a> (١٣ و١٤ نوفمبر ٢٠٢٦). الصوت مولّد بـ Gemini، والرسوم والمؤثرات مصنوعة بالكود (Remotion).</p>
+</section>
+<footer>المدة ١:٣٤ · 1920×1080</footer>
+</div>
+<script>
+{
+const tl=[
+ ["3:36 PM","المراقبين يلاحظون بيانات رادار ما تركب واتصال يتقطع مع الطيارات","var(--amber)"],
+ ["3:54 PM","إدارة الطيران الفيدرالية توقف كل الإقلاعات في أمريكا، إلا رحلات الإسعاف ونقل الأعضاء","var(--red)"],
+ ["المساء","مطار ريغان في واشنطن يمتلي لين ما يبقى مكان يوقفون فيه طيارة","var(--red)"],
+ ["8:15 PM","رفع الإيقاف، وشركات الطيران ترجع تشغّل رحلاتها","var(--green)"],
+ ["السبت","السبب: راوتر أرسل بيانات زيادة وحمّل أجهزة مراقبة قديمة. لا دليل على هجوم إلكتروني","var(--green)"]
+];
+document.getElementById('tl').innerHTML=tl.map(([t,s,c])=>`<div class="row"><time>${t}</time><div class="bar" style="--c:${c}">${s}</div></div>`).join('');
+const vo=[
+ "يوم الجمعة، ثلطعش نوفمبر. الساعة ثلاث وست وثلاثين العصر بتوقيت نيويورك، بدت شاشات الرادار عند المراقبين الجويين تعطي أرقام ما تركب على بعض، والاتصال مع الطيارات صار يتقطع.",
+ "بعد ثمنطعش دقيقة بس، أعلنت إدارة الطيران الفيدرالية إيقاف كل الرحلات اللي بتقلع من أمريكا. كل المطارات، مرة وحدة. ما سمحوا إلا لرحلات الإسعاف، ومنها اللي تنقل أعضاء للزراعة.",
+ "ديفرين ويرن كان جالس في طيارة متجهة من إنديانابوليس لشيكاغو، على وشك تقلع. الكابتن قال أول شي إن فيه مشكلة في الراديو. وبعد شوي رجع وقال: فيه شي أخطر من كذا. ورجعت الطيارة للبوابة.",
+ "خلال ساعات، علق بين ثلاث مية وأربع مية ألف راكب. أكثر من سبعة آلاف رحلة تكنسلت ذاك اليوم، ومطار ريغان في واشنطن تعبّى لين ما بقى فيه مكان يوقفون فيه طيارة.",
+ "الساعة ثمان وربع الليل رفعوا الإيقاف. والسبب طلع راوتر واحد أرسل بيانات أكثر من اللازم، وحمّل أجهزة مراقبة جوية قديمة فوق طاقتها. وقالوا ما فيه أي دليل على هجوم إلكتروني.",
+ "وزير النقل شون دافي قال إن الأجهزة القديمة هذي بتتعطل مرة ثانية، وطلب من الكونغرس خمسين مليار دولار عشان يجددون النظام كله."
+];
+document.getElementById('vo').innerHTML=vo.map((s,i)=>`<p><small>المشهد ${i+1}</small>${s}</p>`).join('');
+}
+</script>
+</body>
+</html>
