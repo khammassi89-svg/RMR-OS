@@ -10,6 +10,8 @@ import { GroundStop } from "./GroundStop/GroundStop";
 import { TOTAL } from "./GroundStop/timing";
 import { Oasis } from "./Oasis/Oasis";
 import { TOTAL as OASIS_TOTAL } from "./Oasis/timing";
+import { HyenaShort } from "./Hyena/Hyena";
+import { TOTAL as HYENA_TOTAL } from "./Hyena/timing";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -25,6 +27,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="WolfTale" component={WolfTale} width={1920} height={1080} fps={30} durationInFrames={1335} />
       <Composition id="GroundStop" component={GroundStop} width={1920} height={1080} fps={30} durationInFrames={TOTAL} />
       <Composition id="Oasis" component={Oasis} width={1080} height={1920} fps={30} durationInFrames={OASIS_TOTAL} />
+      <Composition id="Hyena" component={HyenaShort} width={1080} height={1920} fps={30} durationInFrames={HYENA_TOTAL} />
     </>
   );
 };
