@@ -30,33 +30,33 @@ LABEL_ABOVE = {"hattin", "quds"}
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
 # a map stop: (point, from_point_or_None, scale)
 PLAN = {
- "s01": [("v", "ai_galilee", 4.5), ("v", "p131985", 4), ("v", "ai_hattin", 4), ("v", "ai_quds", 5), ("v", "p144774", 4.5), ("v", "f06_dune", 4)],
+ "s01": [("v", "ai_n_hattin", 4), ("tac", "intro_lake", 11), ("v", "ai_quds", 5), ("v", "ai_n_tikrit", 4.5)],
  "TITLE": [("v", "f03_sunrise", 1)],
- "s02": [("dive", 6.0), ("m", [("tikrit", None, 1.35)], 3.5), ("v", "ai_tikrit", 5.5), ("v", "p136317", 4),
-         ("m", [("mosul", "tikrit", 1.3), ("baalbek", "mosul", 1.3), ("damascus", "baalbek", 1.4)], 6.5), ("v", "ai_baalbek", 5), ("v", "p140568", 5), ("v", "f01_horse", 4)],
- "s03": [("v", "f02_mount", 4.5), ("m", [("cairo", "damascus", 1.9)], 4.5), ("v", "p377554", 5), ("v", "f07_camels", 4.5), ("v", "ai_nile", 5), ("v", "p216244", 4.5)],
- "s04": [("v", "ai_zuwayla", 5.5), ("v", "ai_palace_hall", 5), ("v", "p377554", 4.5, 5), ("v", "p14866", 4.5), ("v", "f03_sunrise", 4.5, 3)],
- "s05": [("v", "p47053", 2.6), ("v", "ai_scroll", 5), ("v", "f09_ruins", 4.5, 3), ("v", "ai_banner", 5), ("v", "ai_cairo_citadel", 5.5), ("v", "ai_nile", 4.5, 4)],
- "s06": [("m", [("damascus", "cairo", 1.3), ("aleppo", "damascus", 1.3), ("mosul", "aleppo", 1.3)], 7), ("v", "ai_board_chess", 5), ("v", "f09_ruins", 4.5), ("v", "ai_dam_citadel", 4.5, 2), ("v", "f02_mount", 4, 4)],
- "s07": [("v", "ai_karak", 5), ("v", "p128150", 4.5), ("m", [("karak", "damascus", 1.45), ("aila", "karak", 2.1)], 5.5), ("v", "ai_redsea", 5.5), ("v", "p216244", 4, 4)],
- "s08": [("m", [("tiberias", "damascus", 1.7)], 4), ("tac", "hattin_march", 11), ("v", "ai_galilee", 5), ("v", "ai_well", 5), ("v", "ai_board_hattin", 5.5)],
- "s09": [("m", [("hattin", "tiberias", 1.9)], 3.5), ("tac", "hattin_battle", 11), ("v", "ai_hattin", 5), ("v", "ai_tent", 6), ("v", "p126801", 4.5)],
- "s10": [("v", "p163817", 4), ("m", [("quds", "hattin", 1.7)], 4), ("tac", "quds_siege", 10), ("v", "ai_board_siege", 5), ("v", "ai_quds", 5), ("v", "p144774", 4.5, 4)],
- "s11": [("v", "p182137", 4.5), ("v", "ai_quds_gate", 5), ("v", "ai_rosewater", 5.5), ("v", "ai_minbar", 6), ("v", "p144774", 5, 2)],
- "s12": [("tac", "acre_arsuf", 12), ("v", "ai_board_coast", 5), ("v", "ai_acre", 5), ("v", "ai_board_walls", 5), ("v", "p163817", 4.5, 5)],
- "s13": [("m", [("ramla", "arsuf", 1.7)], 4), ("v", "ai_scroll", 6), ("v", "p153484", 5.5), ("v", "f07_camels", 4.5, 3), ("v", "p182137", 5, 5)],
- "s14": [("m", [("damascus", "ramla", 1.5)], 4), ("v", "f03_sunrise", 4.5, 6), ("v", "ai_dam_citadel", 5), ("v", "ai_coins", 6), ("v", "p14866", 5, 4), ("v", "p136317", 4.5, 2), ("v", "ai_tomb", 6.5)],
+ "s02": [("dive", 6.0), ("m", [("tikrit", None, 1.35)], 3.5), ("v", "ai_n_tikrit", 5, 3), ("v", "p136317", 4),
+         ("m", [("mosul", "tikrit", 1.3), ("baalbek", "mosul", 1.3), ("damascus", "baalbek", 1.4)], 6.5), ("v", "ai_n_mosul", 4.5), ("v", "ai_n_baalbek", 4.5), ("v", "ai_n_damascus", 5), ("v", "p140568", 4.5)],
+ "s03": [("v", "p126801", 4), ("tac", "egypt_campaigns", 13), ("v", "ai_n_sinai", 5), ("v", "ai_n_cairo", 5), ("v", "p216244", 4.5)],
+ "s04": [("tac", "cairo_entry", 10), ("v", "ai_n_zuwayla", 5), ("v", "ai_palace_hall", 5), ("v", "p14866", 4.5), ("v", "f03_sunrise", 4.5, 3)],
+ "s05": [("v", "ai_scroll", 5), ("v", "ai_n_cairo", 4.5, 4), ("v", "ai_banner", 5), ("v", "ai_n_cairo_citadel", 5.5), ("v", "ai_nile", 4.5)],
+ "s06": [("tac", "unification", 13), ("v", "ai_n_damascus", 4.5, 3), ("v", "ai_board_chess", 4.5), ("v", "ai_n_mosul", 4.5, 3)],
+ "s07": [("v", "ai_n_karak", 4.5), ("tac", "karak_raids", 12.5), ("v", "ai_n_aila", 4.5), ("v", "ai_redsea", 4)],
+ "s08": [("m", [("tiberias", "damascus", 1.7)], 3.5), ("tac", "hattin_march", 13), ("v", "ai_n_jordan", 4.5), ("v", "ai_well", 4.5), ("v", "ai_n_tiberias", 4.5)],
+ "s09": [("m", [("hattin", "tiberias", 1.9)], 3), ("tac", "hattin_battle", 12), ("v", "ai_n_hattin", 5, 3), ("v", "ai_tent", 6), ("v", "ai_board_hattin", 4.5)],
+ "s10": [("v", "ai_n_acre", 4), ("m", [("quds", "hattin", 1.7)], 3.5), ("tac", "quds_siege", 12), ("v", "ai_quds", 5, 3), ("v", "ai_board_siege", 4.5)],
+ "s11": [("v", "p182137", 4.5), ("v", "ai_quds_gate", 5), ("v", "ai_rosewater", 5.5), ("v", "ai_n_aqsa_in", 5.5), ("v", "ai_minbar", 5.5), ("v", "ai_quds", 4.5, 1)],
+ "s12": [("tac", "acre_arsuf", 13), ("v", "ai_n_acre", 4.5, 3), ("v", "ai_n_arsuf", 5), ("v", "ai_board_coast", 4.5)],
+ "s13": [("tac", "ramla_truce", 10), ("v", "ai_scroll", 5, 3), ("v", "p153484", 5), ("v", "p182137", 4.5, 4)],
+ "s14": [("m", [("damascus", "ramla", 1.5)], 3.5), ("v", "f03_sunrise", 4.5, 6), ("v", "ai_n_damascus", 5, 2), ("v", "ai_coins", 6), ("v", "p14866", 4.5, 4), ("v", "ai_n_tomb", 6.5)],
  "s15": [("v", "f10_end", 1)],
 }
 
 # natural sound bed per window (in place of music): name in assets/sfx, volume under narration
 AMB_SEC = {
- "s01": [("wind_light", 0.30)], "TITLE": [("wind_light", 0.45)],
- "s02": [("creek", 0.20)], "s03": [("wind_light", 0.28)], "s04": [("pigeons", 0.30)], "s05": [("pigeons", 0.28)],
- "s06": [("wind_light", 0.26), ("horses", 0.10)], "s07": [("wind_light", 0.22), ("waves", 0.14)],
- "s08": [("wind_heavy", 0.20), ("crickets", 0.16)], "s09": [("thunder", 0.24), ("tent", 0.12)],
- "s10": [("wind_light", 0.24)], "s11": [("stream_birds", 0.20)], "s12": [("waves", 0.22), ("thunder", 0.14)],
- "s13": [("stream_birds", 0.18)], "s14": [("wind_light", 0.20)], "s15": [("wind_light", 0.30)], "CREDITS": [("wind_light", 0.40)],
+ "s01": [("wind_light", 0.34), ("crickets", 0.10)], "TITLE": [("wind_heavy", 0.50)],
+ "s02": [("creek", 0.26), ("wind_light", 0.12)], "s03": [("wind_heavy", 0.26)], "s04": [("pigeons", 0.32), ("wind_light", 0.12)], "s05": [("pigeons", 0.30)],
+ "s06": [("wind_light", 0.30)], "s07": [("wind_light", 0.22), ("waves", 0.22)],
+ "s08": [("wind_heavy", 0.26), ("crickets", 0.20)], "s09": [("thunder", 0.28), ("tent", 0.16)],
+ "s10": [("wind_light", 0.28), ("thunder", 0.10)], "s11": [("stream_birds", 0.28)], "s12": [("waves", 0.28), ("thunder", 0.14)],
+ "s13": [("stream_birds", 0.24)], "s14": [("wind_light", 0.24)], "s15": [("wind_light", 0.34)], "CREDITS": [("wind_light", 0.42)],
 }
 
 CHAPTER_NO = {}
@@ -190,9 +190,12 @@ for i, v in enumerate(vid_els):
     if v["fade_out"]:
         fo = 0.9 if v["dive"] else XF
         tw.append(f'tl.to("#{vid}", {{opacity:0, duration:{fo}, ease:"none"}}, {round(v["en"] - fo, 3)});')
-    # gentle push-in on real footage so long holds breathe
-    if not v["dive"] and "/ai_" not in v["file"]:
-        tw.append(f'tl.fromTo("#{vid}", {{scale:1.0}}, {{scale:1.05, duration:{d}, ease:"none"}}, {v["st"]});')
+    # varied camera moves on every shot (on top of the Ken Burns in the AI clips), so nothing sits still
+    if not v["dive"]:
+        mv = [("{scale:1.0, x:0}", "{scale:1.10, x:0}"), ("{scale:1.12, x:0}", "{scale:1.02, x:0}"),
+              ("{scale:1.10, x:50}", "{scale:1.10, x:-50}"), ("{scale:1.10, x:-50}", "{scale:1.10, x:50}"),
+              ("{scale:1.04, y:20}", "{scale:1.14, y:-20}")][i % 5]
+        tw.append(f'tl.fromTo("#{vid}", {mv[0]}, {{...{mv[1]}, duration:{d}, ease:"sine.inOut"}}, {v["st"]});')
 
 # narration
 for sid, a, b, vo in windows:
@@ -208,6 +211,7 @@ for i, (nm, st, du, vol) in enumerate(AMBIENCE):
     els.append(f'<audio id="amb{i}" class="clip" src="assets/amb/{nm}.wav" data-start="{st}" '
                f'data-duration="{du}" data-track-index="{11 + i % 2}" data-volume="{vol}"></audio>')
 
+SFX_EV = []   # (time, kind) spot effects: gust, clash, fire, march, stone
 # natural sound bed (in place of music)
 import hashlib
 AMB_DIR = os.path.join(HF, "assets/amb"); os.makedirs(AMB_DIR, exist_ok=True)
@@ -288,6 +292,52 @@ for qi, (sid, so, eo, txt, src) in enumerate(QUOTES):
            f'tl.fromTo("#{qid} .q-src", {{opacity:0}}, {{opacity:1, duration:0.7}}, {t0 + 1.2});',
            f'tl.to("#{qid}", {{opacity:0, duration:0.5, ease:"power1.in"}}, {round(t1 - 0.5, 3)});']
 
+# kinetic callouts: a year or number stamps onto the screen on its cue word (section, cue, nth match, big, small)
+KINETIC = [
+    ("s01", "ثلاث", 0, "٥٨٣هـ", "حطين"), ("s01", "إحدى", 0, "٩١ سنة", "والقدس في يد الصليبيين"),
+    ("s02", "اثنتين", 0, "٥٣٢هـ", "مولد يوسف بن أيوب · تكريت"),
+    ("s03", "ثلاث", 0, "٣ حملات", "إلى مصر"),
+    ("s04", "أربع", 0, "٥٦٤هـ", "وزيرًا في القاهرة"), ("s04", "الحادية", 0, "٣١ سنة", "عمر الوزير الجديد"),
+    ("s05", "سبع", 0, "٥٦٧هـ", "نهاية الدولة الفاطمية"), ("s05", "مئتي", 0, "+٢٠٠ سنة", "من حكم الفاطميين"),
+    ("s06", "تسع", 0, "٥٦٩هـ", "وفاة نور الدين"),
+    ("s07", "ثمان", 0, "٥٧٨هـ", "حملة البحر الأحمر"),
+    ("s09", "وانتهى", 0, "٢٤ ربيع الآخر ٥٨٣هـ", "يوم حطين"),
+    ("s10", "السابع", 0, "٢٧ رجب ٥٨٣هـ", "فتح القدس"),
+    ("s11", "آلاف", 0, "آلاف", "أُعتقوا بلا فدية"),
+    ("s12", "سبع", 0, "٥٨٧هـ", "سقوط عكا"),
+    ("s13", "ثمان", 0, "٥٨٨هـ", "صلح الرملة"),
+    ("s14", "صفر", 0, "صفر ٥٨٩هـ", "وفاة صلاح الدين"), ("s14", "وأربعين", 0, "٤٧ درهمًا", "كل ما ترك في خزانته"),
+]
+def cue_n(sid, cue, nth):
+    k = 0
+    for w, a, b in _WT[sid]:
+        if w.startswith(cue):
+            if k == nth:
+                return a
+            k += 1
+    raise SystemExit(f"kinetic cue {cue!r} not found in {sid}")
+for ki, (sid, cue, nth, big, small) in enumerate(KINETIC):
+    _, a, b, vo = win(sid)
+    t0 = round(vo + cue_n(sid, cue, nth) - 0.15, 3); t1 = round(t0 + 2.6, 3)
+    kid = f"k{ki}"
+    low = any(sh["kind"] == "tac" and sh["scene"] != "ramla_truce" and sh["start"] - 0.5 <= t0 <= sh["end"] for sh in shots)
+    ov.append(f'<div id="{kid}" class="clip kin{" low" if low else ""}" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="7">'
+              f'<div class="kin-big">{esc(big)}</div><div class="kin-rule"></div><div class="kin-sm">{esc(small)}</div></div>')
+    tw += [f'tl.fromTo("#{kid} .kin-big", {{opacity:0, scale:1.8, filter:"blur(12px)"}}, {{opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"power3.out"}}, {t0});',
+           f'tl.fromTo("#{kid} .kin-rule", {{scaleX:0}}, {{scaleX:1, duration:0.5, ease:"power2.out"}}, {t0 + 0.3});',
+           f'tl.fromTo("#{kid} .kin-sm", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:0.5, ease:"power2.out"}}, {t0 + 0.45});',
+           f'tl.to("#{kid}", {{opacity:0, y:-20, duration:0.45, ease:"power1.in"}}, {round(t1 - 0.45, 3)});']
+
+# chapter transition: a warm flash and a short wind gust at each chapter start
+for fi, (sid, a, b, vo) in enumerate(windows):
+    if sid not in CHAPTER_NO:
+        continue
+    t0 = round(a, 3)
+    ov.append(f'<div id="fl{fi}" class="clip flash" data-start="{t0}" data-duration="0.9" data-track-index="5"></div>')
+    tw += [f'tl.fromTo("#fl{fi}", {{opacity:0}}, {{opacity:0.55, duration:0.12, ease:"power2.out"}}, {t0});',
+           f'tl.to("#fl{fi}", {{opacity:0, duration:0.7, ease:"power2.in"}}, {round(t0 + 0.12, 3)});']
+    SFX_EV.append((max(0.0, t0 - 0.6), "gust"))
+
 # closing line (s15)
 _, ca, cb, cvo = win("s15")
 ov.append(f'<div id="closing" class="clip" data-start="{round(cvo,3)}" data-duration="{round(cb-cvo,3)}" data-track-index="6">'
@@ -311,13 +361,13 @@ for pid, user, ai in px_rows:
 sec("لقطات الفيديو الحقيقية", ['<span class="lat">Pixabay · Pixabay Content License</span>'] + px_lines)
 sec("صور الأماكن والأشياء المولَّدة", ["مشاهد تمثيلية للأماكن والجماد مولَّدة بالذكاء الاصطناعي", '<span class="lat">Higgsfield · Soul</span>'])
 SFX = [l.rstrip("\n").split("\t") for l in open(os.path.join(ROOT, "artifacts/sfx.tsv"))][1:]
-used_sfx = sorted({n for v in AMB_SEC.values() for n, _ in v})
+used_sfx = sorted({n for v in AMB_SEC.values() for n, _ in v} | {"fx_flare", "fx_stampede", "fx_burn", "fx_stone", "fx_gust"})
 sec("المؤثرات الصوتية الطبيعية", ['<span class="lat">Epidemic Sound (via Higgsfield)</span>'] +
     [f'<span class="lat">{esc(t)}</span>' for n, t, _ in SFX if n in used_sfx])
 sec("الخرائط", ['<span class="lat">Esri World Imagery — Esri, Maxar, Earthstar Geographics</span>'])
 sec("الخطوط", ['<span class="lat">Amiri · Aref Ruqaa — SIL Open Font License 1.1</span>'])
 sec("تنبيه", ["يحتوي هذا الفيلم على صوت وصور مولَّدة بالذكاء الاصطناعي.",
-              "لا يظهر فيه تصوير لأي نبي أو صحابي. لقطات البشر والكائنات الحية حقيقية من Pixabay.",
+              "لا يظهر فيه تصوير لأي نبي أو صحابي، ولا صور لبشر أو كائنات حية؛ الجيوش ممثلة بأشكال هندسية على الخرائط.",
               "الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط. الأقوال المنقولة من المصادر المذكورة بتصرف يسير."])
 CRED_HTML = "".join(cr)
 els.append(f'<div id="credits" class="clip" data-start="{round(CRED_START - 0.6,3)}" data-duration="{round(TOTAL - CRED_START + 0.6,3)}" data-track-index="8">'
@@ -408,6 +458,23 @@ for i, s in enumerate(shots):
     tac_divs.append(f'<div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{t0}" '
                     f'data-duration="{round(t1 - t0, 3)}" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>')
     tac_list.append([cid, s["scene"], round(t1 - t0, 3)])
+    for et, ek in tactics.tac_events(s["scene"], round(t1 - t0, 3)):
+        SFX_EV.append((round(t0 + et, 3), ek))
+# spot effects: (file, length s, volume)
+FX = {"gust": ("fx_gust", 3.0, 0.30), "clash": ("fx_flare", 4.3, 0.42), "fire": ("fx_burn", 7.0, 0.30),
+      "march": ("fx_stampede", 4.5, 0.20), "stone": ("fx_stone", 3.5, 0.30)}
+for fi, (st, kind) in enumerate(sorted(SFX_EV)):
+    name, ln, vol = FX[kind]
+    ln = round(min(ln, CRED_START - st), 2)
+    off = (fi * 7) % 20 if kind in ("march", "fire") else 0
+    fn = f"{name}_{fi}.wav"; out = os.path.join(AMB_DIR, fn)
+    if not os.path.exists(out):
+        subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-ss", str(off), "-i", os.path.join(ROOT, "assets/sfx", name + ".mp3"), "-t", str(ln),
+            "-af", f"aformat=channel_layouts=stereo,aresample=48000,highpass=f=50,loudnorm=I=-20:TP=-2:LRA=11,afade=t=in:d=0.08,afade=t=out:st={max(0.1, ln-1.0)}:d=1.0",
+            "-c:a", "pcm_s16le", out])
+    els.append(f'<audio id="fx{fi}" class="clip" src="assets/amb/{fn}" data-start="{round(st,3)}" data-duration="{ln}" '
+               f'data-track-index="{14 + fi % 4}" data-volume="{vol}"></audio>')
+print("spot effects", len(SFX_EV))
 json.dump(tac_list, open(os.path.join(ROOT, "artifacts/tac_shots.json"), "w"))
 
 INDEX = f"""<!doctype html>
@@ -442,6 +509,12 @@ INDEX = f"""<!doctype html>
       .q-txt {{ font-family: "Amiri", serif; font-weight: 700; color: #f3e9d2; font-size: 66px; line-height: 1.6; text-shadow: 0 3px 22px rgba(0,0,0,.8); }}
       .q-rule {{ width: 200px; height: 3px; background: #d4ad57; }}
       .q-src {{ font-family: "Amiri", serif; font-weight: 400; color: #e2b85c; font-size: 38px; }}
+      .kin {{ position: absolute; left: 0; right: 0; top: 120px; z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 6px; direction: rtl; pointer-events: none; }}
+      .kin.low {{ top: auto; bottom: 190px; }}
+      .kin-big {{ font-family: "Amiri", serif; font-weight: 700; color: #f2c65e; font-size: 96px; line-height: 1.25; text-shadow: 0 4px 26px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }}
+      .kin-rule {{ width: 220px; height: 3px; background: #d4ad57; box-shadow: 0 2px 10px rgba(0,0,0,.6); }}
+      .kin-sm {{ font-family: "Amiri", serif; font-weight: 700; color: #f3e9d2; font-size: 42px; text-shadow: 0 2px 16px rgba(0,0,0,.9); }}
+      .flash {{ position: absolute; inset: 0; z-index: 5; background: radial-gradient(ellipse at 50% 50%, #fff3d0 0%, #f0c060 60%, #b07020 100%); opacity: 0; }}
       #credits {{ position: absolute; inset: 0; z-index: 8; overflow: hidden; background: #0d0904; direction: rtl; }}
       #cr-bg {{ position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .38; transform-origin: 50% 50%; }}
       #cr-dim {{ position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(13,9,4,.55), rgba(13,9,4,.92)); }}

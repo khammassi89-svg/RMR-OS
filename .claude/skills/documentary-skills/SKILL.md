@@ -25,11 +25,12 @@ The Khalid versions are working references; `references/example_script.json` sho
 ## 1. Content and Sharia rules (check every shot against these)
 
 - Never depict God, a Prophet or a Companion: no actor, silhouette, face, hand or back that could be read as one of them.
-- People and animals come only from real footage (Pixabay). AI images are for places and objects only.
+- No people and no animals anywhere in the film, not even real footage: no riders, horses, camels, crowds or boats with people. Real footage is nature only (sky, sea, dunes, trees, water, a Quran page). Every army, every living being in the story (soldiers, caravans, raiders, garrisons) is a geometric shape moving on a map; see section 6b. AI images are for places and objects only.
   Inspect every AI image at full size for people, even tiny figures far away; remove them (regenerate, `cv2.inpaint` TELEA, or crop).
 - No modern objects in AI images or footage: pylons, roads, modern buildings, cars, Latin text, crosses, ziggurat-like towers.
-- No fire, explosions or burning at moments of death (a Companion's martyrdom, the hero's death). Fire only for an actual burning in the text, and better not at all.
-- Armies, battles and sieges are never shown with soldiers, statues, figurines or chess knights. They are shown with a tactical map of geometric symbols, or a wooden board with plain pieces; see section 6b.
+- No fire, explosions or burning at moments of death (a Companion's martyrdom, the hero's death). On tactical maps a geometric fire flare may mark a clash between two forces, a siege or a field set alight in the text.
+- Armies, battles and sieges are never shown with soldiers, statues, figurines or chess knights. They are shown with geometric shapes on a tactical map (squares attacking circles or triangles, cubes besieged inside walls, fire flaring between them), or a wooden board with plain pieces; see section 6b.
+- Places look as they were AT THE TIME of the story: a castle that was new is shown new, intact, with fresh stone. Never use ruins, a castle half fallen, or today's footage of a city (modern Jerusalem, today's Acre walls, ruins of Belvoir) for a place in its own era.
 - No crowns, crosses or false religious symbols on any piece, flag or object. Use plain geometric shapes, a plain banner, or at most a simple traditional crown with no symbol on it.
 - No gore, no music (not even a soft "nasheed" with instruments or drums). Instead of music, every film gets a quiet bed of natural sounds; see section 7b.
 - Use the `islamic-footage-check` skill for a verdict on doubtful clips.
@@ -61,7 +62,8 @@ The Khalid versions are working references; `references/example_script.json` sho
 
 - Nano Banana "unlimited" is not available through the MCP. Use `soul_location` or `soul_2` at 2048x1152 (0.12 credits each); the user approved spending credits on these.
 - Flow: `generate_image_batch` (up to 8 jobs, `use_unlim: false`) → `jobs_wait` → curl each `result_url` into `assets/hf_images/<name>.png`.
-- Prompt: period setting (7th century Arabia / Levant / Iraq), cinematic, golden-hour, natural light, "absolutely no people, no human figures, no animals, no text, no modern objects".
+- Prompt: the place in its year ("Tikrit citadel in the year 1138", "Kerak castle in 1180"), "newly built, fresh stone, intact walls, no ruins, no damage", period-accurate architecture (square Syrian minarets, no Ottoman pencil minarets, no pagoda-like domes, no bell towers), cinematic natural light, and "completely deserted, absolutely no people, no human figures, no silhouettes, no crowds, no animals, no boats, no flags, no crosses, no text, no modern objects". Generate one image per place named in the script, plus the deserts and landscapes of the route (Sinai, the Jordan ford, the Hattin hills).
+- Models still add tiny figures on cliff tops and shorelines, flags or lamp posts, rope barriers and paving, and ruined walls. Check every image at full size: regenerate, or clone a patch over a small figure with a feathered mask (better than inpaint over detailed texture), or crop.
 - Review each image (step 1) before using it. Then `media_prep.sh still in.png hf/assets/video/ai_<name>.mp4 in|out|left|right` for a 9 s Ken Burns clip.
 
 ## 6. Map
@@ -76,31 +78,31 @@ The Khalid versions are working references; `references/example_script.json` sho
 
 Applies to every film from now on and to any scene not yet rendered. Battle footage of horsemen or crowds is replaced by two kinds of shot:
 
-**1. Tactical map (`tactics.py`, shot `("tac", scene, weight)` in `PLAN`).** Like a commander's map: a close Esri satellite plate of the battlefield with geometric symbols, animated to follow the narration.
-- Symbols:
+**1. Tactical map (`tactics.py`, shot `("tac", scene, weight)` in `PLAN`).** The main way to show any army or living group. A close Esri satellite plate with geometric shapes that move, attack, besiege, burn and scatter in step with the narration.
+- Each side has its own shape, so the story reads from the shapes alone:
 
-  | Element | Shape |
-  |---|---|
-  | `unit` | rectangular block |
-  | `arrow` | attack or march arrow that draws itself |
-  | `ring` | dashed siege ring that turns slowly |
-  | `castle` | geometric fort with merlons |
-  | `walls` | city wall outline with square towers |
-  | `flag` | plain banner, no emblem |
-  | `well` | water source |
-  | `label` | place name |
+  | Side | Colour | Shape |
+  |---|---|---|
+  | `a` the hero's army | gold | squares (cubes when it is the garrison under siege) |
+  | `b` the opponent | slate | circles (triangles `"tri"` for raiders) |
+  | `c` a third power | green | triangles |
+  | `n` neutral: caravans, pilgrims, cities not yet joined | sand | diamonds |
 
-- Two sides, the same shapes and only the colour differs: `a` gold (the hero's army), `b` slate (the opponent). Never a cross, crown, crescent, face or animal on a symbol.
-- Actions are timed as fractions of the shot: `show`, `move` (a unit slides to a point), `fade` (a broken army dims), `side` (a city changes hands), `fall` (a banner falls).
-- Each scene sets `center`, `zoom` (about 12–13 for a field battle, about 14.5 for a walled city, about 10 for a coastal campaign), a title with the Hijri year, and a two-line legend. Places are given in lon/lat, and `plates()` renders and caches the plate.
-- Write the actions from the sources: where each side camped, the route, the water, the encirclement, the surrender. Keep the map and the narration in step.
-- build.py writes one `compositions/tacN.html` per shot (track 2, above the region map, with a 0.6 s fade-in) and `artifacts/tac_shots.json`. build_vertical.py rebuilds them at 1080x1920 with the plate filling the height and centred on the action.
-- Saladin examples: `hattin_march` (the crossing of the Jordan, the siege of Tiberias, the march from Saffuriya without water, the wells held, the night encirclement), `hattin_battle` (the Horns of Hattin), `quds_siege` (camp in the west, move to the north wall, siege ring, surrender), `acre_arsuf`.
+- Elements: `unit` (a formation of 6 small shapes; it stretches as it marches and can `scatter` when routed), `cubes` (isometric cubes for a besieged garrison), `clash` (a geometric fire flare with sparks between two forces, and the camera shakes), `fire` (small flickering flames, e.g. grass set alight around a camp), `ship` (plain hull and sail), `caravan` (a line of diamonds), `zone` (a shaded territory, e.g. a coast given by treaty), `arrow`, `ring`, `castle`, `walls`, `flag` (plain banner), `well`, `label`.
+- Never a cross, crown, crescent, face or animal on a symbol. A clash or fire is never placed at a death moment.
+- Actions as fractions of the shot: `show`, `move`, `fade`, `side` (a city changes hands; the castle pulses), `fall` (a banner falls), `scatter` (a routed formation breaks apart).
+- Use one wherever the narration has armies or people in motion: two armies meeting, campaigns (numbered arrows 1-2-3), a city entered, cities joined one by one (castle turns gold), raids on caravans, ships chased at sea, sieges with fire, a rout, a truce map. Keep a title with the Hijri year and a legend with the shape icons.
+- Zoom: about 12–13 for a field battle, 14.5 for a walled city, 9–10 for a coastal campaign, 7–7.5 for a regional campaign. Keep labels out of the bottom 200 px (subtitles); show a low label late if it would sit there.
+- `tac_events(scene, dur)` returns the times of each clash, fire, march and city change; build.py lays spot sound effects on them (section 7b).
+- build.py writes one `compositions/tacN.html` per shot; build_vertical.py rebuilds them at 1080x1920.
+- Saladin scenes: `intro_lake`, `egypt_campaigns`, `cairo_entry`, `unification`, `karak_raids`, `hattin_march`, `hattin_battle`, `quds_siege`, `acre_arsuf`, `ramla_truce`.
 
 **2. Wooden war boards (Higgsfield stills, Ken Burns).** These are cutaways between the map shots: a campaign table with a carved relief of the terrain, a city wall model ringed with plain blocks, a chess-like grid with only towers, cylinders and cubes.
 - Prompt: "plain unpainted wooden rectangular blocks in two tones, small plain wooden castle towers, plain cloth banners with no emblem" plus "absolutely no people, no hands, no human or animal figures, no chess knights, no horse heads, no kings or queens, no crowns, no crosses, no religious symbols, no text, no flames, no candles".
 - Review: models often slip in a hand or shadow of fingers, a knight-like piece, tiny figurines, pseudo-writing on a parchment map, or a burning figure. Reject or crop these. Faint carved marks on blocks are fine if they cannot be read as faces.
-- A shot that would have shown cavalry or a crowd at war becomes a board or tactical shot. Real footage stays for peaceful scenes: a lone horse, camels travelling, landscapes.
+- Boards are cutaways only; the shapes-on-a-map scenes carry the story. Real footage is nature only.
+
+**3. Attention-grabbing motion.** Every film also gets: kinetic callouts (`KINETIC` in build.py: a year or number stamps onto the screen on its cue word, e.g. "٥٨٣هـ · حطين", "٤٧ درهمًا"; placed low during a tactical scene), a warm flash and a wind gust at each chapter start, and a varied camera move on every shot (zoom in, zoom out, pan left/right, rise) on top of the Ken Burns.
 
 ## 7. Build (HyperFrames)
 
@@ -132,6 +134,7 @@ Music is not used, so each scene carries a quiet, natural ambience that matches 
 - Sources: Epidemic Sound through the Higgsfield MCP (`search_sound_effects`, then `download_sound_effect`; each download licenses one track in one video; credit "Epidemic Sound (via Higgsfield)" plus the track titles), Freesound (filter licence CC0; CC-BY is fine with a credit), Pixabay Sound Effects (Pixabay Content License), BBC Sound Effects only for non-commercial use, so avoid it on a monetised channel. Log `id, user, licence, url` for every sound, like the footage.
 - Prep each sound with `media_prep.sh amb in.wav hf/assets/amb/<name>.wav <seconds>`: mono→stereo, loops to length, 1.5 s fades, normalised quiet.
 - Simplest: put the raw files in `assets/sfx/` and map each section to beds in `AMB_SEC` (`"s08": [("wind_heavy", 0.20), ("crickets", 0.16)]`). build.py cuts, loops, fades and normalises them to each section's real length when it builds. The older manual route is `AMBIENCE`: `(name, start_s, duration_s, volume)`. Volume about 0.18–0.30 under narration (ambience around -30 LUFS while the voice is around -16) and 0.4–0.5 where there is no voice (title, gaps, credits). Overlap neighbours by about 1.5 s so the fades cross.
+- Spot effects synced to the picture (natural sounds only): a fire flare at each clash, burning crackle for a fire, a distant stampede of hooves when an army marches (a sound, never a picture of horses), heavy stone at a city's fall, a wind gust at each chapter change. build.py takes the times from `tactics.tac_events()` and the chapter starts (`FX`, `SFX_EV`). Beds sit at about 0.22–0.34 under the voice.
 - Listen to the mix. The voice must stay clear, so if a word is masked, lower that bed.
 - Credits get a section **المؤثرات الصوتية الطبيعية** listing each sound ("user — Freesound #id (CC0)"), and the warning line becomes "الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط."
 

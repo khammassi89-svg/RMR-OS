@@ -56,6 +56,9 @@ css = {
     "#cr-roll { position: absolute; left: 360px; right: 360px;": "#cr-roll { position: absolute; left: 70px; right: 70px;",
     "font-size: 110px; line-height: 1.5; }": "font-size: 100px; line-height: 1.5; }",
     "font-size: 30px; direction: ltr;": "font-size: 32px; direction: ltr;",
+    ".kin { position: absolute; left: 0; right: 0; top: 120px;": ".kin { position: absolute; left: 40px; right: 40px; top: 720px;",
+    ".kin.low { top: auto; bottom: 190px; }": ".kin.low { top: auto; bottom: 820px; }",
+    "color: #f2c65e; font-size: 96px; line-height: 1.25;": "color: #f2c65e; font-size: 88px; line-height: 1.25; text-align: center;",
 }
 for a, b in css.items():
     s = sub(s, a.replace("{{", "{"), b)
