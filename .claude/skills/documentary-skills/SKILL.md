@@ -5,8 +5,8 @@ description: Make a long Arabic documentary film on Islamic history (a Companion
 
 # Documentary skills
 
-This pipeline made the film "خالد بن الوليد · سيف الله المسلول" (v2, 7 min, 16:9 plus a 9:16 TikTok cut).
-The next films reuse it with more scenes and more pictures. Work in an OpenMontage project folder:
+This pipeline made "صلاح الدين الأيوبي · محرّر القدس" (v4, approved by the user, 8 min) and "خالد بن الوليد · سيف الله المسلول" (v3), each as a 16:9 YouTube cut plus a 9:16 TikTok cut.
+The settings in section 10 are the approved standard: start every new film from them. Work in an OpenMontage project folder:
 
 ```
 /home/user/OpenMontage/projects/<slug>/
@@ -18,9 +18,9 @@ The next films reuse it with more scenes and more pictures. Work in an OpenMonta
   renders/                     final MP4s
 ```
 
-Scripts in `scripts/`: `build.py` (the generator), `build_vertical.py`, `align.py`, `media_prep.sh`, `tts_batch.py`, `make_map.py`, `make_dive.py`.
-Copy them into the project and edit `PLAN`, `PTS`, `LBL`, `QUOTES` and the credits for the new subject.
-The Khalid versions are working references; `references/example_script.json` shows the script format.
+Scripts in `scripts/`: `build.py` (the generator), `build_vertical.py`, `tactics.py` (battle maps), `align.py`, `media_prep.sh`, `tts_batch.py`, `make_map.py`, `make_dive.py`, `stylize_plates.py`, `relief_plates.py`.
+Copy them into the project and edit `PTS`, `LBL`, `RIGHT`, `PLAN`, `AMB_SEC`, `QUOTES`, `KINETIC`, the title and closing lines, the references and `tactics.SCENES` for the new subject.
+Full working configurations of both films are in `references/saladin/` and `references/khalid/` (build.py, tactics.py, script.json, youtube_description.txt).
 
 ## 1. Content and Sharia rules (check every shot against these)
 
@@ -68,6 +68,7 @@ The Khalid versions are working references; `references/example_script.json` sho
 - Flow: `generate_image_batch` (up to 8 jobs, `use_unlim: false`) → `jobs_wait` → curl each `result_url` into `assets/hf_images/<name>.png`.
 - Prompt: the place in its year ("Tikrit citadel in the year 1138", "Kerak castle in 1180"), "newly built, fresh stone, intact walls, no ruins, no damage", period-accurate architecture (square Syrian minarets, no Ottoman pencil minarets, no pagoda-like domes, no bell towers), cinematic natural light, and "completely deserted, absolutely no people, no human figures, no silhouettes, no crowds, no animals, no boats, no flags, no crosses, no text, no modern objects". Generate one image per place named in the script, plus the deserts and landscapes of the route (Sinai, the Jordan ford, the Hattin hills).
 - Models still add tiny figures on cliff tops and shorelines, flags or lamp posts, rope barriers and paving, and ruined walls. Check every image at full size: regenerate, or clone a patch over a small figure with a feathered mask (better than inpaint over detailed texture), or crop.
+- In the Khalid v3 round 5 of 12 `soul_location` images still had a person (in reeds, sitting in a desert, walking on a path) or looked modern or ruined. Look at each image in two halves at 1024 px wide and zoom on anything dark and upright; clone a neighbouring patch over a small figure (`np.roll` of the image by 60–160 px, feathered mask) and check the result at 2x.
 - Review each image (step 1) before using it. Then `media_prep.sh still in.png hf/assets/video/ai_<name>.mp4 in|out|left|right` for a 9 s Ken Burns clip.
 
 ## 6. Map
@@ -101,6 +102,13 @@ Applies to every film from now on and to any scene not yet rendered. Battle foot
 - `tac_events(scene, dur)` returns the times of each clash, fire, march and city change; build.py lays spot sound effects on them (section 7b).
 - build.py writes one `compositions/tacN.html` per shot; build_vertical.py rebuilds them at 1080x1920.
 - Saladin scenes: `intro_lake`, `egypt_campaigns`, `cairo_entry`, `unification`, `karak_raids`, `hattin_march`, `hattin_battle`, `quds_siege`, `acre_arsuf`, `ramla_truce`.
+
+**Word-cued actions (Khalid v3).** An act's time may be a word from the narration instead of a fraction: `("@word[#n][+sec]", "move", id, lon, lat)`. build.py resolves it against word_times for that shot, so each move, clash or volley lands on its word, and warns when a cue falls outside the shot. Prefer cues for every story beat; use fractions only for the opening set-up.
+- Element ids in a scene must not match ids in the main page (the kinetic callouts are `kin0..`, quotes `q0..`, flashes `fl0..`, clips `v00..`). A clash hides the element (the Yarmouk kardus first vanished this way).
+- Companion films: never a `clash` (fire) anywhere; use `swords` and `volley`. A martyrdom is shown only as a banner that falls (`fall`) and is raised again by the next commander (`show` a new flag), with no sound.
+- The hero can be on the "wrong" side early in his life (Khalid at Uhud with Quraysh): keep gold = the Muslims throughout and name him in the legend of the other side.
+- Plates: run `stylize_plates.py` after the plates exist (and again after build_vertical makes the `_v` plates): a light blur, lower saturation and a warm tint, so modern detail recedes. Over a modern city (Madinah, Riyadh) build the plate from Esri World Shaded Relief with `relief_plates.py`: terrain only, no roads or buildings.
+- Khalid scenes: `uhud`, `mutah`, `yamama`, `iraq`, `desert`, `sham`, `yarmouk`.
 
 **2. Wooden war boards (Higgsfield stills, Ken Burns).** These are cutaways between the map shots: a campaign table with a carved relief of the terrain, a city wall model ringed with plain blocks, a chess-like grid with only towers, cylinders and cubes.
 - Prompt: "plain unpainted wooden rectangular blocks in two tones, small plain wooden castle towers, plain cloth banners with no emblem" plus "absolutely no people, no hands, no human or animal figures, no chess knights, no horse heads, no kings or queens, no crowns, no crosses, no religious symbols, no text, no flames, no candles".
@@ -141,7 +149,7 @@ Music is not used, so each scene carries a quiet, natural ambience that matches 
 - Sources: Epidemic Sound through the Higgsfield MCP (`search_sound_effects`, then `download_sound_effect`; each download licenses one track in one video; credit "Epidemic Sound (via Higgsfield)" plus the track titles), Freesound (filter licence CC0; CC-BY is fine with a credit), Pixabay Sound Effects (Pixabay Content License), BBC Sound Effects only for non-commercial use, so avoid it on a monetised channel. Log `id, user, licence, url` for every sound, like the footage.
 - Prep each sound with `media_prep.sh amb in.wav hf/assets/amb/<name>.wav <seconds>`: mono→stereo, loops to length, 1.5 s fades, normalised quiet.
 - Simplest: put the raw files in `assets/sfx/` and map each section to beds in `AMB_SEC` (`"s08": [("wind_heavy", 0.20), ("crickets", 0.16)]`). build.py cuts, loops, fades and normalises them to each section's real length when it builds. The older manual route is `AMBIENCE`: `(name, start_s, duration_s, volume)`. Keep it low: about 0.08–0.15 under narration and about 0.2 where there is no voice (title, credits); spot effects 0.10–0.20. The user found 0.22–0.34 far too loud. Overlap neighbours by about 1.5 s so the fades cross.
-- Spot effects synced to the picture (natural sounds only): a fire flare at each clash, burning crackle for a fire, a distant stampede of hooves when an army marches (a sound, never a picture of horses), heavy stone at a city's fall, a wind gust at each chapter change. build.py takes the times from `tactics.tac_events()` and the chapter starts (`FX`, `SFX_EV`). Beds sit at about 0.22–0.34 under the voice.
+- Spot effects synced to the picture (natural sounds only): a fire flare at each clash, burning crackle for a fire, a distant stampede of hooves when an army marches (a sound, never a picture of horses), heavy stone at a city's fall, a wind gust at each chapter change. build.py takes the times from `tactics.tac_events()` and the chapter starts (`FX`, `SFX_EV`), at 0.10–0.20.
 - Listen to the mix. The voice must stay clear, so if a word is masked, lower that bed.
 - Keep a log of each sound in `artifacts/sfx.tsv`, but do not list sounds in the credits. The warning line says "الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط."
 
@@ -160,7 +168,7 @@ Run check, snapshot and render the same way in `hf-v/`. Keep the full length (Ti
 Credits sections (Arabic):
 - **التعليق الصوتي:** only "صوت مولَّد بالذكاء الاصطناعي". Do not name the voice or the tool.
 - **المراجع التاريخية:** list the references.
-- **لقطات الفيديو:** Pixabay Content License, then "user — Pixabay #id" for every clip, with "(AI-generated by creator)" where it applies.
+- **لقطات الفيديو الحقيقية:** Pixabay Content License, then "user — Pixabay #id" for every clip. Only filmed clips: a clip its creator marked as AI-generated is not used at all.
 - **صور الأماكن:** only "مولَّدة بالذكاء الاصطناعي". Do not name the image tool.
 - **الخرائط:** Esri, Maxar, Earthstar Geographics.
 - **تنبيه:** state that the film contains AI voice and images, that no Prophet or Companion is depicted, that the battles are geometric shapes on maps, and that it has no music ("الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط").
@@ -176,3 +184,17 @@ Workflow: render and send the 16:9 YouTube cut first and wait for the user's app
 
 Remind the user to tick YouTube's "altered or synthetic content" box and TikTok's "AI-generated content" label.
 Deliver a light preview copy (CRF 24) plus the full-quality file.
+
+## 10. Approved settings (the standard for every new film)
+
+Approved by the user on Saladin v4. Start every new film from these:
+- People and animals: only real filmed Pixabay footage; check tags, the creator and three frames, and reject anything AI-made or doubtful. In a Companion's film, avoid riders who could be read as him: horses, camels and landscapes only.
+- AI images: places and objects only, period-accurate, no people, no ruins, no modern objects; every image checked at full size.
+- Battles: geometric shapes on satellite or relief plates, with swords, arrow volleys and trebuchet stones where the story has them; every beat pinned to its word.
+- Sync: every shot pinned with `@word`; no picture before the narrator names it; MIN_SHOT 2.2 s.
+- Sound: no music. Ambience 0.08–0.15 under the voice, about 0.2 without voice (title 0.21, credits 0.19); spot effects: gust 0.14, sword 0.16, arrows 0.16, stone 0.16, march 0.10.
+- Text on screen: title card, chapter cards, quote cards with sources (cue words), kinetic year callouts (placed low during battle maps), subtitles from word_times.
+- Credits: the voice and places only as "مولَّدة بالذكاء الاصطناعي"; references; filmed clips; Esri; the disclaimer. No tools, fonts or sounds.
+- Vertical cut: `build_vertical.py` (subtitles 560 px from the bottom, `.kin.low` at 300 px from the bottom); run `stylize_plates.py` after it.
+- Renders: `render -q delivery` in the background (about 50–60 min each); send a CRF 26 720p preview plus the description.
+- Order: YouTube cut first. If the user has already approved both cuts for the film, render the TikTok cut straight after; otherwise wait for approval.
