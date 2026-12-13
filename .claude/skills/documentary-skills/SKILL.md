@@ -18,7 +18,7 @@ The next films reuse it with more scenes and more pictures. Work in an OpenMonta
   renders/                     final MP4s
 ```
 
-Scripts in `scripts/`: `build.py` (the generator), `build_vertical.py`, `align.py`, `media_prep.sh`.
+Scripts in `scripts/`: `build.py` (the generator), `build_vertical.py`, `align.py`, `media_prep.sh`, `tts_batch.py`, `make_map.py`, `make_dive.py`.
 Copy them into the project and edit `PLAN`, `PTS`, `LBL`, `QUOTES` and the credits for the new subject.
 The Khalid versions are working references; `references/example_script.json` shows the script format.
 
@@ -29,6 +29,8 @@ The Khalid versions are working references; `references/example_script.json` sho
   Inspect every AI image at full size for people, even tiny figures far away; remove them (regenerate, `cv2.inpaint` TELEA, or crop).
 - No modern objects in AI images or footage: pylons, roads, modern buildings, cars, Latin text, crosses, ziggurat-like towers.
 - No fire, explosions or burning at moments of death (a Companion's martyrdom, the hero's death). Fire only for an actual burning in the text, and better not at all.
+- Armies, battles and sieges are never shown with soldiers, statues, figurines or chess knights. They are shown with a tactical map of geometric symbols, or a wooden board with plain pieces; see section 6b.
+- No crowns, crosses or false religious symbols on any piece, flag or object. Use plain geometric shapes, a plain banner, or at most a simple traditional crown with no symbol on it.
 - No gore, no music (not even a soft "nasheed" with instruments or drums). Instead of music, every film gets a quiet bed of natural sounds; see section 7b.
 - Use the `islamic-footage-check` skill for a verdict on doubtful clips.
 - Quotes come from named sources (Bukhari, Tabari, Ibn Kathir...) and show the source under the quote card.
@@ -43,8 +45,9 @@ The Khalid versions are working references; `references/example_script.json` sho
 
 - Voice `en-us-arlo`, style `Narration`, through OpenMontage `tools.audio.gemini_tts.GeminiTTS`.
 - The user supplies the Google AI Studio key in chat: use it only as `export GEMINI_API_KEY=...` inline. Never write it to a file or commit it.
-- Generate one WAV per section with `timeout 150` and retries (`media_prep.sh tts sid "text" out.wav`); a single call can hang for many minutes.
-- Copy the WAVs to `hf/assets/audio/<sid>.wav`.
+- The free AI Studio tier allows only 10 TTS requests a day. Once it is used up, the SDK retries silently and looks like a hang (a 429 with "retry in Nh"). Check the quota with one curl before a long run.
+- So use `tts_batch.py`: it sends 3 sections per request (5 requests for 15 sections), aligns each group with whisper and cuts it back into `hf/assets/audio/<sid>.wav` at the section boundaries. It can be run again: finished groups are skipped, and it stops cleanly on a 429.
+- For one section on its own: `media_prep.sh tts sid "text" out.wav` (`timeout 150` with retries).
 
 ## 4. Real footage (Pixabay)
 
@@ -62,16 +65,47 @@ The Khalid versions are working references; `references/example_script.json` sho
 
 ## 6. Map
 
-- Region plate: Esri World Imagery mosaic rendered to `hf/assets/map/region.jpg` (1920x1080). Khalid used zoom 5.4 centred at 40.6E 28.3N.
+- Region plate: `make_map.py` renders an Esri World Imagery mosaic to `hf/assets/map/region.jpg` (1920x1080) at any fractional zoom, and writes the pixel position of every place to `artifacts/map_points.json` (build.py loads it into `PTS`). Khalid used zoom 5.4 centred at 40.6E 28.3N; Saladin used 6.9 at 37.0E 33.0N.
+- `make_dive.py` makes `hf/assets/map/dive.mp4` (8 s, globe to region): each level is rendered at zoom+1 at 3840x2160, so the zoom stays sharp, and the last frame matches region.jpg exactly.
 - Put each place's pixel coordinates in `PTS`, Arabic name and Hijri year in `LBL`, and points to label on the right in `RIGHT`.
 - A map moment in `PLAN` is `("m", [(point, from_point, scale), ...], weight)`: the camera flies in, the route draws, the pin pops, and the label shows only during its own moment.
 - The opening "dive" shot (globe to region) is a video in `PLAN` as `("dive", weight)`; its weight must stay below the source length.
+
+## 6b. Battles, armies and sieges: tactical maps and wooden boards
+
+Applies to every film from now on and to any scene not yet rendered. Battle footage of horsemen or crowds is replaced by two kinds of shot:
+
+**1. Tactical map (`tactics.py`, shot `("tac", scene, weight)` in `PLAN`).** Like a commander's map: a close Esri satellite plate of the battlefield with geometric symbols, animated to follow the narration.
+- Symbols:
+
+  | Element | Shape |
+  |---|---|
+  | `unit` | rectangular block |
+  | `arrow` | attack or march arrow that draws itself |
+  | `ring` | dashed siege ring that turns slowly |
+  | `castle` | geometric fort with merlons |
+  | `walls` | city wall outline with square towers |
+  | `flag` | plain banner, no emblem |
+  | `well` | water source |
+  | `label` | place name |
+
+- Two sides, the same shapes and only the colour differs: `a` gold (the hero's army), `b` slate (the opponent). Never a cross, crown, crescent, face or animal on a symbol.
+- Actions are timed as fractions of the shot: `show`, `move` (a unit slides to a point), `fade` (a broken army dims), `side` (a city changes hands), `fall` (a banner falls).
+- Each scene sets `center`, `zoom` (about 12–13 for a field battle, about 14.5 for a walled city, about 10 for a coastal campaign), a title with the Hijri year, and a two-line legend. Places are given in lon/lat, and `plates()` renders and caches the plate.
+- Write the actions from the sources: where each side camped, the route, the water, the encirclement, the surrender. Keep the map and the narration in step.
+- build.py writes one `compositions/tacN.html` per shot (track 2, above the region map, with a 0.6 s fade-in) and `artifacts/tac_shots.json`. build_vertical.py rebuilds them at 1080x1920 with the plate filling the height and centred on the action.
+- Saladin examples: `hattin_march` (the crossing of the Jordan, the siege of Tiberias, the march from Saffuriya without water, the wells held, the night encirclement), `hattin_battle` (the Horns of Hattin), `quds_siege` (camp in the west, move to the north wall, siege ring, surrender), `acre_arsuf`.
+
+**2. Wooden war boards (Higgsfield stills, Ken Burns).** These are cutaways between the map shots: a campaign table with a carved relief of the terrain, a city wall model ringed with plain blocks, a chess-like grid with only towers, cylinders and cubes.
+- Prompt: "plain unpainted wooden rectangular blocks in two tones, small plain wooden castle towers, plain cloth banners with no emblem" plus "absolutely no people, no hands, no human or animal figures, no chess knights, no horse heads, no kings or queens, no crowns, no crosses, no religious symbols, no text, no flames, no candles".
+- Review: models often slip in a hand or shadow of fingers, a knight-like piece, tiny figurines, pseudo-writing on a parchment map, or a burning figure. Reject or crop these. Faint carved marks on blocks are fine if they cannot be read as faces.
+- A shot that would have shown cavalry or a crowd at war becomes a board or tactical shot. Real footage stays for peaceful scenes: a lone horse, camels travelling, landscapes.
 
 ## 7. Build (HyperFrames)
 
 `build.py` turns `PLAN` (section → shots with weights) into `hf/index.html` plus the `map` and `subs` sub-compositions:
 - Footage clips are `class="clip"` videos on z-index 3 with 0.5 s crossfades and a slow push-in on real footage.
-- Chapter cards, the title card, quote cards (`QUOTES`: section, start offset, end offset, text, source) and the closing line.
+- Chapter cards, the title card, quote cards (`QUOTES`: section, a cue word from the narration that the card starts on, its length, text, source; the cue is resolved through word_times so the card follows the voice) and the closing line.
 - The credits roll over the map plate (CREDITS_LEN 44 s).
 - Burned-in subtitles from `word_times.json`: lines break at a full stop, at punctuation after about 18 characters, or past 42 characters unless the clause ends within two words.
 - `artifacts/<slug>.ar.srt` for the YouTube subtitle upload.
@@ -94,9 +128,9 @@ Music is not used, so each scene carries a quiet, natural ambience that matches 
 - Allowed: wind over sand, a desert storm, rain, thunder, a running stream, the sea, birdsong, rustling trees and palms, crickets at night, footsteps on sand or stone, a crackling hearth in a camp scene, horses' hooves and breathing, camels, a tent flapping, distant crowd murmur with no words.
 - Not allowed: anything with instruments or a beat (drums, war drums, duff, synth pads, "epic" risers and booms made from music), singing or chanting, recognisable speech, screams and gore sounds, church bells.
 - Be careful with meaning. Fire crackle is not used at a death moment (rule 1). A storm or thunder fits a battle or a hard trial, birds and a stream fit Madinah or peace, wind fits the desert crossing, and near-silence (light wind) fits a death or a grave.
-- Sources: Freesound (filter licence CC0; CC-BY is fine with a credit), Pixabay Sound Effects (Pixabay Content License), BBC Sound Effects only for non-commercial use, so avoid it on a monetised channel. Log `id, user, licence, url` for every sound, like the footage.
+- Sources: Epidemic Sound through the Higgsfield MCP (`search_sound_effects`, then `download_sound_effect`; each download licenses one track in one video; credit "Epidemic Sound (via Higgsfield)" plus the track titles), Freesound (filter licence CC0; CC-BY is fine with a credit), Pixabay Sound Effects (Pixabay Content License), BBC Sound Effects only for non-commercial use, so avoid it on a monetised channel. Log `id, user, licence, url` for every sound, like the footage.
 - Prep each sound with `media_prep.sh amb in.wav hf/assets/amb/<name>.wav <seconds>`: mono→stereo, loops to length, 1.5 s fades, normalised quiet.
-- Put them in `AMBIENCE` in build.py: `(name, start_s, duration_s, volume)`. Volume about 0.18–0.30 under narration (ambience around -30 LUFS while the voice is around -16) and 0.4–0.5 where there is no voice (title, gaps, credits). Overlap neighbours by about 1.5 s so the fades cross.
+- Simplest: put the raw files in `assets/sfx/` and map each section to beds in `AMB_SEC` (`"s08": [("wind_heavy", 0.20), ("crickets", 0.16)]`). build.py cuts, loops, fades and normalises them to each section's real length when it builds. The older manual route is `AMBIENCE`: `(name, start_s, duration_s, volume)`. Volume about 0.18–0.30 under narration (ambience around -30 LUFS while the voice is around -16) and 0.4–0.5 where there is no voice (title, gaps, credits). Overlap neighbours by about 1.5 s so the fades cross.
 - Listen to the mix. The voice must stay clear, so if a word is masked, lower that bed.
 - Credits get a section **المؤثرات الصوتية الطبيعية** listing each sound ("user — Freesound #id (CC0)"), and the warning line becomes "الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط."
 

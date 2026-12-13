@@ -64,6 +64,16 @@ s = sub(s, 'tl.fromTo("#cr-roll", {y:1080}', f'tl.fromTo("#cr-roll", {{y:{H}}}')
 s = sub(s, 'offsetHeight - 760)', 'offsetHeight - 1500)')
 open(os.path.join(HV, "index.html"), "w").write(s)
 
+# ---------- tactical battle maps: rebuilt for the tall frame ----------
+import json
+if os.path.exists(os.path.join(ROOT, "artifacts/tac_shots.json")):
+    sys.path.insert(0, ROOT)
+    import tactics
+    TPX = tactics.plates(W, H)
+    for cid, scene, d in json.load(open(os.path.join(ROOT, "artifacts/tac_shots.json"))):
+        open(os.path.join(HV, f"compositions/{cid}.html"), "w").write(
+            tactics.tac_html(scene, d, TPX[scene], W, H).replace(f'tac_{scene}"', f'{cid}"'))
+
 # ---------- subtitles: higher up, clear of the TikTok/Shorts UI ----------
 s = dims(open(os.path.join(HF, "compositions/subs.html")).read())
 s = sub(s, ".sc { position: absolute; left: 160px; right: 160px; bottom: 54px;", ".sc { position: absolute; left: 60px; right: 60px; bottom: 560px;")
