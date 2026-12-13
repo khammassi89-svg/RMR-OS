@@ -1,6 +1,9 @@
 """Narration within the Gemini free tier (10 requests/day): 3 sections per request,
 then cut the group WAV back into per-section WAVs at the whisper-aligned boundaries.
-Usage: GEMINI_API_KEY=... python tts_batch.py   (re-runnable: finished groups are skipped)"""
+Key: GOOGLE_API_KEY in OpenMontage .env (or GEMINI_API_KEY in the environment).
+Usage: python tts_batch.py              -> prints the cost estimate only, generates nothing
+       python tts_batch.py --approved   -> generates, after the user approved that estimate
+Re-runnable: finished groups are skipped."""
 import json, os, re, subprocess, sys, difflib
 import soundfile as sf
 
@@ -27,6 +30,34 @@ def norm(w):
     w = re.sub(r'[ً-ْٰـ]', '', w); w = re.sub(r'[^\w]', '', w)
     return re.sub('[إأآا]', 'ا', w).replace('ة', 'ه').replace('ى', 'ي')
 
+
+# ---------- cost estimate (countTokens is free) ----------
+import datetime, urllib.request
+def key():
+    k = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    if not k:
+        for line in open("/home/user/OpenMontage/.env"):
+            if line.startswith("GOOGLE_API_KEY="):
+                k = line.split("=", 1)[1].strip()
+    return k
+PENDING = [gi for gi, g in enumerate(GROUPS) if not all(
+    os.path.exists(f"hf/assets/audio/{s['id']}.wav") and not os.path.exists(f"hf/assets/audio/{s['id']}.placeholder") for s in g)]
+paid_2026 = datetime.date.today() <= datetime.date(2026, 12, 31)
+P_IN, P_OUT = (0.50, 9.00) if paid_2026 else (1.00, 18.00)   # USD per 1M tokens, gemini-3.8-flash-tts paid tier
+WPS = 1.67                                                    # Arabic narration, words per second (measured)
+tin = tout = 0
+for gi in PENDING:
+    t = "\n\n".join(s["text"] for s in GROUPS[gi])
+    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:countTokens",
+        data=json.dumps({"contents": [{"parts": [{"text": t}]}]}).encode(), headers={"x-goog-api-key": key(), "Content-Type": "application/json"})
+    tin += json.load(urllib.request.urlopen(req))["totalTokens"] + 60        # + style prompt
+    tout += len(t.split()) / WPS * 25                                         # 25 audio tokens per second
+cost = tin * P_IN / 1e6 + tout * P_OUT / 1e6
+print(f"requests: {len(PENDING)}  text tokens: {tin}  audio: ~{tout/25/60:.1f} min ({int(tout)} tokens)")
+print(f"estimated cost (paid tier): ${cost:.3f}  ·  with every retry used (x3): ${cost*3:.3f}  ·  free tier: $0 (10 requests/day)")
+if "--approved" not in sys.argv:
+    sys.exit("estimate only: show it to the user, and run again with --approved once they agree")
+os.environ.setdefault("GEMINI_API_KEY", key())
 
 model = None
 for gi, g in enumerate(GROUPS):

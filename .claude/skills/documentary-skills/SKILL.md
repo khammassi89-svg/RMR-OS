@@ -44,7 +44,8 @@ The Khalid versions are working references; `references/example_script.json` sho
 ## 3. Narration (Gemini TTS)
 
 - Voice `en-us-arlo`, style `Narration`, through OpenMontage `tools.audio.gemini_tts.GeminiTTS`.
-- The user supplies the Google AI Studio key in chat: use it only as `export GEMINI_API_KEY=...` inline. Never write it to a file or commit it.
+- The Google AI Studio key is saved, at the user's request, as `GOOGLE_API_KEY` in OpenMontage's `.env`. That file is git-ignored: never print the key in chat, copy it elsewhere or commit it. If the user gives a new key, replace that line.
+- **Cost approval, every time:** before ANY text-to-speech call (a whole film, one section or a retake), run `python tts_batch.py` without flags. It counts the text tokens with the free countTokens API and prints the request count, the text tokens, the estimated minutes of audio and the cost: paid tier for gemini-3.8-flash-tts is $0.50 per 1M text tokens and $9 per 1M audio tokens (25 tokens per second of audio) through 2026-12-31, doubling from 2027-01-01; the free tier is $0. Show the user that amount, including the worst case if every retry is used, and wait for their explicit approval. Only then run `python tts_batch.py --approved`. A different count, voice or model needs a new estimate and a new approval.
 - The free AI Studio tier allows only 10 TTS requests a day. Once it is used up, the SDK retries silently and looks like a hang (a 429 with "retry in Nh"). Check the quota with one curl before a long run.
 - So use `tts_batch.py`: it sends 3 sections per request (5 requests for 15 sections), aligns each group with whisper and cuts it back into `hf/assets/audio/<sid>.wav` at the section boundaries. It can be run again: finished groups are skipped, and it stops cleanly on a 429.
 - For one section on its own: `media_prep.sh tts sid "text" out.wav` (`timeout 150` with retries).
