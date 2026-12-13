@@ -176,7 +176,7 @@ SCENES = {
               (0.58, "show", "w1"), (0.59, "show", "w2"), (0.60, "show", "w3"),
               (0.64, "show", "g1"), (0.65, "show", "g2"), (0.66, "show", "g3"), (0.67, "show", "g4"), (0.68, "show", "g5"),
               (0.72, "show", "ring_b"),
-              (0.80, "show", "x1"), (0.82, "show", "x2"), (0.84, "show", "x3"), (0.86, "show", "x4"), (0.88, "show", "x5")]),
+              (0.86, "show", "x1"), (0.88, "show", "x2"), (0.90, "show", "x3"), (0.92, "show", "x4"), (0.94, "show", "x5")]),
     "hattin_battle": dict(
         center=(35.44, 32.795), zoom=13.0, title="قرنا حطين", year="٥٨٣هـ",
         legend=[("a", "جيش صلاح الدين"), ("b", "الصليبيون")],
@@ -261,6 +261,27 @@ SCENES = {
 }
 
 
+# v3: weapons drawn as shapes: crossed sabres at hand-to-hand clashes, arrow volleys, trebuchet stones at sieges
+EXTRA = {
+    "intro_lake": ({"vo1": ("volley", 35.470, 32.800, 35.425, 32.795, "a", 7), "sw": ("swords", 35.445, 32.797, 1.0)},
+                   [(0.54, "show", "vo1"), (0.66, "show", "sw")]),
+    "egypt_campaigns": ({"sw": ("swords", 31.95, 30.55, 0.9)}, [(0.58, "show", "sw")]),
+    "unification": ({"tr": ("stones", 36.40, 35.75, 37.10, 36.15, "a", 2)}, [(0.46, "show", "tr")]),
+    "karak_raids": ({"sw": ("swords", 36.38, 30.72, 0.85)}, [(0.30, "show", "sw")]),
+    "hattin_battle": ({"vo1": ("volley", 35.470, 32.790, 35.452, 32.801, "a", 8), "vo2": ("volley", 35.414, 32.806, 35.436, 32.797, "a", 7),
+                       "sw1": ("swords", 35.452, 32.797, 1.0), "sw3": ("swords", 35.441, 32.811, 0.9)},
+                      [(0.22, "show", "vo1"), (0.26, "show", "vo2"), (0.36, "show", "sw1"), (0.45, "show", "sw3")]),
+    "quds_siege": ({"tr": ("stones", 35.2238, 31.7872, 35.2300, 31.7824, "a", 2), "vo1": ("volley", 35.2300, 31.7850, 35.2305, 31.7800, "a", 7)},
+                   [(0.30, "show", "tr"), (0.46, "show", "vo1")]),
+    "acre_arsuf": ({"tr": ("stones", 35.125, 32.995, 35.075, 32.930, "b", 2), "vo1": ("volley", 34.845, 32.268, 34.940, 32.230, "b", 7),
+                    "sw": ("swords", 34.865, 32.215, 0.9)},
+                   [(0.06, "show", "tr"), (0.60, "show", "vo1"), (0.66, "show", "sw")]),
+}
+for _n, (_e, _a) in EXTRA.items():
+    SCENES[_n]["els"].update(_e)
+    SCENES[_n]["acts"] = sorted(SCENES[_n]["acts"] + _a, key=lambda x: x[0])
+
+
 def plates(W=1920, H=1080):
     """Render each scene's close plate (cached) and return {scene: px(lon, lat)}.
     A tall frame (W < H) gets its own 1080x1920 plate 0.3 zoom level wider."""
@@ -294,13 +315,20 @@ def tac_events(name, dur):
             ev.append((T(a[0], dur), "fire"))
         elif a[1] == "show" and kind == "arrow":
             ev.append((T(a[0], dur), "march"))
+        elif a[1] == "show" and kind == "swords":
+            ev.append((round(T(a[0], dur) - 0.02, 3), "sword"))
+        elif a[1] == "show" and kind == "volley":
+            ev.append((T(a[0], dur), "arrows"))
+        elif a[1] == "show" and kind == "stones":
+            for k in range(sc["els"][a[2]][6] if len(sc["els"][a[2]]) > 6 else 3):
+                ev.append((round(T(a[0], dur) + 0.5 + k * 1.3 + 1.1, 3), "stone"))
         elif a[1] == "side" and kind in ("walls", "castle"):
             ev.append((T(a[0], dur), "stone"))
     out, last = [], {}
     for t, k in sorted(ev):
         if k == "fire" and "fire" in last:
             continue
-        if k == "march" and t - last.get("march", -9) < 3.0:
+        if k in ("march", "arrows") and t - last.get(k, -9) < 2.5:
             continue
         out.append((t, k)); last[k] = t
     return out
@@ -338,6 +366,7 @@ def tac_html(name, dur, px, W=1920, H=1080):
     rnd = random.Random(name)
     pts, svg, tw = [], [], []
     scatter_n = {}
+    volley, stones = {}, {}
 
     def P(lon, lat):
         x, y = px(lon, lat)
@@ -431,6 +460,44 @@ def tac_html(name, dur, px, W=1920, H=1080):
             scatter_n[eid] = n
             svg.append(f'<g id="{eid}" class="el" transform="translate({x},{y})">{"".join(body)}</g>')
 
+        elif kind == "swords":
+            # two curved sabres (short rounded guard, so they never read as a cross) that strike three times
+            x, y = P(e[1], e[2]); k = 1.5 * (e[3] if len(e) > 3 else 1.0)
+            def sabre(cls, hilt):
+                return (f'<g class="{cls}"><path d="M-4,0 Q-9,-48 6,-96 Q-1,-50 4,0 Z" fill="#eee8da" stroke="#2a2418" stroke-width="2.2" stroke-linejoin="round" />'
+                        f'<ellipse cx="0" cy="2" rx="11" ry="4.5" fill="{hilt}" stroke="#2a1a06" stroke-width="2" />'
+                        f'<rect x="-3.5" y="5" width="7" height="20" rx="3" fill="{hilt}" stroke="#2a1a06" stroke-width="2" /></g>')
+            star = "".join(f'<line class="sw-sp" x1="{14*math.cos(j/8*2*math.pi):.1f}" y1="{-62*k+14*math.sin(j/8*2*math.pi):.1f}" '
+                           f'x2="{40*math.cos(j/8*2*math.pi):.1f}" y2="{-62*k+40*math.sin(j/8*2*math.pi):.1f}" stroke="#fff3b0" stroke-width="4" stroke-linecap="round" />' for j in range(8))
+            svg.append(f'<g id="{eid}" class="el" transform="translate({x},{y})"><g transform="scale({k})">'
+                       f'<g transform="translate(-34,26)">{sabre("swL", COL["a"][0])}</g><g transform="translate(34,26) scale(-1,1)">{sabre("swR", COL["b"][0])}</g></g>'
+                       f'<circle class="sw-gl" cx="0" cy="{-62*k:.1f}" r="{30*k:.1f}" fill="url(#gfire)" />{star}</g>')
+        elif kind == "volley":
+            # a flight of arrows on a high arc from one force to another
+            (x0, y0), (x1, y1) = P(e[1], e[2]), P(e[3], e[4]); f, s = COL[e[5]]; n = e[6] if len(e) > 6 else 7
+            body = []
+            for k in range(n):
+                body.append(f'<g id="{eid}_a{k}" class="vo" opacity="0"><line x1="-16" y1="0" x2="12" y2="0" stroke="{s}" stroke-width="5" stroke-linecap="round" />'
+                            f'<line x1="-16" y1="0" x2="12" y2="0" stroke="{f}" stroke-width="2.6" stroke-linecap="round" />'
+                            f'<path d="M18,0 L9,-5.5 L9,5.5 Z" fill="{f}" stroke="{s}" stroke-width="1.2" />'
+                            f'<path d="M-16,0 L-22,-5 M-16,0 L-22,5" stroke="{f}" stroke-width="2" /></g>')
+            svg.append(f'<g id="{eid}" class="el" transform="translate(0,0)">{"".join(body)}</g>')
+            volley[eid] = ((x0, y0), (x1, y1), n)
+        elif kind == "stones":
+            # a geometric trebuchet hurling stones at a wall; dust and debris burst at impact
+            (x0, y0), (x1, y1) = P(e[1], e[2]), P(e[3], e[4]); f, s = COL[e[5]]; n = e[6] if len(e) > 6 else 3
+            treb = (f'<g transform="translate({x0},{y0})"><path d="M-22,14 L0,-20 L22,14" fill="none" stroke="{s}" stroke-width="8" stroke-linejoin="round" />'
+                    f'<path d="M-22,14 L0,-20 L22,14" fill="none" stroke="{f}" stroke-width="4.5" stroke-linejoin="round" />'
+                    f'<rect x="-26" y="12" width="52" height="7" fill="{f}" stroke="{s}" stroke-width="2" />'
+                    f'<g class="arm" transform="translate(0,-20)"><line x1="-30" y1="0" x2="16" y2="0" stroke="{s}" stroke-width="7" stroke-linecap="round" />'
+                    f'<line x1="-30" y1="0" x2="16" y2="0" stroke="{f}" stroke-width="3.5" stroke-linecap="round" /><rect x="10" y="-2" width="14" height="14" fill="{s}" /></g></g>')
+            body = [f'<circle id="{eid}_s{k}" class="st" r="9" fill="#6d655a" stroke="#1e1a14" stroke-width="2.5" opacity="0" />' for k in range(n)]
+            imp = (f'<g id="{eid}_imp" transform="translate({x1},{y1})" opacity="0"><circle class="dust" r="34" fill="none" stroke="#e8d9b8" stroke-width="7" opacity=".85" />'
+                   f'<circle class="dust2" r="22" fill="#cdb98f" opacity=".55" />'
+                   + "".join(f'<rect class="deb" x="-5" y="-5" width="10" height="10" fill="#8a7f6c" stroke="#2a2418" stroke-width="1.5" data-a="{j}" />' for j in range(7)) + '</g>')
+            svg.append(f'<g id="{eid}" class="el" transform="translate(0,0)">{treb}{"".join(body)}{imp}</g>')
+            stones[eid] = ((x0, y0 - 20), (x1, y1), n)
+
     # inner group: scale/pop animations act on .in, position moves act on the outer group
     for i, x in enumerate(svg):
         m = 'class="el" transform="'
@@ -466,6 +533,63 @@ def tac_html(name, dur, px, W=1920, H=1080):
                 life = max(1.0, dur - t)
                 tw.append(f'tl.set("#{eid}", {{opacity:1}}, {t}); tl.fromTo("#{eid} .in", {{scale:0, transformOrigin:"50% 50%"}}, {{scale:1, duration:0.4, ease:"back.out(2)"}}, {t});'
                           f' tl.fromTo("#{eid} .fl", {{scaleY:0.75, transformOrigin:"50% 100%"}}, {{scaleY:1.2, duration:0.18, ease:"sine.inOut", repeat:{int(life / 0.18)}, yoyo:true, stagger:0.04}}, {t});')
+            elif kind == "swords":
+                # sabres swing in and strike at t, t+0.55, t+1.1 (matches fx_sword), then fade
+                tw.append(f'tl.set("#{eid}", {{opacity:1}}, {t}); tl.fromTo("#{eid} .in", {{scale:0.3, transformOrigin:"50% 50%"}}, {{scale:1, duration:0.25, ease:"power3.out"}}, {round(t-0.25,3)});')
+                for h in range(3):
+                    th = round(t + h * 0.55, 3)
+                    tw.append(f'tl.fromTo("#{eid} .swL", {{rotation:-55, transformOrigin:"50% 79%"}}, {{rotation:8, duration:0.2, ease:"power4.in"}}, {round(th-0.2,3)});'
+                              f' tl.to("#{eid} .swL", {{rotation:-30, duration:0.3, ease:"power2.out"}}, {th});'
+                              f' tl.fromTo("#{eid} .swR", {{rotation:-55, transformOrigin:"50% 79%"}}, {{rotation:8, duration:0.2, ease:"power4.in"}}, {round(th-0.2,3)});'
+                              f' tl.to("#{eid} .swR", {{rotation:-30, duration:0.3, ease:"power2.out"}}, {th});'
+                              f' tl.fromTo("#{eid} .sw-sp", {{opacity:1, scale:0.3, transformOrigin:"50% 50%"}}, {{opacity:0, scale:1.5, duration:0.35, ease:"power2.out"}}, {th});'
+                              f' tl.fromTo("#{eid} .sw-gl", {{opacity:1, scale:0.4, transformOrigin:"50% 50%"}}, {{opacity:0, scale:1.6, duration:0.45, ease:"power2.out"}}, {th});')
+                tw.append(f'tl.to("#{eid}", {{opacity:0, duration:0.5}}, {round(t + 1.9, 3)});')
+                shakes.append(t)
+            elif kind == "volley":
+                (x0, y0), (x1, y1), n = volley[eid]
+                tw.append(f'tl.set("#{eid}", {{opacity:1}}, {t});')
+                vr = random.Random(eid)
+                for k in range(n):
+                    jx, jy = vr.uniform(-30, 30), vr.uniform(-22, 22)
+                    ax, ay = x0 + jx, y0 + jy; bx, by = x1 + vr.uniform(-38, 38), y1 + vr.uniform(-26, 26)
+                    lift = max(90, math.hypot(bx - ax, by - ay) * 0.45)
+                    cxp, cyp = (ax + bx) / 2, min(ay, by) - lift
+                    pts_ = []
+                    for i in range(9):
+                        u = i / 8
+                        px_ = (1-u)**2*ax + 2*(1-u)*u*cxp + u*u*bx; py_ = (1-u)**2*ay + 2*(1-u)*u*cyp + u*u*by
+                        dx_ = 2*(1-u)*(cxp-ax) + 2*u*(bx-cxp); dy_ = 2*(1-u)*(cyp-ay) + 2*u*(by-cyp)
+                        pts_.append((round(px_,1), round(py_,1), round(math.degrees(math.atan2(dy_, dx_)),1)))
+                    st = round(t + (k % 4) * 0.07 + (0.45 if k >= n // 2 else 0), 3)
+                    kf = ", ".join(f'{{x:{a}, y:{b}, rotation:{c}, duration:0.13, ease:"none"}}' for a, b, c in pts_[1:])
+                    tw.append(f'tl.set("#{eid}_a{k}", {{x:{pts_[0][0]}, y:{pts_[0][1]}, rotation:{pts_[0][2]}, opacity:1, transformOrigin:"50% 50%"}}, {st});'
+                              f' tl.to("#{eid}_a{k}", {{keyframes:[{kf}]}}, {st});'
+                              f' tl.to("#{eid}_a{k}", {{opacity:0, duration:0.25}}, {round(st + 1.04 + 0.5, 3)});')
+            elif kind == "stones":
+                (x0, y0), (x1, y1), n = stones[eid]
+                tw.append(f'tl.fromTo("#{eid}", {{opacity:0}}, {{opacity:1, duration:0.4}}, {t});')
+                for k in range(n):
+                    st = round(t + 0.5 + k * 1.3, 3)
+                    cxp, cyp = (x0 + x1) / 2, min(y0, y1) - max(140, abs(x1 - x0) * 0.5)
+                    pts_ = []
+                    for i in range(11):
+                        u = i / 10
+                        pts_.append((round((1-u)**2*x0 + 2*(1-u)*u*cxp + u*u*x1,1), round((1-u)**2*y0 + 2*(1-u)*u*cyp + u*u*y1,1)))
+                    kf = ", ".join(f'{{x:{a}, y:{b}, duration:0.11, ease:"none"}}' for a, b in pts_[1:])
+                    hit = round(st + 1.1, 3)
+                    tw.append(f'tl.fromTo("#{eid} .arm", {{rotation:0, transformOrigin:"55.5% 14%"}}, {{rotation:-150, duration:0.35, ease:"power3.in"}}, {round(st-0.3,3)});'
+                              f' tl.to("#{eid} .arm", {{rotation:0, duration:0.8, ease:"power1.inOut"}}, {round(st+0.1,3)});'
+                              f' tl.set("#{eid}_s{k}", {{x:{pts_[0][0]}, y:{pts_[0][1]}, opacity:1}}, {st}); tl.to("#{eid}_s{k}", {{keyframes:[{kf}]}}, {st});'
+                              f' tl.set("#{eid}_s{k}", {{opacity:0}}, {hit});'
+                              f' tl.set("#{eid}_imp", {{opacity:1}}, {hit});'
+                              f' tl.fromTo("#{eid}_imp .dust", {{scale:0.2, opacity:.9, transformOrigin:"50% 50%"}}, {{scale:2.2, opacity:0, duration:0.9, ease:"power2.out"}}, {hit});'
+                              f' tl.fromTo("#{eid}_imp .dust2", {{scale:0.3, opacity:.7, transformOrigin:"50% 50%"}}, {{scale:1.8, opacity:0, duration:1.1, ease:"power2.out"}}, {hit});')
+                    dr = random.Random(eid + str(k))
+                    for j in range(7):
+                        ang = dr.uniform(-math.pi, 0); d = dr.uniform(30, 70)
+                        tw.append(f'tl.fromTo("#{eid}_imp .deb[data-a=\'{j}\']", {{x:0, y:0, rotation:0, opacity:1}}, {{x:{d*math.cos(ang):.1f}, y:{d*math.sin(ang):.1f}, rotation:{dr.randint(-180,180)}, opacity:0, duration:0.8, ease:"power2.out"}}, {hit});')
+                    shakes.append(hit)
             else:
                 tw.append(f'tl.set("#{eid}", {{opacity:1}}, {t}); tl.fromTo("#{eid} .in", {{scale:0, transformOrigin:"50% 50%"}}, {{scale:1, duration:0.45, ease:"back.out(2)"}}, {t});')
         elif act == "move":

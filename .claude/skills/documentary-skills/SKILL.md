@@ -25,7 +25,9 @@ The Khalid versions are working references; `references/example_script.json` sho
 ## 1. Content and Sharia rules (check every shot against these)
 
 - Never depict God, a Prophet or a Companion: no actor, silhouette, face, hand or back that could be read as one of them.
-- No people and no animals anywhere in the film, not even real footage: no riders, horses, camels, crowds or boats with people. Real footage is nature only (sky, sea, dunes, trees, water, a Quran page). Every army, every living being in the story (soldiers, caravans, raiders, garrisons) is a geometric shape moving on a map; see section 6b. AI images are for places and objects only.
+- People and animals appear only in real stock footage (Pixabay): riders from behind or far away, camel caravans, galloping horses, never a clear face, never a Crusader tabard or banner with a cross. The user wants this real footage in every film, mixed with the map scenes. AI images are for places and objects only.
+- Battles themselves (armies fighting, sieges, routs) are always geometric shapes on a tactical map with weapons drawn as shapes too (sabres, arrow volleys, trebuchet stones); see section 6b. No stock footage of soldiers or reenactments fighting.
+- A straight sword standing in the ground, or any sword with a crossbar seen upright, reads as a cross: reject such clips. Drawn swords are curved sabres with a small rounded guard.
   Inspect every AI image at full size for people, even tiny figures far away; remove them (regenerate, `cv2.inpaint` TELEA, or crop).
 - No modern objects in AI images or footage: pylons, roads, modern buildings, cars, Latin text, crosses, ziggurat-like towers.
 - No fire, explosions or burning at moments of death (a Companion's martyrdom, the hero's death). On tactical maps a geometric fire flare may mark a clash between two forces, a siege or a field set alight in the text.
@@ -57,6 +59,7 @@ The Khalid versions are working references; `references/example_script.json` sho
 - Keep a TSV of `id, user, tags, url` for every clip you use; the credits read it. Flag clips the creator marked as AI-generated.
 - Prep: `media_prep.sh grade in.mp4 hf/assets/video/p<id>.mp4 [start]` (10 s, 1080p, warm grade, audio removed).
 - Watch for nearly black clips, modern details and hands; reject them.
+- Good queries: `horseman desert`, `arabian horse`, `bedouin`, `caravan desert`, `horses galloping`, `burning grass`. Look at 3 frames of each candidate (tiny preview) before downloading.
 
 ## 5. AI stills of places and objects (Higgsfield)
 
@@ -90,6 +93,7 @@ Applies to every film from now on and to any scene not yet rendered. Battle foot
 
 - Elements: `unit` (a formation of 6 small shapes; it stretches as it marches and can `scatter` when routed), `cubes` (isometric cubes for a besieged garrison), `clash` (a geometric fire flare with sparks between two forces, and the camera shakes), `fire` (small flickering flames, e.g. grass set alight around a camp), `ship` (plain hull and sail), `caravan` (a line of diamonds), `zone` (a shaded territory, e.g. a coast given by treaty), `arrow`, `ring`, `castle`, `walls`, `flag` (plain banner), `well`, `label`.
 - Never a cross, crown, crescent, face or animal on a symbol. A clash or fire is never placed at a death moment.
+- Weapons as shapes (v3, `EXTRA` in tactics.py): `swords (lon, lat[, size])` two curved sabres that strike three times with sparks and a camera shake at a hand-to-hand clash; `volley (lon0, lat0, lon1, lat1, side[, n])` arrows flying on a high arc, in two waves; `stones (lon0, lat0, lon1, lat1, side[, n])` a geometric trebuchet that swings and hurls stones at a wall, with dust and debris at each impact. Each has its own synced sound (fx_sword, fx_arrows, fx_stone).
 - Actions as fractions of the shot: `show`, `move`, `fade`, `side` (a city changes hands; the castle pulses), `fall` (a banner falls), `scatter` (a routed formation breaks apart).
 - Use one wherever the narration has armies or people in motion: two armies meeting, campaigns (numbered arrows 1-2-3), a city entered, cities joined one by one (castle turns gold), raids on caravans, ships chased at sea, sieges with fire, a rout, a truce map. Keep a title with the Hijri year and a legend with the shape icons.
 - Zoom: about 12–13 for a field battle, 14.5 for a walled city, 9–10 for a coastal campaign, 7–7.5 for a regional campaign. Keep labels out of the bottom 200 px (subtitles); show a low label late if it would sit there.
@@ -100,7 +104,9 @@ Applies to every film from now on and to any scene not yet rendered. Battle foot
 **2. Wooden war boards (Higgsfield stills, Ken Burns).** These are cutaways between the map shots: a campaign table with a carved relief of the terrain, a city wall model ringed with plain blocks, a chess-like grid with only towers, cylinders and cubes.
 - Prompt: "plain unpainted wooden rectangular blocks in two tones, small plain wooden castle towers, plain cloth banners with no emblem" plus "absolutely no people, no hands, no human or animal figures, no chess knights, no horse heads, no kings or queens, no crowns, no crosses, no religious symbols, no text, no flames, no candles".
 - Review: models often slip in a hand or shadow of fingers, a knight-like piece, tiny figurines, pseudo-writing on a parchment map, or a burning figure. Reject or crop these. Faint carved marks on blocks are fine if they cannot be read as faces.
-- Boards are cutaways only; the shapes-on-a-map scenes carry the story. Real footage is nature only.
+- Boards are cutaways only; the shapes-on-a-map scenes carry the story.
+
+**Sync rule: the picture never runs ahead of the voice.** Pin every place, battle, map and story beat to its word: in `PLAN` a shot may end with `"@word"` (or `"@word#n"` for the nth match) and build.py starts it 0.25 s before that word is spoken; shots between pins share the time by weight. A map label, a city image or a battle must not appear before the narrator names it. build.py warns on shots under 2.2 s and stops if a clip is longer than its source: then add a pinned shot in the gap.
 
 **3. Attention-grabbing motion.** Every film also gets: kinetic callouts (`KINETIC` in build.py: a year or number stamps onto the screen on its cue word, e.g. "٥٨٣هـ · حطين", "٤٧ درهمًا"; placed low during a tactical scene), a warm flash and a wind gust at each chapter start, and a varied camera move on every shot (zoom in, zoom out, pan left/right, rise) on top of the Ken Burns.
 
@@ -133,10 +139,10 @@ Music is not used, so each scene carries a quiet, natural ambience that matches 
 - Be careful with meaning. Fire crackle is not used at a death moment (rule 1). A storm or thunder fits a battle or a hard trial, birds and a stream fit Madinah or peace, wind fits the desert crossing, and near-silence (light wind) fits a death or a grave.
 - Sources: Epidemic Sound through the Higgsfield MCP (`search_sound_effects`, then `download_sound_effect`; each download licenses one track in one video; credit "Epidemic Sound (via Higgsfield)" plus the track titles), Freesound (filter licence CC0; CC-BY is fine with a credit), Pixabay Sound Effects (Pixabay Content License), BBC Sound Effects only for non-commercial use, so avoid it on a monetised channel. Log `id, user, licence, url` for every sound, like the footage.
 - Prep each sound with `media_prep.sh amb in.wav hf/assets/amb/<name>.wav <seconds>`: mono→stereo, loops to length, 1.5 s fades, normalised quiet.
-- Simplest: put the raw files in `assets/sfx/` and map each section to beds in `AMB_SEC` (`"s08": [("wind_heavy", 0.20), ("crickets", 0.16)]`). build.py cuts, loops, fades and normalises them to each section's real length when it builds. The older manual route is `AMBIENCE`: `(name, start_s, duration_s, volume)`. Volume about 0.18–0.30 under narration (ambience around -30 LUFS while the voice is around -16) and 0.4–0.5 where there is no voice (title, gaps, credits). Overlap neighbours by about 1.5 s so the fades cross.
+- Simplest: put the raw files in `assets/sfx/` and map each section to beds in `AMB_SEC` (`"s08": [("wind_heavy", 0.20), ("crickets", 0.16)]`). build.py cuts, loops, fades and normalises them to each section's real length when it builds. The older manual route is `AMBIENCE`: `(name, start_s, duration_s, volume)`. Keep it low: about 0.08–0.15 under narration and about 0.2 where there is no voice (title, credits); spot effects 0.10–0.20. The user found 0.22–0.34 far too loud. Overlap neighbours by about 1.5 s so the fades cross.
 - Spot effects synced to the picture (natural sounds only): a fire flare at each clash, burning crackle for a fire, a distant stampede of hooves when an army marches (a sound, never a picture of horses), heavy stone at a city's fall, a wind gust at each chapter change. build.py takes the times from `tactics.tac_events()` and the chapter starts (`FX`, `SFX_EV`). Beds sit at about 0.22–0.34 under the voice.
 - Listen to the mix. The voice must stay clear, so if a word is masked, lower that bed.
-- Credits get a section **المؤثرات الصوتية الطبيعية** listing each sound ("user — Freesound #id (CC0)"), and the warning line becomes "الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط."
+- Keep a log of each sound in `artifacts/sfx.tsv`, but do not list sounds in the credits. The warning line says "الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط."
 
 ## 8. Vertical cut for TikTok, Shorts and Reels
 
@@ -153,19 +159,19 @@ Run check, snapshot and render the same way in `hf-v/`. Keep the full length (Ti
 Credits sections (Arabic):
 - **التعليق الصوتي:** only "صوت مولَّد بالذكاء الاصطناعي". Do not name the voice or the tool.
 - **المراجع التاريخية:** list the references.
-- **لقطات الفيديو الحقيقية:** Pixabay Content License, then "user — Pixabay #id" for every clip, with "(AI-generated by creator)" where it applies.
-- **صور الأماكن والأشياء المولَّدة:** Higgsfield · Soul.
-- **المؤثرات الصوتية الطبيعية:** every ambience sound as "user — Freesound #id (CC0)" or "user — Pixabay #id".
+- **لقطات الفيديو:** Pixabay Content License, then "user — Pixabay #id" for every clip, with "(AI-generated by creator)" where it applies.
+- **صور الأماكن:** only "مولَّدة بالذكاء الاصطناعي". Do not name the image tool.
 - **الخرائط:** Esri, Maxar, Earthstar Geographics.
-- **الخطوط:** Amiri and Aref Ruqaa, OFL.
-- **تنبيه:** state that the film contains AI voice and images, that no Prophet or Companion is depicted, that people and animals are real footage, and that it has no music ("الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط").
-- Do NOT list production tools (OpenMontage, HyperFrames, Gemini, whisper...). That is the user's private business.
+- **تنبيه:** state that the film contains AI voice and images, that no Prophet or Companion is depicted, that the battles are geometric shapes on maps, and that it has no music ("الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط").
+- Keep the credits short. Do NOT list production tools (OpenMontage, HyperFrames, Gemini, Higgsfield, whisper...), fonts or sound effects. That is the user's private business.
 
 Also write `artifacts/youtube_description.txt` with:
 - a hook paragraph and timestamped chapters
 - references and Pixabay links per clip
-- Higgsfield, Esri and font credits, plus the AI disclosure
+- "places: AI-generated", the Esri credit and the AI disclosure (no tool names, fonts or sounds)
 - hashtags
+
+Workflow: render and send the 16:9 YouTube cut first and wait for the user's approval before building and rendering the 9:16 TikTok cut (each render is about an hour).
 
 Remind the user to tick YouTube's "altered or synthetic content" box and TikTok's "AI-generated content" label.
 Deliver a light preview copy (CRF 24) plus the full-quality file.
