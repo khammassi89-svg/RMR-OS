@@ -32,23 +32,23 @@ LABEL_ABOVE = {"hattin", "quds"}
 PLAN = {
  # a trailing "@word" (or "@word#n" for the nth match) pins the shot's start to that word in the narration,
  # so the picture never runs ahead of the voice; shots between pins share the time by weight
- "s01": [("v", "ai_n_hattin", 4), ("tac", "intro_lake", 11, "@التقى"), ("v", "ai_quds", 5, "@عادت"), ("v", "p338673", 4.5, "@والرجل"), ("v", "ai_n_tikrit", 4, "@خرجت")],
+ "s01": [("v", "ai_n_hattin", 4), ("tac", "intro_lake", 11, "@التقى"), ("v", "ai_quds", 5, "@عادت"), ("v", "p26994", 4.5, "@والرجل"), ("v", "ai_n_tikrit", 4, "@خرجت")],
  "TITLE": [("v", "f03_sunrise", 1)],
- "s02": [("dive", 6.0), ("m", [("tikrit", None, 1.35)], 3.5, "@قلعة"), ("v", "ai_n_tikrit", 5, 3, "@أبوه"), ("v", "p337383", 4.5, "@نفسها"),
+ "s02": [("dive", 6.0), ("m", [("tikrit", None, 1.35)], 3.5, "@قلعة"), ("v", "ai_n_tikrit", 5, 3, "@أبوه"), ("v", "p240800", 4.5, "@نفسها"),
          ("v", "p136317", 4, "@ويُروى"), ("m", [("mosul", "tikrit", 1.3), ("baalbek", "mosul", 1.3), ("damascus", "baalbek", 1.4)], 6.5, "@انتقلت"),
-         ("v", "ai_n_damascus", 4, "@وهناك"), ("v", "p338404", 4, "@وركوب")],
- "s03": [("v", "p126801", 4), ("v", "ai_n_damascus", 4, 1, "@وكان"), ("v", "ai_n_cairo", 4.5, "@أما"), ("tac", "egypt_campaigns", 13, "@فأرسل"), ("v", "p340308", 5, "@ولم"), ("v", "ai_n_sinai", 4.5)],
+         ("v", "ai_n_damascus", 4, "@وهناك"), ("v", "p1432", 4, "@وركوب")],
+ "s03": [("v", "p126801", 4), ("v", "ai_n_damascus", 4, 1, "@وكان"), ("v", "ai_n_cairo", 4.5, "@أما"), ("tac", "egypt_campaigns", 13, "@فأرسل"), ("v", "p149780", 5, "@ولم"), ("v", "ai_n_sinai", 4.5)],
  "s04": [("tac", "cairo_entry", 10), ("v", "ai_palace_hall", 5, "@واختار"), ("v", "ai_n_cairo_citadel", 4.5, "@ظن"), ("v", "f03_sunrise", 4.5, 3, "@ويذكر")],
  "s05": [("v", "ai_scroll", 5), ("v", "ai_n_cairo", 5, "@خُطب"), ("v", "ai_banner", 5, "@وانقطع"), ("v", "ai_n_zuwayla", 5, "@ومات"), ("v", "ai_nile", 5, "@وصار")],
  "s06": [("v", "ai_n_damascus", 4.5, 3), ("v", "ai_board_walls", 4, "@فتفرق"), ("tac", "unification", 14, "@سار"), ("v", "ai_board_chess", 4.5, "@ولامه"), ("v", "ai_board_siege", 4, "@وكان")],
  "s07": [("v", "ai_n_karak", 4.5), ("tac", "karak_raids", 13, "@وهاجم"), ("v", "ai_redsea", 4, "@فنذر")],
- "s08": [("v", "p372581", 4.5), ("v", "f05_gallop", 3.5, "@جمع"), ("tac", "hattin_march", 14, "@نهر"), ("v", "p155349", 5, "@فزاد")],
+ "s08": [("v", "f07_camels", 4.5), ("v", "f05_gallop", 3.5, "@جمع"), ("tac", "hattin_march", 14, "@نهر"), ("v", "p155349", 5, "@فزاد")],
  "s09": [("m", [("hattin", "tiberias", 1.9)], 3), ("tac", "hattin_battle", 13, "@التقى"), ("v", "ai_tent", 6, "@أُتي"), ("v", "ai_well", 4.5, "@فقدّم"), ("v", "ai_n_hattin", 4.5, 3, "@فقال"), ("v", "ai_board_hattin", 4.5, "@ووفّى")],
  "s10": [("v", "ai_n_arsuf", 4), ("v", "ai_n_acre", 4, "@عكا"), ("m", [("quds", "hattin", 1.7)], 3.5, "@ثم"), ("tac", "quds_siege", 12, "@وحاصرها"), ("v", "ai_quds", 5, 3, "@ودخل"), ("v", "ai_n_aqsa_in", 4.5, 4, "@الليلة")],
- "s11": [("v", "p182137", 4.5), ("v", "ai_quds_gate", 5, "@أما"), ("v", "p356629", 4, "@أعتق"), ("v", "p340308", 4, 5, "@وأعتق"), ("v", "p317897", 5, "@وخرج"), ("v", "ai_rosewater", 5, "@وغُسلت"), ("v", "ai_n_aqsa_in", 5, "@ووُضع"), ("v", "ai_minbar", 5)],
+ "s11": [("v", "p182137", 4.5), ("v", "ai_quds_gate", 5, "@أما"), ("v", "p240800b", 4, "@أعتق"), ("v", "p26994b", 4, "@وأعتق"), ("v", "p149780b", 5, "@وخرج"), ("v", "ai_rosewater", 5, "@وغُسلت"), ("v", "ai_n_aqsa_in", 5, "@ووُضع"), ("v", "ai_minbar", 5)],
  "s12": [("v", "ai_quds", 4, 2), ("v", "ai_redsea", 4.5, 2, "@جاءت"), ("tac", "acre_arsuf", 16, "@وحاصرت")],
  "s13": [("v", "ai_scroll", 4.5, 3), ("tac", "ramla_truce", 12, "@تبقى"), ("v", "p153484", 5, "@وعاد"), ("v", "p182137", 4.5, 4, "@وكتب")],
- "s14": [("m", [("damascus", "ramla", 1.5)], 3.5), ("v", "f03_sunrise", 4.5, 6, "@وأصابته"), ("v", "ai_n_damascus", 4.5, 2, "@ومات"), ("v", "ai_palace_hall", 4, 3, "@كان"), ("v", "ai_coins", 6, "@ولم"), ("v", "f06_dune", 5, "@ويقول"), ("v", "ai_n_tomb", 6, "@ودُفن")],
+ "s14": [("m", [("damascus", "ramla", 1.5)], 3.5), ("v", "f03_sunrise", 4.5, 6, "@وأصابته"), ("v", "ai_n_damascus", 4.5, 2, "@ومات"), ("v", "ai_palace_hall", 4, 3, "@كان"), ("v", "ai_coins", 6, "@ولم"), ("v", "f02_mount", 5, "@ويقول"), ("v", "ai_n_tomb", 6, "@ودُفن")],
  "s15": [("v", "f10_end", 1)],
 }
 
@@ -169,14 +169,14 @@ for tsv in ("artifacts/pixabay_khalid.tsv", "artifacts/pixabay_saladin.tsv"):
         f = line.rstrip("\n").split("\t")
         if len(f) > 3 and f[1] not in PIX:
             PIX[f[1]] = (f[2], "ai generated" in f[3].lower())
-SRC = {"f01_horse": "6574", "f02_mount": "70577", "f03_sunrise": "26085", "f05_gallop": "206140", "f06_dune": "389949",
+SRC = {"p26994b": "26994", "p240800b": "240800", "p149780b": "149780", "f01_horse": "6574", "f02_mount": "70577", "f03_sunrise": "26085", "f05_gallop": "206140", "f06_dune": "389949",
        "f07_camels": "112040", "f08_dust": "365000", "f09_ruins": "33241", "f10_end": "38270", "v_kaaba": "198048",
        "v_medina": "198163"}
 USERS = {"6574": "Yoniteck", "70577": "Amirirani", "26085": "TeeFarm", "206140": "SkyScapeDrone", "389949": "doktorkleinmusic",
          "112040": "Eaktas06", "365000": "doktorkleinmusic", "33241": "caelan", "38270": "AndersonCampos",
          "198048": "muhammadarhamamin77800", "198163": "muhammadarhamamin77800", "198164": "muhammadarhamamin77800",
          "198162": "muhammadarhamamin77800"}
-AIGEN = {"365000", "338673", "337383", "338404", "372581", "317897", "340308"}
+AIGEN = {"365000"}
 used_px = []
 for v in vid_els:
     name = os.path.basename(v["file"])[:-4]
@@ -381,7 +381,7 @@ sec("المراجع التاريخية", ["النوادر السلطانية و�
 px_lines = []
 for pid, user, ai in px_rows:
     px_lines.append(f'<span class="lat">{esc(user)} — Pixabay #{pid}{" (AI-generated by creator)" if ai else ""}</span>')
-sec("لقطات الفيديو", ['<span class="lat">Pixabay · Pixabay Content License</span>'] + px_lines)
+sec("لقطات الفيديو الحقيقية", ['<span class="lat">Pixabay · Pixabay Content License</span>'] + px_lines)
 sec("صور الأماكن", ["مولَّدة بالذكاء الاصطناعي"])
 sec("الخرائط", ['<span class="lat">Esri World Imagery — Esri, Maxar, Earthstar Geographics</span>'])
 sec("تنبيه", ["يحتوي هذا الفيلم على صوت وصور مولَّدة بالذكاء الاصطناعي.",
