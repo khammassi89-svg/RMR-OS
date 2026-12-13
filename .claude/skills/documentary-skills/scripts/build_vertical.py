@@ -73,7 +73,10 @@ if os.path.exists(os.path.join(ROOT, "artifacts/tac_shots.json")):
     sys.path.insert(0, ROOT)
     import tactics
     TPX = tactics.plates(W, H)
-    for cid, scene, d in json.load(open(os.path.join(ROOT, "artifacts/tac_shots.json"))):
+    for ent in json.load(open(os.path.join(ROOT, "artifacts/tac_shots.json"))):
+        cid, scene, d = ent[:3]
+        if len(ent) > 3:   # word-cued acts already resolved to fractions by build.py
+            tactics.SCENES[scene]["acts"] = [tuple(x) for x in ent[3]]
         open(os.path.join(HV, f"compositions/{cid}.html"), "w").write(
             tactics.tac_html(scene, d, TPX[scene], W, H).replace(f'tac_{scene}"', f'{cid}"'))
 

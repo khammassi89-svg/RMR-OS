@@ -490,7 +490,7 @@ for i, s in enumerate(shots):
         tactics.tac_html(s["scene"], round(t1 - t0, 3), TAC_PX[s["scene"]]).replace(f'tac_{s["scene"]}"', f'{cid}"'))
     tac_divs.append(f'<div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{t0}" '
                     f'data-duration="{round(t1 - t0, 3)}" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>')
-    tac_list.append([cid, s["scene"], round(t1 - t0, 3)])
+    tac_list.append([cid, s["scene"], round(t1 - t0, 3), _sc["acts"]])   # resolved acts, reused by build_vertical
     for et, ek in tactics.tac_events(s["scene"], round(t1 - t0, 3)):
         SFX_EV.append((round(t0 + et, 3), ek))
 # spot effects: (file, length s, volume)

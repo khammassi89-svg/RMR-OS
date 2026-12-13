@@ -140,7 +140,7 @@ SCENES = {
               ("@وعين", "show", "ar6"), ("@التمر", "show", "st"), ("@الفرات", "move", "u", 43.60, 32.62)]),
     # s10 the desert crossing: Ayn al-Tamr to Suwa through the Samawa, coming out behind the Byzantine front
     "desert": dict(
-        center=(40.0, 33.0), zoom=8.1, title="عبور بادية السماوة", year="١٣هـ",
+        center=(40.0, 33.0), zoom=8.1, vzoom=7.25, title="عبور بادية السماوة", year="١٣هـ",
         legend=[("a", "جيش خالد"), ("b", "الروم")],
         els={
             "ayn": ("castle", 43.48, 32.57, "a"), "ayn_l": ("label", 43.48, 32.57, "عين التمر", "right"),
@@ -212,7 +212,7 @@ def plates(W=1920, H=1080):
     for name, sc in SCENES.items():
         v = "_v" if W < H else ""
         f = os.path.join(ROOT, f"hf/assets/map/tac_{name}{v}.jpg")
-        px = make_map.plate(sc["center"][0], sc["center"][1], sc["zoom"] - (0.3 if v else 0), W, H, out=None if os.path.exists(f) else f)
+        px = make_map.plate(sc["center"][0], sc["center"][1], (sc.get("vzoom", sc["zoom"] - 0.3) if v else sc["zoom"]), W, H, out=None if os.path.exists(f) else f)
         out[name] = px
     return out
 
