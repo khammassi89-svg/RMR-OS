@@ -1,5 +1,11 @@
-{"film":"salah-al-din","published_at":"2026-12-14",
- "youtube_short":"https://www.youtube.com/watch?v=w4v7euhWRtE",
- "youtube_video":"https://www.youtube.com/watch?v=IYuDv3y26QM",
- "facebook":"https://www.facebook.com/1385651431306530/videos/1852936005831125",
- "tiktok":null}
+{
+ "film": "salah-al-din",
+ "published_at": "2026-12-14",
+ "youtube_short": "https://www.youtube.com/watch?v=w4v7euhWRtE",
+ "youtube_video": "https://www.youtube.com/watch?v=IYuDv3y26QM",
+ "facebook": "https://www.facebook.com/1385651431306530/videos/1852936005831125",
+ "tiktok": {
+  "status": "manual, pending",
+  "download": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LymwXbtriRzlOfRt7k5iDFYQVE/4f028bcd-91ac-4c6c-ae7e-0e0518e0bb2b.mp4"
+ }
+}

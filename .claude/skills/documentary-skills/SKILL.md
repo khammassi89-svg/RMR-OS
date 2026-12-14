@@ -258,4 +258,6 @@ After the renders, write `artifacts/publish/publish.json` (example: `references/
 - `tiktok`: the full 9:16 cut. Caption under 150 characters: hook + one line + 4–6 hashtags (#fyp at most once). AI-generated label on; duet and stitch off.
 - `facebook`: the 16:9 film. A post of 3 short paragraphs: hook, what the film covers with sources, the Siyar line and 3 hashtags; the AI disclosure.
 Words that bring views: the person's best-known name and title, the strongest true hook from the script, the famous events; never clickbait or claims the film does not show.
-Uploading follows `publishing.md` (Upload-Post for YouTube and Facebook, Higgsfield for TikTok). Show each preview and publish only after the user approves it in chat.
+Uploading follows `publishing.md`:
+- YouTube film, YouTube Short and Facebook are published by Claude through Upload-Post, after a preview and the user's yes.
+- TikTok is posted by the user: Claude prepares the download link, caption and settings.
