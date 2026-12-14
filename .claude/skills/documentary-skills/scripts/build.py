@@ -166,6 +166,13 @@ for i, s in enumerate(shots):
 
 # credits background must cover the last shot's tail: last footage ends at CRED_START
 
+# ---------- channel watermark (Siyar logo), discreet, top-left, hidden on the credits ----------
+import shutil as _sh
+BRAND_LOGO = os.environ.get("BRAND_LOGO", os.path.expanduser("~/.claude/skills/documentary-skills/templates/brand/logo_round.png"))
+os.makedirs(os.path.join(ROOT, "hf/assets/brand"), exist_ok=True)
+_sh.copy(BRAND_LOGO, os.path.join(ROOT, "hf/assets/brand/logo_round.png"))
+WM_OPACITY = 0.6
+
 # ---------- credits data ----------
 PIX = {}
 for tsv in ("artifacts/pixabay_khalid.tsv", "artifacts/pixabay_saladin.tsv"):
@@ -395,6 +402,9 @@ els.append(f'<div id="credits" class="clip" data-start="{round(CRED_START - 0.6,
            f'<img id="cr-bg" src="assets/map/region.jpg" alt="" /><div id="cr-dim"></div>'
            f'<div id="cr-roll" data-layout-allow-overflow><div class="cr-title">المصادر والحقوق</div><div class="cr-name">خالد بن الوليد · سيف الله المسلول</div>{CRED_HTML}'
            f'<div class="cr-end">والله أعلم</div></div></div>')
+els.append('<img id="wm" src="assets/brand/logo_round.png" alt="" />')
+tw += [f'const WM_OP = {WM_OPACITY};', f'tl.fromTo("#wm", {{opacity:0}}, {{opacity:WM_OP, duration:1.0}}, 1.5);',
+       f'tl.to("#wm", {{opacity:0, duration:0.8}}, {round(CRED_START - 1.4,3)});']
 tw += [f'tl.fromTo("#credits", {{opacity:0}}, {{opacity:1, duration:1.2}}, {round(CRED_START - 0.6,3)});',
        f'tl.fromTo("#cr-bg", {{scale:1.0}}, {{scale:1.12, duration:{CREDITS_LEN}, ease:"none"}}, {round(CRED_START - 0.6,3)});',
        f'tl.fromTo("#cr-roll", {{y:1080}}, {{y:()=>-(document.querySelector("#cr-roll").offsetHeight - 760), duration:{CREDITS_LEN - 3.0}, ease:"none"}}, {round(CRED_START + 0.4,3)});']
@@ -490,7 +500,10 @@ for i, s in enumerate(shots):
         tactics.tac_html(s["scene"], round(t1 - t0, 3), TAC_PX[s["scene"]]).replace(f'tac_{s["scene"]}"', f'{cid}"'))
     tac_divs.append(f'<div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{t0}" '
                     f'data-duration="{round(t1 - t0, 3)}" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>')
-    tac_list.append([cid, s["scene"], round(t1 - t0, 3), _sc["acts"]])   # resolved acts, reused by build_vertical
+    tac_list.append([cid, s["scene"], round(t1 - t0, 3), _sc["acts"]])
+    # the channel watermark steps aside while a battle map (with its legend in the same corner) is on screen
+    tw += [f'tl.to("#wm", {{opacity:0, duration:0.4}}, {round(t0 - 0.2, 3)});',
+           f'tl.to("#wm", {{opacity:WM_OP, duration:0.6}}, {round(t1, 3)});']   # resolved acts, reused by build_vertical
     for et, ek in tactics.tac_events(s["scene"], round(t1 - t0, 3)):
         SFX_EV.append((round(t0 + et, 3), ek))
 # spot effects: (file, length s, volume)
@@ -549,6 +562,7 @@ INDEX = f"""<!doctype html>
       .kin-rule {{ width: 220px; height: 3px; background: #d4ad57; box-shadow: 0 2px 10px rgba(0,0,0,.6); }}
       .kin-sm {{ font-family: "Amiri", serif; font-weight: 700; color: #f3e9d2; font-size: 42px; text-shadow: 0 2px 16px rgba(0,0,0,.9); }}
       .flash {{ position: absolute; inset: 0; z-index: 5; background: radial-gradient(ellipse at 50% 50%, #fff3d0 0%, #f0c060 60%, #b07020 100%); opacity: 0; }}
+      #wm {{ position: absolute; left: 36px; top: 30px; width: 88px; height: 88px; z-index: 9; opacity: 0; pointer-events: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }}
       #credits {{ position: absolute; inset: 0; z-index: 8; overflow: hidden; background: #0d0904; direction: rtl; }}
       #cr-bg {{ position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .38; transform-origin: 50% 50%; }}
       #cr-dim {{ position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(13,9,4,.55), rgba(13,9,4,.92)); }}

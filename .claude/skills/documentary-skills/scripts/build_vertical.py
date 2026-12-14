@@ -58,6 +58,8 @@ css = {
     "font-size: 30px; direction: ltr;": "font-size: 32px; direction: ltr;",
     ".kin { position: absolute; left: 0; right: 0; top: 120px;": ".kin { position: absolute; left: 40px; right: 40px; top: 720px;",
     ".kin.low { top: auto; bottom: 190px; }": ".kin.low { top: auto; bottom: 300px; }",
+    # watermark: top-left, below the TikTok / Shorts top bar
+    "#wm { position: absolute; left: 36px; top: 30px; width: 88px; height: 88px;": "#wm { position: absolute; left: 40px; top: 230px; width: 104px; height: 104px;",
     "color: #f2c65e; font-size: 96px; line-height: 1.25;": "color: #f2c65e; font-size: 88px; line-height: 1.25; text-align: center;",
 }
 for a, b in css.items():

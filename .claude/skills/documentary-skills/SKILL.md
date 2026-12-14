@@ -243,3 +243,19 @@ Each film ships three videos: the YouTube film (16:9), a YouTube Short teaser (9
 - Calls to action: asking viewers to subscribe and turn on the bell is allowed. Never offer anything in exchange (sub4sub, giveaways for subscribing) and never fake engagement.
 - Link the full film as the Short's "Related video" in YouTube Studio (Shorts have no end screens or clickable links in the description).
 - Write `artifacts/short_description.txt`: title (under 100 characters), two lines from the script in its exact wording, the full-film mention, sources, the AI disclosure, 3 hashtags and the upload settings above.
+
+## 14. Channel brand: سِيَر | Siyar (YouTube, TikTok, Facebook)
+
+- The approved logo is the round 3D gold arch with «سِيَر» and SIYAR (`templates/brand/siyar_logo_master_2048.png`; the full kit is in the RMR-OS repo under `brand/siyar/`). Slogan: «مكتبتك إلى عبق التاريخ» · "True history, told from the sources".
+- Every film carries the logo as a discreet watermark: `build.py` copies `templates/brand/logo_round.png` into `hf/assets/brand/` and places it top-left (88 px, opacity 0.6; vertical: 104 px at 40,230 below the TikTok/Shorts top bar). It fades in at 1.5 s, steps aside during each battle map (whose legend uses that corner) and before the credits. Check it in the snapshots: it must never cover text, a label or a legend.
+- The Short's end card and the thumbnails use the same logo. Do not change the logo or the name without the user.
+
+## 15. Publishing package (every film)
+
+After the renders, write `artifacts/publish/publish.json` (example: `references/omar/publish.json`) with one block per destination:
+- `youtube_video`: the 16:9 film. Title under 70 characters: name + hook + «فيلم وثائقي كامل». Description = youtube_description.txt + the Siyar line. Tags: up to 500 characters in all, Arabic first (name, nickname, "قصة …", "سيرة …", key events), then 3–4 English. Category Education, language Arabic, Arabic SRT captions, the thumbnail, made for kids No, altered or synthetic content Yes, a playlist by series.
+- `youtube_short`: the Short. Title = the hook; description as in section 13; related video = the full film.
+- `tiktok`: the full 9:16 cut. Caption under 150 characters: hook + one line + 4–6 hashtags (#fyp at most once). AI-generated label on; duet and stitch off.
+- `facebook`: the 16:9 film. A post of 3 short paragraphs: hook, what the film covers with sources, the Siyar line and 3 hashtags; the AI disclosure.
+Words that bring views: the person's best-known name and title, the strongest true hook from the script, the famous events; never clickbait or claims the film does not show.
+Uploading is done only by the publishing route the user has set up (see `publishing.md` when it exists); never publish without that route and its approval step.
