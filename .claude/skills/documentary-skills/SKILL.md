@@ -221,3 +221,18 @@ The list of all films, made and planned (100 at the start: Companions, Sira even
 - When both cuts are delivered, move the film to the "الأفلام المنتهية" table with the date and render paths, set its row to ✅, update the summary counts at the top, and commit and push to the working branch.
 - Entries marked ⚠️ need extra checking: contested accounts (check the strongest sources and say where a detail is disputed) or recent people. For people of the last 150 years, real photos or footage of them must have a clear licence; otherwise use places, objects and maps only, never an AI face.
 - New ideas from the user are appended with the next number.
+
+## 13. YouTube Short teaser (every film)
+
+Each film now ships three videos: the YouTube film (16:9), a YouTube Short teaser (9:16, under 60 s) and the TikTok cut (9:16, full length). The Short exists to bring viewers to the full film and to subscribe.
+- Build it after the TikTok render, from that file: `python make_short.py short.json` (copy `scripts/make_short.py`; example config `references/omar/short.json`). No new render is needed: about 2 minutes.
+- Pick 2–4 segments, 45–55 s in all (YouTube Shorts are up to 3 min, but a teaser works best under 60 s):
+  1. The intro hook plus the title card (the opening question or scene).
+  2. One or two of the strongest moments: a vow, a famous quote card, a turning point. Cut on whole sentences: use `word_times.json` plus the section audio start in `hf-v/index.html`, starting about 0.3 s before the first word and ending about 0.5 s after the last.
+  3. Do not show the death or the end of the story: leave the viewer wanting the full film.
+- Hook text (2 short lines) over the first 3.5–4 s, in the upper third, so the first second already says why to watch.
+- End card (5 s): the last frame blurred and darkened, with the title, "فيلم وثائقي كامل في N دقائق" and the call to action "شاهد الفيلم كاملًا على القناة / واشترك ليصلك الفيلم القادم". Write numbers in words or keep "·" away from Arabic digits (a middle dot next to ٨ reads as ٠).
+- Audio: 0.2 s fades at each cut, loudness -14 LUFS, true peak -1.5 dB.
+- Check: frames at the hook, at each cut and on the end card; duration under 60 s.
+- Write `artifacts/short_description.txt`: a title with the hook and #shorts, two lines from the script (exact wording), a placeholder for the full film link, the AI disclosure, hashtags. Remind the user to add the full film as the Short's "related video" in YouTube Studio, and to tick the altered or synthetic content box.
+- Order for each film: YouTube film → preview to the user → TikTok cut → Short → mark the film ✅ in `films/LIBRARY.md`.

@@ -1,0 +1,12 @@
+{
+  "src": "renders/omar-ibn-al-khattab-tiktok-v1.mp4",
+  "out": "renders/omar-ibn-al-khattab-short-v1.mp4",
+  "fonts": "hf-v/assets/fonts",
+  "segments": [[0.0, 30.8], [315.45, 323.7], [385.3, 392.6]],
+  "hook": ["حكم من الشام إلى العراق…", "ودخل القدس بثوب مرقّع"],
+  "hook_len": 3.8,
+  "title": "عمر بن الخطاب",
+  "subtitle": "فيلم وثائقي كامل في ثماني دقائق",
+  "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+  "end_len": 5
+}
