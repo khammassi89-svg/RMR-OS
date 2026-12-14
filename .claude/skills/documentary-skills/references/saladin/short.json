@@ -1,0 +1,36 @@
+{
+  "src": "renders/salah-al-din-tiktok-v4.mp4",
+  "out": "renders/salah-al-din-short-v1.mp4",
+  "fonts": "hf-v/assets/fonts",
+  "segments": [
+    [
+      0.45,
+      24.95
+    ],
+    [
+      311.6,
+      328.47
+    ],
+    [
+      408.3,
+      417.66
+    ]
+  ],
+  "hook": [
+    "حرّر القدس ولم يقتل أحدًا…",
+    "ومات لا يملك إلا ٤٧ درهمًا"
+  ],
+  "hook_len": 3.8,
+  "title": "صلاح الدين الأيوبي",
+  "subtitle": "فيلم وثائقي كامل في ثماني دقائق",
+  "cta": [
+    "شاهد الفيلم كاملًا على القناة",
+    "واشترك ليصلك الفيلم القادم"
+  ],
+  "end_len": 5,
+  "end_video": "renders/short_end_subscribe.mp4",
+  "taps": [
+    2.85,
+    3.87
+  ]
+}
