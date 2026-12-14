@@ -1,8 +1,9 @@
 """Narration within the Gemini free tier (10 requests/day): 3 sections per request,
 then cut the group WAV back into per-section WAVs at the whisper-aligned boundaries.
 Key: GOOGLE_API_KEY in OpenMontage .env (or GEMINI_API_KEY in the environment).
-Usage: python tts_batch.py              -> prints the cost estimate only, generates nothing
-       python tts_batch.py --approved   -> generates, after the user approved that estimate
+Usage: python tts_batch.py              -> prints the cost estimate; generates at once only if the
+                                           worst case (every retry used) is under AUTO_LIMIT ($0.50)
+       python tts_batch.py --approved   -> generates, after the user approved an estimate at or over the limit
 Re-runnable: finished groups are skipped."""
 import json, os, re, subprocess, sys, difflib
 import soundfile as sf
@@ -55,8 +56,12 @@ for gi in PENDING:
 cost = tin * P_IN / 1e6 + tout * P_OUT / 1e6
 print(f"requests: {len(PENDING)}  text tokens: {tin}  audio: ~{tout/25/60:.1f} min ({int(tout)} tokens)")
 print(f"estimated cost (paid tier): ${cost:.3f}  ·  with every retry used (x3): ${cost*3:.3f}  ·  free tier: $0 (10 requests/day)")
-if "--approved" not in sys.argv:
-    sys.exit("estimate only: show it to the user, and run again with --approved once they agree")
+AUTO_LIMIT = 0.50   # user's rule: under $0.50 go ahead and report the cost; at or over it, wait for approval
+worst = cost * 3
+if worst < AUTO_LIMIT:
+    print(f"worst case ${worst:.3f} < ${AUTO_LIMIT:.2f}: generating without asking (report the amount to the user)")
+elif "--approved" not in sys.argv:
+    sys.exit(f"worst case ${worst:.3f} >= ${AUTO_LIMIT:.2f}: show the estimate to the user, run again with --approved once they agree")
 os.environ.setdefault("GEMINI_API_KEY", key())
 
 model = None
