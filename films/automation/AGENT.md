@@ -1,0 +1,99 @@
+# Siyar film agent: runbook for one scheduled run
+
+You run unattended, on a schedule the user set up (Sunday and Wednesday nights, Mecca time). The user is usually away.
+In one run you do two things:
+- **A.** Schedule the publication of films that are already finished.
+- **B.** Produce at most one new film and schedule its publication.
+
+Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` and `publishing.md`. They hold the content rules, which are not negotiable.
+
+## 0. Setup (each run starts on a fresh machine)
+1. Work on the branch `claude/cool-bohr-jbeom2`. The user has authorized this run to check it out, commit to it and push to it:
+   `git fetch origin claude/cool-bohr-jbeom2 && git checkout -B claude/cool-bohr-jbeom2 FETCH_HEAD`
+2. Check the tools:
+   - OpenMontage exists at `/home/user/OpenMontage` with `.venv`. If it is missing, run `bash films/automation/setup.sh` from `/home/user`.
+   - Copy the skill so it loads: `mkdir -p ~/.claude/skills && cp -r .claude/skills/documentary-skills ~/.claude/skills/`.
+3. Check keys and connectors:
+   - **Gemini key:** the network proxy injects it for `generativelanguage.googleapis.com`. Run with `export GEMINI_API_KEY=proxy-injected`; the real key never appears.
+   - **Pixabay key:** the environment variable `PIXABAY_API_KEY`. Never print it.
+   - **Connectors:** Upload-Post (`list_users` shows the profile `default`, with YouTube and the Facebook Page 1385651431306530) and Higgsfield (`balance`).
+4. If any of these is missing, go to section 6 (report) and stop. Do not improvise around a missing key.
+
+## 1. Budget gate
+- Run `python3 films/automation/budget.py gate`.
+- Exit code 1: do part A only (it is cheap), report "budget: film skipped" and stop.
+- Also check the external budgets:
+  - **Higgsfield:** balance ≥ 60 credits; spend at most 40 credits per film.
+  - **Upload-Post:** `get_account_info` gives `api_usage.remaining`. A film needs 3 uploads.
+
+## 2. Part A: schedule films that are already finished
+- In `films/automation/schedule.json`, look at `plan` items with status `produced` whose release is within the next 8 days. Their files are on this machine only if this run made them. Schedule each one as in section 4 and set its status to `scheduled`.
+- Skip the `ready` items (omar, khalid). Their renders live on the user's own machine, and the home session schedules them.
+
+## 3. Part B: produce the next film
+1. **Pick the film:** the first `plan` item with status `planned`, in slot order. Its `produce_by` should be within 3 days; if it is later, produce it anyway, as being early is fine. Set the status to `producing` and push, so a parallel run cannot take the same film.
+2. **Make it** exactly as the documentary skill says, in `/home/user/OpenMontage/projects/<slug>-doc/`:
+   - research and script, then `/humanizer:humanizer`;
+   - TTS;
+   - Pixabay footage;
+   - Higgsfield stills;
+   - maps, tactics if there is a battle, and ambience;
+   - build, with the Siyar watermark;
+   - the 16:9 render, the 9:16 render, and the Short (section 13).
+3. **TTS cost rule (the user's):** `tts_batch.py` proceeds only if the worst case is under $0.50. If it stops for approval, set the status to `waiting_approval`, report the estimate, and stop. Never pass `--approved` yourself.
+4. **Content rules:** no depiction of any Prophet or Companion, people and animals only in real footage, no music, no fire at deaths, and every quote with its named source. Check every AI image at full size for people and remove them.
+5. **Quality gates.** All must pass before anything is scheduled:
+   - `hyperframes check` reports 0 errors in `hf/` and `hf-v/`.
+   - You read contact sheets at 12 or more points per cut: no overlaps, no dark or wrong shots, no people in AI images, and the watermark hidden on maps and credits.
+   - Loudness of the film is about −16 LUFS, and of the Short about −14 LUFS, with true peak ≤ −1 dB.
+   - The film is 6–9 minutes long, the Short is under 60 s, and the TikTok cut is at most 600 s.
+   - The credits follow section 9: no tools named, the AI voice credited only as AI-generated.
+   If a gate fails and you cannot fix it within this run, set the status to `failed_qa`, report it, and do not publish.
+6. **Write `artifacts/publish/publish.json`** as in section 15, and a thumbnail is optional. Then set the status to `produced`.
+
+## 4. Scheduling the publication (Upload-Post, scheduled, so nothing goes out at once)
+The user authorized automatic publication on this schedule. Because every post is scheduled at least ~2 days ahead, the user can cancel it in the Upload-Post dashboard or tell their session to cancel.
+- **Times** are in Asia/Riyadh. Use the slot's `release` date, and `short` for the Short:
+  - YouTube film: release day at 18:00;
+  - Facebook: release day at 20:00;
+  - YouTube Short: the next day at 18:00.
+- **Upload copies** (`publishing.md`): HEVC ≤ 250 MB for the 16:9 film; the Short as is.
+- **Staging:** `create_media_upload`, then PUT, then `complete_media_upload`. Do the same for the SRT, as a subtitle.
+- **Publishing call:** `upload_video` with `scheduledDate` (ISO) and `timezone: "Asia/Riyadh"`. Use the same platformOptions as in `publishing.md`:
+  - YouTube: public, category 27, tags, synthetic media true, not made for kids, Arabic, subtitles.
+  - Facebook: page id and media type VIDEO.
+  The Short goes as its own call.
+- **Quota:** if fewer than 3 uploads remain this month, schedule in this order: YouTube film, Short, Facebook. Mark the rest `waiting_quota`.
+- **Record** every request_id and scheduled time in `artifacts/publish/scheduled.json`, and copy it to `.claude/skills/documentary-skills/references/<slug>/`.
+
+## 5. TikTok (the user posts it by hand)
+1. Make the TikTok upload copy: H.264, about 3600k, 2-pass, ≤ 250 MB.
+2. Host it with Higgsfield `media_upload`, then PUT with `If-None-Match: *`, then `media_confirm`. Take the cloudfront URL.
+3. Write a new row at the top of `films/automation/TIKTOK_QUEUE.md`:
+   - the release date;
+   - the film;
+   - the download link;
+   - the caption in a code block;
+   - the settings: AI label on, Duet and Stitch off, comments on, no music, public.
+
+## 6. Report and bookkeeping (always, even when the run stopped early)
+1. **Usage:** `python3 films/automation/budget.py measure` gives this session's units. Log them with `budget.py log <slug> <units>`, using kind film; for a part-A-only run, use the slug `publish:<names>`.
+2. **Status:**
+   - Edit the statuses in `schedule.json` and the matching rows in `SCHEDULE.md` in place. Never rerun `make_schedule.py`: it resets every status.
+   - Update `films/LIBRARY.md`: the status, the summary counts, and the done row with its links once published.
+3. **Commit and push** to `claude/cool-bohr-jbeom2`. Grep the diff for keys first; never commit `.env`, keys or renders.
+4. **Message the user's home session.** The session id is in `films/automation/agent.json` as `home_session_id`. Use `send_message` with a short Arabic report:
+   - what was scheduled, with the dates;
+   - the film produced, with its YouTube and Facebook scheduled times;
+   - the TikTok download link and caption, ready to copy;
+   - the budget status;
+   - anything blocked and what the user must do.
+   Keep it under 25 lines.
+
+## Never
+- Publish immediately; always schedule.
+- Exceed the TTS or Higgsfield limits.
+- Skip a quality gate.
+- Print or commit a key.
+- Work on a film whose status is not `planned`.
+- Produce more than one film in a run.

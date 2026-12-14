@@ -1,0 +1,23 @@
+{
+ "unit": "weighted tokens = input + 1.25 x cache_write + 0.1 x cache_read + 5 x output (the price ratios of Claude models)",
+ "project_share": 0.80,
+ "weekly_limit_units": null,
+ "calibration_note": "Unknown until calibrated. Read Settings > Usage (weekly %) before and after one agent film, then: python3 budget.py calibrate <pct_before> <pct_after> <units_that_film_used>",
+ "assumed_weekly_limit_units": 40000000,
+ "measured": {
+  "omar_film_both_cuts": 6574166,
+  "saladin_v2_to_v4_with_revisions": 9247889,
+  "publishing_one_film": 1957706
+ },
+ "per_film_estimate_units": 8000000,
+ "films_per_week_target": 2,
+ "max_films_per_day": 1,
+ "week_starts": "Saturday",
+ "external": {
+  "gemini_tts_auto_limit_usd_per_film": 0.50,
+  "higgsfield_credit_cap_per_film": 40,
+  "upload_post_uploads_per_month": 10,
+  "upload_post_plan": "free (Default); Basic = unlimited + TikTok",
+  "uploads_per_film": 3
+ }
+}

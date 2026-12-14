@@ -1,0 +1,62 @@
+"""Token budget for the Siyar film agent.
+  python3 budget.py measure [transcript.jsonl]   weighted tokens used by a session (default: newest transcript)
+  python3 budget.py log <slug> <units> [note]     add a finished run to usage_log.csv
+  python3 budget.py status                        this week's use, the 80% allowance, and how many films still fit
+  python3 budget.py gate                          exit 0 if one more film fits this week and today, else exit 1
+  python3 budget.py calibrate <pct_before> <pct_after> <units>   set weekly_limit_units from the Usage page
+Weighted tokens = input + 1.25 cache_write + 0.1 cache_read + 5 output, so the number follows what the run costs."""
+import csv, datetime as dt, glob, json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); CFG = os.path.join(HERE, "budget.json"); LOG = os.path.join(HERE, "usage_log.csv")
+cfg = json.load(open(CFG))
+
+def measure(path=None):
+    if not path:
+        c = glob.glob(os.path.expanduser("~/.claude/projects/*/*.jsonl")); path = max(c, key=os.path.getmtime)
+    seen, t = set(), dict(inp=0, cw=0, cr=0, out=0)
+    for line in open(path):
+        try: o = json.loads(line)
+        except Exception: continue
+        m = o.get("message") or {}
+        if o.get("type") == "assistant" and m.get("usage") and m.get("id") not in seen:
+            seen.add(m["id"]); u = m["usage"]
+            t["inp"] += u.get("input_tokens", 0); t["cw"] += u.get("cache_creation_input_tokens", 0)
+            t["cr"] += u.get("cache_read_input_tokens", 0); t["out"] += u.get("output_tokens", 0)
+    t["units"] = round(t["inp"] + 1.25 * t["cw"] + 0.1 * t["cr"] + 5 * t["out"]); return t
+
+def week_start(d):  # weeks start on Saturday
+    return d - dt.timedelta(days=(d.weekday() - 5) % 7)
+
+def rows():
+    return list(csv.DictReader(open(LOG))) if os.path.exists(LOG) else []
+
+def status():
+    today = dt.date.today(); ws = week_start(today)
+    r = rows(); week = [x for x in r if dt.date.fromisoformat(x["date"]) >= ws]; day = [x for x in r if x["date"] == today.isoformat()]
+    used = sum(int(x["units"]) for x in week)
+    limit = cfg["weekly_limit_units"] or cfg["assumed_weekly_limit_units"]
+    allow = int(limit * cfg["project_share"]); per = cfg["per_film_estimate_units"]
+    films_done = sum(1 for x in week if x["kind"] == "film")
+    fit = max(0, (allow - used) // per)
+    return dict(week_start=ws.isoformat(), weekly_limit=limit, calibrated=bool(cfg["weekly_limit_units"]), project_allowance=allow,
+                used_this_week=used, remaining=allow - used, per_film=per, films_this_week=films_done,
+                films_that_still_fit=int(min(fit, max(0, cfg["films_per_week_target"] - films_done))),
+                films_today=sum(1 for x in day if x["kind"] == "film"), max_films_per_day=cfg["max_films_per_day"],
+                films_per_week_possible=int(allow // per))
+
+cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+if cmd == "measure":
+    print(json.dumps(measure(sys.argv[2] if len(sys.argv) > 2 else None)))
+elif cmd == "log":
+    new = not os.path.exists(LOG); f = open(LOG, "a", newline=""); w = csv.writer(f)
+    if new: w.writerow(["date", "slug", "kind", "units", "note"])
+    kind = "film" if not sys.argv[2].startswith("publish:") else "publish"
+    w.writerow([dt.date.today().isoformat(), sys.argv[2], kind, int(float(sys.argv[3])), " ".join(sys.argv[4:])]); print("logged")
+elif cmd == "status":
+    print(json.dumps(status(), indent=1))
+elif cmd == "gate":
+    s = status(); ok = s["films_that_still_fit"] >= 1 and s["films_today"] < s["max_films_per_day"]
+    print(json.dumps(dict(ok=ok, **s))); sys.exit(0 if ok else 1)
+elif cmd == "calibrate":
+    b, a, u = float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
+    cfg["weekly_limit_units"] = int(u / ((a - b) / 100)); json.dump(cfg, open(CFG, "w"), indent=1, ensure_ascii=False)
+    print("weekly_limit_units =", cfg["weekly_limit_units"], "->", status()["films_per_week_possible"], "films/week at 80%")

@@ -36,11 +36,11 @@ def norm(w):
 import datetime, urllib.request
 def key():
     k = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-    if not k:
+    if not k and os.path.exists("/home/user/OpenMontage/.env"):
         for line in open("/home/user/OpenMontage/.env"):
             if line.startswith("GOOGLE_API_KEY="):
                 k = line.split("=", 1)[1].strip()
-    return k
+    return k or "proxy-injected"   # in the agent environment the network proxy adds the real key to x-goog-api-key
 PENDING = [gi for gi, g in enumerate(GROUPS) if not all(
     os.path.exists(f"hf/assets/audio/{s['id']}.wav") and not os.path.exists(f"hf/assets/audio/{s['id']}.placeholder") for s in g)]
 paid_2026 = datetime.date.today() <= datetime.date(2026, 12, 31)
