@@ -198,3 +198,14 @@ Approved by the user on Saladin v4. Start every new film from these:
 - Vertical cut: `build_vertical.py` (subtitles 560 px from the bottom, `.kin.low` at 300 px from the bottom); run `stylize_plates.py` after it.
 - Renders: `render -q delivery` in the background (about 50–60 min each); send a CRF 26 720p preview plus the description.
 - Order: YouTube cut first. If the user has already approved both cuts for the film, render the TikTok cut straight after; otherwise wait for approval.
+
+## 11. Lessons from the Omar film (عمر بن الخطاب · الفاروق)
+
+- Pin collisions: `@word` matches the first word that *starts with* the cue, so common words hit early ("وفي", "حتى", "وكان", and "بعد" also matches "بعده"). Use `@word#n` and confirm in the snapshot that the shot lands on the right word.
+- A Ken Burns clip is 9 s and a graded clip 10 s: a shot that runs longer fails with "shot too long", so split it with a second picture.
+- Anachronisms: no Dome of the Rock or later buildings in a scene set before they existed (al-Quds in 16 AH shows the city walls and gate only). Check AI images for houses, fences and roads in the background as well as people.
+- Pixabay: some creators (e.g. doktorkleinmusic) upload AI-made clips without a clear tag; check the creator's other uploads and reject the whole set when in doubt.
+- In a Companion's film, reject a lone rider or a man leading camels, even from behind: viewers may read him as the Companion.
+- Relief plates: `python relief_plates.py quds` builds the plate for any scene; it fetches tiles one zoom above the scene's own (`vzoom` for the vertical plate), so zoom 10 scenes stay sharp. List relief scenes in `stylize_plates.py` SKIP so they are not blurred again, and credit "Esri World Shaded Relief" in the maps line.
+- Labels: put a city label above its pin (`LABEL_ABOVE`) when it sits low on the map and would meet the subtitles; zoom in (Quds used 10) when units and labels crowd.
+- Reference config: `references/omar/` (17 sections, 5 tactical scenes: fronts, quds, ramada caravans, amwas plague, expansion).
