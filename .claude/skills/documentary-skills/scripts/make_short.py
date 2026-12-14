@@ -43,16 +43,32 @@ for i, (a, b) in enumerate(C["segments"]):
                     "-af", f"afade=in:d=0.2,afade=out:st={d-0.25}:d=0.25", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", o], check=True)
     parts.append(o)
-# 2) end card: last frame of the last segment, blurred and darkened, with the call to action and quiet ambience fading out
-last = os.path.join(tmp, "last.png")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.1", "-i", parts[-1], "-frames:v", "1", last], check=True)
-el = C.get("end_len", 5); endv = os.path.join(tmp, "end.mp4")
-a_end = C["segments"][-1][1]
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(el), "-i", last, "-loop", "1", "-t", str(el), "-i", end,
-                "-ss", str(a_end), "-t", str(el), "-i", C["src"],
-                "-filter_complex", f"[0]gblur=sigma=28,eq=brightness=-0.22,format=yuv420p[bg];[bg][1]overlay,fade=in:d=0.4,format=yuv420p[v];"
-                                   f"[2:a]volume=0.6,afade=in:d=0.3,afade=out:st={el-1.5}:d=1.5[a]",
-                "-map", "[v]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-crf", "16", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", endv], check=True)
+# 2) end card: an animated subscribe card (end_video, rendered from hf-end/) with tap clicks and quiet ambience,
+#    or else the last frame blurred with the static call to action
+a_end = C["segments"][-1][1]; endv = os.path.join(tmp, "end.mp4")
+if C.get("end_video"):
+    ev = os.path.join(ROOT, C["end_video"])
+    el = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ev],
+                              capture_output=True, text=True).stdout)
+    taps = C.get("taps", [])
+    click = "anoisesrc=d=0.06:c=white:a=0.5,highpass=f=1800,lowpass=f=6000,afade=out:d=0.06"
+    fc = f"[1:a]volume=0.5,afade=in:d=0.3,afade=out:st={el-1.5}:d=1.5[amb]"
+    mix = "[amb]"
+    for i, t in enumerate(taps):
+        fc += f";{click},adelay={int(t*1000)}|{int(t*1000)},volume=0.9[c{i}]"; mix += f"[c{i}]"
+    fc += f";{mix}amix=inputs={len(taps)+1}:normalize=0:duration=first,aformat=channel_layouts=stereo[a]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ev, "-ss", str(a_end), "-t", str(el), "-i", C["src"],
+                    "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-crf", "16",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", str(el), endv], check=True)
+else:
+    last = os.path.join(tmp, "last.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.1", "-i", parts[-1], "-frames:v", "1", last], check=True)
+    el = C.get("end_len", 5)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(el), "-i", last, "-loop", "1", "-t", str(el), "-i", end,
+                    "-ss", str(a_end), "-t", str(el), "-i", C["src"],
+                    "-filter_complex", f"[0]gblur=sigma=28,eq=brightness=-0.22,format=yuv420p[bg];[bg][1]overlay,fade=in:d=0.4,format=yuv420p[v];"
+                                       f"[2:a]volume=0.6,afade=in:d=0.3,afade=out:st={el-1.5}:d=1.5[a]",
+                    "-map", "[v]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-crf", "16", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", endv], check=True)
 parts.append(endv)
 # 3) join, hook on top for the first seconds, loudness to -14 LUFS
 lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))

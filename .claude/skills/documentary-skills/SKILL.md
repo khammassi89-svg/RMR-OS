@@ -224,15 +224,22 @@ The list of all films, made and planned (100 at the start: Companions, Sira even
 
 ## 13. YouTube Short teaser (every film)
 
-Each film now ships three videos: the YouTube film (16:9), a YouTube Short teaser (9:16, under 60 s) and the TikTok cut (9:16, full length). The Short exists to bring viewers to the full film and to subscribe.
-- Build it after the TikTok render, from that file: `python make_short.py short.json` (copy `scripts/make_short.py`; example config `references/omar/short.json`). No new render is needed: about 2 minutes.
-- Pick 2–4 segments, 45–55 s in all (YouTube Shorts are up to 3 min, but a teaser works best under 60 s):
-  1. The intro hook plus the title card (the opening question or scene).
-  2. One or two of the strongest moments: a vow, a famous quote card, a turning point. Cut on whole sentences: use `word_times.json` plus the section audio start in `hf-v/index.html`, starting about 0.3 s before the first word and ending about 0.5 s after the last.
-  3. Do not show the death or the end of the story: leave the viewer wanting the full film.
-- Hook text (2 short lines) over the first 3.5–4 s, in the upper third, so the first second already says why to watch.
-- End card (5 s): the last frame blurred and darkened, with the title, "فيلم وثائقي كامل في N دقائق" and the call to action "شاهد الفيلم كاملًا على القناة / واشترك ليصلك الفيلم القادم". Write numbers in words or keep "·" away from Arabic digits (a middle dot next to ٨ reads as ٠).
-- Audio: 0.2 s fades at each cut, loudness -14 LUFS, true peak -1.5 dB.
-- Check: frames at the hook, at each cut and on the end card; duration under 60 s.
-- Write `artifacts/short_description.txt`: a title with the hook and #shorts, two lines from the script (exact wording), a placeholder for the full film link, the AI disclosure, hashtags. Remind the user to add the full film as the Short's "related video" in YouTube Studio, and to tick the altered or synthetic content box.
-- Order for each film: YouTube film → preview to the user → TikTok cut → Short → mark the film ✅ in `films/LIBRARY.md`.
+Each film ships three videos: the YouTube film (16:9), a YouTube Short teaser (9:16, under 60 s) and the TikTok cut (9:16, full length). The Short brings viewers to the full film and to subscribe. Order: YouTube film → preview → TikTok cut → Short → mark ✅ in `films/LIBRARY.md`.
+
+### Edit (about 55–58 s, cut from the TikTok render; no new render of the film)
+1. Hook first: start on the first spoken line that raises a question (skip slow openings, silent gaps and the title card), with 2 short lines of hook text in the upper third for the first 3.5–4 s.
+2. Then 2–3 of the strongest moments: a vow, a famous quote card, a turning point, a short map moment for variety. Cut on whole subtitle lines: a segment starts about 0.3 s before the first word of a subtitle line (`hf-v/compositions/subs.html`, `sc` divs) and ends before the next word starts, so no word of the next line (for example a death) shows. Times = section audio start in `hf-v/index.html` + `word_times.json`.
+3. Never show the hero's death or the end of the story; never open on violence.
+4. The animated subscribe ending (6.5 s): copy `templates/short_end/index.html` into `hf-end/`, change the film name, make `assets/bg.jpg` from the last frame of the last segment (`gblur=sigma=22,eq=brightness=-0.08`), run `check`, `snapshot` and `render`. The card shows the title, "شاهده كاملًا الآن على القناة", a red "اشترك" button that a cursor taps (ripple, sparks) and turns into "تم الاشتراك ✓", then a separate bell button that is tapped and rings, and "وفعّل الجرس ليصلك الفيلم القادم". It is our own design: no YouTube logo or other trademarks. Use GSAP `immediateRender: false` on effects that start later (ripples, sparks), or they show from frame 0.
+5. Build: `python make_short.py short.json` with `end_video` and `taps` (seconds of the two clicks, 2.85 and 3.87). Audio: 0.2 s fades at the cuts, soft synthetic tap clicks, ambience under the end card, loudness -14 LUFS, true peak about -1.5 dB.
+6. Check frames at the hook, at both sides of every cut (crop the subtitle area) and through the end card; duration under 60 s.
+
+### Monetization rules (YouTube Partner Program)
+- Original and authentic: each Short is its own edit of our own film, with its own hook, its own segment choice and its own end card. Shorts made from your own long video are not "reused content". Do not upload near-identical Shorts or the same template with only the words swapped: vary the hook style, the moments and the length from film to film ("inauthentic content" covers mass-produced or repetitive uploads).
+- No music: the Short keeps the full creator share (no music licensing split), and there are no Content ID music claims. Pixabay footage is licensed for this; if a Content ID claim ever appears on a Pixabay clip, dispute it with the Pixabay licence.
+- Advertiser-friendly: no graphic violence, no death scenes, no shocking thumbnails or titles. The deaths stay out of the Short.
+- Honest metadata: the title promises only what the Short shows; no clickbait, no misleading thumbnails, no hashtag stuffing (3–5 relevant tags). Do not add #shorts to the title (YouTube detects Shorts by shape and length).
+- Disclosure: tick "Altered or synthetic content" (AI voice and AI images of places). Made for kids: No. Category: Education.
+- Calls to action: asking viewers to subscribe and turn on the bell is allowed. Never offer anything in exchange (sub4sub, giveaways for subscribing) and never fake engagement.
+- Link the full film as the Short's "Related video" in YouTube Studio (Shorts have no end screens or clickable links in the description).
+- Write `artifacts/short_description.txt`: title (under 100 characters), two lines from the script in its exact wording, the full-film mention, sources, the AI disclosure, 3 hashtags and the upload settings above.
