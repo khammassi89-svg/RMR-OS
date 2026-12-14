@@ -1,8 +1,8 @@
 {
  "unit": "weighted tokens = input + 1.25 x cache_write + 0.1 x cache_read + 5 x output (the price ratios of Claude models)",
- "project_share": 0.80,
- "weekly_limit_units": null,
- "calibration_note": "Unknown until calibrated. Read Settings > Usage (weekly %) before and after one agent film, then: python3 budget.py calibrate <pct_before> <pct_after> <units_that_film_used>",
+ "project_share": 0.8,
+ "weekly_limit_units": 75400000,
+ "calibration_note": "Calibrated 2026-12-15 from Settings > Usage: Claude Code 48% of the weekly limit = 36.2M weighted tokens used by the main session this week -> 75.4M per week. Week resets Friday ~20:00 (user's local time). Recalibrate any time: python3 budget.py calibrate <pct_before> <pct_after> <units>",
  "assumed_weekly_limit_units": 40000000,
  "measured": {
   "omar_film_both_cuts": 6574166,
@@ -12,12 +12,13 @@
  "per_film_estimate_units": 8000000,
  "films_per_week_target": 2,
  "max_films_per_day": 1,
- "week_starts": "Saturday",
+ "week_starts": "Friday",
  "external": {
-  "gemini_tts_auto_limit_usd_per_film": 0.50,
+  "gemini_tts_auto_limit_usd_per_film": 0.5,
   "higgsfield_credit_cap_per_film": 40,
   "upload_post_uploads_per_month": 10,
   "upload_post_plan": "free (Default); Basic = unlimited + TikTok",
   "uploads_per_film": 3
- }
+ },
+ "claude_duet_note": "Claude Duet has its own promotional credit ($500/week until 2027-01-08) that does not count toward the plan limits; Claude Code scheduled runs count toward the plan limits."
 }

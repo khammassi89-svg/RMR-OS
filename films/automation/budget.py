@@ -23,8 +23,9 @@ def measure(path=None):
             t["cr"] += u.get("cache_read_input_tokens", 0); t["out"] += u.get("output_tokens", 0)
     t["units"] = round(t["inp"] + 1.25 * t["cw"] + 0.1 * t["cr"] + 5 * t["out"]); return t
 
-def week_start(d):  # weeks start on Saturday
-    return d - dt.timedelta(days=(d.weekday() - 5) % 7)
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+def week_start(d):  # the plan's weekly limit resets on cfg["week_starts"]
+    return d - dt.timedelta(days=(d.weekday() - DAYS.index(cfg.get("week_starts", "Friday"))) % 7)
 
 def rows():
     return list(csv.DictReader(open(LOG))) if os.path.exists(LOG) else []
@@ -49,7 +50,7 @@ if cmd == "measure":
 elif cmd == "log":
     new = not os.path.exists(LOG); f = open(LOG, "a", newline=""); w = csv.writer(f)
     if new: w.writerow(["date", "slug", "kind", "units", "note"])
-    kind = "film" if not sys.argv[2].startswith("publish:") else "publish"
+    kind = "publish" if sys.argv[2].startswith("publish:") else "other" if sys.argv[2].startswith("other:") else "film"
     w.writerow([dt.date.today().isoformat(), sys.argv[2], kind, int(float(sys.argv[3])), " ".join(sys.argv[4:])]); print("logged")
 elif cmd == "status":
     print(json.dumps(status(), indent=1))
