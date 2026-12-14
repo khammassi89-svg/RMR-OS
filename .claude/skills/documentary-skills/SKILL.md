@@ -213,3 +213,11 @@ Approved by the user on Saladin v4. Start every new film from these:
 - Relief plates: `python relief_plates.py quds` builds the plate for any scene; it fetches tiles one zoom above the scene's own (`vzoom` for the vertical plate), so zoom 10 scenes stay sharp. List relief scenes in `stylize_plates.py` SKIP so they are not blurred again, and credit "Esri World Shaded Relief" in the maps line.
 - Labels: put a city label above its pin (`LABEL_ABOVE`) when it sits low on the map and would meet the subtitles; zoom in (Quds used 10) when units and labels crowd.
 - Reference config: `references/omar/` (17 sections, 5 tactical scenes: fronts, quds, ramada caravans, amwas plague, expansion).
+
+## 12. Film library (`films/LIBRARY.md` in the RMR-OS repo)
+
+The list of all films, made and planned (100 at the start: Companions, Sira events, leaders, cities, scholars, Muslim innovations, true stories of good deeds).
+- When the user asks for "the next film", propose the next 💡 entry (or the one they name) with a script; once they agree, set it to 🎬.
+- When both cuts are delivered, move the film to the "الأفلام المنتهية" table with the date and render paths, set its row to ✅, update the summary counts at the top, and commit and push to the working branch.
+- Entries marked ⚠️ need extra checking: contested accounts (check the strongest sources and say where a detail is disputed) or recent people. For people of the last 150 years, real photos or footage of them must have a clear licence; otherwise use places, objects and maps only, never an AI face.
+- New ideas from the user are appended with the next number.
