@@ -2,15 +2,20 @@
  "scheduled_via": "upload-post scheduledDate (Asia/Riyadh)",
  "time": "2026-12-15T14:45+03:00",
  "youtube_video": {
-  "request_id": "76d389a104cb42e58ee75169913aa95a"
+  "request_id": "76d389a104cb42e58ee75169913aa95a",
+  "url": "https://www.youtube.com/watch?v=5B44ZNEqJFg",
+  "subtitles": "ar ok"
  },
  "facebook": {
-  "request_id": "44c947e4104c4db68fa43500be88e780"
+  "request_id": "44c947e4104c4db68fa43500be88e780",
+  "url": "https://www.facebook.com/1385651431306530/videos/2668798006896076"
  },
  "youtube_short": {
-  "request_id": "d769b1040cb0454199afca4c1e85d9f1"
+  "request_id": "d769b1040cb0454199afca4c1e85d9f1",
+  "url": "https://www.youtube.com/watch?v=rg88_65nLK0"
  },
  "tiktok": {
-  "request_id": "915920566fbd4dfa988abb9b20a3dfeb"
+  "request_id": "915920566fbd4dfa988abb9b20a3dfeb",
+  "url": "https://www.tiktok.com/@siyarmedia/video/7719495603104910599"
  }
 }

@@ -26,7 +26,7 @@
 |---|---|---|---|
 | 1 | صلاح الدين الأيوبي · محرّر القدس | 2026-12 | `saladin-doc/renders/` (يوتيوب v4 + تيك توك v4 + شورت v1) · **منشور:** [يوتيوب](https://www.youtube.com/watch?v=IYuDv3y26QM) · [شورت](https://www.youtube.com/watch?v=w4v7euhWRtE) · [فيسبوك](https://www.facebook.com/1385651431306530/videos/1852936005831125) · [تيك توك](https://www.tiktok.com/@siyarmedia/video/7719447533273189638) |
 | 2 | خالد بن الوليد · سيف الله المسلول | 2026-12 | `khalid-doc/renders/` (يوتيوب v3 + تيك توك v3 + شورت v1) · **منشور:** [يوتيوب](https://www.youtube.com/watch?v=6Ln9oFGbPf8) · [فيسبوك](https://www.facebook.com/1385651431306530/videos/2665385790573042) · شورت مجدول 2026-12-16 18:00 · [تيك توك](https://www.tiktok.com/@siyarmedia/video/7719456086406843654) |
-| 3 | عمر بن الخطاب · الفاروق | 2026-12-14 | `omar-doc/renders/` (يوتيوب v1 + تيك توك v1 + شورت v2) · **مجدول:** المنصات الأربع 2026-12-15 14:45 (الرياض) |
+| 3 | عمر بن الخطاب · الفاروق | 2026-12-14 | `omar-doc/renders/` (يوتيوب v1 + تيك توك v1 + شورت v2) · **منشور (تلقائيًا):** [يوتيوب](https://www.youtube.com/watch?v=5B44ZNEqJFg) · [شورت](https://www.youtube.com/watch?v=rg88_65nLK0) · [فيسبوك](https://www.facebook.com/1385651431306530/videos/2668798006896076) · [تيك توك](https://www.tiktok.com/@siyarmedia/video/7719495603104910599) |
 
 ---
 
