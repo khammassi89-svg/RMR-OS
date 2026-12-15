@@ -542,6 +542,34 @@ for fi, (st, kind) in enumerate(sorted(SFX_EV)):
 print("spot effects", len(SFX_EV))
 json.dump(tac_list, open(os.path.join(ROOT, "artifacts/tac_shots.json"), "w"))
 
+# ---------- Quran: nothing else is heard during a recitation (set by the user) ----------
+import re as _re
+_QW = [(vo - 0.6, vo + AUD[sid] + 0.4) for sid, a, b, vo in windows
+       if vo is not None and TEXT.get(sid, {}).get("kind") == "quran"]
+if _QW:
+    _kept = []
+    for e in els:
+        m = _re.match(r'<audio id="(amb|fx)[^"]*".*?data-start="([\d.]+)" data-duration="([\d.]+)"', e)
+        if not m:
+            _kept.append(e); continue
+        st, du = float(m.group(2)), float(m.group(3)); en = st + du
+        for qs, qe in _QW:
+            if st >= qs and st < qe:          # starts inside the recitation: move it after
+                du = en - qe; st = qe
+            elif st < qs < en:                # runs into the recitation: end it before
+                du = qs - st
+            en = st + du
+        if du < 0.3:
+            print("quran guard: dropped", m.group(0)[:40]); continue
+        e = e.replace(f'data-start="{m.group(2)}" data-duration="{m.group(3)}"', f'data-start="{round(st,3)}" data-duration="{round(du,3)}"')
+        _kept.append(e)
+    els = _kept
+    for e in els:   # final check
+        m = _re.match(r'<audio id="(amb|fx)[^"]*".*?data-start="([\d.]+)" data-duration="([\d.]+)"', e)
+        if m and any(float(m.group(2)) < qe and float(m.group(2)) + float(m.group(3)) > qs for qs, qe in _QW):
+            raise SystemExit("quran guard: a sound still overlaps a recitation: " + e[:80])
+    print("quran guard: recitations", [(round(a, 1), round(b, 1)) for a, b in _QW], "are silent apart from the reciter")
+
 INDEX = f"""<!doctype html>
 <html lang="ar" dir="rtl">
   <head>

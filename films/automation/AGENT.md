@@ -24,7 +24,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 - Run `python3 films/automation/budget.py gate`.
 - Exit code 1: do part A only (it is cheap), report "budget: film skipped" and stop.
 - Also check the external budgets:
-  - **Higgsfield:** balance ≥ 80 credits; spend at most 55 credits per film. Stills only with Soul 2.0 (`soul_2`, quality 2k), using the user's free generations first whenever `balance` or `unlim_choice` shows they cover it (today the MCP cannot spend them, so stills cost 0.12 each). Map restyles with `nano_banana_2` (2–3 each). Never generate music, audio or video on Higgsfield (ElevenLabs Music, Seedance, Kling…): list every Higgsfield spend in the report, read from `transactions`.
+  - **Higgsfield:** balance ≥ 80 credits; spend at most 55 credits per film. Try the plan's unlimited models first: one `nano_banana_2` 2k image with `use_unlim: true`; if accepted, make every still and map restyle that way for free. Higgsfield currently refuses unlimited generations from Claude Code, so the fallback is Soul 2.0 (`soul_2`, quality 2k) at 0.12 a still. Map restyles with `nano_banana_2` (2–3 each). Never generate music, audio or video on Higgsfield (ElevenLabs Music, Seedance, Kling…): list every Higgsfield spend in the report, read from `transactions`.
   - **Upload-Post:** Basic plan, unlimited uploads. A film needs 4 uploads.
 
 ## 2. Part A: schedule films that are already finished
@@ -51,7 +51,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
    - The film is 6–9 minutes long, the Short is under 60 s, and the TikTok cut is at most 600 s.
    - The credits follow section 9: no tools named, the AI voice credited only as AI-generated, and an «التلاوة» section naming each reciter heard (al-Minshawi / Dibirov) with the source way2quran.com.
    - Every map plate in the film passed `ai_map_plate.py` (or kept its Esri plate after two failed tries, said in the report).
-   - Each recitation starts with the Basmala and ends at a verse end, and its verse card matches the audio (listen to the first and last 3 s).
+   - Each recitation starts with the Basmala and ends at a verse end, its verse card matches the audio (listen to the first and last 3 s), and nothing else is heard under it: the build log shows the "quran guard … silent apart from the reciter" line.
    If a gate fails and you cannot fix it within this run, set the status to `failed_qa`, report it, and do not publish.
 6. **Write `artifacts/publish/publish.json`** as in section 15, and a thumbnail is optional. Then set the status to `produced`.
 
