@@ -14,9 +14,14 @@
   "url": "https://www.facebook.com/1385651431306530/videos/2665385790573042"
  },
  "youtube_short": {
-  "scheduled": "2026-12-16T18:00+03:00",
+  "scheduled": "2026-12-15T16:50+03:00",
   "request_id": "e0036470feac47caab1409693a6d5f59",
-  "job_id": "74ead1d48c124c50b6ae87e945f81598"
+  "job_id": "74ead1d48c124c50b6ae87e945f81598",
+  "url": "https://www.youtube.com/watch?v=6UkeKWLWf_8"
  },
- "tiktok": "https://www.tiktok.com/@siyarmedia/video/7719456086406843654"
+ "tiktok": {
+  "url": "https://www.tiktok.com/@siyarmedia/video/7719456086406843654",
+  "posted": "manually by the user, 2026-12-15"
+ },
+ "status": "published on all four platforms"
 }
