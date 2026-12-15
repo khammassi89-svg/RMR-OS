@@ -18,7 +18,9 @@ def tts(text, out):
         if os.path.exists(out) and os.path.getsize(out) > 10000:
             return True
         r = subprocess.run(["timeout", "240", sys.executable, "-c",
-            "import sys;sys.path.insert(0,'/home/user/OpenMontage');from tools.audio.gemini_tts import GeminiTTS;"
+            "import sys;sys.path.insert(0,'/home/user/OpenMontage');import tools.google_credentials as gc;_g=gc.get_genai_client;"
+            "gc.get_genai_client=lambda http_options=None,**k:_g(http_options=http_options or {'api_version':'v1beta'},**k);"
+            "from tools.audio.gemini_tts import GeminiTTS;"
             "r=GeminiTTS().execute({'text':sys.argv[1],'voice_id':'en-us-arlo','style':'Narration','output_path':sys.argv[2]});print(getattr(r,'success',r))",
             text, os.path.abspath(out)], cwd="/home/user/OpenMontage", capture_output=True, text=True)
         print(os.path.basename(out), attempt, r.returncode, (r.stdout + r.stderr)[-200:].replace("\n", " "), flush=True)

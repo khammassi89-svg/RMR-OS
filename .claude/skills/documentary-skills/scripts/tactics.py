@@ -212,7 +212,8 @@ def plates(W=1920, H=1080):
     for name, sc in SCENES.items():
         v = "_v" if W < H else ""
         f = os.path.join(ROOT, f"hf/assets/map/tac_{name}{v}.jpg")
-        px = make_map.plate(sc["center"][0], sc["center"][1], (sc.get("vzoom", sc["zoom"] - 0.3) if v else sc["zoom"]), W, H, out=None if os.path.exists(f) else f)
+        cen = sc.get("vcenter", sc["center"]) if v else sc["center"]   # optional own centre for the tall plate
+        px = make_map.plate(cen[0], cen[1], (sc.get("vzoom", sc["zoom"] - 0.3) if v else sc["zoom"]), W, H, out=None if os.path.exists(f) else f)
         out[name] = px
     return out
 

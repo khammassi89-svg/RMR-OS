@@ -8,6 +8,6 @@ if [ ! -d OpenMontage/.git ]; then
 fi
 cd OpenMontage
 [ -x .venv/bin/python ] || python3 -m venv .venv
-.venv/bin/pip install -q -r requirements.txt faster-whisper opencv-python-headless hijridate
+.venv/bin/pip install -q -r requirements.txt faster-whisper opencv-python-headless hijridate soundfile "av>=14,<16"   # av 19 breaks faster-whisper (metadata_errors)
 .venv/bin/python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-small')"
 mkdir -p projects

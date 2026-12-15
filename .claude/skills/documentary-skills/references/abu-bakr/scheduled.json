@@ -1,0 +1,10 @@
+{
+ "scheduled_via": "upload-post scheduledDate (Asia/Riyadh)",
+ "staged_at_utc": "2026-12-15T21:51Z",
+ "time": "2026-12-16T01:06+03:00",
+ "note": "test run: published at staging time + 15 min instead of the slot dates",
+ "youtube_video": {"request_id": "36dc46ea59354829a01fd8ff5a8b37a7", "job_id": "cfddb40a9c364e929b9ad69e8b4dace1"},
+ "youtube_short": {"request_id": "bbf7e2bfe39e48eaad2151f845270211", "job_id": "5b567998c14547a88a815ea090eb8ab0"},
+ "facebook": {"request_id": "50dc42eeae3c4f6abcb1fdb0a39156c7", "job_id": "a6d1bf71303847f594dc3cb1893f82bd"},
+ "tiktok": {"request_id": "c2ab6ee34e4f493b9eadf5d562b97081", "job_id": "4fa9e777ef564aeab05fcbb7abd2ec20"}
+}

@@ -28,7 +28,7 @@ def png(html, name):
     return out
 
 
-hook = png(f"""<div class=c style="top:250px;font-size:74px;line-height:1.45;text-shadow:0 4px 24px #000,0 0 6px #000">
+hook = png(f"""<div class=c style="top:{C.get("hook_top", 250)}px;font-size:74px;line-height:1.45;text-shadow:0 4px 24px #000,0 0 6px #000">
 {'<br>'.join(C['hook'])}</div>""", "hook")
 end = png(f"""<div class=c style="top:620px;font-family:Ruqaa;font-size:120px;color:#e9c77a;text-shadow:0 4px 30px #000">{C['title']}</div>
 <div class=c style="top:800px;font-size:58px;opacity:.9">{C['subtitle']}</div>
