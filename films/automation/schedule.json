@@ -54,7 +54,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2026-12-27",
-   "status": "planned"
+   "status": "planned",
+   "publish_asap": true
   },
   {
    "slot": 3,
