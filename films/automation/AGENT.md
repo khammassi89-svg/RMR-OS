@@ -55,6 +55,14 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
    If a gate fails and you cannot fix it within this run, set the status to `failed_qa`, report it, and do not publish.
 6. **Write `artifacts/publish/publish.json`** as in section 15, and a thumbnail is optional. Then set the status to `produced`.
 
+## 3b. Free images through Claude chat (set by the user, 2026-12-16)
+Higgsfield's unlimited models (Nano Banana etc., 2K) are refused in Claude Code but work in an ordinary Claude chat. So the images of each film are made there, by the user, and this run collects them:
+1. **Request.** As soon as the script is final, list every AI image the film needs (places and objects, plus the map restyles: upload each Esri plate with `media_upload`/PUT/`media_confirm` and give its cloudfront URL as `ref_url`) in `images.json`, then `python .claude/skills/documentary-skills/scripts/hf_requests.py make <slug> images.json`. Commit and push `films/automation/image_requests/<slug>.md` together with the script (copy `artifacts/script.json` to `.claude/skills/documentary-skills/references/<slug>/`), set the plan status to `waiting_images`, and send a PushNotification: «صور فيلم <title> جاهزة للطلب: افتح https://github.com/khammassi89-svg/RMR-OS/blob/claude/cool-bohr-jbeom2/films/automation/image_requests/<slug>.md وانسخ الرسالة في محادثة Claude».
+2. **Meanwhile** do everything that needs no AI image: TTS, footage and drone clips, Quran clips, Esri plates, ambience.
+3. **Collect.** Call Higgsfield `show_generations` (type image, size 100; a second page if needed), save the items to a JSON file and run `hf_requests.py match <slug> gens.json --download assets/hf_images`. Map restyles still go through `ai_map_plate.py`. Check every image (people, modern objects) as usual.
+4. **Wait.** If images are missing, schedule `send_later` in 60 minutes («continue film <slug>: collect images») and end the turn. When it fires, first check that `/home/user/OpenMontage/projects/<slug>-doc` still exists; if the machine was replaced, rebuild the project from the script in references (the TTS estimate rule applies again).
+5. **Deadline.** 12 hours after the request, generate whatever is still missing the paid way (Soul 2.0 2k stills at 0.12, `nano_banana_2` 2k maps at 2) and say so in the report. A film is never stopped for lack of free images.
+
 ## 4. Scheduling the publication (Upload-Post, scheduled, so nothing goes out at once)
 The user authorized automatic publication on this schedule. Because every post is scheduled at least ~2 days ahead, the user can cancel it in the Upload-Post dashboard or tell their session to cancel.
 - **Times** are in Asia/Riyadh. Use the slot's `release` date, and `short` for the Short:
