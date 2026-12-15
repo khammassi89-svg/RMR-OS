@@ -4,10 +4,10 @@
     python quran_clip.py --surah 8 --from 9 --to 10 --out hf/assets/audio/q01.wav \
         [--reciter minshawi|minshawi-mujawwad|dibirov] [--no-basmala] [--json out.json]
 
-Audio: the recitations linked from surahquran.com
-  minshawi           Muhammad Siddiq al-Minshawi, murattal, all 114 surahs (server10.mp3quran.net)
-  minshawi-mujawwad  al-Minshawi, mujawwad
-  dibirov            Muhammad Dibirov, only surahs 12 41 50 53 55 67 72 75 76 79 (archive.org)
+Audio: way2quran.com (files on media.way2quran.com)
+  minshawi           Muhammad Siddiq al-Minshawi, murattal, all 114 surahs
+  minshawi-mujawwad  al-Minshawi, mujawwad, all 114 surahs
+  dibirov            Muhammad Dibirov, 28 surahs (see DIBIROV); no Al-Fatiha
 Text: Uthmani text from the quran-json package on cdn.jsdelivr.net (used for alignment and the
 on-screen verse card).
 
@@ -20,14 +20,15 @@ Prints a JSON summary (durations, verse text, reference) and writes it with --js
 """
 import argparse, difflib, json, os, re, subprocess, sys, unicodedata
 
-RECITERS = {
-    "minshawi": "https://server10.mp3quran.net/minsh/{s:03d}.mp3",
-    "minshawi-mujawwad": "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/{s:03d}.mp3",
-    "dibirov": "https://ia601404.us.archive.org/34/items/Muhammad-Dibirov/{s:03d}.mp3",
+W2Q = "https://media.way2quran.com"
+RECITERS = {   # way2quran.com (the user's chosen source, 2026-12-16)
+    "minshawi": W2Q + "/muhammad-siddiq-al-minshawi/hafs-an-asim/{s:03d}.mp3",
+    "minshawi-mujawwad": W2Q + "/muhammad-siddiq-al-minshawi-(mujawd)/hafs-an-asim/{s:03d}.mp3",
+    "dibirov": W2Q + "/muhammad-dybyrwf/hafs-an-asim/{s:03d}.mp3",
 }
-DIBIROV = {12, 41, 50, 53, 55, 67, 72, 75, 76, 79}
+DIBIROV = {2, 12, 13, 17, 18, 19, 20, 24, 26, 27, 31, 32, 36, 37, 41, 44, 50, 53, 55, 56, 67, 68, 70, 72, 75, 76, 79, 89}
 TEXT_URL = "https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/{s}.json"
-CACHE = os.path.expanduser("~/.cache/siyar-quran")
+CACHE = os.path.expanduser("~/.cache/siyar-quran-w2q")
 BASMALA = "بسم الله الرحمن الرحيم"
 AR_DIG = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
