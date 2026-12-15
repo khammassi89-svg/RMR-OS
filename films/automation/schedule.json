@@ -23,8 +23,9 @@
   {
    "slug": "khalid",
    "title": "خالد بن الوليد · سيف الله المسلول",
-   "release": "2026-12-22",
-   "status": "ready_needs_short"
+   "release": "2026-12-15",
+   "status": "scheduled",
+   "note": "automation test: film+facebook 12:15 Riyadh, short 12-16 18:00; slot 2026-12-22 now free"
   }
  ],
  "plan": [

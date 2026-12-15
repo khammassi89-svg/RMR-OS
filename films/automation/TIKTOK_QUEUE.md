@@ -9,7 +9,15 @@
 
 ---
 
+## 2026-12-15 · خالد بن الوليد
+- **التحميل:** https://d2ol7oe51mr4n9.cloudfront.net/user_3LymwXbtriRzlOfRt7k5iDFYQVE/2a0cacc2-ff81-4a79-92b6-3dc1e84180da.mp4
+- **الوصف:**
+```
+شهد نحو مئة معركة ولم يُهزم، ومات على فراشه ⚔️ قصة خالد بن الوليد سيف الله المسلول #خالد_بن_الوليد #تاريخ_إسلامي #وثائقي #قصص_الصحابة #سير #fyp
+```
+
 ## 2026-12-14 · صلاح الدين الأيوبي
+- **منشور:** https://www.tiktok.com/@siyarmedia/video/7719447533273189638 ✅
 - **التحميل:** https://d2ol7oe51mr4n9.cloudfront.net/user_3LymwXbtriRzlOfRt7k5iDFYQVE/4f028bcd-91ac-4c6c-ae7e-0e0518e0bb2b.mp4
 - **الوصف:**
 ```

@@ -1,0 +1,19 @@
+{
+ "scheduled_via": "upload-post scheduledDate (Asia/Riyadh)",
+ "youtube_video": {
+  "scheduled": "2026-12-15T12:15+03:00",
+  "request_id": "9a2e208f4bb04645b79a75dba8b3d211",
+  "job_id": "1186394df56349df9ae4e84136497c4b"
+ },
+ "facebook": {
+  "scheduled": "2026-12-15T12:15+03:00",
+  "request_id": "58bfcb4bfb624d6ebd34cf1713dd2b1c",
+  "job_id": "8dc07e1797364259b2778b2adee6eadf"
+ },
+ "youtube_short": {
+  "scheduled": "2026-12-16T18:00+03:00",
+  "request_id": "e0036470feac47caab1409693a6d5f59",
+  "job_id": "74ead1d48c124c50b6ae87e945f81598"
+ },
+ "tiktok": "manual, pending"
+}
