@@ -24,7 +24,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 - Run `python3 films/automation/budget.py gate`.
 - Exit code 1: do part A only (it is cheap), report "budget: film skipped" and stop.
 - Also check the external budgets:
-  - **Higgsfield:** balance ≥ 80 credits; spend at most 55 credits per film (about 40 for stills, up to 15 for the AI map plates).
+  - **Higgsfield:** balance ≥ 80 credits; spend at most 55 credits per film. Stills only with Soul 2.0 (`soul_2`, quality 2k), using the user's free generations first whenever `balance` or `unlim_choice` shows they cover it (today the MCP cannot spend them, so stills cost 0.12 each). Map restyles with `nano_banana_2` (2–3 each). Never generate music, audio or video on Higgsfield (ElevenLabs Music, Seedance, Kling…): list every Higgsfield spend in the report, read from `transactions`.
   - **Upload-Post:** Basic plan, unlimited uploads. A film needs 4 uploads.
 
 ## 2. Part A: schedule films that are already finished
@@ -49,7 +49,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
    - You read contact sheets at 12 or more points per cut: no overlaps, no dark or wrong shots, no people in AI images, and the watermark hidden on maps and credits.
    - Loudness of the film is about −16 LUFS, and of the Short about −14 LUFS, with true peak ≤ −1 dB.
    - The film is 6–9 minutes long, the Short is under 60 s, and the TikTok cut is at most 600 s.
-   - The credits follow section 9: no tools named, the AI voice credited only as AI-generated, the reciter named if there is a recitation.
+   - The credits follow section 9: no tools named, the AI voice credited only as AI-generated, and an «التلاوة» section naming each reciter heard (al-Minshawi / Dibirov) with the source way2quran.com.
    - Every map plate in the film passed `ai_map_plate.py` (or kept its Esri plate after two failed tries, said in the report).
    - Each recitation starts with the Basmala and ends at a verse end, and its verse card matches the audio (listen to the first and last 3 s).
    If a gate fails and you cannot fix it within this run, set the status to `failed_qa`, report it, and do not publish.

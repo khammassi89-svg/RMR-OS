@@ -75,7 +75,9 @@ Full working configurations of both films are in `references/saladin/` and `refe
 
 ## 5. AI stills of places and objects (Higgsfield)
 
-- Nano Banana "unlimited" is not available through the MCP. Use `soul_location` or `soul_2` at 2048x1152 (0.12 credits each); the user approved spending credits on these.
+- **Model (set by the user, 2026-12-16): Higgsfield Soul 2.0, `model: "soul_2"`, `quality: "2k"`, `aspect_ratio: "16:9"`** (9:16 for vertical-only shots). `soul_location` only if Soul 2.0 cannot make a place after two tries.
+- **Free generations first.** The user's account shows thousands of free Soul 2.0 generations on higgsfield.ai, and those must be used before any paid credit. Through the MCP they cannot be spent: `use_free_gens` works only for Isekai, `use_unlim` is refused for Soul 2.0 ("Unlimited generations aren't supported for text2image_soul_v2"), and `balance` lists no free_gens (tested 2026-12-16). So: before each batch, call `balance`; if `free_gens` or the `unlim_choice` answer ever covers soul_2, pass `use_unlim: true` / `use_free_gens: true`. Otherwise it runs on credits at 0.12 per image (about 3–4 credits for a film's 25–30 stills) — say so in the report.
+- **Allowed Higgsfield spending, nothing else:** Soul 2.0 stills, `nano_banana_2` map restyles (section 6), Epidemic Sound downloads for the ambience. Never generate music, audio or video with Higgsfield (no ElevenLabs Music, no Seedance, no Kling, no Veo): the films have no music, and video models cost 24–36 credits a clip.
 - Flow: `generate_image_batch` (up to 8 jobs, `use_unlim: false`) → `jobs_wait` → curl each `result_url` into `assets/hf_images/<name>.png`.
 - Prompt: the place in its year ("Tikrit citadel in the year 1138", "Kerak castle in 1180"), "newly built, fresh stone, intact walls, no ruins, no damage", period-accurate architecture (square Syrian minarets, no Ottoman pencil minarets, no pagoda-like domes, no bell towers), cinematic natural light, and "completely deserted, absolutely no people, no human figures, no silhouettes, no crowds, no animals, no boats, no flags, no crosses, no text, no modern objects". Generate one image per place named in the script, plus the deserts and landscapes of the route (Sinai, the Jordan ford, the Hattin hills).
 - Models still add tiny figures on cliff tops and shorelines, flags or lamp posts, rope barriers and paving, and ruined walls. Check every image at full size: regenerate, or clone a patch over a small figure with a feathered mask (better than inpaint over detailed texture), or crop.
@@ -187,7 +189,7 @@ When the script quotes the Quran, the verse is heard in a real recitation, never
   - Leave it out of `AMB_SEC`, so nothing plays under the recitation.
 - Keep recitations short: one to three verses, 10–40 s, at most two or three in a film. Quote the verse exactly as the recitation; never a translation or paraphrase as if it were the Quran.
 - The Short and the TikTok cut keep the recitation whole if they include it; never cut a verse in the middle.
-- Credits: "التلاوة: الشيخ محمد صديق المنشاوي" (or محمد ديبيروف). YouTube may flag a recitation through Content ID; if a claim appears, note it in the report.
+- **Credits (set by the user, for the rights of the recitation):** the closing credits always get a section **التلاوة** naming each reciter heard in the film with the source: "تلاوة الشيخ محمد صديق المنشاوي رحمه الله · المصدر: way2quran.com" and/or "تلاوة الشيخ محمد ديبيروف · المصدر: way2quran.com". The YouTube description repeats the same line. YouTube may flag a recitation through Content ID; if a claim appears, note it in the report.
 
 ## 8. Vertical cut for TikTok, Shorts and Reels
 
@@ -207,7 +209,7 @@ Credits sections (Arabic):
 - **لقطات الفيديو الحقيقية:** Pixabay Content License, then "user — Pixabay #id" for every clip. Only filmed clips: a clip its creator marked as AI-generated is not used at all.
 - **صور الأماكن:** only "مولَّدة بالذكاء الاصطناعي". Do not name the image tool.
 - **الخرائط:** Esri, Maxar, Earthstar Geographics، مُحسَّنة بالذكاء الاصطناعي.
-- **التلاوة:** the reciter's name when the film has a recitation (section 7c).
+- **التلاوة:** every film with a recitation names its reciter(s) and the source: «تلاوة الشيخ محمد صديق المنشاوي رحمه الله» and/or «تلاوة الشيخ محمد ديبيروف»، المصدر: way2quran.com (section 7c). This is the one place where a source site is named, to respect the recitation's rights.
 - **تنبيه:** state that the film contains AI voice and images, that no Prophet or Companion is depicted, that the battles are geometric shapes on maps, and that it has no music ("الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط").
 - Keep the credits short. Do NOT list production tools (OpenMontage, HyperFrames, Gemini, Higgsfield, whisper...), fonts or sound effects. That is the user's private business.
 
