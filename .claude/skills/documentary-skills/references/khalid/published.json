@@ -3,12 +3,15 @@
  "youtube_video": {
   "scheduled": "2026-12-15T12:15+03:00",
   "request_id": "9a2e208f4bb04645b79a75dba8b3d211",
-  "job_id": "1186394df56349df9ae4e84136497c4b"
+  "job_id": "1186394df56349df9ae4e84136497c4b",
+  "url": "https://www.youtube.com/watch?v=6Ln9oFGbPf8",
+  "subtitles": "ar ok"
  },
  "facebook": {
   "scheduled": "2026-12-15T12:15+03:00",
   "request_id": "58bfcb4bfb624d6ebd34cf1713dd2b1c",
-  "job_id": "8dc07e1797364259b2778b2adee6eadf"
+  "job_id": "8dc07e1797364259b2778b2adee6eadf",
+  "url": "https://www.facebook.com/1385651431306530/videos/2665385790573042"
  },
  "youtube_short": {
   "scheduled": "2026-12-16T18:00+03:00",
