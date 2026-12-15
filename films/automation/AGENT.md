@@ -54,27 +54,20 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 ## 4. Scheduling the publication (Upload-Post, scheduled, so nothing goes out at once)
 The user authorized automatic publication on this schedule. Because every post is scheduled at least ~2 days ahead, the user can cancel it in the Upload-Post dashboard or tell their session to cancel.
 - **Times** are in Asia/Riyadh. Use the slot's `release` date, and `short` for the Short:
-  - YouTube film: release day at 18:00;
+  - YouTube film and TikTok: release day at 18:00;
   - Facebook: release day at 20:00;
   - YouTube Short: the next day at 18:00.
-- **Upload copies** (`publishing.md`): HEVC ≤ 250 MB for the 16:9 film; the Short as is.
-- **Staging:** `create_media_upload`, then PUT, then `complete_media_upload`. Do the same for the SRT, as a subtitle.
-- **Publishing call:** `upload_video` with `scheduledDate` (ISO) and `timezone: "Asia/Riyadh"`. Use the same platformOptions as in `publishing.md`:
-  - YouTube: public, category 27, tags, synthetic media true, not made for kids, Arabic, subtitles.
-  - Facebook: page id and media type VIDEO.
-  The Short goes as its own call.
-- **Quota:** if fewer than 3 uploads remain this month, schedule in this order: YouTube film, Short, Facebook. Mark the rest `waiting_quota`.
+- **Files:** upload the full-quality renders as they are (Basic plan: 5 GB per file). No upload copies.
+- **Staging:** `create_media_upload`, then PUT, then `complete_media_upload`, for the film, the TikTok cut, the Short and the SRT (as a subtitle). PUT right after each create: the PUT URL expires in about 15 minutes.
+- **Publishing calls:** four `upload_video` calls with `scheduledDate` (ISO) and `timezone: "Asia/Riyadh"`, with the options in `publishing.md`:
+  - YouTube film: public, category 27, tags, synthetic media true, not made for kids, Arabic, subtitles;
+  - YouTube Short: the same without subtitles, `#Shorts` in the title;
+  - Facebook: page id and media type VIDEO;
+  - TikTok: caption as `title`, public, AI-generated label on, Duet and Stitch off, comments on.
 - **Record** every request_id and scheduled time in `artifacts/publish/scheduled.json`, and copy it to `.claude/skills/documentary-skills/references/<slug>/`.
 
-## 5. TikTok (the user posts it by hand)
-1. Make the TikTok upload copy: H.264, about 3600k, 2-pass, ≤ 250 MB.
-2. Host it with Higgsfield `media_upload`, then PUT with `If-None-Match: *`, then `media_confirm`. Take the cloudfront URL.
-3. Write a new row at the top of `films/automation/TIKTOK_QUEUE.md`:
-   - the release date;
-   - the film;
-   - the download link;
-   - the caption in a code block;
-   - the settings: AI label on, Duet and Stitch off, comments on, no music, public.
+## 5. TikTok
+TikTok is automatic since 2026-12-15 (Upload-Post Basic, @siyarmedia connected). It is the fourth call in section 4. If `list_users` shows TikTok with `reauth_required: true` or missing, schedule the other three, mark TikTok `waiting_reconnect`, and fall back to the manual route: host the 9:16 render with Higgsfield (`media_upload`, PUT with `If-None-Match: *`, `media_confirm`) and add a row to `films/automation/TIKTOK_QUEUE.md` with the link and caption. Tell the user in the report.
 
 ## 6. Report and bookkeeping (always, even when the run stopped early)
 1. **Usage:** `python3 films/automation/budget.py measure` gives this session's units. Log them with `budget.py log <slug> <units>`, using kind film; for a part-A-only run, use the slug `publish:<names>`.
@@ -85,7 +78,7 @@ The user authorized automatic publication on this schedule. Because every post i
 4. **Message the user's home session.** The session id is in `films/automation/agent.json` as `home_session_id`. Use `send_message` with a short Arabic report:
    - what was scheduled, with the dates;
    - the film produced, with its YouTube and Facebook scheduled times;
-   - the TikTok download link and caption, ready to copy;
+   - the TikTok scheduled time (or, only in the fallback, the download link and caption);
    - the budget status;
    - anything blocked and what the user must do.
    Keep it under 25 lines.

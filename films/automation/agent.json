@@ -11,5 +11,10 @@
  "connectors_needed": [
   "Upload-Post",
   "Higgsfield"
- ]
+ ],
+ "tiktok": {
+  "route": "upload-post",
+  "account": "@siyarmedia",
+  "connected": "2026-12-15"
+ }
 }

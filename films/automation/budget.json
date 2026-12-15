@@ -16,9 +16,9 @@
  "external": {
   "gemini_tts_auto_limit_usd_per_film": 0.5,
   "higgsfield_credit_cap_per_film": 40,
-  "upload_post_uploads_per_month": 10,
-  "upload_post_plan": "free (Default); Basic = unlimited + TikTok",
-  "uploads_per_film": 3
+  "upload_post_uploads_per_month": null,
+  "upload_post_plan": "Basic (since 2026-12-15): unlimited uploads, TikTok included, 5 GB per file",
+  "uploads_per_film": 4
  },
  "claude_duet_note": "Claude Duet has its own promotional credit ($500/week until 2027-01-08) that does not count toward the plan limits; Claude Code scheduled runs count toward the plan limits."
 }
