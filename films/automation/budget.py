@@ -6,6 +6,10 @@
   python3 budget.py calibrate <pct_before> <pct_after> <units>   set weekly_limit_units from the Usage page
 Weighted tokens = input + 1.25 cache_write + 0.1 cache_read + 5 output, so the number follows what the run costs."""
 import csv, datetime as dt, glob, json, os, sys
+from zoneinfo import ZoneInfo
+
+def riyadh_today():
+    return dt.datetime.now(ZoneInfo("Asia/Riyadh")).date()   # the channel's day, not UTC
 HERE = os.path.dirname(os.path.abspath(__file__)); CFG = os.path.join(HERE, "budget.json"); LOG = os.path.join(HERE, "usage_log.csv")
 cfg = json.load(open(CFG))
 
@@ -31,7 +35,7 @@ def rows():
     return list(csv.DictReader(open(LOG))) if os.path.exists(LOG) else []
 
 def status():
-    today = dt.date.today(); ws = week_start(today)
+    today = riyadh_today(); ws = week_start(today)
     r = rows(); week = [x for x in r if dt.date.fromisoformat(x["date"]) >= ws]; day = [x for x in r if x["date"] == today.isoformat()]
     used = sum(int(x["units"]) for x in week)
     limit = cfg["weekly_limit_units"] or cfg["assumed_weekly_limit_units"]
@@ -51,7 +55,7 @@ elif cmd == "log":
     new = not os.path.exists(LOG); f = open(LOG, "a", newline=""); w = csv.writer(f)
     if new: w.writerow(["date", "slug", "kind", "units", "note"])
     kind = "publish" if sys.argv[2].startswith("publish:") else "other" if sys.argv[2].startswith("other:") else "film"
-    w.writerow([dt.date.today().isoformat(), sys.argv[2], kind, int(float(sys.argv[3])), " ".join(sys.argv[4:])]); print("logged")
+    w.writerow([riyadh_today().isoformat(), sys.argv[2], kind, int(float(sys.argv[3])), " ".join(sys.argv[4:])]); print("logged")
 elif cmd == "status":
     print(json.dumps(status(), indent=1))
 elif cmd == "gate":
