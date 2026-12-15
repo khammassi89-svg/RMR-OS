@@ -2,17 +2,18 @@
 """Cut a Quran recitation clip (verses A..B of a surah) for a film, with the Basmala first.
 
     python quran_clip.py --surah 8 --from 9 --to 10 --out hf/assets/audio/q01.wav \
-        [--reciter minshawi|minshawi-mujawwad|dibirov] [--no-basmala] [--json out.json]
+        [--reciter minshawi|minshawi-mujawwad|dibirov|mossad] [--no-basmala] [--json out.json]
 
 Audio: way2quran.com (files on media.way2quran.com)
   minshawi           Muhammad Siddiq al-Minshawi, murattal, all 114 surahs
   minshawi-mujawwad  al-Minshawi, mujawwad, all 114 surahs
   dibirov            Muhammad Dibirov, 28 surahs (see DIBIROV); no Al-Fatiha
+  mossad             Abdul Rahman Mossad, 20 surahs (see MOSSAD); no Al-Fatiha
 Text: Uthmani text from the quran-json package on cdn.jsdelivr.net (used for alignment and the
 on-screen verse card).
 
 Verse boundaries come from faster-whisper word timestamps matched to the verse text.
-The Basmala is Al-Fatiha 1:1 by the same reciter; Dibirov has no Al-Fatiha here, so his
+The Basmala is Al-Fatiha 1:1 by the same reciter; Dibirov and Mossad have no Al-Fatiha here, so their
 clips take the Basmala from the head of the same surah file.
 Surah 9 (At-Tawbah) never gets a Basmala. The result is a 48 kHz stereo WAV, loudness
 normalised to about -16 LUFS, with 0.4 s of silence before and after.
@@ -25,7 +26,9 @@ RECITERS = {   # way2quran.com (the user's chosen source, 2026-12-16)
     "minshawi": W2Q + "/muhammad-siddiq-al-minshawi/hafs-an-asim/{s:03d}.mp3",
     "minshawi-mujawwad": W2Q + "/muhammad-siddiq-al-minshawi-(mujawd)/hafs-an-asim/{s:03d}.mp3",
     "dibirov": W2Q + "/muhammad-dybyrwf/hafs-an-asim/{s:03d}.mp3",
+    "mossad": W2Q + "/abdul-rahman-musaad/hafs-an-asim/{s:03d}.mp3",
 }
+MOSSAD = {11, 15, 17, 25, 32, 49, 67, 73, 78, 87, 88, 93, 94, 95, 100, 101, 107, 112, 113, 114}
 DIBIROV = {2, 12, 13, 17, 18, 19, 20, 24, 26, 27, 31, 32, 36, 37, 41, 44, 50, 53, 55, 56, 67, 68, 70, 72, 75, 76, 79, 89}
 TEXT_URL = "https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/{s}.json"
 CACHE = os.path.expanduser("~/.cache/siyar-quran-w2q")
@@ -105,8 +108,9 @@ def main():
     o = p.parse_args()
     o.b = o.b or o.a
     s = o.surah
-    if o.reciter == "dibirov" and s not in DIBIROV:
-        sys.exit(f"Dibirov is only available for surahs {sorted(DIBIROV)}; use --reciter minshawi")
+    avail = {"dibirov": DIBIROV, "mossad": MOSSAD}.get(o.reciter)
+    if avail is not None and s not in avail:
+        sys.exit(f"{o.reciter} is only available for surahs {sorted(avail)}; use --reciter minshawi")
 
     meta = json.loads(subprocess.run(["curl", "-sL", "--fail", TEXT_URL.format(s=s)],
                                      capture_output=True, check=True).stdout)
@@ -134,7 +138,7 @@ def main():
 
     with_b = not o.no_basmala and s != 9
     if with_b:
-        if o.reciter == "dibirov":
+        if o.reciter in ("dibirov", "mossad"):
             bmp3, bref, btag = mp3, ref, tags      # Basmala at the head of his surah file
         else:
             bmp3 = fetch(RECITERS[o.reciter].format(s=1), f"{CACHE}/{o.reciter}/001.mp3")
@@ -169,7 +173,7 @@ def main():
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
                                 "csv=p=0", o.out], capture_output=True, text=True).stdout)
     names = {"minshawi": "محمد صديق المنشاوي", "minshawi-mujawwad": "محمد صديق المنشاوي (مجوّد)",
-             "dibirov": "محمد ديبيروف"}
+             "dibirov": "محمد ديبيروف", "mossad": "عبد الرحمن مسعد"}
     info = {"out": o.out, "duration": round(dur, 2), "surah": s, "surah_name": meta["name"],
             "from": o.a, "to": o.b, "reciter": o.reciter, "reciter_ar": names[o.reciter],
             "basmala": with_b, "matched_words": n,

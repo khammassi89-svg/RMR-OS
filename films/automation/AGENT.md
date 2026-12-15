@@ -39,7 +39,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
    - Pixabay footage, including 8–12 real drone and nature clips (skill section 4);
    - Higgsfield stills;
    - maps, tactics if there is a battle, and ambience; every map plate AI-restyled and passed through `ai_map_plate.py` (skill section 6);
-   - Quran verses, if the script quotes any: recited with `quran_clip.py` (al-Minshawi by default, or Dibirov), Basmala first, as `kind: "quran"` sections (skill section 7c). Start build.py from `references/abu-bakr/build.py` or `scripts/build.py`, which carry the verse card;
+   - Quran verses, if the script quotes any: recited with `quran_clip.py` (al-Minshawi by default, or Dibirov, or Abdul Rahman Mossad `--reciter mossad`), Basmala first, as `kind: "quran"` sections (skill section 7c). Start build.py from `references/abu-bakr/build.py` or `scripts/build.py`, which carry the verse card;
    - build, with the Siyar watermark;
    - the 16:9 render, the 9:16 render, and the Short (section 13).
 3. **TTS cost rule (the user's):** `tts_batch.py` proceeds only if the worst case is under $0.50. If it stops for approval, set the status to `waiting_approval`, report the estimate, and stop. Never pass `--approved` yourself.
@@ -49,7 +49,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
    - You read contact sheets at 12 or more points per cut: no overlaps, no dark or wrong shots, no people in AI images, and the watermark hidden on maps and credits.
    - Loudness of the film is about −16 LUFS, and of the Short about −14 LUFS, with true peak ≤ −1 dB.
    - The film is 6–9 minutes long, the Short is under 60 s, and the TikTok cut is at most 600 s.
-   - The credits follow section 9: no tools named, the AI voice credited only as AI-generated, and an «التلاوة» section naming each reciter heard (al-Minshawi / Dibirov) with the source way2quran.com.
+   - The credits follow section 9: no tools named, the AI voice credited only as AI-generated, and an «التلاوة» section naming each reciter heard (al-Minshawi / Dibirov / Abdul Rahman Mossad) with the source way2quran.com.
    - Every map plate in the film passed `ai_map_plate.py` (or kept its Esri plate after two failed tries, said in the report).
    - Each recitation starts with the Basmala and ends at a verse end, its verse card matches the audio (listen to the first and last 3 s), and nothing else is heard under it: the build log shows the "quran guard … silent apart from the reciter" line.
    If a gate fails and you cannot fix it within this run, set the status to `failed_qa`, report it, and do not publish.

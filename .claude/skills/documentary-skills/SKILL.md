@@ -38,7 +38,7 @@ Full working configurations of both films are in `references/saladin/` and `refe
 - No gore, no music (not even a soft "nasheed" with instruments or drums). Instead of music, every film gets a quiet bed of natural sounds; see section 7b.
 - Use the `islamic-footage-check` skill for a verdict on doubtful clips.
 - Quotes come from named sources (Bukhari, Tabari, Ibn Kathir...) and show the source under the quote card.
-- **Quran (set by the user, 2026-12-16):** a verse of the Quran is never read by the AI narrator. It is recited by Sheikh Muhammad Siddiq al-Minshawi (default) or Sheikh Muhammad Dibirov, always opened with the Basmala, with the verse text on screen. See section 7c.
+- **Quran (set by the user, 2026-12-16):** a verse of the Quran is never read by the AI narrator. It is recited by Sheikh Muhammad Siddiq al-Minshawi (default) Sheikh Muhammad Dibirov or Sheikh Abdul Rahman Mossad, always opened with the Basmala, with the verse text on screen. See section 7c.
 
 ## 2. Script
 
@@ -179,7 +179,7 @@ Music is not used, so each scene carries a quiet, natural ambience that matches 
 ## 7c. Quran recitation (set by the user, 2026-12-16)
 
 When the script quotes the Quran, the verse is heard in a real recitation, never in the AI voice:
-- **Reciter:** Sheikh Muhammad Siddiq al-Minshawi, murattal (`--reciter minshawi`, the default, all 114 surahs). Sheikh Muhammad Dibirov (`--reciter dibirov`) has 28 surahs on the source site (2, 12, 13, 17, 18, 19, 20, 24, 26, 27, 31, 32, 36, 37, 41, 44, 50, 53, 55, 56, 67, 68, 70, 72, 75, 76, 79, 89); use him for those when his recitation suits the scene better. `minshawi-mujawwad` is the slower mujawwad style, for a long solemn moment. Source (chosen by the user): way2quran.com, files on media.way2quran.com. Do not use surahquran.com.
+- **Reciter:** Sheikh Muhammad Siddiq al-Minshawi, murattal (`--reciter minshawi`, the default, all 114 surahs). Sheikh Muhammad Dibirov (`--reciter dibirov`) has 28 surahs on the source site (2, 12, 13, 17, 18, 19, 20, 24, 26, 27, 31, 32, 36, 37, 41, 44, 50, 53, 55, 56, 67, 68, 70, 72, 75, 76, 79, 89); use him for those when his recitation suits the scene better. Sheikh Abdul Rahman Mossad (`--reciter mossad`, added by the user on 2026-12-16) has 20 surahs there (11, 15, 17, 25, 32, 49, 67, 73, 78, 87, 88, 93, 94, 95, 100, 101, 107, 112, 113, 114); like Dibirov he has no Al-Fatiha, so his Basmala comes from the head of the same surah file. Rotate between the three reciters across films where the surah allows. `minshawi-mujawwad` is the slower mujawwad style, for a long solemn moment. Source (chosen by the user): way2quran.com, files on media.way2quran.com. Do not use surahquran.com.
 - **Basmala first:** every recitation opens with «بسم الله الرحمن الرحيم» in the same reciter's voice, then the verses. The only exception is Surah At-Tawbah (9), which has no Basmala; the script handles it.
 - **Cutting:** `python scripts/quran_clip.py --surah 8 --from 9 --to 10 --out hf/assets/audio/s05q.wav --json artifacts/quran/s05q.json`. It downloads the surah, finds the verses with whisper against the Uthmani text, cuts from the verse start to the pause before the next verse, puts the Basmala (Al-Fatiha 1:1 by the same reciter) in front, and normalises to −16 LUFS. Check `matched_words` (at least half of the verse words) and listen to the start and end; whisper misspells the recitation, so judge by the clip itself.
 - **In the film:** a recitation is its own section in `script.json`, placed right after the narrator's lead-in ("قال الله تعالى في سورة الأنفال:"):
@@ -189,7 +189,7 @@ When the script quotes the Quran, the verse is heard in a real recitation, never
   - **Absolute silence around the reciter (set by the user):** no ambience, no wind, no spot effect, no gust, no footage sound, nothing but the recitation, from 0.6 s before the Basmala to 0.4 s after the last verse. Leave the section out of `AMB_SEC` and `SFX_EV`. build.py's "Quran guard" also cuts or moves any ambience or effect that would touch a recitation, then stops the build if one still overlaps; its log line "quran guard: … are silent apart from the reciter" must appear in every film with a recitation.
 - Keep recitations short: one to three verses, 10–40 s, at most two or three in a film. Quote the verse exactly as the recitation; never a translation or paraphrase as if it were the Quran.
 - The Short and the TikTok cut keep the recitation whole if they include it; never cut a verse in the middle.
-- **Credits (set by the user, for the rights of the recitation):** the closing credits always get a section **التلاوة** naming each reciter heard in the film with the source: "تلاوة الشيخ محمد صديق المنشاوي رحمه الله · المصدر: way2quran.com" and/or "تلاوة الشيخ محمد ديبيروف · المصدر: way2quran.com". The YouTube description repeats the same line. YouTube may flag a recitation through Content ID; if a claim appears, note it in the report.
+- **Credits (set by the user, for the rights of the recitation):** the closing credits always get a section **التلاوة** naming each reciter heard in the film with the source: "تلاوة الشيخ محمد صديق المنشاوي رحمه الله · المصدر: way2quran.com" and/or "تلاوة الشيخ محمد ديبيروف · المصدر: way2quran.com" and/or "تلاوة الشيخ عبد الرحمن مسعد · المصدر: way2quran.com". The YouTube description repeats the same line. YouTube may flag a recitation through Content ID; if a claim appears, note it in the report.
 
 ## 8. Vertical cut for TikTok, Shorts and Reels
 
@@ -209,7 +209,7 @@ Credits sections (Arabic):
 - **لقطات الفيديو الحقيقية:** Pixabay Content License, then "user — Pixabay #id" for every clip. Only filmed clips: a clip its creator marked as AI-generated is not used at all.
 - **صور الأماكن:** only "مولَّدة بالذكاء الاصطناعي". Do not name the image tool.
 - **الخرائط:** Esri, Maxar, Earthstar Geographics، مُحسَّنة بالذكاء الاصطناعي.
-- **التلاوة:** every film with a recitation names its reciter(s) and the source: «تلاوة الشيخ محمد صديق المنشاوي رحمه الله» and/or «تلاوة الشيخ محمد ديبيروف»، المصدر: way2quran.com (section 7c). This is the one place where a source site is named, to respect the recitation's rights.
+- **التلاوة:** every film with a recitation names its reciter(s) and the source: «تلاوة الشيخ محمد صديق المنشاوي رحمه الله» and/or «تلاوة الشيخ محمد ديبيروف» and/or «تلاوة الشيخ عبد الرحمن مسعد»، المصدر: way2quran.com (section 7c). This is the one place where a source site is named, to respect the recitation's rights.
 - **تنبيه:** state that the film contains AI voice and images, that no Prophet or Companion is depicted, that the battles are geometric shapes on maps, and that it has no music ("الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط").
 - Keep the credits short. Do NOT list production tools (OpenMontage, HyperFrames, Gemini, Higgsfield, whisper...), fonts or sound effects. That is the user's private business.
 
@@ -236,7 +236,7 @@ Approved by the user on Saladin v4. Start every new film from these:
 - Credits: the voice and places only as "مولَّدة بالذكاء الاصطناعي"; references; filmed clips; Esri; the disclaimer. No tools, fonts or sounds.
 - Maps (2026-12-16): every map plate AI-restyled and checked with `ai_map_plate.py` (section 6).
 - Drone nature (2026-12-16): 8–12 real aerial and nature clips per film (section 4).
-- Quran (2026-12-16): verses recited by al-Minshawi or Dibirov, Basmala first, verse card on screen (section 7c).
+- Quran (2026-12-16): verses recited by al-Minshawi, Dibirov or Abdul Rahman Mossad, Basmala first, verse card on screen (section 7c).
 - Vertical cut: `build_vertical.py` (subtitles 560 px from the bottom, `.kin.low` at 300 px from the bottom); run `stylize_plates.py` after it.
 - Renders: `render -q delivery` in the background (about 50–60 min each); send a CRF 26 720p preview plus the description.
 - Order: YouTube cut first. If the user has already approved both cuts for the film, render the TikTok cut straight after; otherwise wait for approval.
