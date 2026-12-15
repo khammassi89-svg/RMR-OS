@@ -5,7 +5,9 @@ from PIL import Image, ImageFilter, ImageEnhance
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SKIP = {"uhud", "yamama"}    # built from shaded relief by relief_plates.py
 for f in glob.glob(os.path.join(ROOT, "hf/assets/map/tac_*.jpg")):
-    if f.endswith("_raw.jpg"):
+    if f.endswith("_raw.jpg") or ".esri." in f or ".check." in f:
+        continue
+    if os.path.exists(f[:-4] + ".esri.jpg"):   # AI-restyled plate (ai_map_plate.py): already clean, keep it sharp
         continue
     name = os.path.basename(f)[4:-4].replace("_v", "")
     if name in SKIP:

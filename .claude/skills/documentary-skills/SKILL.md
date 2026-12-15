@@ -38,6 +38,7 @@ Full working configurations of both films are in `references/saladin/` and `refe
 - No gore, no music (not even a soft "nasheed" with instruments or drums). Instead of music, every film gets a quiet bed of natural sounds; see section 7b.
 - Use the `islamic-footage-check` skill for a verdict on doubtful clips.
 - Quotes come from named sources (Bukhari, Tabari, Ibn Kathir...) and show the source under the quote card.
+- **Quran (set by the user, 2026-12-16):** a verse of the Quran is never read by the AI narrator. It is recited by Sheikh Muhammad Siddiq al-Minshawi (default) or Sheikh Muhammad Dibirov, always opened with the Basmala, with the verse text on screen. See section 7c.
 
 ## 2. Script
 
@@ -66,6 +67,12 @@ Full working configurations of both films are in `references/saladin/` and `refe
 - Watch for nearly black clips, modern details and hands; reject them.
 - Good queries: `horseman desert`, `arabian horse`, `bedouin`, `caravan desert`, `horses galloping`, `burning grass`. Look at 3 frames of each candidate (tiny preview) before downloading.
 
+**Drone nature footage (set by the user, 2026-12-16).** Every film mixes in real aerial and nature shots, so the eye gets a beautiful breather and a 7-minute film never feels long:
+- 8–12 real drone or nature clips per film, 3–5 s each: at the opening, at most chapter starts, behind quote and Quran cards, and every 45–60 s where the narration reflects rather than tells events.
+- Queries: `drone desert`, `aerial sand dunes`, `desert sunset aerial`, `drone oasis palm`, `aerial mountains`, `aerial canyon`, `drone coast cliffs`, `aerial sea waves`, `clouds timelapse`, `starry sky timelapse`, `aerial river valley`, `drone wadi`, `aerial green valley`, `waterfall drone`. Prefer the landscapes of the story's region (Arabian deserts and mountains, Levant hills, Iraq's rivers, the Red Sea and Mediterranean coasts); a general landscape is fine for a reflective line but is never presented as a named place.
+- Real filmed only, same checks as above (tags, creator, three frames). Reject roads, cars, buildings, wind turbines, power lines, boats with engines, people, crosses and any modern trace; crop a small one away only if the rest of the frame is clean.
+- Prep with `media_prep.sh grade` like the other clips (the warm grade keeps them in the film's look), log them in the Pixabay TSV and credit them like the other clips.
+
 ## 5. AI stills of places and objects (Higgsfield)
 
 - Nano Banana "unlimited" is not available through the MCP. Use `soul_location` or `soul_2` at 2048x1152 (0.12 credits each); the user approved spending credits on these.
@@ -82,6 +89,16 @@ Full working configurations of both films are in `references/saladin/` and `refe
 - Put each place's pixel coordinates in `PTS`, Arabic name and Hijri year in `LBL`, and points to label on the right in `RIGHT`.
 - A map moment in `PLAN` is `("m", [(point, from_point, scale), ...], weight)`: the camera flies in, the route draws, the pin pops, and the label shows only during its own moment.
 - The opening "dive" shot (globe to region) is a video in `PLAN` as `("dive", weight)`; its weight must stay below the source length.
+
+**AI-restyled map plates (set by the user, 2026-12-16).** The Esri mosaic looks dated and soft under the labels, so every map plate is re-rendered with AI before the build. A map is an object, so this is allowed. The Esri plate stays the geographic truth: the AI image is a restyle of it, so every pin, route and label keeps its pixel position.
+1. Make the Esri plates as usual (`make_map.py`, `tactics.plates()`, `relief_plates.py`).
+2. Upload each plate to Higgsfield (`media_upload`, PUT with `If-None-Match: *`, `media_confirm`); for a tactical plate that was already styled, upload its `_raw.jpg`.
+3. `generate_image` with `model: "nano_banana_2"`, `resolution: "4k"` for the region plate and `"2k"` for tactical plates (3 and 2 credits), the plate's aspect ratio (`16:9`, or `9:16` for `_v` plates), `use_unlim: false`, the plate as `image_references`, and this prompt: "Re-render this exact satellite map … as an ultra-sharp, high-detail cinematic documentary map plate. Keep every coastline, sea, gulf, river, mountain range and the framing EXACTLY in the same position and shape as the reference image; do not move, crop, rotate or redraw the geography. Style: crisp natural satellite relief, warm golden desert tones, clear mountain shading, deep teal seas with subtle depth, gentle vignette, clean so white labels on top stay clearly legible. Absolutely no text, no labels, no borders, no roads, no cities, no lights, no grid lines, no compass, no modern objects, no people, no symbols."
+4. Download it and run `python scripts/ai_map_plate.py <plate> <ai.png> [--keep-4k]`. It passes only if the geography lines up (shift under 3 px, water IoU ≥ 0.90 or gradient correlation ≥ 0.35), then installs the AI plate in place and keeps the original as `<name>.esri.jpg`. Look at `<name>.check.jpg` (the old coastline in red over the new plate). On FAIL, generate again once; if it fails twice, keep the Esri plate for that shot.
+5. `stylize_plates.py` skips plates that have a `.esri.jpg` backup, so the AI plates stay sharp.
+- Tested on the Khalid region plate: 5504x3072, water IoU 0.97, shift 0.8 px; labels read clearly.
+- The dive ends on the Esri frame; its 0.9 s crossfade into the region shot hides the change of style.
+- Credits: "الخرائط: Esri, Maxar, Earthstar Geographics، مُحسَّنة بالذكاء الاصطناعي". Do not name the model.
 
 ## 6b. Battles, armies and sieges: tactical maps and wooden boards
 
@@ -157,6 +174,21 @@ Music is not used, so each scene carries a quiet, natural ambience that matches 
 - Listen to the mix. The voice must stay clear, so if a word is masked, lower that bed.
 - Keep a log of each sound in `artifacts/sfx.tsv`, but do not list sounds in the credits. The warning line says "الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط."
 
+## 7c. Quran recitation (set by the user, 2026-12-16)
+
+When the script quotes the Quran, the verse is heard in a real recitation, never in the AI voice:
+- **Reciter:** Sheikh Muhammad Siddiq al-Minshawi, murattal (`--reciter minshawi`, the default, all 114 surahs). Sheikh Muhammad Dibirov (`--reciter dibirov`) has only surahs 12, 41, 50, 53, 55, 67, 72, 75, 76 and 79 on the source site; use him for those when his recitation suits the scene better. `minshawi-mujawwad` is the slower mujawwad style, for a long solemn moment. Source: the recitations listed on surahquran.com (files on server10.mp3quran.net and archive.org).
+- **Basmala first:** every recitation opens with «بسم الله الرحمن الرحيم» in the same reciter's voice, then the verses. The only exception is Surah At-Tawbah (9), which has no Basmala; the script handles it.
+- **Cutting:** `python scripts/quran_clip.py --surah 8 --from 9 --to 10 --out hf/assets/audio/s05q.wav --json artifacts/quran/s05q.json`. It downloads the surah, finds the verses with whisper against the Uthmani text, cuts from the verse start to the pause before the next verse, puts the Basmala (Al-Fatiha 1:1 by the same reciter) in front, and normalises to −16 LUFS. Check `matched_words` (at least half of the verse words) and listen to the start and end; whisper misspells the recitation, so judge by the clip itself.
+- **In the film:** a recitation is its own section in `script.json`, placed right after the narrator's lead-in ("قال الله تعالى في سورة الأنفال:"):
+  `{"id": "s05q", "kind": "quran", "title": "", "text": "", "quran": "artifacts/quran/s05q.json"}`
+  - `tts_batch.py` skips it, `align.py` gives it no subtitles, and build.py (from `scripts/build.py` or `references/abu-bakr/build.py`) shows a verse card for its whole length: the Basmala line, the verses with their numbers ﴿٩﴾, then "سورة الأنفال: ٩ · تلاوة الشيخ محمد صديق المنشاوي".
+  - Give it a `PLAN` entry of calm shots only: drone nature, sky, desert, sea. No maps, battles, kinetic callouts, flashes or sound effects during a recitation.
+  - Leave it out of `AMB_SEC`, so nothing plays under the recitation.
+- Keep recitations short: one to three verses, 10–40 s, at most two or three in a film. Quote the verse exactly as the recitation; never a translation or paraphrase as if it were the Quran.
+- The Short and the TikTok cut keep the recitation whole if they include it; never cut a verse in the middle.
+- Credits: "التلاوة: الشيخ محمد صديق المنشاوي" (or محمد ديبيروف). YouTube may flag a recitation through Content ID; if a claim appears, note it in the report.
+
 ## 8. Vertical cut for TikTok, Shorts and Reels
 
 `python build_vertical.py` runs build.py, then writes `hf-v/` at 1080x1920:
@@ -174,7 +206,8 @@ Credits sections (Arabic):
 - **المراجع التاريخية:** list the references.
 - **لقطات الفيديو الحقيقية:** Pixabay Content License, then "user — Pixabay #id" for every clip. Only filmed clips: a clip its creator marked as AI-generated is not used at all.
 - **صور الأماكن:** only "مولَّدة بالذكاء الاصطناعي". Do not name the image tool.
-- **الخرائط:** Esri, Maxar, Earthstar Geographics.
+- **الخرائط:** Esri, Maxar, Earthstar Geographics، مُحسَّنة بالذكاء الاصطناعي.
+- **التلاوة:** the reciter's name when the film has a recitation (section 7c).
 - **تنبيه:** state that the film contains AI voice and images, that no Prophet or Companion is depicted, that the battles are geometric shapes on maps, and that it has no music ("الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط").
 - Keep the credits short. Do NOT list production tools (OpenMontage, HyperFrames, Gemini, Higgsfield, whisper...), fonts or sound effects. That is the user's private business.
 
@@ -199,6 +232,9 @@ Approved by the user on Saladin v4. Start every new film from these:
 - Sound: no music. Ambience 0.08–0.15 under the voice, about 0.2 without voice (title 0.21, credits 0.19); spot effects: gust 0.14, sword 0.16, arrows 0.16, stone 0.16, march 0.10.
 - Text on screen: title card, chapter cards, quote cards with sources (cue words), kinetic year callouts (placed low during battle maps), subtitles from word_times.
 - Credits: the voice and places only as "مولَّدة بالذكاء الاصطناعي"; references; filmed clips; Esri; the disclaimer. No tools, fonts or sounds.
+- Maps (2026-12-16): every map plate AI-restyled and checked with `ai_map_plate.py` (section 6).
+- Drone nature (2026-12-16): 8–12 real aerial and nature clips per film (section 4).
+- Quran (2026-12-16): verses recited by al-Minshawi or Dibirov, Basmala first, verse card on screen (section 7c).
 - Vertical cut: `build_vertical.py` (subtitles 560 px from the bottom, `.kin.low` at 300 px from the bottom); run `stylize_plates.py` after it.
 - Renders: `render -q delivery` in the background (about 50–60 min each); send a CRF 26 720p preview plus the description.
 - Order: YouTube cut first. If the user has already approved both cuts for the film, render the TikTok cut straight after; otherwise wait for approval.
@@ -218,7 +254,7 @@ Approved by the user on Saladin v4. Start every new film from these:
 
 The list of all films, made and planned (100 at the start: Companions, Sira events, leaders, cities, scholars, Muslim innovations, true stories of good deeds).
 - When the user asks for "the next film", propose the next 💡 entry (or the one they name) with a script; once they agree, set it to 🎬.
-- When both cuts are delivered, move the film to the "الأفلام المنتهية" table with the date and render paths, set its row to ✅, update the summary counts at the top, and commit and push to the working branch.
+- **As soon as a film is published (set by the user, 2026-12-16):** move it to the "الأفلام المنتهية" table with the date, render paths and its four links (YouTube film, Short, Facebook, TikTok), set its row in its own section to ✅, update the summary counts at the top, and commit and push to the working branch. Never leave a published film marked 💡 or 🎬.
 - Entries marked ⚠️ need extra checking: contested accounts (check the strongest sources and say where a detail is disputed) or recent people. For people of the last 150 years, real photos or footage of them must have a clear licence; otherwise use places, objects and maps only, never an AI face.
 - New ideas from the user are appended with the next number.
 

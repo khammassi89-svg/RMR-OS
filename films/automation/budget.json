@@ -15,7 +15,7 @@
  "week_starts": "Friday",
  "external": {
   "gemini_tts_auto_limit_usd_per_film": 0.5,
-  "higgsfield_credit_cap_per_film": 40,
+  "higgsfield_credit_cap_per_film": 55,
   "upload_post_uploads_per_month": null,
   "upload_post_plan": "Basic (since 2026-12-15): unlimited uploads, TikTok included, 5 GB per file",
   "uploads_per_film": 4

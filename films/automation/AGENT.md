@@ -24,8 +24,8 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 - Run `python3 films/automation/budget.py gate`.
 - Exit code 1: do part A only (it is cheap), report "budget: film skipped" and stop.
 - Also check the external budgets:
-  - **Higgsfield:** balance ≥ 60 credits; spend at most 40 credits per film.
-  - **Upload-Post:** `get_account_info` gives `api_usage.remaining`. A film needs 3 uploads.
+  - **Higgsfield:** balance ≥ 80 credits; spend at most 55 credits per film (about 40 for stills, up to 15 for the AI map plates).
+  - **Upload-Post:** Basic plan, unlimited uploads. A film needs 4 uploads.
 
 ## 2. Part A: schedule films that are already finished
 - In `films/automation/schedule.json`, look at `plan` items with status `produced` whose release is within the next 8 days. Their files are on this machine only if this run made them. Schedule each one as in section 4 and set its status to `scheduled`.
@@ -36,19 +36,22 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 2. **Make it** exactly as the documentary skill says, in `/home/user/OpenMontage/projects/<slug>-doc/`:
    - research and script, then `/humanizer:humanizer`;
    - TTS;
-   - Pixabay footage;
+   - Pixabay footage, including 8–12 real drone and nature clips (skill section 4);
    - Higgsfield stills;
-   - maps, tactics if there is a battle, and ambience;
+   - maps, tactics if there is a battle, and ambience; every map plate AI-restyled and passed through `ai_map_plate.py` (skill section 6);
+   - Quran verses, if the script quotes any: recited with `quran_clip.py` (al-Minshawi by default, or Dibirov), Basmala first, as `kind: "quran"` sections (skill section 7c). Start build.py from `references/abu-bakr/build.py` or `scripts/build.py`, which carry the verse card;
    - build, with the Siyar watermark;
    - the 16:9 render, the 9:16 render, and the Short (section 13).
 3. **TTS cost rule (the user's):** `tts_batch.py` proceeds only if the worst case is under $0.50. If it stops for approval, set the status to `waiting_approval`, report the estimate, and stop. Never pass `--approved` yourself.
-4. **Content rules:** no depiction of any Prophet or Companion, people and animals only in real footage, no music, no fire at deaths, and every quote with its named source. Check every AI image at full size for people and remove them.
+4. **Content rules:** no depiction of any Prophet or Companion, people and animals only in real footage, no music, no fire at deaths, and every quote with its named source. A Quran verse is never read by the AI voice: only the reciter, Basmala first (except Surah 9). Check every AI image at full size for people and remove them.
 5. **Quality gates.** All must pass before anything is scheduled:
    - `hyperframes check` reports 0 errors in `hf/` and `hf-v/`.
    - You read contact sheets at 12 or more points per cut: no overlaps, no dark or wrong shots, no people in AI images, and the watermark hidden on maps and credits.
    - Loudness of the film is about −16 LUFS, and of the Short about −14 LUFS, with true peak ≤ −1 dB.
    - The film is 6–9 minutes long, the Short is under 60 s, and the TikTok cut is at most 600 s.
-   - The credits follow section 9: no tools named, the AI voice credited only as AI-generated.
+   - The credits follow section 9: no tools named, the AI voice credited only as AI-generated, the reciter named if there is a recitation.
+   - Every map plate in the film passed `ai_map_plate.py` (or kept its Esri plate after two failed tries, said in the report).
+   - Each recitation starts with the Basmala and ends at a verse end, and its verse card matches the audio (listen to the first and last 3 s).
    If a gate fails and you cannot fix it within this run, set the status to `failed_qa`, report it, and do not publish.
 6. **Write `artifacts/publish/publish.json`** as in section 15, and a thumbnail is optional. Then set the status to `produced`.
 
@@ -74,7 +77,7 @@ TikTok is automatic since 2026-12-15 (Upload-Post Basic, @siyarmedia connected).
 1. **Usage:** `python3 films/automation/budget.py measure` gives this session's units. Log them with `budget.py log <slug> <units>`, using kind film; for a part-A-only run, use the slug `publish:<names>`.
 2. **Status:**
    - Edit the statuses in `schedule.json` and the matching rows in `SCHEDULE.md` in place. Never rerun `make_schedule.py`: it resets every status.
-   - Update `films/LIBRARY.md`: the status, the summary counts, and the done row with its links once published.
+   - **Update `films/LIBRARY.md` (mandatory, set by the user):** as soon as a film's posts are scheduled or live, move it to «الأفلام المنتهية» with its four links (YouTube film, Short, Facebook, TikTok), set its row in its section to ✅, and update the summary counts. A run that published something and did not update the library is not finished.
 3. **Commit and push** to `claude/cool-bohr-jbeom2`. Grep the diff for keys first; never commit `.env`, keys or renders.
 4. **Report.** Write the report in Arabic, under 25 lines, to `films/automation/reports/<YYYY-MM-DD>-<slug>.md` and push it with the bookkeeping. Then send the same text with `PushNotification` (the user's phone), and also with `send_message` to the home session (`home_session_id` in `films/automation/agent.json`) if that tool exists in this session. The report gives:
    - what was scheduled or published, with the dates and links;

@@ -8,7 +8,7 @@ Re-runnable: finished groups are skipped."""
 import json, os, re, subprocess, sys, difflib
 import soundfile as sf
 
-S = json.load(open("artifacts/script.json"))
+S = [s for s in json.load(open("artifacts/script.json")) if s.get("kind") != "quran"]  # Quran audio: quran_clip.py
 GROUPS = [S[i:i + 3] for i in range(0, len(S), 3)]
 os.makedirs("raw/tts", exist_ok=True)
 

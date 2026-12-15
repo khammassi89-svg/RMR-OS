@@ -326,6 +326,24 @@ for qi, (sid, so, eo, txt, src) in enumerate(QUOTES):
            f'tl.fromTo("#{qid} .q-src", {{opacity:0}}, {{opacity:1, duration:0.7}}, {t0 + 1.2});',
            f'tl.to("#{qid}", {{opacity:0, duration:0.5, ease:"power1.in"}}, {round(t1 - 0.5, 3)});']
 
+# Quran recitation sections (kind "quran", audio from quran_clip.py): a verse card for the whole
+# recitation, Basmala line first, then the verses with their numbers, the surah reference and reciter.
+# No subtitles and no ambience under it (leave the section out of AMB_SEC).
+BASMALA_TXT = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+for qn, (sid, a, b, vo) in enumerate([w for w in windows if TEXT.get(w[0], {}).get("kind") == "quran"]):
+    info = json.load(open(os.path.join(ROOT, TEXT[sid]["quran"])))
+    verses = " ".join(f'{v["text"]} \uFD3F{str(v["n"]).translate(AR_DIG)}\uFD3E' for v in info["verses"])
+    t0, t1 = round(vo - 0.4, 3), round(b - 0.2, 3)
+    qid = f"qr{qn}"
+    bas = f'<div class="q-src" style="margin-bottom:18px">{BASMALA_TXT}</div>' if info.get("basmala") else ""
+    ov.append(f'<div id="{qid}" class="clip quote quran" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="7">'
+              f'<div class="q-shade"></div><div class="q-box">{bas}<div class="q-txt">{esc(verses)}</div><div class="q-rule"></div>'
+              f'<div class="q-src">{esc(info["reference"])} · تلاوة الشيخ {esc(info["reciter_ar"])}</div></div></div>')
+    tw += [f'tl.fromTo("#{qid} .q-shade", {{opacity:0}}, {{opacity:1, duration:0.7}}, {t0});',
+           f'tl.fromTo("#{qid} .q-box", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:1.0, ease:"power2.out"}}, {t0 + 0.2});',
+           f'tl.fromTo("#{qid} .q-rule", {{scaleX:0}}, {{scaleX:1, duration:0.7, ease:"power2.out"}}, {t0 + 0.8});',
+           f'tl.to("#{qid}", {{opacity:0, duration:0.6, ease:"power1.in"}}, {round(t1 - 0.6, 3)});']
+
 # kinetic callouts: a year or number stamps onto the screen on its cue word (section, cue, nth match, big, small)
 KINETIC = [
     ("s01", "إحدى", 0, "٢١هـ", "حمص"), ("s01", "مئة", 0, "١٠٠ زحف", "أو قريبًا منها"),

@@ -8,6 +8,8 @@ def norm(w):
     return w
 out={}
 for s in S:
+    if s.get('kind')=='quran':   # recitation: no subtitles, the verse card shows the text
+        out[s['id']]=[]; continue
     segs,_=m.transcribe(f"hf/assets/audio/{s['id']}.wav",language='ar',word_timestamps=True,beam_size=5)
     ww=[(w.word.strip(),w.start,w.end) for g in segs for w in g.words]
     sw=s['text'].split()
