@@ -12,7 +12,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
    `git fetch origin claude/cool-bohr-jbeom2 && git checkout -B claude/cool-bohr-jbeom2 FETCH_HEAD`
 2. Check the tools:
    - OpenMontage exists at `/home/user/OpenMontage` with `.venv`, at the pinned commit 816c0f8 (newer upstream versions break Gemini TTS). If it is missing, run `bash films/automation/setup.sh` from `/home/user`; it also downloads the whisper model.
-   - `git push` must work: run `git push --dry-run origin claude/cool-bohr-jbeom2`. If it is refused, the routine is missing the RMR-OS repository in its sources: report that and stop before producing anything.
+   - `git push` must work: run `git push --dry-run origin claude/cool-bohr-jbeom2`. If the git proxy refuses it ("not in this session's authorized repository set"), call `mcp__claude-code-remote__add_repo` with owner `khammassi89-svg`, repo `RMR-OS`, access `push` (the user authorized this), then run the dry run again. If it is still refused, report that and stop before producing anything.
    - Copy the skill so it loads: `mkdir -p ~/.claude/skills && cp -r .claude/skills/documentary-skills ~/.claude/skills/`.
 3. Check keys and connectors:
    - **Gemini key:** the network proxy injects it for `generativelanguage.googleapis.com`. Run with `export GEMINI_API_KEY=proxy-injected`; the real key never appears.
