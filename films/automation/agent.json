@@ -4,5 +4,12 @@
  "runs": "Sunday and Wednesday 02:37 Asia/Riyadh (two days before the Tuesday and Friday releases)",
  "upload_post_profile": "default",
  "facebook_page_id": "1385651431306530",
- "higgsfield_tiktok_connector": "cfd2d31b-5d77-410b-9dfd-144ef937eef8"
+ "higgsfield_tiktok_connector": "cfd2d31b-5d77-410b-9dfd-144ef937eef8",
+ "trigger_id": "trig_01B6XPRK4yNAZNeQx7kAMfMt",
+ "environment": "rmr-os (env_01WuEuadS3sKJsDyGieBdsT2)",
+ "routine_url": "https://claude.ai/code/routines/trig_01B6XPRK4yNAZNeQx7kAMfMt",
+ "connectors_needed": [
+  "Upload-Post",
+  "Higgsfield"
+ ]
 }
