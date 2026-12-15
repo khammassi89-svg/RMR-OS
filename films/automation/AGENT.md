@@ -11,11 +11,12 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 1. Work on the branch `claude/cool-bohr-jbeom2`. The user has authorized this run to check it out, commit to it and push to it:
    `git fetch origin claude/cool-bohr-jbeom2 && git checkout -B claude/cool-bohr-jbeom2 FETCH_HEAD`
 2. Check the tools:
-   - OpenMontage exists at `/home/user/OpenMontage` with `.venv`. If it is missing, run `bash films/automation/setup.sh` from `/home/user`.
+   - OpenMontage exists at `/home/user/OpenMontage` with `.venv`, at the pinned commit 816c0f8 (newer upstream versions break Gemini TTS). If it is missing, run `bash films/automation/setup.sh` from `/home/user`; it also downloads the whisper model.
+   - `git push` must work: run `git push --dry-run origin claude/cool-bohr-jbeom2`. If it is refused, the routine is missing the RMR-OS repository in its sources: report that and stop before producing anything.
    - Copy the skill so it loads: `mkdir -p ~/.claude/skills && cp -r .claude/skills/documentary-skills ~/.claude/skills/`.
 3. Check keys and connectors:
    - **Gemini key:** the network proxy injects it for `generativelanguage.googleapis.com`. Run with `export GEMINI_API_KEY=proxy-injected`; the real key never appears.
-   - **Pixabay key:** the environment variable `PIXABAY_API_KEY`. Never print it.
+   - **Pixabay key:** the environment variable `PIXABAY_API_KEY`. Never print it. Search with `python .claude/skills/documentary-skills/scripts/pixabay_search.py "query" ...` and download with `curl`. Pixabay's Cloudflare refuses Python urllib's default client (403, error 1010), so always use curl for pixabay.com; do not fake a browser User-Agent.
    - **Connectors:** Upload-Post (`list_users` shows the profile `default`, with YouTube and the Facebook Page 1385651431306530) and Higgsfield (`balance`).
 4. If any of these is missing, go to section 6 (report) and stop. Do not improvise around a missing key.
 
@@ -75,13 +76,11 @@ TikTok is automatic since 2026-12-15 (Upload-Post Basic, @siyarmedia connected).
    - Edit the statuses in `schedule.json` and the matching rows in `SCHEDULE.md` in place. Never rerun `make_schedule.py`: it resets every status.
    - Update `films/LIBRARY.md`: the status, the summary counts, and the done row with its links once published.
 3. **Commit and push** to `claude/cool-bohr-jbeom2`. Grep the diff for keys first; never commit `.env`, keys or renders.
-4. **Message the user's home session.** The session id is in `films/automation/agent.json` as `home_session_id`. Use `send_message` with a short Arabic report:
-   - what was scheduled, with the dates;
-   - the film produced, with its YouTube and Facebook scheduled times;
-   - the TikTok scheduled time (or, only in the fallback, the download link and caption);
+4. **Report.** Write the report in Arabic, under 25 lines, to `films/automation/reports/<YYYY-MM-DD>-<slug>.md` and push it with the bookkeeping. Then send the same text with `PushNotification` (the user's phone), and also with `send_message` to the home session (`home_session_id` in `films/automation/agent.json`) if that tool exists in this session. The report gives:
+   - what was scheduled or published, with the dates and links;
+   - the film produced;
    - the budget status;
    - anything blocked and what the user must do.
-   Keep it under 25 lines.
 
 ## Never
 - Publish immediately; always schedule.

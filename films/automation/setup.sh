@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
-# Environment setup for the Siyar film agent. Runs from the folder that holds the repository checkouts
-# (normally /home/user), so OpenMontage lands beside RMR-OS at ./OpenMontage, where the skill scripts expect it.
+# Siyar film agent: OpenMontage beside the RMR-OS checkout (./OpenMontage), as the skill scripts expect.
 set -e
-if [ ! -d OpenMontage/.git ]; then git clone --depth 1 https://github.com/OpenMontageInc/OpenMontage.git OpenMontage; fi
+OM_COMMIT=816c0f8aa4ab23ca1b0363282592a6441a1efd28   # pinned: newer OpenMontage breaks Gemini TTS
+if [ ! -d OpenMontage/.git ]; then
+  git init -q OpenMontage && git -C OpenMontage remote add origin https://github.com/OpenMontageInc/OpenMontage.git
+  git -C OpenMontage fetch -q --depth 1 origin "$OM_COMMIT" && git -C OpenMontage checkout -q FETCH_HEAD
+fi
 cd OpenMontage
 [ -x .venv/bin/python ] || python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt faster-whisper opencv-python-headless hijridate
+.venv/bin/python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-small')"
 mkdir -p projects

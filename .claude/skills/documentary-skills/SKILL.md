@@ -60,7 +60,7 @@ Full working configurations of both films are in `references/saladin/` and `refe
 
 ## 4. Real footage (Pixabay)
 
-- Search the Pixabay API (key `PIXABAY_API_KEY` in OpenMontage `.env`) for camels, horses, deserts, dust, dunes, ruins, mosques from afar, worshippers from afar, battlefields without crosses.
+- Search the Pixabay API (key `PIXABAY_API_KEY`, in the environment or OpenMontage `.env`) with `scripts/pixabay_search.py` (it calls curl: Pixabay refuses Python urllib with 403) for camels, horses, deserts, dust, dunes, ruins, mosques from afar, worshippers from afar, battlefields without crosses.
 - Keep a TSV of `id, user, tags, url` for every clip you use; the credits read it. Flag clips the creator marked as AI-generated.
 - Prep: `media_prep.sh grade in.mp4 hf/assets/video/p<id>.mp4 [start]` (10 s, 1080p, warm grade, audio removed).
 - Watch for nearly black clips, modern details and hands; reject them.
