@@ -1,0 +1,15 @@
+{
+ "src": "renders/tiktok.raw.mp4",
+ "out": "renders/omar-abdulaziz-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[2.7, 18.2], [150.92, 167.3], [320.95, 332.95]],
+ "hook": ["زكاةٌ جُمعت كاملة…", "ولم يُوجد فقيرٌ واحد يأخذها!"],
+ "hook_len": 3.8,
+ "title": "عمر بن عبد العزيز",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}

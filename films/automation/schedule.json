@@ -54,8 +54,9 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2026-12-27",
-   "status": "producing",
-   "publish_asap": true
+   "status": "published",
+   "published": "2026-12-16 05:10 Asia/Riyadh",
+   "note": "publish_asap: all four platforms 15 min after staging; slot 2026-12-29 now free"
   },
   {
    "slot": 3,

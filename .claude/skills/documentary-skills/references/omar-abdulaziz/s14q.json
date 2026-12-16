@@ -1,0 +1,20 @@
+{
+ "out": "hf/assets/audio/s14q.wav",
+ "duration": 23.4,
+ "surah": 28,
+ "surah_name": "القصص",
+ "from": 83,
+ "to": 83,
+ "reciter": "minshawi",
+ "reciter_ar": "محمد صديق المنشاوي",
+ "basmala": true,
+ "matched_words": 12,
+ "verses": [
+  {
+   "n": 83,
+   "text": "تِلۡكَ ٱلدَّارُ ٱلۡأٓخِرَةُ نَجۡعَلُهَا لِلَّذِينَ لَا يُرِيدُونَ عُلُوّٗا فِي ٱلۡأَرۡضِ وَلَا فَسَادٗاۚ وَٱلۡعَٰقِبَةُ لِلۡمُتَّقِينَ"
+  }
+ ],
+ "reference": "سورة القصص: ٨٣",
+ "source_audio": "https://media.way2quran.com/muhammad-siddiq-al-minshawi/hafs-an-asim/028.mp3"
+}

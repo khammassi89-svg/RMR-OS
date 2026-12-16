@@ -1,0 +1,9 @@
+{
+ "film": "omar-abdulaziz",
+ "scheduled_at": "2026-12-16T05:10:00+03:00",
+ "reason": "publish_asap: 15 minutes after staging finished (04:55 Riyadh)",
+ "youtube_video": {"request_id": "490eb8fcaf654c528a97ba2f4af8ee1f", "job_id": "ab048e1c0a5f4f559629cdc345ae02a9"},
+ "youtube_short": {"request_id": "61aa656514da452c8e5e32144ea0fc13", "job_id": "eab37262b24743d885f39dca17e6e221"},
+ "facebook": {"request_id": "2fd3bc06df4e4011830b650fad8cfd9e", "job_id": "0ddddf7f032442ae96347541fd253766"},
+ "tiktok": {"request_id": "c39c0501426946abb1ee77c313b9f71f", "job_id": "9c9a0b1f06da4654aab0fbde7531922b"}
+}
