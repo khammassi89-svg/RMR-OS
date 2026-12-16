@@ -31,11 +31,11 @@ The SRT is staged the same way with `mediaType: "subtitle"`.
 
 ## Options per platform
 - **YouTube film:** `youtubePrivacyStatus: public`, `youtubeCategoryId: "27"`, `youtubeTags`, `youtubeSelfDeclaredMadeForKids: false`, `youtubeContainsSyntheticMedia: true`, `youtubeDefaultLanguage` / `youtubeDefaultAudioLanguage: "ar"`, `youtubeSubtitles: [{language:"ar", name:"العربية", url:<staged srt>}]`. Verified: the Arabic caption track arrives (`get_status` → `subtitles[].success`).
-- **YouTube Short:** the same, without subtitles; title ends with `#Shorts`.
+- **YouTube Short:** the same, without subtitles; title ends with `#Shorts`. Its description opens with «🎬 شاهد الفيلم الوثائقي كاملًا: <film link>» and `firstComment` carries the same line, so the film is scheduled first (with `youtubePublishAt`) to get its link; AGENT.md section 4 has the steps.
 - **Facebook:** `{facebookPageId: "1385651431306530", facebookMediaType: "VIDEO"}`; `title` is the video title, `description` the post text (end it with the AI disclosure line).
 - **TikTok:** `title` is the caption (with hashtags; TikTok ignores `description`). `platformOptions: {tiktokPrivacyLevel: "PUBLIC_TO_EVERYONE", tiktokIsAigc: true, tiktokIsAiGenerated: true, tiktokDisableDuet: true, tiktokDisableStitch: true, tiktokDisableComment: false, tiktokPostMode: "DIRECT_POST"}`. No music.
 
-## Times (Asia/Riyadh)
+## Times (Mecca time, `Asia/Riyadh`; reports never use UTC)
 Release day 18:00 YouTube film + TikTok, 20:00 Facebook, next day 18:00 Short (see `films/automation/AGENT.md`).
 
 ## After publishing

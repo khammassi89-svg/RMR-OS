@@ -7,15 +7,17 @@
  "measured": {
   "omar_film_both_cuts": 6574166,
   "saladin_v2_to_v4_with_revisions": 9247889,
-  "publishing_one_film": 1957706
+  "publishing_one_film": 1957706,
+  "agent_film_abu_bakr": 5211274,
+  "agent_film_omar_abdulaziz": 5093968
  },
- "per_film_estimate_units": 8000000,
+ "per_film_estimate_units": 6500000,
  "films_per_week_target": 2,
  "max_films_per_day": 1,
  "week_starts": "Friday",
  "external": {
   "gemini_tts_auto_limit_usd_per_film": 0.5,
-  "higgsfield_credit_cap_per_film": 55,
+  "higgsfield_credit_cap_per_film": 15,
   "upload_post_uploads_per_month": null,
   "upload_post_plan": "Basic (since 2026-12-15): unlimited uploads, TikTok included, 5 GB per file",
   "uploads_per_film": 4

@@ -24,14 +24,14 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 - Run `python3 films/automation/budget.py gate`.
 - Exit code 1: do part A only (it is cheap), report "budget: film skipped" and stop.
 - Also check the external budgets:
-  - **Higgsfield:** spend at most 55 credits per film. A low balance never stops the film (set by the user, 2026-12-16): see the fallback below. Fully automatic (set by the user, 2026-12-16): every still with Soul 2.0 (`soul_2`, `quality: "2k"`, `use_unlim: false`) at 0.12 credits each; no free-generation or chat step. Map restyles with `nano_banana_2` (2–3 each). Never generate music, audio or video on Higgsfield (ElevenLabs Music, Seedance, Kling…): list every Higgsfield spend in the report, read from `transactions`.
+  - **Higgsfield:** the last resort for images (set by the user, 2026-12-16): spend at most 15 credits per film, map restyles included (skill section 5 gives the order of sources). A low balance never stops the film (set by the user, 2026-12-16): see the fallback below. Fully automatic (set by the user, 2026-12-16): every still with Soul 2.0 (`soul_2`, `quality: "2k"`, `use_unlim: false`) at 0.12 credits each; no free-generation or chat step. Map restyles with `nano_banana_2` (2–3 each). Never generate music, audio or video on Higgsfield (ElevenLabs Music, Seedance, Kling…): list every Higgsfield spend in the report, read from `transactions`.
   - **Upload-Post:** Basic plan, unlimited uploads. A film needs 4 uploads.
   - **Fallback when Higgsfield cannot pay (set by the user, 2026-12-16).** If the Higgsfield balance is under 20 credits, a generation is refused for credits, or Higgsfield is not connected, do not stop and do not skip the film. Switch to:
     - **Stills:** Magnific free images (`images_generate`, mode auto, 16:9) for every place and object, up to the free uses left (`account_balance`, about 20 a day), then Freepik free-license photos (`stock_search` content_type photo, license free, ai_generated excluded, people exclude) and Pixabay photos, then real photos found with Firecrawl (Wikimedia Commons files under public domain or CC0/CC-BY only, with the licence logged and credited). Plan fewer AI stills and more real footage, so the film still has 6–9 minutes of varied shots.
     - **Maps:** keep the Esri plate and run `stylize_plates.py` (local, free) in place of the `nano_banana_2` restyle; say so in the report.
     - **Footage:** lean more on Freepik free-license 4K stock (drone, landscapes, architecture from afar) beside Pixabay.
     - Report which Higgsfield step failed, the balance, and what replaced it. Every content rule still applies to the replacements.
-  - **Magnific:** free plan only; never a paid tool (upscale, video, audio, music). Its free images reset at 00:00 UTC.
+  - **Magnific:** free plan only; never a paid tool (upscale, video, audio, music). Its free images reset at 03:00 Mecca time.
   - **Firecrawl:** at most 20 calls per film (search and scrape together); its credits are the user's.
 
 ## 2. Part A: schedule films that are already finished
@@ -44,7 +44,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
    - research and script, then `/humanizer:humanizer`; verify every quote card and its source with Firecrawl before the TTS (search the quote text, open the source page, e.g. shamela.ws, islamweb.net, dorar.net, or Arabic Wikisource). A quote that cannot be found in a named classical source is reworded as narration without quotation marks, or dropped. List what you verified, with the URL, in `artifacts/sources.md` and count the Firecrawl calls in the report;
    - TTS;
    - Pixabay footage, including 8–12 real drone and nature clips (skill section 4);
-   - stills: Magnific free images first (`images_generate` mode auto, at most the free uses left), Soul 2.0 2k on Higgsfield for hero shots and the rest; Freepik free-license stock video and photos through Magnific `stock_search`/`stock_download` beside Pixabay, logged in `artifacts/freepik.tsv` and credited (skill sections 4, 5, 9);
+   - stills, in this order: Magnific free images (`images_generate` mode auto, at most the free uses left), Freepik and Pixabay photos, Wikimedia Commons public-domain/CC photos found with Firecrawl, and only last Soul 2.0 2k on Higgsfield within the 15-credit cap; Freepik free-license stock video and photos through Magnific `stock_search`/`stock_download` beside Pixabay, logged in `artifacts/freepik.tsv` and credited (skill sections 4, 5, 9);
    - maps, tactics if there is a battle, and ambience; every map plate AI-restyled and passed through `ai_map_plate.py` (skill section 6);
    - Quran verses, if the script quotes any: recited with `quran_clip.py` (al-Minshawi by default, or Dibirov, or Abdul Rahman Mossad `--reciter mossad`), Basmala first, as `kind: "quran"` sections (skill section 7c). Start build.py from `references/abu-bakr/build.py` or `scripts/build.py`, which carry the verse card;
    - build, with the Siyar watermark;
@@ -65,7 +65,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 ## 4. Scheduling the publication (Upload-Post, scheduled, so nothing goes out at once)
 The user authorized automatic publication on this schedule. Because every post is scheduled at least ~2 days ahead, the user can cancel it in the Upload-Post dashboard or tell their session to cancel.
 - **Publish now:** if the plan item has `"publish_asap": true`, schedule all four posts (film, Short, Facebook, TikTok) 15 minutes after the staged uploads are complete instead of on the slot dates, record the real time in schedule.json, then remove the flag.
-- **Times** are in Asia/Riyadh. Use the slot's `release` date, and `short` for the Short:
+- **Times** are in Mecca time (`timezone: "Asia/Riyadh"`, UTC+3, the same clock). Use the slot's `release` date, and `short` for the Short:
   - YouTube film and TikTok: release day at 18:00;
   - Facebook: release day at 20:00;
   - YouTube Short: the next day at 18:00.
@@ -73,9 +73,14 @@ The user authorized automatic publication on this schedule. Because every post i
 - **Staging:** `create_media_upload`, then PUT, then `complete_media_upload`, for the film, the TikTok cut, the Short and the SRT (as a subtitle). PUT right after each create: the PUT URL expires in about 15 minutes.
 - **Publishing calls:** four `upload_video` calls with `scheduledDate` (ISO) and `timezone: "Asia/Riyadh"`, with the options in `publishing.md`:
   - YouTube film: public, category 27, tags, synthetic media true, not made for kids, Arabic, subtitles;
-  - YouTube Short: the same without subtitles, `#Shorts` in the title;
+  - YouTube Short: the same without subtitles, `#Shorts` in the title, and a link to the full film (set by the user, 2026-12-16; see below);
   - Facebook: page id and media type VIDEO;
   - TikTok: caption as `title`, public, AI-generated label on, Duet and Stitch off, comments on.
+- **The Short links to the film (set by the user, 2026-12-16).** The film's YouTube link must exist before the Short is scheduled, so:
+  1. Schedule the YouTube film first with `scheduledDate` 10–15 minutes ahead and `platformOptions.youtubePublishAt` = the release time in UTC (release day 18:00 Mecca = 15:00Z). Upload-Post uploads it then as private, and YouTube itself makes it public at the release time. With `publish_asap`, leave out `youtubePublishAt` (it goes public on upload).
+  2. Poll `get_status(request_id)` until the YouTube result has `post_url`, and take the video id.
+  3. Then schedule the Short. Its `description` starts with the link line: «🎬 شاهد الفيلم الوثائقي كاملًا: https://www.youtube.com/watch?v=<id>», then the hook, the keywords and the hashtags from publish.json. Also set `firstComment` to the same link line. If the film link is not ready after 30 minutes, schedule the Short without it, note `short_link_pending` in scheduled.json, and the next run adds it with `edit_scheduled` (platformContent.youtube) before the Short goes out.
+  4. Facebook and TikTok are scheduled as before.
 - **Record** every request_id and scheduled time in `artifacts/publish/scheduled.json`, and copy it to `.claude/skills/documentary-skills/references/<slug>/`.
 
 ## 5. TikTok
@@ -87,7 +92,7 @@ TikTok is automatic since 2026-12-15 (Upload-Post Basic, @siyarmedia connected).
    - Edit the statuses in `schedule.json` and the matching rows in `SCHEDULE.md` in place. Never rerun `make_schedule.py`: it resets every status.
    - **Update `films/LIBRARY.md` (mandatory, set by the user):** as soon as a film's posts are scheduled or live, move it to «الأفلام المنتهية» with its four links (YouTube film, Short, Facebook, TikTok), set its row in its section to ✅, and update the summary counts. A run that published something and did not update the library is not finished.
 3. **Commit and push** to `claude/cool-bohr-jbeom2`. Grep the diff for keys first; never commit `.env`, keys or renders.
-4. **Report.** Write the report in Arabic, under 25 lines, to `films/automation/reports/<YYYY-MM-DD>-<slug>.md` and push it with the bookkeeping. Then send the same text with `PushNotification` (the user's phone), and also with `send_message` to the home session (`home_session_id` in `films/automation/agent.json`) if that tool exists in this session. The report gives:
+4. **Report.** Every time in the report and in notifications is written in Mecca time (توقيت مكة المكرمة), never UTC (set by the user, 2026-12-16). Write the report in Arabic, under 25 lines, to `films/automation/reports/<YYYY-MM-DD>-<slug>.md` and push it with the bookkeeping. Then send the same text with `PushNotification` (the user's phone), and also with `send_message` to the home session (`home_session_id` in `films/automation/agent.json`) if that tool exists in this session. The report gives:
    - what was scheduled or published, with the dates and links;
    - the film produced;
    - the budget status;
