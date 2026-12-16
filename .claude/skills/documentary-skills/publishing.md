@@ -36,7 +36,7 @@ The SRT is staged the same way with `mediaType: "subtitle"`.
 - **TikTok:** `title` is the caption (with hashtags; TikTok ignores `description`). `platformOptions: {tiktokPrivacyLevel: "PUBLIC_TO_EVERYONE", tiktokIsAigc: true, tiktokIsAiGenerated: true, tiktokDisableDuet: true, tiktokDisableStitch: true, tiktokDisableComment: false, tiktokPostMode: "DIRECT_POST"}`. No music.
 
 ## Times (Mecca time, `Asia/Riyadh`; reports never use UTC)
-Release day 18:00 YouTube film + TikTok, 20:00 Facebook, next day 18:00 Short (see `films/automation/AGENT.md`).
+Daily since 2026-12-16: release day 18:00 YouTube film, 20:00 TikTok, 21:00 Facebook, next day 13:00 Short (see `films/automation/AGENT.md` section 4).
 
 ## After publishing
 - Poll `get_status(request_id)` after the scheduled time; each result has `post_url`.

@@ -21,7 +21,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 4. If any of these is missing, go to section 6 (report) and stop. Do not improvise around a missing key.
 
 ## 1. Budget gate
-- Run `python3 films/automation/budget.py gate`.
+- Run `python3 films/automation/budget.py gate`. If the plan item says the one-per-day limit is lifted for it (its `note`), only the weekly remainder counts.
 - Exit code 1: do part A only (it is cheap), report "budget: film skipped" and stop.
 - Also check the external budgets:
   - **Higgsfield:** the last resort for images (set by the user, 2026-12-16): spend at most 15 credits per film, map restyles included (skill section 5 gives the order of sources). A low balance never stops the film (set by the user, 2026-12-16): see the fallback below. Fully automatic (set by the user, 2026-12-16): every still with Soul 2.0 (`soul_2`, `quality: "2k"`, `use_unlim: false`) at 0.12 credits each; no free-generation or chat step. Map restyles with `nano_banana_2` (2–3 each). Never generate music, audio or video on Higgsfield (ElevenLabs Music, Seedance, Kling…): list every Higgsfield spend in the report, read from `transactions`.
@@ -39,7 +39,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 - Skip the `ready` items (omar, khalid). Their renders live on the user's own machine, and the home session schedules them.
 
 ## 3. Part B: produce the next film
-1. **Pick the film:** the first `plan` item with status `planned`, in slot order. Its `produce_by` should be within 3 days; if it is later, produce it anyway, as being early is fine. Set the status to `producing` and push, so a parallel run cannot take the same film.
+1. **Pick the film:** the `plan` item with status `planned` and the earliest `release` date (daily mode since 2026-12-16: one film a day, released the same day it is produced). Anchored items (📌, `anchor: true`) keep their dates: produce one only on its own release day or the day before. If the earliest non-anchored item's release is already past, produce it anyway and release it today. Set the status to `producing` and push, so a parallel run cannot take the same film.
 2. **Make it** exactly as the documentary skill says, in `/home/user/OpenMontage/projects/<slug>-doc/`:
    - research and script, then `/humanizer:humanizer`; verify every quote card and its source with Firecrawl before the TTS (search the quote text, open the source page, e.g. shamela.ws, islamweb.net, dorar.net, or Arabic Wikisource). A quote that cannot be found in a named classical source is reworded as narration without quotation marks, or dropped. List what you verified, with the URL, in `artifacts/sources.md` and count the Firecrawl calls in the report;
    - TTS;
@@ -66,9 +66,11 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 The user authorized automatic publication on this schedule. Because every post is scheduled at least ~2 days ahead, the user can cancel it in the Upload-Post dashboard or tell their session to cancel.
 - **Publish now:** if the plan item has `"publish_asap": true`, schedule all four posts (film, Short, Facebook, TikTok) 15 minutes after the staged uploads are complete instead of on the slot dates, record the real time in schedule.json, then remove the flag.
 - **Times** are in Mecca time (`timezone: "Asia/Riyadh"`, UTC+3, the same clock). Use the slot's `release` date, and `short` for the Short:
-  - YouTube film and TikTok: release day at 18:00;
-  - Facebook: release day at 20:00;
-  - YouTube Short: the next day at 18:00.
+  - YouTube film: release day at 18:00 (an hour or two before the Arab evening peak, so YouTube has indexed it when viewers arrive);
+  - TikTok: release day at 20:00 (TikTok's evening peak in the Gulf and North Africa, 20:00–23:00);
+  - Facebook: release day at 21:00;
+  - YouTube Short: the next day at 13:00 (the midday break), linking to the film.
+  - A plan item with `release_time` overrides the film, TikTok and Facebook times for that item (the Short still goes the next day at 13:00).
 - **Files:** upload the full-quality renders as they are (Basic plan: 5 GB per file). No upload copies.
 - **Staging:** `create_media_upload`, then PUT, then `complete_media_upload`, for the film, the TikTok cut, the Short and the SRT (as a subtitle). PUT right after each create: the PUT URL expires in about 15 minutes.
 - **Publishing calls:** four `upload_video` calls with `scheduledDate` (ISO) and `timezone: "Asia/Riyadh"`, with the options in `publishing.md`:
