@@ -1,0 +1,15 @@
+{
+ "src": "renders/khwarizmi-tiktok.mp4",
+ "out": "renders/khwarizmi-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[0.5, 22.6], [222.9, 233.6], [384.2, 397.9]],
+ "hook": ["كلمة «خوارزمية»…", "اسم رجل مسلم من بغداد!"],
+ "hook_len": 3.8,
+ "title": "الخوارزمي · أبو الجبر",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}

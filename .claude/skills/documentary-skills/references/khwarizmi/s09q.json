@@ -1,0 +1,20 @@
+{
+ "out": "hf/assets/audio/s09q.wav",
+ "duration": 38.88,
+ "surah": 17,
+ "surah_name": "الإسراء",
+ "from": 12,
+ "to": 12,
+ "reciter": "minshawi",
+ "reciter_ar": "محمد صديق المنشاوي",
+ "basmala": true,
+ "matched_words": 15,
+ "verses": [
+  {
+   "n": 12,
+   "text": "وَجَعَلۡنَا ٱلَّيۡلَ وَٱلنَّهَارَ ءَايَتَيۡنِۖ فَمَحَوۡنَآ ءَايَةَ ٱلَّيۡلِ وَجَعَلۡنَآ ءَايَةَ ٱلنَّهَارِ مُبۡصِرَةٗ لِّتَبۡتَغُواْ فَضۡلٗا مِّن رَّبِّكُمۡ وَلِتَعۡلَمُواْ عَدَدَ ٱلسِّنِينَ وَٱلۡحِسَابَۚ وَكُلَّ شَيۡءٖ فَصَّلۡنَٰهُ تَفۡصِيلٗا"
+  }
+ ],
+ "reference": "سورة الإسراء: ١٢",
+ "source_audio": "https://media.way2quran.com/muhammad-siddiq-al-minshawi/hafs-an-asim/017.mp3"
+}
