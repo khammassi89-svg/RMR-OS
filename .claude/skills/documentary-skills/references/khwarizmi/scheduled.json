@@ -1,0 +1,30 @@
+{
+ "film": "48 الخوارزمي · أبو الجبر",
+ "timezone": "Asia/Riyadh",
+ "youtube_video": {
+  "job_id": "b8fb3c6aae594c7bbf5adf0425a360c1",
+  "request_id": "9a8a9e2338a14b2e8617264d61aba827",
+  "upload_at": "2026-12-16 12:25",
+  "youtube_publish_at": "2026-12-16 16:00 (13:00Z)",
+  "video_id": "_rSVDT-wSIw",
+  "url": "https://www.youtube.com/watch?v=_rSVDT-wSIw",
+  "uploaded_private_at": "2026-12-16 12:25",
+  "subtitles_ar": "ok"
+ },
+ "facebook": {
+  "job_id": "8cf7c077445548fea0fa2d35e763dc70",
+  "request_id": "ca85036424ed4044a9b43621996c0df8",
+  "scheduled": "2026-12-16 16:00"
+ },
+ "tiktok": {
+  "job_id": "d16293ec2b47431598c47ff603c0bd57",
+  "request_id": "96305e2d8e5a4e9ca900a3aff3a4b7b2",
+  "scheduled": "2026-12-16 16:00"
+ },
+ "youtube_short": {
+  "job_id": "c8a69b3956af4fe39d864d389d2910b3",
+  "request_id": "2cf84a228d4d44ffa53d18224d6eb038",
+  "scheduled": "2026-12-17 13:00",
+  "film_link_in_description_and_first_comment": true
+ }
+}

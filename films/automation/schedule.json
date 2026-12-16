@@ -39,9 +39,16 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2026-12-16",
-   "status": "producing",
+   "status": "scheduled",
    "release_time": "16:00",
-   "note": "user 2026-12-16: produce now, all of film/TikTok/Facebook at 16:00 Mecca today; budget one-per-day limit lifted for this film"
+   "note": "user 2026-12-16: produce now, all of film/TikTok/Facebook at 16:00 Mecca today; budget one-per-day limit lifted for this film",
+   "scheduled": {
+    "youtube": "2026-12-16 16:00 (uploaded private 12:25)",
+    "facebook": "2026-12-16 16:00",
+    "tiktok": "2026-12-16 16:00",
+    "short": "2026-12-17 13:00"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=_rSVDT-wSIw"
   },
   {
    "slot": 5,
