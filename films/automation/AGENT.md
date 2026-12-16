@@ -24,8 +24,15 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 - Run `python3 films/automation/budget.py gate`.
 - Exit code 1: do part A only (it is cheap), report "budget: film skipped" and stop.
 - Also check the external budgets:
-  - **Higgsfield:** balance ≥ 80 credits; spend at most 55 credits per film. Fully automatic (set by the user, 2026-12-16): every still with Soul 2.0 (`soul_2`, `quality: "2k"`, `use_unlim: false`) at 0.12 credits each; no free-generation or chat step. Map restyles with `nano_banana_2` (2–3 each). Never generate music, audio or video on Higgsfield (ElevenLabs Music, Seedance, Kling…): list every Higgsfield spend in the report, read from `transactions`.
+  - **Higgsfield:** spend at most 55 credits per film. A low balance never stops the film (set by the user, 2026-12-16): see the fallback below. Fully automatic (set by the user, 2026-12-16): every still with Soul 2.0 (`soul_2`, `quality: "2k"`, `use_unlim: false`) at 0.12 credits each; no free-generation or chat step. Map restyles with `nano_banana_2` (2–3 each). Never generate music, audio or video on Higgsfield (ElevenLabs Music, Seedance, Kling…): list every Higgsfield spend in the report, read from `transactions`.
   - **Upload-Post:** Basic plan, unlimited uploads. A film needs 4 uploads.
+  - **Fallback when Higgsfield cannot pay (set by the user, 2026-12-16).** If the Higgsfield balance is under 20 credits, a generation is refused for credits, or Higgsfield is not connected, do not stop and do not skip the film. Switch to:
+    - **Stills:** Magnific free images (`images_generate`, mode auto, 16:9) for every place and object, up to the free uses left (`account_balance`, about 20 a day), then Freepik free-license photos (`stock_search` content_type photo, license free, ai_generated excluded, people exclude) and Pixabay photos, then real photos found with Firecrawl (Wikimedia Commons files under public domain or CC0/CC-BY only, with the licence logged and credited). Plan fewer AI stills and more real footage, so the film still has 6–9 minutes of varied shots.
+    - **Maps:** keep the Esri plate and run `stylize_plates.py` (local, free) in place of the `nano_banana_2` restyle; say so in the report.
+    - **Footage:** lean more on Freepik free-license 4K stock (drone, landscapes, architecture from afar) beside Pixabay.
+    - Report which Higgsfield step failed, the balance, and what replaced it. Every content rule still applies to the replacements.
+  - **Magnific:** free plan only; never a paid tool (upscale, video, audio, music). Its free images reset at 00:00 UTC.
+  - **Firecrawl:** at most 20 calls per film (search and scrape together); its credits are the user's.
 
 ## 2. Part A: schedule films that are already finished
 - In `films/automation/schedule.json`, look at `plan` items with status `produced` whose release is within the next 8 days. Their files are on this machine only if this run made them. Schedule each one as in section 4 and set its status to `scheduled`.
@@ -34,11 +41,10 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 ## 3. Part B: produce the next film
 1. **Pick the film:** the first `plan` item with status `planned`, in slot order. Its `produce_by` should be within 3 days; if it is later, produce it anyway, as being early is fine. Set the status to `producing` and push, so a parallel run cannot take the same film.
 2. **Make it** exactly as the documentary skill says, in `/home/user/OpenMontage/projects/<slug>-doc/`:
-   - research and script, then `/humanizer:humanizer`;
+   - research and script, then `/humanizer:humanizer`; verify every quote card and its source with Firecrawl before the TTS (search the quote text, open the source page, e.g. shamela.ws, islamweb.net, dorar.net, or Arabic Wikisource). A quote that cannot be found in a named classical source is reworded as narration without quotation marks, or dropped. List what you verified, with the URL, in `artifacts/sources.md` and count the Firecrawl calls in the report;
    - TTS;
    - Pixabay footage, including 8–12 real drone and nature clips (skill section 4);
    - stills: Magnific free images first (`images_generate` mode auto, at most the free uses left), Soul 2.0 2k on Higgsfield for hero shots and the rest; Freepik free-license stock video and photos through Magnific `stock_search`/`stock_download` beside Pixabay, logged in `artifacts/freepik.tsv` and credited (skill sections 4, 5, 9);
-   - Higgsfield stills;
    - maps, tactics if there is a battle, and ambience; every map plate AI-restyled and passed through `ai_map_plate.py` (skill section 6);
    - Quran verses, if the script quotes any: recited with `quran_clip.py` (al-Minshawi by default, or Dibirov, or Abdul Rahman Mossad `--reciter mossad`), Basmala first, as `kind: "quran"` sections (skill section 7c). Start build.py from `references/abu-bakr/build.py` or `scripts/build.py`, which carry the verse card;
    - build, with the Siyar watermark;
