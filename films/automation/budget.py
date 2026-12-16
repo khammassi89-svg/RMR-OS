@@ -1,7 +1,7 @@
 """Token budget for the Siyar film agent.
   python3 budget.py measure [transcript.jsonl]   weighted tokens used by a session (default: newest transcript)
   python3 budget.py log <slug> <units> [note]     add a finished run to usage_log.csv
-  python3 budget.py status                        this week's use, the 80% allowance, and how many films still fit
+  python3 budget.py status                        this week's use, the 95% allowance, and how many films still fit
   python3 budget.py gate                          exit 0 if one more film fits this week and today, else exit 1
   python3 budget.py calibrate <pct_before> <pct_after> <units>   set weekly_limit_units from the Usage page
 Weighted tokens = input + 1.25 cache_write + 0.1 cache_read + 5 output, so the number follows what the run costs."""
@@ -64,4 +64,4 @@ elif cmd == "gate":
 elif cmd == "calibrate":
     b, a, u = float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
     cfg["weekly_limit_units"] = int(u / ((a - b) / 100)); json.dump(cfg, open(CFG, "w"), indent=1, ensure_ascii=False)
-    print("weekly_limit_units =", cfg["weekly_limit_units"], "->", status()["films_per_week_possible"], "films/week at 80%")
+    print("weekly_limit_units =", cfg["weekly_limit_units"], "->", status()["films_per_week_possible"], "films/week at 95%")

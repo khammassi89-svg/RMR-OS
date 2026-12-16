@@ -73,12 +73,19 @@ Full working configurations of both films are in `references/saladin/` and `refe
 - Real filmed only, same checks as above (tags, creator, three frames). Reject roads, cars, buildings, wind turbines, power lines, boats with engines, people, crosses and any modern trace; crop a small one away only if the rest of the frame is clean.
 - Prep with `media_prep.sh grade` like the other clips (the warm grade keeps them in the film's look), log them in the Pixabay TSV and credit them like the other clips.
 
+**Freepik stock through the Magnific connector (added by the user, 2026-12-16).** A second source of real footage and photos, strong for 4K drone and landscape clips:
+- `stock_search` with `content_type: "video"` (or `"photo"`), `license: "free"`, `ai_generated: "excluded"`; then `stock_download` (`type: "video"`, `max_bytes: 80000000`) gives a signed URL; curl it (hosts videocdn.cdnpk.net and img.magnific.com are allowed) into `assets/freepik/`. Free-license items download at no cost on the user's free plan; never take a `premium: true` item.
+- Same checks as Pixabay: three frames, no people up close, no modern traces, no crosses; real filmed only.
+- Log `id, author, title, url` in `artifacts/freepik.tsv`. The Freepik free license requires attribution, so the credits list them (section 9).
+- Pixabay stays the first source for people and animals; Freepik is best for drone landscapes, skies, seas and Islamic architecture from afar.
+
 ## 5. AI stills of places and objects (Higgsfield)
 
 - **Model (set by the user, 2026-12-16): Higgsfield Soul 2.0, `model: "soul_2"`, `quality: "2k"`, `aspect_ratio: "16:9"`** (9:16 for vertical-only shots). `soul_location` only if Soul 2.0 cannot make a place after two tries.
 - **Fully automatic, no free-generation step (set by the user, 2026-12-16).** The plan's unlimited models and free generations are refused from Claude Code, where the agent runs, and the user does not want a manual chat step. Every still is made with Soul 2.0 at 2k on credits (0.12 each, 3–4 credits a film).
 - **Allowed Higgsfield spending, nothing else:** Soul 2.0 stills, `nano_banana_2` map restyles (section 6), Epidemic Sound downloads for the ambience. Never generate music, audio or video with Higgsfield (no ElevenLabs Music, no Seedance, no Kling, no Veo): the films have no music, and video models cost 24–36 credits a clip.
-- Flow: `generate_image_batch` (up to 8 jobs, `use_unlim: false`) → `jobs_wait` → curl each `result_url` into `assets/hf_images/<name>.png`.
+- **Magnific first, free (added by the user, 2026-12-16).** The Magnific connector's free plan gives 20 free images a day (reset 00:00 UTC; `account_balance` shows `usesLeft`). Use `images_generate` with `mode: "auto"`, `aspectRatio: "16:9"`, the same prompt rules as below; `creations_wait`, then curl the result URL (host pikaso.cdnpk.net) into `assets/hf_images/mg_<name>.png`. Free output is 1280x720: use these for shots that hold still or move gently (`media_prep.sh still` with a slow push, scale at most 1.06), for quote and Quran card backgrounds, and for 9:16 crops. Make the hero and wide push-in shots with Soul 2.0 at 2k. Never use a paid Magnific tool (upscale, video, audio, music): the plan is free and the films have no music. Do not pass `resolution` (2k/4k on the free plan is refused).
+- Flow (Higgsfield): `generate_image_batch` (up to 8 jobs, `use_unlim: false`) → `jobs_wait` → curl each `result_url` into `assets/hf_images/<name>.png`.
 - Prompt: the place in its year ("Tikrit citadel in the year 1138", "Kerak castle in 1180"), "newly built, fresh stone, intact walls, no ruins, no damage", period-accurate architecture (square Syrian minarets, no Ottoman pencil minarets, no pagoda-like domes, no bell towers), cinematic natural light, and "completely deserted, absolutely no people, no human figures, no silhouettes, no crowds, no animals, no boats, no flags, no crosses, no text, no modern objects". Generate one image per place named in the script, plus the deserts and landscapes of the route (Sinai, the Jordan ford, the Hattin hills).
 - Models still add tiny figures on cliff tops and shorelines, flags or lamp posts, rope barriers and paving, and ruined walls. Check every image at full size: regenerate, or clone a patch over a small figure with a feathered mask (better than inpaint over detailed texture), or crop.
 - In the Khalid v3 round 5 of 12 `soul_location` images still had a person (in reeds, sitting in a desert, walking on a path) or looked modern or ruined. Look at each image in two halves at 1024 px wide and zoom on anything dark and upright; clone a neighbouring patch over a small figure (`np.roll` of the image by 60–160 px, feathered mask) and check the result at 2x.
@@ -207,6 +214,7 @@ Credits sections (Arabic):
 - **التعليق الصوتي:** only "صوت مولَّد بالذكاء الاصطناعي". Do not name the voice or the tool.
 - **المراجع التاريخية:** list the references.
 - **لقطات الفيديو الحقيقية:** Pixabay Content License, then "user — Pixabay #id" for every clip. Only filmed clips: a clip its creator marked as AI-generated is not used at all.
+- **لقطات Freepik:** if any were used, «لقطات من Freepik» then "author — Freepik #id" for each (the free license requires it).
 - **صور الأماكن:** only "مولَّدة بالذكاء الاصطناعي". Do not name the image tool.
 - **الخرائط:** Esri, Maxar, Earthstar Geographics، مُحسَّنة بالذكاء الاصطناعي.
 - **التلاوة:** every film with a recitation names its reciter(s) and the source: «تلاوة الشيخ محمد صديق المنشاوي رحمه الله» and/or «تلاوة الشيخ محمد ديبيروف» and/or «تلاوة الشيخ عبد الرحمن مسعد»، المصدر: way2quran.com (section 7c). This is the one place where a source site is named, to respect the recitation's rights.
