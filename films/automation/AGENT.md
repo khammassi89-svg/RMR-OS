@@ -17,7 +17,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 3. Check keys and connectors:
    - **Gemini key:** the network proxy injects it for `generativelanguage.googleapis.com`. Run with `export GEMINI_API_KEY=proxy-injected`; the real key never appears.
    - **Pixabay key:** the environment variable `PIXABAY_API_KEY`. Never print it. Search with `python .claude/skills/documentary-skills/scripts/pixabay_search.py "query" ...` and download with `curl`. Pixabay's Cloudflare refuses Python urllib's default client (403, error 1010), so always use curl for pixabay.com; do not fake a browser User-Agent.
-   - **Connectors:** Upload-Post (`list_users` shows the profile `default`, with YouTube and the Facebook Page 1385651431306530) and Higgsfield (`balance`).
+   - **Connectors:** Upload-Post (`list_users` shows the profile `default`, with YouTube and the Facebook Page 1385651431306530) and Higgsfield (`balance`), and Magnific (`account_balance`; free plan, about 20 free images a day). If Magnific is missing, carry on with Higgsfield and Pixabay and say so in the report.
 4. If any of these is missing, go to section 6 (report) and stop. Do not improvise around a missing key.
 
 ## 1. Budget gate
@@ -37,6 +37,7 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
    - research and script, then `/humanizer:humanizer`;
    - TTS;
    - Pixabay footage, including 8–12 real drone and nature clips (skill section 4);
+   - stills: Magnific free images first (`images_generate` mode auto, at most the free uses left), Soul 2.0 2k on Higgsfield for hero shots and the rest; Freepik free-license stock video and photos through Magnific `stock_search`/`stock_download` beside Pixabay, logged in `artifacts/freepik.tsv` and credited (skill sections 4, 5, 9);
    - Higgsfield stills;
    - maps, tactics if there is a battle, and ambience; every map plate AI-restyled and passed through `ai_map_plate.py` (skill section 6);
    - Quran verses, if the script quotes any: recited with `quran_clip.py` (al-Minshawi by default, or Dibirov, or Abdul Rahman Mossad `--reciter mossad`), Basmala first, as `kind: "quran"` sections (skill section 7c). Start build.py from `references/abu-bakr/build.py` or `scripts/build.py`, which carry the verse card;

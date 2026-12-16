@@ -1,6 +1,6 @@
 {
  "unit": "weighted tokens = input + 1.25 x cache_write + 0.1 x cache_read + 5 x output (the price ratios of Claude models)",
- "project_share": 0.8,
+ "project_share": 0.95,
  "weekly_limit_units": 75400000,
  "calibration_note": "Calibrated 2026-12-15 from Settings > Usage: Claude Code 48% of the weekly limit = 36.2M weighted tokens used by the main session this week -> 75.4M per week. Week resets Friday ~20:00 (user's local time). Recalibrate any time: python3 budget.py calibrate <pct_before> <pct_after> <units>",
  "assumed_weekly_limit_units": 40000000,
