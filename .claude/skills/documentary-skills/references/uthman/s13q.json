@@ -1,0 +1,21 @@
+{
+ "out": "hf/assets/audio/s13q.wav",
+ "duration": 18.65,
+ "surah": 15,
+ "surah_name": "الحجر",
+ "from": 9,
+ "to": 9,
+ "reciter": "mossad",
+ "reciter_ar": "عبد الرحمن مسعد",
+ "basmala": true,
+ "matched_words": 2,
+ "verses": [
+  {
+   "n": 9,
+   "text": "إِنَّا نَحۡنُ نَزَّلۡنَا ٱلذِّكۡرَ وَإِنَّا لَهُۥ لَحَٰفِظُونَ"
+  }
+ ],
+ "reference": "سورة الحجر: ٩",
+ "source_audio": "https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/015.mp3",
+ "note": "verse cut by hand from 015.mp3 125.25-136.0 s (auto cut started at al-dhikr); Basmala from quran_clip"
+}

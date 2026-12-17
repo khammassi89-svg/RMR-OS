@@ -1,0 +1,15 @@
+{
+ "src": "renders/uthman-tiktok.mp4",
+ "out": "renders/uthman-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[11.44, 26.5], [159.36, 169.8], [235.53, 250.0]],
+ "hook": ["جيش في حرٍّ شديد وضيق…", "فمن جهّزه من ماله؟"],
+ "hook_len": 3.8,
+ "title": "عثمان بن عفان · ذو النورين",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}

@@ -1,0 +1,18 @@
+{
+ "film": 5,
+ "slug": "uthman",
+ "timezone": "Asia/Riyadh",
+ "youtube": {
+  "request_id": "e1367dec19d544ca8d6222529607aae7",
+  "job_id": "3e2b1c5dce354e849f6e69ed5b16090b",
+  "upload": "2026-12-17 16:20",
+  "public_at": "2026-12-17 18:00 (youtubePublishAt 2026-12-17T15:00:00Z)",
+  "url": "https://www.youtube.com/watch?v=UwrQ7TzFZV4",
+  "subtitles_ar": true
+ },
+ "facebook": {
+  "request_id": "e0722a1d01d34985944dcc442fe619b9",
+  "job_id": "67a8a24cfc9a4b988bd4d8aaa1a4fb52",
+  "scheduled": "2026-12-17 21:00"
+ }
+}
