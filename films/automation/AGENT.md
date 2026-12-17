@@ -13,12 +13,24 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 2. Check the tools:
    - OpenMontage exists at `/home/user/OpenMontage` with `.venv`, at the pinned commit 816c0f8 (newer upstream versions break Gemini TTS). If it is missing, run `bash films/automation/setup.sh` from `/home/user`; it also downloads the whisper model.
    - `git push` must work: run `git push --dry-run origin claude/cool-bohr-jbeom2`. If the git proxy refuses it ("not in this session's authorized repository set"), call `mcp__claude-code-remote__add_repo` with owner `khammassi89-svg`, repo `RMR-OS`, access `push` (the user authorized this), then run the dry run again. If it is still refused, report that and stop before producing anything.
-   - Copy the skill so it loads: `mkdir -p ~/.claude/skills && cp -r .claude/skills/documentary-skills ~/.claude/skills/`.
+   - Copy the skills so they load: `mkdir -p ~/.claude/skills && cp -r .claude/skills/documentary-skills .claude/skills/caveman .claude/skills/ultracave ~/.claude/skills/`.
 3. Check keys and connectors:
    - **Gemini key:** the network proxy injects it for `generativelanguage.googleapis.com`. Run with `export GEMINI_API_KEY=proxy-injected`; the real key never appears.
    - **Pixabay key:** the environment variable `PIXABAY_API_KEY`. Never print it. Search with `python .claude/skills/documentary-skills/scripts/pixabay_search.py "query" ...` and download with `curl`. Pixabay's Cloudflare refuses Python urllib's default client (403, error 1010), so always use curl for pixabay.com; do not fake a browser User-Agent.
    - **Connectors:** Upload-Post (`list_users` shows the profile `default`, with YouTube and the Facebook Page 1385651431306530) and Higgsfield (`balance`), and Magnific (`account_balance`; free plan, about 20 free images a day). If Magnific is missing, carry on with Higgsfield and Pixabay and say so in the report.
 4. If any of these is missing, go to section 6 (report) and stop. Do not improvise around a missing key.
+
+## 0b. Token discipline: caveman (user rule, 2026-12-17)
+Every run saves Claude tokens with the caveman skills (`.claude/skills/caveman`, `.claude/skills/ultracave`, from github.com/JuliusBrussee/caveman, Apache-2.0).
+1. Right after setup, invoke the `ultracave` skill (Skill tool `ultracave`; if it is not listed, read `.claude/skills/ultracave/SKILL.md` and follow it). It stays on for the whole run. Fall back to `caveman` only where a fragment could be read two ways.
+2. It covers your own chat text only: status lines, notes between tool calls, thinking out loud. One line before a multi-step phase, one line with its result, nothing between routine calls.
+3. It never covers anything persisted or seen by viewers or the user (its own rule 5): the narration script (still humanized, natural MSA), quote cards, on-screen text, credits, YouTube/TikTok/Facebook titles and descriptions, `artifacts/*`, LIBRARY.md, SCHEDULE.md, the Arabic report, the PushNotification text and commit messages. Those stay full, correct prose.
+4. Read less, too (most of a run's tokens are tool output read back in):
+   - Never `cat` a large file whole. Use `sed -n`, `head`, `grep -n`, or read only the lines you need. Do not re-read a file you just wrote or edited.
+   - Bound every command's output: `-q` flags, `2>&1 | tail -20`, `| head`, `wc -l`. Send long logs (render, npm, pip, whisper, ffmpeg) to a file and `grep`/`tail` it.
+   - Contact sheets and snapshots: look at the fewest frames that answer the question.
+   - Do not repeat a search or a tool call whose answer you already have.
+5. Content rules and quality checks are never cut to save tokens. If saving tokens and a rule conflict, the rule wins.
 
 ## 1. Budget gate
 
