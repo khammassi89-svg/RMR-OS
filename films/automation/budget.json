@@ -22,5 +22,11 @@
   "upload_post_plan": "Basic (since 2026-12-15): unlimited uploads, TikTok included, 5 GB per file",
   "uploads_per_film": 4
  },
- "claude_duet_note": "Claude Duet has its own promotional credit ($500/week until 2027-01-08) that does not count toward the plan limits; Claude Code scheduled runs count toward the plan limits."
+ "claude_duet_note": "Claude Duet has its own promotional credit ($500/week until 2027-01-08) that does not count toward the plan limits; Claude Code scheduled runs count toward the plan limits.",
+ "share_override": {
+  "share": 1.0,
+  "week_start": "2026-12-11",
+  "until": "2026-12-18T20:00:00+03:00",
+  "reason": "user 2026-12-17: this week only, the agent may use up to 100% of the weekly limit to finish the Friday-dawn film (#6). The real limit resets Friday ~20:00 Mecca, so until then the Friday run still counts this week's use."
+ }
 }
