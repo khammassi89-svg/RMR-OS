@@ -11,19 +11,22 @@
   "subtitles_ar": true
  },
  "facebook": {
-  "request_id": "e0722a1d01d34985944dcc442fe619b9",
-  "job_id": "67a8a24cfc9a4b988bd4d8aaa1a4fb52",
-  "scheduled": "2026-12-17 21:00"
+  "request_id": "e698fec33dd44d57bf0f8603a0fff8b4",
+  "job_id": "68fb24e8a73747239713783cbd6d25cf",
+  "scheduled": "2026-12-17 21:00",
+  "file": "uthman_fixed.mp4 (v2)"
  },
  "tiktok": {
-  "request_id": "0ec15c61629544d9a44cdf3421fb233a",
-  "job_id": "4cd0bd37355d405b9f0cd5596917b498",
-  "scheduled": "2026-12-17 20:00"
+  "request_id": "bff30b0cd96a4318bb4291ce4a841584",
+  "job_id": "61ab6c3d59e0471ab3d17b7307d0fb04",
+  "scheduled": "2026-12-17 20:00",
+  "file": "uthman-tiktok_fixed.mp4 (v2)"
  },
  "short": {
   "request_id": "63ce116bd1854d21bbcf3b0a3cad2d84",
   "job_id": "3a260199993a4fcb978c5faf5201c68e",
   "scheduled": "2026-12-18 13:00",
   "film_link_in_description_and_first_comment": true
- }
+ },
+ "note": "v2 (2026-12-17 19:20 Mecca): shot at 183.5-187.6 s replaced (Pixabay 38270 showed a few distant modern tourists on a dune); TikTok and Facebook rescheduled with v2. YouTube film already public with v1."
 }

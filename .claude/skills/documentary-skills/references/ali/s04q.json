@@ -1,0 +1,20 @@
+{
+ "out": "hf/assets/audio/s04q.wav",
+ "duration": 26.0,
+ "surah": 8,
+ "surah_name": "الأنفال",
+ "from": 30,
+ "to": 30,
+ "reciter": "minshawi",
+ "reciter_ar": "محمد صديق المنشاوي",
+ "basmala": true,
+ "matched_words": 12,
+ "verses": [
+  {
+   "n": 30,
+   "text": "وَإِذۡ يَمۡكُرُ بِكَ ٱلَّذِينَ كَفَرُواْ لِيُثۡبِتُوكَ أَوۡ يَقۡتُلُوكَ أَوۡ يُخۡرِجُوكَۚ وَيَمۡكُرُونَ وَيَمۡكُرُ ٱللَّهُۖ وَٱللَّهُ خَيۡرُ ٱلۡمَٰكِرِينَ"
+  }
+ ],
+ "reference": "سورة الأنفال: ٣٠",
+ "source_audio": "https://media.way2quran.com/muhammad-siddiq-al-minshawi/hafs-an-asim/008.mp3"
+}

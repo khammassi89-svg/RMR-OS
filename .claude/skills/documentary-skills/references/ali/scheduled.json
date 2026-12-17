@@ -1,0 +1,27 @@
+{
+ "film": 6,
+ "slug": "ali",
+ "timezone": "Asia/Riyadh",
+ "youtube": {
+  "request_id": "3f2729dda9eb487c8a51fd777a0be054",
+  "job_id": "dc4c0438d4a14f4595c42f5304ddfdcb",
+  "url": "https://www.youtube.com/watch?v=Ds82qhL1ihU",
+  "public_at": "2026-12-18 18:00",
+  "file": "ali.mp4 (v1, contains Pixabay 38270 shots: needs replacing)"
+ },
+ "tiktok": {
+  "request_id": "6d42282c326b4ff49d6f82a9fa5cb4d6",
+  "job_id": "26f01a9f1f65415b9515475ab398aaff",
+  "scheduled": "2026-12-18 20:00",
+  "file": "v2"
+ },
+ "facebook": {
+  "request_id": "cbb87319316245f49199032f67fdf81c",
+  "job_id": "fdc9fd7ef9c44579bc80f281680fffb9",
+  "scheduled": "2026-12-18 21:00",
+  "file": "v2"
+ },
+ "short": {
+  "status": "pending (waits for the YouTube film decision)"
+ }
+}

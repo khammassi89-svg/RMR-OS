@@ -1,0 +1,15 @@
+{
+ "src": "renders/ali-tiktok.mp4",
+ "out": "renders/ali-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[4.3, 27.66], [154.48, 163.64], [201.72, 215.47]],
+ "hook": ["سيوف قريش حول البيت…", "ومن نام على فراش النبي ﷺ؟"],
+ "hook_len": 3.8,
+ "title": "علي بن أبي طالب · باب العلم",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}
