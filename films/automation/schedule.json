@@ -88,8 +88,16 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2026-12-17",
-   "status": "producing",
-   "slug": "uthman"
+   "status": "scheduled",
+   "slug": "uthman",
+   "scheduled": {
+    "youtube": "2026-12-17 18:00 (uploaded private 16:20)",
+    "tiktok": "2026-12-17 20:00",
+    "facebook": "2026-12-17 21:00",
+    "short": "2026-12-18 13:00"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=UwrQ7TzFZV4",
+   "note": "manual run 2026-12-17 (user): produced and scheduled on the slot times"
   },
   {
    "slot": 101,
