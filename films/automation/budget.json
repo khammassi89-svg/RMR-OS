@@ -12,7 +12,7 @@
   "agent_film_omar_abdulaziz": 5093968
  },
  "per_film_estimate_units": 6500000,
- "films_per_week_target": 2,
+ "films_per_week_target": 7,
  "max_films_per_day": 1,
  "week_starts": "Friday",
  "external": {
