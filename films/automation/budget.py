@@ -35,18 +35,21 @@ def rows():
     return list(csv.DictReader(open(LOG))) if os.path.exists(LOG) else []
 
 def status():
-    today = riyadh_today(); ws = week_start(today)
+    today = riyadh_today(); ws = week_start(today); share = cfg["project_share"]
+    ov = cfg.get("share_override")   # one-week permission from the user, ends at "until" (Mecca time)
+    if ov and dt.datetime.now(ZoneInfo("Asia/Riyadh")) < dt.datetime.fromisoformat(ov["until"]):
+        share = ov["share"]; ws = dt.date.fromisoformat(ov["week_start"])
     r = rows(); week = [x for x in r if dt.date.fromisoformat(x["date"]) >= ws]; day = [x for x in r if x["date"] == today.isoformat()]
     used = sum(int(x["units"]) for x in week)
     limit = cfg["weekly_limit_units"] or cfg["assumed_weekly_limit_units"]
-    allow = int(limit * cfg["project_share"]); per = cfg["per_film_estimate_units"]
+    allow = int(limit * share); per = cfg["per_film_estimate_units"]
     films_done = sum(1 for x in week if x["kind"] == "film")
     fit = max(0, (allow - used) // per)
     return dict(week_start=ws.isoformat(), weekly_limit=limit, calibrated=bool(cfg["weekly_limit_units"]), project_allowance=allow,
                 used_this_week=used, remaining=allow - used, per_film=per, films_this_week=films_done,
                 films_that_still_fit=int(min(fit, max(0, cfg["films_per_week_target"] - films_done))),
                 films_today=sum(1 for x in day if x["kind"] == "film"), max_films_per_day=cfg["max_films_per_day"],
-                films_per_week_possible=int(allow // per))
+                films_per_week_possible=int(allow // per), share=share)
 
 cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
 if cmd == "measure":

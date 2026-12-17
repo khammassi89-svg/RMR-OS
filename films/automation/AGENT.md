@@ -21,6 +21,8 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
 4. If any of these is missing, go to section 6 (report) and stop. Do not improvise around a missing key.
 
 ## 1. Budget gate
+
+**One-week permission (user, 2026-12-17):** until Friday 2026-12-18 20:00 Mecca, `budget.json` `share_override` lets the gate use 100% of the weekly limit (not 95%) so the Friday-dawn film #6 «علي بن أبي طالب» is produced. Keep that run lean (no optional re-renders), and say in the report how much of the 100% it used. After 20:00 Friday the normal 95% rule returns by itself.
 - Run `python3 films/automation/budget.py gate`. If the plan item says the one-per-day limit is lifted for it (its `note`), only the weekly remainder counts.
 - Exit code 1: do part A only (it is cheap), report "budget: film skipped" and stop.
 - Also check the external budgets:
