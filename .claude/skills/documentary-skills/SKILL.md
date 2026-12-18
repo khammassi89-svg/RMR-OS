@@ -68,7 +68,7 @@ Full working configurations of both films are in `references/saladin/` and `refe
 - Good queries: `horseman desert`, `arabian horse`, `bedouin`, `caravan desert`, `horses galloping`, `burning grass`. Look at 3 frames of each candidate (tiny preview) before downloading.
 
 **Drone nature footage (set by the user, 2026-12-16).** Every film mixes in real aerial and nature shots, so the eye gets a beautiful breather and a 7-minute film never feels long:
-- 8–12 real drone or nature clips per film, 3–5 s each: at the opening, at most chapter starts, behind quote and Quran cards, and every 45–60 s where the narration reflects rather than tells events.
+- 8–12 real drone or nature clips per film (all new to the channel, section 4b), 3–5 s each: at the opening, at most chapter starts, behind quote and Quran cards, and every 45–60 s where the narration reflects rather than tells events.
 - Queries: `drone desert`, `aerial sand dunes`, `desert sunset aerial`, `drone oasis palm`, `aerial mountains`, `aerial canyon`, `drone coast cliffs`, `aerial sea waves`, `clouds timelapse`, `starry sky timelapse`, `aerial river valley`, `drone wadi`, `aerial green valley`, `waterfall drone`. Prefer the landscapes of the story's region (Arabian deserts and mountains, Levant hills, Iraq's rivers, the Red Sea and Mediterranean coasts); a general landscape is fine for a reflective line but is never presented as a named place.
 - Real filmed only, same checks as above (tags, creator, three frames). Reject roads, cars, buildings, wind turbines, power lines, boats with engines, people, crosses and any modern trace; crop a small one away only if the rest of the frame is clean.
 - Prep with `media_prep.sh grade` like the other clips (the warm grade keeps them in the film's look), log them in the Pixabay TSV and credit them like the other clips.
@@ -78,6 +78,21 @@ Full working configurations of both films are in `references/saladin/` and `refe
 - Same checks as Pixabay: three frames, no people up close, no modern traces, no crosses; real filmed only.
 - Log `id, author, title, url` in `artifacts/freepik.tsv`. The Freepik free license requires attribution, so the credits list them (section 9).
 - Pixabay stays the first source for people and animals; Freepik is best for drone landscapes, skies, seas and Islamic architecture from afar.
+
+## 4b. Variety across films: no repeated scenes (user rule, 2026-12-18)
+The user saw the same drone and nature clips in film after film: 160 clip placements in the first 8 films used only 58 different clips, and one desert clip was in 7 films. Viewers feel they are watching one film with a new narration. From now on:
+- **Never reuse a real clip from an earlier film.** Every Pixabay and Freepik clip id goes in the ledger `films/automation/footage_used.tsv`. Before the build, run `python .claude/skills/documentary-skills/scripts/footage_check.py check hf/../build.py artifacts/pixabay.tsv artifacts/freepik.tsv`. It must print OK. Pixabay and Freepik hold thousands of clips, so search more instead of reusing one. If a subject truly needs one old clip, use at most 2, never one from the last 5 films, and name them in the report.
+- **Each real clip once per film.** No clip appears twice in the same film, not even from another in-point. Each AI still at most twice in a film, and never one made for another film.
+- **Search the story's own places, not generic "drone desert".** Use the region and the season of the story: Iraq's Tigris and Euphrates, palm groves and marshes for Kufa or Baghdad; the Hijaz lava fields and mountains for Madinah; the Levant's olive hills and the Golan; the Nile and the delta for Egypt; Andalusian hills and rivers; Central Asian steppe; the Mediterranean and Red Sea coasts. Vary the queries: river, marsh, reeds, palm grove, wadi in flood, lava field, volcanic crater, olive grove, wheat field, mountain pass, steppe, snow, rain on sand, fog, storm clouds, night sky, sunrise timelapse, sea cliffs, harbour from afar, old stone walls, ancient ruins, wells, springs.
+- **Mix kinds of picture, never three of a kind in a row.** At least 14 distinct real clips per film from at least 4 kinds (aerial landscape, ground-level nature, water, sky and weather, ruins and old architecture, animals filmed for real). Never more than 2 consecutive shots of the same kind (drone after drone after drone).
+- **Use every allowed motion skill, at least 3 kinds besides footage in each film:**
+  - `maps-and-data-motion`: satellite flyover between two places, route map, count-up statistic (an army's size, years of a reign, the number of hadith narrated), versus timeline;
+  - `hyperframes-registry`: kinetic type for quotes and names, parallax depth on stills, slow light and dust overlays, clean title and chapter transitions (never music-like flashes during a recitation);
+  - real photos of manuscripts, coins, inscriptions, mosques and archaeological sites from Wikimedia Commons (public domain or CC, credited), moved with a Ken Burns push;
+  - Freepik free-license photos and Magnific free stills of places and objects, each film with its own set;
+  - the wooden-board and tactical-map scenes (section 6b) wherever a battle or a siege is told.
+- The content and Sharia rules (section 1) still win over variety: no people in AI images, no crosses or modern objects, real footage only for people and animals.
+- After publishing, add the film to the ledger: `python .claude/skills/documentary-skills/scripts/footage_check.py add <film_no> <slug> artifacts/pixabay.tsv artifacts/freepik.tsv`, then commit the ledger.
 
 ## 5. AI stills of places and objects (Higgsfield)
 
