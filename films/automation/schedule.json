@@ -88,7 +88,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2026-12-17",
-   "status": "scheduled",
+   "status": "published",
    "slug": "uthman",
    "scheduled": {
     "youtube": "2026-12-17 18:00 (uploaded private 16:20)",
@@ -97,7 +97,14 @@
     "short": "2026-12-18 13:00"
    },
    "youtube_url": "https://www.youtube.com/watch?v=UwrQ7TzFZV4",
-   "note": "manual run 2026-12-17 (user): produced and scheduled on the slot times"
+   "note": "manual run 2026-12-17 (user): produced and scheduled on the slot times",
+   "published": "2026-12-17 18:00 Asia/Riyadh",
+   "links": {
+    "youtube": "https://www.youtube.com/watch?v=UwrQ7TzFZV4",
+    "short": "https://www.youtube.com/watch?v=fyvn_DanugU",
+    "facebook": "https://www.facebook.com/1385651431306530/videos/1723963639396323",
+    "tiktok": "https://www.tiktok.com/@siyarmedia/video/7720318967897787668"
+   }
   },
   {
    "slot": 101,
@@ -109,9 +116,20 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2026-12-18",
-   "status": "producing",
+   "status": "published",
    "slug": "ali",
-   "note": "user (live, 2026-12-17 ~17:20 Mecca): produce now in the Uthman session; budget one-per-day limit lifted for this film"
+   "note": "user (live, 2026-12-17 ~17:20 Mecca): produce now in the Uthman session; budget one-per-day limit lifted for this film",
+   "published": "2026-12-18 18:00 Asia/Riyadh",
+   "scheduled": {
+    "youtube": "2026-12-18 18:00",
+    "tiktok": "2026-12-18 20:00",
+    "facebook": "2026-12-18 21:00",
+    "short": "2026-12-19 13:00"
+   },
+   "links": {
+    "youtube": "https://www.youtube.com/watch?v=Ds82qhL1ihU",
+    "tiktok": "https://www.tiktok.com/@siyarmedia/video/7720690046642277652"
+   }
   },
   {
    "slot": 102,

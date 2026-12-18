@@ -7,7 +7,7 @@
   "job_id": "dc4c0438d4a14f4595c42f5304ddfdcb",
   "url": "https://www.youtube.com/watch?v=Ds82qhL1ihU",
   "public_at": "2026-12-18 18:00",
-  "file": "ali.mp4 (v1, contains Pixabay 38270 shots: needs replacing)"
+  "file": "ali.mp4 v1 (kept by user decision 2026-12-18)"
  },
  "tiktok": {
   "request_id": "6d42282c326b4ff49d6f82a9fa5cb4d6",
@@ -22,6 +22,10 @@
   "file": "v2"
  },
  "short": {
-  "status": "pending (waits for the YouTube film decision)"
+  "request_id": "52e09107a304476b837030ab8dfc312f",
+  "job_id": "2bde8ed2904649a3a1e5ca9423acd3e1",
+  "scheduled": "2026-12-19 13:00",
+  "file": "v2",
+  "film_link": "https://www.youtube.com/watch?v=Ds82qhL1ihU"
  }
 }
