@@ -20,6 +20,10 @@
   "footage": {
    "at": "2026-12-19T21:37+03:00",
    "note": "15 real clips (13 Pixabay + 2 Freepik), all new; in-points in inpoints.tsv"
+  },
+  "stills": {
+   "at": "2026-12-19T21:46+03:00",
+   "note": "5 Soul 2.0 stills accepted of 15 generated (cross/text/flags rejected); Magnific 0 free uses; Freepik photos unsuitable"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/musab-doc"
