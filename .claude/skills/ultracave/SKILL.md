@@ -2,9 +2,8 @@
 name: ultracave
 description: >
   Caveman at maximum compression: fragments, one word when one word is enough,
-  each fact once. Invoke only with /ultracave or /caveman ultra. Stays on until
+  each fact once. Use with /ultracave or /caveman ultra, and in every scheduled Siyar agent run (reports and working notes only; scripts, titles and descriptions keep normal prose). Stays on until
   "stop caveman" or "normal mode".
-disable-model-invocation: true
 ---
 
 # ultracave
