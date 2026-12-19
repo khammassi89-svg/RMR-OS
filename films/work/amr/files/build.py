@@ -336,7 +336,6 @@ for qn, (sid, a, b, vo) in enumerate([w for w in windows if TEXT.get(w[0], {}).g
 # kinetic callouts: a year or number stamps onto the screen on its cue word (section, cue, nth match, big, small)
 KINETIC = [
     ("s01", "أربعة", 0, "٤٬٠٠٠", "جيش عمرو · ١٨هـ"),
-    ("s04", "الثامنة", 0, "٨هـ", "إسلام عمرو"),
     ("s08", "أربعة", 0, "٤٬٠٠٠", "مدد عمر بن الخطاب"),
     ("s10", "إحدى", 0, "٢١هـ", "صلح الإسكندرية"),
     ("s14", "ثلاث", 0, "٤٣هـ", "وفاته بمصر"),
@@ -375,7 +374,7 @@ for fi, (sid, a, b, vo) in enumerate(windows):
 _, ca, cb, cvo = win("s15")
 cvo = round(cvo + _pin("s15", "@هذه") + 0.1, 3)   # closing card on the last line only
 ov.append(f'<div id="closing" class="clip" data-start="{round(cvo,3)}" data-duration="{round(cb-cvo,3)}" data-track-index="6">'
-          f'<div class="ti-shade"></div><div class="ti-box"><div class="cl-txt">رضي الله عنه</div><div class="ti-name">عمرو بن العاص · فاتح مصر</div></div></div>')
+          f'<div class="ti-shade"></div><div class="ti-box"><div class="cl-txt">رضي الله عنه · فاتح مصر</div><div class="ti-name">عمرو بن العاص</div></div></div>')
 tw += [f'tl.fromTo("#closing .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}}, {cvo});',
        f'tl.fromTo("#closing .cl-txt", {{opacity:0}}, {{opacity:1, duration:0.9}}, {cvo + 0.3});',
        f'tl.fromTo("#closing .ti-name", {{opacity:0, scale:0.95}}, {{opacity:1, scale:1, duration:1.4, ease:"power2.out"}}, {cvo + 1.0});',
