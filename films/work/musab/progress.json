@@ -24,6 +24,10 @@
   "stills": {
    "at": "2026-12-19T21:46+03:00",
    "note": "5 Soul 2.0 stills accepted of 15 generated (cross/text/flags rejected); Magnific 0 free uses; Freepik photos unsuitable"
+  },
+  "maps": {
+   "at": "2026-12-19T21:57+03:00",
+   "note": "region AI-restyled (passed); Uhud: AI satellite passed but showed modern Medina, replaced by Esri World Shaded Relief"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/musab-doc"
