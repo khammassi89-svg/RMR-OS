@@ -1,0 +1,25 @@
+{
+ "out": "hf/assets/audio/s13q.wav",
+ "duration": 38.05,
+ "surah": 2,
+ "surah_name": "البقرة",
+ "from": 155,
+ "to": 156,
+ "reciter": "dibirov",
+ "reciter_ar": "محمد ديبيروف",
+ "basmala": true,
+ "matched_words": 16,
+ "verses": [
+  {
+   "n": 155,
+   "text": "وَلَنَبۡلُوَنَّكُم بِشَيۡءٖ مِّنَ ٱلۡخَوۡفِ وَٱلۡجُوعِ وَنَقۡصٖ مِّنَ ٱلۡأَمۡوَٰلِ وَٱلۡأَنفُسِ وَٱلثَّمَرَٰتِۗ وَبَشِّرِ ٱلصَّـٰبِرِينَ"
+  },
+  {
+   "n": 156,
+   "text": "ٱلَّذِينَ إِذَآ أَصَٰبَتۡهُم مُّصِيبَةٞ قَالُوٓاْ إِنَّا لِلَّهِ وَإِنَّآ إِلَيۡهِ رَٰجِعُونَ"
+  }
+ ],
+ "reference": "سورة البقرة: ١٥٥–١٥٦",
+ "source_audio": "https://media.way2quran.com/muhammad-dybyrwf/hafs-an-asim/002.mp3",
+ "note": "tail trimmed by hand at the pause after raji'un (v156 end)"
+}

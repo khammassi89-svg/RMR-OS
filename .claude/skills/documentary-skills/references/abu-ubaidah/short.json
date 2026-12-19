@@ -1,0 +1,15 @@
+{
+ "src": "renders/abu-ubaidah_tiktok.mp4",
+ "out": "renders/abu-ubaidah-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[0.5, 26.3], [145.0, 164.3]],
+ "hook": ["حاكم الشام كلها…", "وليس في بيته إلا سيف وترس!"],
+ "hook_len": 3.8,
+ "title": "أبو عبيدة بن الجراح · أمين الأمة",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}
