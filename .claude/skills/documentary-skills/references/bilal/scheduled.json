@@ -1,0 +1,29 @@
+{
+ "film": 11,
+ "slug": "bilal",
+ "timezone": "Asia/Riyadh",
+ "youtube_video": {
+  "job_id": "f4bf4635ad2f427aa55cb6742b630968",
+  "request_id": "a7d8f9fba0054cba840989441d173839",
+  "upload_at": "2026-12-20T00:46:00+03:00",
+  "youtube_publish_at": "2026-12-23T18:00:00+03:00",
+  "status": "retryable: Upload-Post's YouTube daily upload quota reached; auto-retry about 2026-12-20 11:38 Mecca (publishAt unchanged 2026-12-23 18:00)"
+ },
+ "facebook": {
+  "job_id": "821d9792cc9b49b0b9d733956744bce3",
+  "request_id": "1f7f69d067524434b113731c16330cb6",
+  "scheduled": "2026-12-23T21:00:00+03:00"
+ },
+ "tiktok": {
+  "job_id": "2c98c65e91dd427cb1ab68b9da6a3ce1",
+  "request_id": "f893355dc3004252850727acc3f06009",
+  "scheduled": "2026-12-23T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "6940ca38916f471d8052875d27e8ed6f",
+  "request_id": "11746eeece3a449ea1f5a0a5da062fa2",
+  "scheduled": "2026-12-24T13:00:00+03:00",
+  "short_link_pending": true,
+  "first_comment": false
+ }
+}

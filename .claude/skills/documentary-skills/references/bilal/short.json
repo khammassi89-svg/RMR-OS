@@ -1,0 +1,15 @@
+{
+ "src": "renders/bilal_tiktok.mp4",
+ "out": "renders/bilal-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[20.61, 31.38], [233.16, 243.84], [260.07, 264.91], [280.9, 297.55]],
+ "hook": ["عبدٌ لا يملك نفسه…", "صار صوته يُسمع كل يوم خمس مرات"],
+ "hook_len": 3.8,
+ "title": "بلال بن رباح · أحدٌ أحد",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}
