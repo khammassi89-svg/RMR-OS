@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-19T18:31+03:00",
    "note": "16:9 7:37 -15.5 LUFS TP -1.0; 9:16 same; Short 55.7 s -13.8 LUFS TP -1.2"
+  },
+  "scheduled": {
+   "at": "2026-12-19T18:33+03:00",
+   "note": "4 posts scheduled; YT HbPs9F-JRz8"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/amr-doc"
