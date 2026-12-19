@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-19T23:58+03:00",
    "note": "build OK 7:01, footage_check OK, quran guard OK, check 0 errors"
+  },
+  "qa": {
+   "at": "2026-12-20T00:02+03:00",
+   "note": "check 0 errors both cuts; contact sheets 21+14 points; towers clip and pylons clip removed"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/bilal-doc"
