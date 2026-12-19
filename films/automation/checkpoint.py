@@ -6,6 +6,12 @@ User rule 2026-12-19: a stopped film is continued from its last finished stage, 
   python3 checkpoint.py status [slug]                              stages done per film in progress
   python3 checkpoint.py done <slug>                                film scheduled: remove films/work/<slug>/ and push
   python3 checkpoint.py lock | unlock                              run lock with heartbeat (another live run -> exit 3)
+  python3 checkpoint.py pending                                    exit 0 and say what to do, or exit 1: nothing to do
+  python3 checkpoint.py batch open <film numbers...> | close       the week's batch (films/work/BATCH.json)
+
+The routine fires every 6 hours. `pending` is its first command: with nothing to do the run ends at once (cheap).
+Work exists when a film has checkpoints, or the open batch still has films not scheduled, or a new batch is due
+(Friday from 21:00 Mecca until Saturday, when the last batch was opened 5 or more days ago).
 
 Stages, in order: script, tts, align, footage, stills, maps, quran, ambience, build, qa, renders, scheduled.
 Saved: artifacts/ text files, *.py at the project root, stills, map plates, narration/ambience/recitation audio
@@ -107,6 +113,46 @@ def done(slug):
     push(f"checkpoint {slug}: scheduled, work files removed", [os.path.join(WORK, slug)])
 
 
+BATCH = os.path.join(WORK, "BATCH.json")
+SCHED = os.path.join(ROOT, "films/automation/schedule.json")
+
+
+def batch(cmd, *films):
+    os.makedirs(WORK, exist_ok=True)
+    if cmd == "open":
+        b = {"opened": now(), "films": [int(f) for f in films], "status": "open"}
+    else:
+        b = json.load(open(BATCH)); b["status"] = "closed"; b["closed"] = now()
+    json.dump(b, open(BATCH, "w"), ensure_ascii=False)
+    push(f"batch {cmd} {' '.join(films)}".strip(), [BATCH])
+
+
+def pending():
+    if os.path.exists(LOCK):
+        d = json.load(open(LOCK))
+        if dt.datetime.now(ZoneInfo("Asia/Riyadh")) - dt.datetime.fromisoformat(d["heartbeat"]) < dt.timedelta(minutes=90):
+            print("another run is live: nothing to do"); sys.exit(1)
+    gate = subprocess.run([sys.executable, os.path.join(ROOT, "films/automation/budget.py"), "gate"], capture_output=True)
+    if gate.returncode != 0:
+        print("weekly budget used up: nothing to do until it resets"); sys.exit(1)
+    unfinished = [os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(WORK, "*", "progress.json"))]
+    if unfinished:
+        print("resume:", " ".join(unfinished)); return
+    b = json.load(open(BATCH)) if os.path.exists(BATCH) else None
+    plan = {i["film"]: i.get("status") for i in json.load(open(SCHED))["plan"]}
+    if b and b["status"] == "open":
+        left = [f for f in b["films"] if plan.get(f) not in ("produced", "scheduled", "published")]
+        if left:
+            print("continue batch, films left:", *left); return
+        print("batch done: close it (checkpoint.py batch close), then report"); return
+    t = dt.datetime.now(ZoneInfo("Asia/Riyadh"))
+    due_window = (t.weekday() == 4 and t.hour >= 21) or t.weekday() == 5
+    old = not b or t - dt.datetime.fromisoformat(b["opened"]) >= dt.timedelta(days=5)
+    if due_window and old:
+        print("new weekly batch due"); return
+    print("nothing to do"); sys.exit(1)
+
+
 def heartbeat():
     os.makedirs(WORK, exist_ok=True)
     json.dump({"session": os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID", "?"), "heartbeat": now()}, open(LOCK, "w"))
@@ -131,5 +177,6 @@ def unlock():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    fn = {"save": save, "restore": restore, "status": status, "done": done, "lock": lock, "unlock": unlock}.get(a[0] if a else "")
+    fn = {"save": save, "restore": restore, "status": status, "done": done, "lock": lock, "unlock": unlock,
+          "pending": pending, "batch": batch}.get(a[0] if a else "")
     fn(*a[1:]) if fn else print(__doc__)
