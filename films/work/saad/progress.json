@@ -24,6 +24,10 @@
   "maps": {
    "at": "2026-12-19T11:10+03:00",
    "note": "region + qadisiyyah + madain AI plates passed ai_map_plate.py"
+  },
+  "ambience": {
+   "at": "2026-12-19T11:12+03:00",
+   "note": "8 Epidemic sounds"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/saad-doc"
