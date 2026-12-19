@@ -7,7 +7,10 @@
   "job_id": "82cca45a85f74f798d433b5ee36dbb77",
   "upload_at": "2026-12-19 05:15",
   "public_at": "2026-12-19 18:00",
-  "note": "Upload-Post YouTube project quota hit at 05:15; auto-retry about 11:31 Mecca, still public at 18:00 (youtubePublishAt)"
+  "note": "Upload-Post YouTube project quota hit at 05:15; auto-retry about 11:31 Mecca, still public at 18:00 (youtubePublishAt)",
+  "url": "https://www.youtube.com/watch?v=6WS4H9x2vLI",
+  "uploaded": "2026-12-19 11:32 (after Upload-Post quota retry)",
+  "subtitles_ar": true
  },
  "facebook": {
   "request_id": "f10c0e70e17343c28258f923fecdc287",
@@ -23,6 +26,7 @@
   "request_id": "efe5f4290c3e4ce1a41aba04a92e0d34",
   "job_id": "25bd5e54c32a4a4f990df20382a1278a",
   "scheduled": "2026-12-20 13:00",
-  "short_link_pending": true
+  "film_link": "https://www.youtube.com/watch?v=6WS4H9x2vLI",
+  "note": "link added to description with edit_scheduled; firstComment cannot be edited on a pending post"
  }
 }
