@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-19T13:46+03:00",
    "note": "15 sections TTS + Yusuf 99 Dibirov (tail spliced)"
+  },
+  "align": {
+   "at": "2026-12-19T13:48+03:00",
+   "note": "ok"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/amr-doc"
