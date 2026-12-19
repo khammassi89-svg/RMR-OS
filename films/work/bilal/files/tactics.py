@@ -39,32 +39,7 @@ def _coast_zone():
     return sea + land
 
 
-SCENES = {
-    # s12 Uhud: Mus'ab holds the banner (a plain flag); the archers leave the hill; Quraysh's horse circles behind.
-    # The banner fades softly when he falls: no clash, no fire at his death.
-    "uhud": dict(
-        center=(39.611, 24.502), zoom=14.8, title="غزوة أُحُد", year="٣هـ",
-        legend=[("a", "المسلمون"), ("b", "قريش وخيلها")],
-        els={
-            "uh_l": ("label", 39.612, 24.5165, "جبل أُحُد", "plain"),
-            "rm_l": ("label", 39.6115, 24.5003, "جبل الرماة", "below"),
-            "m1": ("unit", 39.6080, 24.5070, "a"), "m2": ("unit", 39.6135, 24.5075, "a"), "m3": ("unit", 39.6190, 24.5065, "a"),
-            "ar": ("unit", 39.6115, 24.5012, "a", "sq", 4),
-            "fl": ("flag", 39.6135, 24.5060, "a"),
-            "q1": ("unit", 39.6060, 24.4925, "b"), "q2": ("unit", 39.6130, 24.4915, "b"), "q3": ("unit", 39.6200, 24.4925, "b"),
-            "k": ("unit", 39.5965, 24.4955, "b", "tri", 5),
-            "ar_k": ("arrow", [(39.5975, 24.4985), (39.5985, 24.5095), (39.6055, 24.5120)], "b"),
-            "sw1": ("swords", 39.6105, 24.5040, 1.0), "sw2": ("swords", 39.6160, 24.5045, 0.9),
-        },
-        acts=[(0.0, "show", "uh_l"), (0.02, "show", "m1"), (0.03, "show", "m2"), (0.04, "show", "m3"),
-              (0.05, "show", "rm_l"), (0.06, "show", "ar"),
-              ("@قريش", "show", "q1"), ("@قريش", "show", "q2"), ("@قريش", "show", "q3"), ("@قريش", "show", "k"),
-              ("@اللواء", "show", "fl"),
-              ("@ترك", "move", "ar", 39.6130, 24.4975), ("@مواقعهم", "fade", "rm_l", 0.5),
-              ("@والتف", "show", "ar_k"), ("@خيل", "move", "k", 39.6075, 24.5112),
-              ("@اضطربت", "show", "sw1"), ("@الصفوف", "show", "sw2"), ("@الصفوف", "move", "q2", 39.6140, 24.4985),
-              ("@سقط", "fade", "fl", 0.25)]),
-}
+SCENES = {}
 
 
 def plates(W=1920, H=1080):
