@@ -3,7 +3,7 @@ Run after tactics.plates() (and after build_vertical for the _v plates). Origina
 import glob, os, shutil, sys
 from PIL import Image, ImageFilter, ImageEnhance
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SKIP = {"uhud", "yamama"}    # built from shaded relief by relief_plates.py
+SKIP = {"uhud", "yamama", "babylon"}    # built from shaded relief by relief_plates.py
 for f in glob.glob(os.path.join(ROOT, "hf/assets/map/tac_*.jpg")):
     if f.endswith("_raw.jpg") or ".esri." in f or ".check." in f:
         continue
