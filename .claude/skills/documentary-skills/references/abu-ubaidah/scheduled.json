@@ -1,0 +1,28 @@
+{
+ "film": 7,
+ "slug": "abu-ubaidah",
+ "timezone": "Asia/Riyadh",
+ "youtube": {
+  "request_id": "b3d047e1bd0e43e5ae3a1f67148c6263",
+  "job_id": "82cca45a85f74f798d433b5ee36dbb77",
+  "upload_at": "2026-12-19 05:15",
+  "public_at": "2026-12-19 18:00",
+  "note": "Upload-Post YouTube project quota hit at 05:15; auto-retry about 11:31 Mecca, still public at 18:00 (youtubePublishAt)"
+ },
+ "facebook": {
+  "request_id": "f10c0e70e17343c28258f923fecdc287",
+  "job_id": "0cdc6a44fd9b476b8d70067d689c9cee",
+  "scheduled": "2026-12-19 21:00"
+ },
+ "tiktok": {
+  "request_id": "154e10263e4645178a70490164d6bac3",
+  "job_id": "94940e366ff04e4baa4da6424e8acf88",
+  "scheduled": "2026-12-19 20:00"
+ },
+ "short": {
+  "request_id": "efe5f4290c3e4ce1a41aba04a92e0d34",
+  "job_id": "25bd5e54c32a4a4f990df20382a1278a",
+  "scheduled": "2026-12-20 13:00",
+  "short_link_pending": true
+ }
+}
