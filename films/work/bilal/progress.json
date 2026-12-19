@@ -12,6 +12,10 @@
   "quran": {
    "at": "2026-12-19T23:38+03:00",
    "note": "Hujurat 13 Minshawi 34.6 s (Mossad take 50.7 s too long for one card)"
+  },
+  "align": {
+   "at": "2026-12-19T23:38+03:00",
+   "note": "word_times OK"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/bilal-doc"
