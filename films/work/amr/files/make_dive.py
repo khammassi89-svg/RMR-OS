@@ -2,7 +2,7 @@ import math, subprocess, os
 from PIL import Image
 from make_map import plate
 ROOT = os.path.dirname(os.path.abspath(__file__))
-C = (42.2, 27.4); Z0, Z1 = 2.0, 5.5
+C = (39.5, 24.5); Z0, Z1 = 2.0, 5.0
 levels = [2.0, 2.95, 3.9, 4.85, 5.8]
 plates = {}
 for z in levels:
