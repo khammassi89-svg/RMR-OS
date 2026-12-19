@@ -412,7 +412,7 @@ tw += [f'const WM_OP = {WM_OPACITY};', f'tl.fromTo("#wm", {{opacity:0}}, {{opaci
 for _s in shots:   # the watermark also steps aside on the region map and the opening dive
     if _s["kind"] in ("map", "dive") and _s["start"] > 1.5:
         tw += [f'tl.to("#wm", {{opacity:0, duration:0.4}}, {round(_s["start"] - 0.2, 3)});',
-               f'tl.to("#wm", {{opacity:WM_OP, duration:0.6}}, {round(_s["end"] + 0.4, 3)});']
+               *([] if any(o["kind"] in ("tac", "map", "dive") and _s["end"] - 0.5 <= o["start"] <= _s["end"] + 1.0 for o in shots) else [f'tl.to("#wm", {{opacity:WM_OP, duration:0.6}}, {round(_s["end"] + 0.4, 3)});'])]
 tw += [f'tl.fromTo("#credits", {{opacity:0}}, {{opacity:1, duration:1.2}}, {round(CRED_START - 0.6,3)});',
        f'tl.fromTo("#cr-bg", {{scale:1.0}}, {{scale:1.12, duration:{CREDITS_LEN}, ease:"none"}}, {round(CRED_START - 0.6,3)});',
        f'tl.fromTo("#cr-roll", {{y:1080}}, {{y:()=>-(document.querySelector("#cr-roll").offsetHeight - 760), duration:{CREDITS_LEN - 3.0}, ease:"none"}}, {round(CRED_START + 0.4,3)});']
@@ -511,8 +511,9 @@ for i, s in enumerate(shots):
                     f'data-duration="{round(t1 - t0, 3)}" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>')
     tac_list.append([cid, s["scene"], round(t1 - t0, 3), _sc["acts"]])
     # the channel watermark steps aside while a battle map (with its legend in the same corner) is on screen
-    tw += [f'tl.to("#wm", {{opacity:0, duration:0.4}}, {round(t0 - 0.2, 3)});',
-           f'tl.to("#wm", {{opacity:WM_OP, duration:0.6}}, {round(t1, 3)});']   # resolved acts, reused by build_vertical
+    _nxt = any(o["kind"] in ("tac", "map", "dive") and t1 - 0.5 <= o["start"] <= t1 + 1.0 for o in shots)
+    tw += [f'tl.to("#wm", {{opacity:0, duration:0.4}}, {round(t0 - 0.2, 3)});'] + ([] if _nxt else [
+           f'tl.to("#wm", {{opacity:WM_OP, duration:0.6}}, {round(t1, 3)});'])   # resolved acts, reused by build_vertical
     for et, ek in tactics.tac_events(s["scene"], round(t1 - t0, 3)):
         SFX_EV.append((round(t0 + et, 3), ek))
 # spot effects: (file, length s, volume)
