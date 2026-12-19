@@ -1,0 +1,7 @@
+{
+ "film": 11,
+ "slug": "bilal",
+ "timezone": "Asia/Riyadh",
+ "youtube_video": {"job_id": "f4bf4635ad2f427aa55cb6742b630968", "request_id": "a7d8f9fba0054cba840989441d173839", "upload_at": "2026-12-20T00:46:00+03:00", "youtube_publish_at": "2026-12-23T18:00:00+03:00"},
+ "facebook": {"job_id": "821d9792cc9b49b0b9d733956744bce3", "request_id": "1f7f69d067524434b113731c16330cb6", "scheduled": "2026-12-23T21:00:00+03:00"}
+}
