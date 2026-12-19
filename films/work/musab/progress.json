@@ -1,0 +1,10 @@
+{
+ "slug": "musab",
+ "stages": {
+  "script": {
+   "at": "2026-12-19T21:15+03:00",
+   "note": "script 15 sections + quran Ahzab 23, 4 quotes verified (5 Firecrawl calls)"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/musab-doc"
+}
