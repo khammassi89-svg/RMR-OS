@@ -1,5 +1,7 @@
-"""Footage variety guard (user rule 2026-12-18): no real clip from an earlier film, each clip once per film.
-  python footage_check.py check <build.py> [pixabay.tsv] [freepik.tsv]   exit 1 if a rule is broken
+"""Footage variety guard (user rules 2026-12-18 and 2026-12-19).
+  Each clip once per film. Clips from earlier films are allowed for at most 25% of the film's distinct real
+  clips, never one from the previous 3 films, never one already in 3 or more films.
+  python footage_check.py check <build.py> [pixabay.tsv] [freepik.tsv] [--film N]   exit 1 if a rule is broken
   python footage_check.py add <film_no> <slug> <pixabay.tsv> [freepik.tsv] add a published film's clips to the ledger
 Ledger: films/automation/footage_used.tsv (film, slug, source, id, used_in_films, tags)."""
 import collections, csv, os, re, sys
@@ -18,21 +20,32 @@ def tsv_ids(path, source):
             if cid.isdigit(): out[cid] = row[3][:80] if len(row) > 3 else ""
     return out
 
-def check(build, px=None, fp=None):
-    used = {(r["source"], r["id"]): r["slug"] for r in ledger()}
-    text = open(build).read()
-    plan = re.findall(r'\("v",\s*"([pf])(\d+)"', text)
-    bad = []
+REUSE_SHARE, RECENT, MAX_FILMS = 0.25, 3, 3
+
+def check(build, px=None, fp=None, film=None):
+    rows = ledger()
+    films = collections.defaultdict(set)
+    for r in rows:
+        if str(r["film"]).isdigit(): films[(r["source"], r["id"])].add(int(r["film"]))
+    film = int(film) if film else max([f for v in films.values() for f in v] or [0]) + 1
+    plan = re.findall(r'\("v",\s*"([pf])(\d+)"', open(build).read())
+    bad, reused = [], []
     for kind, cid in sorted(set(plan)):
-        src = "pixabay" if kind == "p" else "freepik"
-        if (src, cid) in used: bad.append(f"{kind}{cid}: already used in film '{used[(src, cid)]}'")
+        key = ("pixabay" if kind == "p" else "freepik", cid)
+        if key not in films: continue
+        reused.append(f"{kind}{cid}")
+        prev = sorted(films[key])
+        if any(film - RECENT <= f < film for f in prev):
+            bad.append(f"{kind}{cid}: used in film(s) {prev}, inside the last {RECENT} films")
+        if len(prev) >= MAX_FILMS:
+            bad.append(f"{kind}{cid}: already in {len(prev)} films (max {MAX_FILMS - 1} before this one)")
     for (kind, cid), n in collections.Counter(plan).items():
         if n > 1: bad.append(f"{kind}{cid}: used {n} times in this film (max 1)")
-    for src, path in (("pixabay", px), ("freepik", fp)):
-        for cid in tsv_ids(path, src):
-            if (src, cid) in used and f"{src[0]}{cid}" not in " ".join(b.split(":")[0] for b in bad):
-                bad.append(f"{src[0]}{cid}: in {os.path.basename(path)} but already used in '{used[(src, cid)]}'")
-    print(f"{len(set(plan))} distinct real clips, {len(plan)} placements")
+    distinct = len(set(plan)); limit = int(distinct * REUSE_SHARE)
+    if len(reused) > limit:
+        bad.append(f"{len(reused)} reused clips out of {distinct} (max {limit} = 25%)")
+    print(f"film {film}: {distinct} distinct real clips, {len(plan)} placements, "
+          f"{len(reused)} reused (max {limit}): {' '.join(reused) or '-'}")
     for b in bad: print("BROKEN:", b)
     print("OK" if not bad else f"{len(bad)} problem(s)")
     return not bad
@@ -52,6 +65,9 @@ def add(film, slug, px, fp=None):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a and a[0] == "check": sys.exit(0 if check(*a[1:4]) else 1)
+    if a and a[0] == "check":
+        film = a[a.index("--film") + 1] if "--film" in a else None
+        pos = [x for x in a[1:] if x != "--film" and x != film]
+        sys.exit(0 if check(*pos[:3], film=film) else 1)
     elif a and a[0] == "add": add(*a[1:5])
     else: print(__doc__)

@@ -13,7 +13,7 @@
  },
  "per_film_estimate_units": 6500000,
  "films_per_week_target": 7,
- "max_films_per_day": 1,
+ "max_films_per_day": 7,
  "week_starts": "Friday",
  "external": {
   "gemini_tts_auto_limit_usd_per_film": 0.5,
@@ -23,10 +23,5 @@
   "uploads_per_film": 4
  },
  "claude_duet_note": "Claude Duet has its own promotional credit ($500/week until 2027-01-08) that does not count toward the plan limits; Claude Code scheduled runs count toward the plan limits.",
- "share_override": {
-  "share": 1.0,
-  "week_start": "2026-12-11",
-  "until": "2026-12-18T20:00:00+03:00",
-  "reason": "user 2026-12-17: this week only, the agent may use up to 100% of the weekly limit to finish the Friday-dawn film (#6). The real limit resets Friday ~20:00 Mecca, so until then the Friday run still counts this week's use."
- }
+ "batch_note": "Since 2026-12-19 the agent makes a week's films in one batch (Friday 21:07 Mecca), so up to 7 films a day; the weekly gate still applies before each film."
 }
