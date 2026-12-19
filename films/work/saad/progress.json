@@ -20,6 +20,10 @@
   "stills": {
    "at": "2026-12-19T11:10+03:00",
    "note": "9 stills (2 Magnific roof... 1 Magnific + 8 Soul 2.0 accepted, 11 rejected)"
+  },
+  "maps": {
+   "at": "2026-12-19T11:10+03:00",
+   "note": "region + qadisiyyah + madain AI plates passed ai_map_plate.py"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/saad-doc"
