@@ -28,6 +28,10 @@
   "ambience": {
    "at": "2026-12-19T14:04+03:00",
    "note": "8 Epidemic sounds"
+  },
+  "quran": {
+   "at": "2026-12-19T16:14+03:00",
+   "note": "Yusuf 99 Dibirov clip (from tts stage) verified present; sfx re-downloaded"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/amr-doc"
