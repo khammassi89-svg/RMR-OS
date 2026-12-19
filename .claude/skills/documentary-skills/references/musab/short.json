@@ -1,0 +1,15 @@
+{
+ "src": "renders/musab_tiktok.mp4",
+ "out": "renders/musab-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[16.04, 30.64], [164.41, 173.71], [210.52, 227.95], [248.39, 254.43]],
+ "hook": ["أنعم فتى في مكة…", "كيف صار أول سفير في الإسلام؟"],
+ "hook_len": 3.8,
+ "title": "مصعب بن عمير · أول سفير",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}

@@ -1,0 +1,21 @@
+{
+ "out": "hf/assets/audio/s13q.wav",
+ "duration": 27.5,
+ "surah": 33,
+ "surah_name": "الأحزاب",
+ "from": 23,
+ "to": 23,
+ "reciter": "minshawi",
+ "reciter_ar": "محمد صديق المنشاوي",
+ "basmala": true,
+ "matched_words": 17,
+ "verses": [
+  {
+   "n": 23,
+   "text": "مِّنَ ٱلۡمُؤۡمِنِينَ رِجَالٞ صَدَقُواْ مَا عَٰهَدُواْ ٱللَّهَ عَلَيۡهِۖ فَمِنۡهُم مَّن قَضَىٰ نَحۡبَهُۥ وَمِنۡهُم مَّن يَنتَظِرُۖ وَمَا بَدَّلُواْ تَبۡدِيلٗا"
+  }
+ ],
+ "reference": "سورة الأحزاب: ٢٣",
+ "source_audio": "https://media.way2quran.com/muhammad-siddiq-al-minshawi/hafs-an-asim/033.mp3",
+ "note": "trimmed at 27.2 s: verse 24 onset removed"
+}
