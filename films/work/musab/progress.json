@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-19T21:15+03:00",
    "note": "script 15 sections + quran Ahzab 23, 4 quotes verified (5 Firecrawl calls)"
+  },
+  "tts": {
+   "at": "2026-12-19T21:19+03:00",
+   "note": "15 sections, 375 s, est $0.091 (worst $0.272)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/musab-doc"
