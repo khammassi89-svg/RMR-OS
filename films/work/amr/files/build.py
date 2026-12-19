@@ -31,10 +31,10 @@ LABEL_ABOVE = {"alexandria"}
 PLAN = {
  "s01": [("v", "p262215", 5), ("v", "ai_letter", 5, "@يحمل"), ("m", [("arish", None, 1.6)], 5, "@العريش"), ("v", "p113622", 4, "@ألسنا")],
  "TITLE": [("v", "ai_sinai", 1)],
- "s02": [("dive", 3.5), ("m", [("makkah", None, 1.4)], 4, "@مكة"), ("v", "ai_grain", 4, "@يحمل"), ("m", [("alexandria", "makkah", 1.3)], 4, "@الإسكندرية"), ("v", "p57926", 4, "@وكان")],
+ "s02": [("dive", 3.5), ("m", [("makkah", None, 1.4)], 4, "@مكة"), ("v", "ai_grain", 4), ("m", [("alexandria", "makkah", 1.3)], 4, "@الإسكندرية"), ("v", "p57926", 4)],
  "s03": [("m", [("habasha", "makkah", 1.3)], 4), ("v", "ai_hides", 4, "@فحمل"), ("v", "p91392", 4, "@فاستدعى"), ("v", "ai_stars", 4, "@ورجع")],
- "s04": [("m", [("madinah", "makkah", 1.4)], 5), ("v", "p138891", 4, "@يروي"), ("v", "p245681", 4, "@فقال"), ("m", [("madinah", None, 1.8)], 4, "@وأن")],
- "s05": [("v", "p136514", 4), ("m", [("oman", "madinah", 1.3)], 5, "@عُمان"), ("v", "ai_oman", 4, "@فأسلما"), ("v", "p85715", 4, "@وعن")],
+ "s04": [("m", [("madinah", "makkah", 1.4)], 5), ("v", "p138891", 4, "@يروي"), ("v", "p245681", 4, "@فقال")],
+ "s05": [("v", "p136514", 4), ("m", [("oman", "madinah", 1.3)], 5, "@ثم"), ("v", "ai_oman", 4), ("v", "p85715", 4, "@وعن")],
  "s06": [("v", "p74888", 4), ("m", [("jabiya", "madinah", 1.4)], 5, "@الجابية"), ("v", "p377554", 4, "@مصر"), ("v", "ai_barley", 4, "@حتى")],
  "s07": [("tac", "egypt", 1)],
  "s08": [("v", "ai_letter", 1), ("tac", "babylon", 8, "@المدد"), ("v", "ai_ladder", 1, "@وطلبوا")],
@@ -523,6 +523,7 @@ for fi, (st, kind) in enumerate(sorted(SFX_EV)):
     ln = round(min(ln, CRED_START - st), 2)
     off = (fi * 7) % 20 if kind in ("march", "fire") else (0.5 if kind == "arrows" else 0)
     fn = f"{name}_{fi}.wav"; out = os.path.join(AMB_DIR, fn)
+    off = off % max(0.1, dur(os.path.join(ROOT, "assets/sfx", name + ".mp3")) - ln)   # short sources: keep the cut inside the file
     if not os.path.exists(out):
         subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-ss", str(off), "-i", os.path.join(ROOT, "assets/sfx", name + ".mp3"), "-t", str(ln),
             "-af", f"aformat=channel_layouts=stereo,aresample=48000,highpass=f=50,loudnorm=I=-20:TP=-2:LRA=11,afade=t=in:d=0.08,afade=t=out:st={max(0.1, ln-1.0)}:d=1.0",

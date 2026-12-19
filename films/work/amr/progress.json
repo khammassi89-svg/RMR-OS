@@ -32,6 +32,10 @@
   "quran": {
    "at": "2026-12-19T16:14+03:00",
    "note": "Yusuf 99 Dibirov clip (from tts stage) verified present; sfx re-downloaded"
+  },
+  "build": {
+   "at": "2026-12-19T16:39+03:00",
+   "note": "build.py adapted (PLAN, maps, quotes, kinetic, credits); 7:37; hyperframes check 0 errors; footage_check OK"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/amr-doc"
