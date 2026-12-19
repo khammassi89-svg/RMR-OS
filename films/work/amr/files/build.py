@@ -40,12 +40,12 @@ PLAN = {
  "s08": [("v", "ai_letter", 1), ("tac", "babylon", 8, "@المدد"), ("v", "ai_ladder", 1, "@وطلبوا")],
  "s09": [("v", "ai_hides", 4), ("v", "p130459", 4, "@فسألهم"), ("v", "ai_stars", 4, "@رأينا")],
  "s10": [("m", [("alexandria", "babylon", 1.5)], 5), ("v", "p204565", 4, "@حاصرها"), ("v", "p102339", 4, "@فأرسل")],
- "s11": [("m", [("babylon", None, 1.6)], 4), ("v", "ai_nest", 5, "@فإذا"), ("v", "p2936", 4, "@لقد"), ("m", [("fustat", None, 2.2)], 6, "@فلما")],
+ "s11": [("m", [("alexandria", "babylon", 1.6)], 4), ("v", "ai_nest", 5, "@فإذا"), ("v", "p2936", 4, "@لقد"), ("m", [("fustat", None, 2.2)], 6, "@فلما")],
  "s12": [("v", "ai_grain", 4), ("m", [("madinah", "babylon", 1.3)], 6, "@فجرت"), ("v", "p121876", 4, "@القناة")],
  "s13": [("v", "p218714", 1), ("v", "ai_barley", 1, "@حين")],
  "s13q": [("v", "p160767", 5, 0), ("v", "p128773", 5, 0), ("v", "ai_sinai", 5, 0)],
  "s14": [("v", "p218873", 5), ("v", "ai_ladder", 4, "@بكى"), ("v", "ai_oman", 4, "@فإذا")],
- "s15": [("m", [("makkah", None, 1.4)], 4), ("m", [("babylon", "makkah", 1.5)], 5, "@عاد"), ("v", "ai_nest", 4, "@هذه")],
+ "s15": [("m", [("makkah", None, 1.4)], 4), ("m", [("fustat", "makkah", 1.5)], 5, "@عاد"), ("v", "ai_nest", 4, "@هذه")],
 }
 
 # natural sound bed per window (in place of music): name in assets/sfx, volume under narration

@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-19T16:39+03:00",
    "note": "build.py adapted (PLAN, maps, quotes, kinetic, credits); 7:37; hyperframes check 0 errors; footage_check OK"
+  },
+  "qa": {
+   "at": "2026-12-19T16:43+03:00",
+   "note": "check 0 errors; 34 snapshot frames reviewed; label fixes s11/s15; quran guard ok"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/amr-doc"
