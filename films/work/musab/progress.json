@@ -16,6 +16,10 @@
   "align": {
    "at": "2026-12-19T21:27+03:00",
    "note": "word_times 15 sections"
+  },
+  "footage": {
+   "at": "2026-12-19T21:37+03:00",
+   "note": "15 real clips (13 Pixabay + 2 Freepik), all new; in-points in inpoints.tsv"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/musab-doc"
