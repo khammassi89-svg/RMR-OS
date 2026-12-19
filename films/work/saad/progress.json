@@ -40,6 +40,10 @@
   "renders": {
    "at": "2026-12-19T12:55+03:00",
    "note": "16:9 rendered (8:45, -15.6 LUFS, TP -1.0); YouTube staged, Facebook scheduled"
+  },
+  "scheduled": {
+   "at": "2026-12-19T13:36+03:00",
+   "note": "all 4 posts scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/saad-doc"
