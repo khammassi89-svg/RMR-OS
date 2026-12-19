@@ -31,6 +31,12 @@ Every run saves Claude tokens with the caveman skills (`.claude/skills/caveman`,
    - Contact sheets and snapshots: look at the fewest frames that answer the question.
    - Do not repeat a search or a tool call whose answer you already have.
 5. Content rules and quality checks are never cut to save tokens. If saving tokens and a rule conflict, the rule wins.
+6. **Token plugins (user rule, 2026-12-19):** the project's `.claude/settings.json` turns on three plugins at session start, next to caveman: graphify, codeburn and ponytail. Use them every run:
+   - **graphify** (code map, no LLM): right after setup run `UV_PYTHON=3.12 uvx --from 'graphifyy[sql,mcp]==0.9.131' graphify update . > /tmp/graphify.log 2>&1; tail -3 /tmp/graphify.log`. Then find things with the graph before opening files: `graphify explain "AGENT.md"`, `graphify outline <file>`, `graphify def <name>`, `graphify query "<question>"`, `graphify section "<file>#<heading>"` (prefix each with the same `UV_PYTHON=3.12 uvx --from ...` if `graphify` is not on PATH). Read a file only at the lines the graph points to. Never run `graphify extract`, `label` or any command that calls an LLM, and never give it an API key: it would send the repository out. `graphify-out/` is not committed.
+   - **codeburn** (cost report): at the end of the run, before the report, run `npx -y codeburn@0.9.29 overview --period today --timezone Asia/Riyadh 2>&1 | head -25` and put its cost, tokens and cache-hit lines in the report next to the `budget.py measure` units.
+   - **ponytail** (simplest working code): any script you write or edit (build.py, helpers) takes the shortest change that works: no new abstractions, stdlib first.
+   - If a plugin fails to load or its command fails, carry on without it and say so in one line in the report; never stop a film for a plugin.
+   - headroom is not used in runs (it reroutes the API traffic through a local proxy and sends telemetry by default); only the user may turn it on.
 
 ## 1. Budget gate
 

@@ -1,0 +1,22 @@
+{
+  "env": {
+    "UV_PYTHON": "3.12",
+    "DO_NOT_TRACK": "1"
+  },
+  "extraKnownMarketplaces": {
+    "graphify": {
+      "source": { "source": "github", "repo": "Graphify-Labs/graphify", "ref": "05849b4d4fca94a4cba8b70501346720246106ed" }
+    },
+    "codeburn": {
+      "source": { "source": "github", "repo": "getagentseal/codeburn", "ref": "0609682cb9bf25e893a1bd54d09bce682b8af29e" }
+    },
+    "ponytail": {
+      "source": { "source": "github", "repo": "DietrichGebert/ponytail", "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67" }
+    }
+  },
+  "enabledPlugins": {
+    "graphify@graphify": true,
+    "codeburn@codeburn": true,
+    "ponytail@ponytail": true
+  }
+}
