@@ -1,0 +1,5 @@
+{
+ "film": 8, "slug": "saad", "timezone": "Asia/Riyadh",
+ "youtube_video": {"job_id": "ca6e82a37a634bc2aa6ee8630a9fe524", "request_id": "6a0b60619f6c4706a03586c585c369df", "upload_at": "2026-12-19T13:10:00+03:00", "youtube_publish_at": "2026-12-20T18:00:00+03:00"},
+ "facebook": {"job_id": "2229b3504bee47b0bf6647436c26b4b4", "request_id": "84d89d64eb81463c94341f952397db56", "scheduled": "2026-12-20T21:00:00+03:00"}
+}

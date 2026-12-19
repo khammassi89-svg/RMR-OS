@@ -36,6 +36,10 @@
   "qa": {
    "at": "2026-12-19T11:26+03:00",
    "note": "check 0 errors, 19 snapshot points reviewed, watermark fix"
+  },
+  "renders": {
+   "at": "2026-12-19T12:55+03:00",
+   "note": "16:9 rendered (8:45, -15.6 LUFS, TP -1.0); YouTube staged, Facebook scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/saad-doc"
