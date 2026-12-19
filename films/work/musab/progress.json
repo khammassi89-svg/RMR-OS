@@ -12,6 +12,10 @@
   "quran": {
    "at": "2026-12-19T21:27+03:00",
    "note": "Ahzab 23 Minshawi 27.5 s, Basmala first, trimmed at verse end"
+  },
+  "align": {
+   "at": "2026-12-19T21:27+03:00",
+   "note": "word_times 15 sections"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/musab-doc"
