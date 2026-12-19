@@ -18,7 +18,7 @@ AUD = {s["id"]: dur(os.path.join(HF, "assets/audio", s["id"] + ".wav")) for s in
 
 # ---------- map points (region plate z5.4, centre 40.6E 28.3N) ----------
 PTS = json.load(open(os.path.join(ROOT, "artifacts/map_points.json")))
-LBL = {"makkah": ("مكة المكرمة", ""), "madinah": ("يثرب · المدينة", "١٢ للبعثة"), "habasha": ("الحبشة", "٥ للبعثة"),
+LBL = {"makkah": ("مكة المكرمة", ""), "madinah": ("يثرب · المدينة", ""), "habasha": ("الحبشة", "٥ للبعثة"),
        "badr": ("بدر", "٢هـ"), "uhud": ("أُحُد", "٣هـ")}
 RIGHT = set()
 LABEL_ABOVE = {"habasha"}
@@ -35,12 +35,12 @@ PLAN = {
  "s05": [("m", [("habasha", "makkah", 1.3)], 6, "@الحبشة"), ("v", "p61947", 5, "@وعبر"), ("m", [("makkah", "habasha", 1.3)], 4, "@ثم"), ("v", "p165041", 5, "@ذهب"), ("m", [("makkah", None, 2.4)], 4, "@حتى")],
  "s06": [("m", [("makkah", None, 1.8)], 5, "@وفي"), ("v", "f3384981", 5, "@ولما"), ("m", [("madinah", "makkah", 1.5)], 6, "@يعلّمهم")],
  "s07": [("m", [("madinah", None, 2.0)], 3), ("v", "p136608", 5, "@وأخذ"), ("v", "p236705", 5, "@حتى"), ("m", [("madinah", None, 2.2)], 5, "@لم")],
- "s08": [("v", "ai_spear", 6, "@يحمل"), ("m", [("madinah", None, 2.4)], 5, "@فلم"), ("v", "p217850", 5, "@فركز")],
+ "s08": [("v", "ai_spear", 6), ("m", [("madinah", None, 2.4)], 4, "@وقال"), ("v", "p217850", 5, "@بهدوء"), ("m", [("madinah", None, 2.0)], 4, "@فركز")],
  "s09": [("m", [("madinah", None, 2.2)], 3), ("v", "ai_spear", 5, "@فقال"), ("v", "p163910", 5, "@ورجع"), ("m", [("madinah", None, 2.0)], 5, "@فما")],
  "s10": [("m", [("madinah", None, 1.6)], 4), ("m", [("makkah", "madinah", 1.4)], 6, "@عاد"), ("m", [("madinah", "makkah", 1.4)], 6, "@فتح")],
  "s11": [("m", [("madinah", "makkah", 1.5)], 4), ("m", [("badr", "madinah", 1.8)], 5, "@بدر"), ("v", "ai_banner", 5, "@الفتى")],
  "s12": [("v", "p16160", 1), ("tac", "uhud", 8, "@جاءت")],
- "s13": [("v", "ai_cloak", 6), ("m", [("uhud", None, 2.0)], 7, "@يروي"), ("m", [("uhud", None, 2.8)], 5, "@وتذكر")],
+ "s13": [("v", "ai_cloak", 6), ("m", [("uhud", None, 2.0)], 3, "@يروي"), ("v", "ai_banner", 5, "@فكنا"), ("m", [("uhud", None, 2.4)], 5, "@فأمرنا"), ("m", [("uhud", None, 2.8)], 5, "@وتذكر")],
  "s13q": [("v", "p50", 5, 0), ("v", "p22183", 5, 0), ("v", "p93914", 5, 0), ("v", "p37900", 5, 0)],
  "s14": [("m", [("madinah", None, 1.8)], 5), ("m", [("uhud", "madinah", 1.6)], 5, "@فتذكّر")],
  "s15": [("m", [("madinah", None, 1.6)], 5), ("m", [("makkah", "madinah", 1.4)], 5, "@ترك#1"), ("v", "p140567", 5, "@وخرج"), ("m", [("madinah", None, 1.5)], 5, "@وما")],
@@ -282,8 +282,8 @@ tw += [f'tl.fromTo("#title .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}
 # quote cards: (section, start offset in narration, end offset, text, source)
 # (section, cue word where the card starts (or seconds), end seconds or None, text, source)
 QUOTES = [
-    ("s08", "أوَتجلس", None, "«أوَتجلس فتسمع، فإن رضيت أمرًا قبلته، وإن كرهته كُفَّ عنك ما تكره»", "مصعب بن عمير لأسيد بن حضير · سيرة ابن هشام"),
-    ("s13", "فكنا", "وتذكر", "«فكنا إذا غطّينا بها رأسه خرجت رجلاه، وإذا غطّينا رجليه خرج رأسه»", "خبّاب بن الأرت · صحيح البخاري"),
+    ("s08", "أوَتجلس", "فركز", "«أوَتجلس فتسمع، فإن رضيت أمرًا قبلته، وإن كرهته كُفَّ عنك ما تكره»", "مصعب بن عمير لأسيد بن حضير · سيرة ابن هشام"),
+    ("s13", "فكنا", "فأمرنا", "«فكنا إذا غطّينا بها رأسه خرجت رجلاه، وإذا غطّينا رجليه خرج رأسه»", "خبّاب بن الأرت · صحيح البخاري"),
     ("s14", "قُتل", None, "«قُتل مصعب بن عمير وهو خيرٌ مني، كُفّن في بردة»", "عبد الرحمن بن عوف · صحيح البخاري"),
 ]
 _WT = json.load(open(os.path.join(ROOT, "artifacts/word_times.json")))
@@ -334,7 +334,6 @@ for qn, (sid, a, b, vo) in enumerate([w for w in windows if TEXT.get(w[0], {}).g
 KINETIC = [
     ("s06", "اثنا", 0, "١٢", "رجلًا من يثرب · العقبة الأولى"),
     ("s10", "ثلاثة", 0, "٧٣", "رجلًا وامرأتان · العقبة الثانية"),
-    ("s11", "الثانية", 0, "٢هـ", "غزوة بدر"),
 ]
 def cue_n(sid, cue, nth):
     k = 0
@@ -348,7 +347,7 @@ for ki, (sid, cue, nth, big, small) in enumerate(KINETIC):
     _, a, b, vo = win(sid)
     t0 = round(vo + cue_n(sid, cue, nth) - 0.15, 3); t1 = round(t0 + 2.6, 3)
     kid = f"kin{ki}"
-    low = any(sh["kind"] == "tac" and sh["start"] - 0.5 <= t0 <= sh["end"] for sh in shots)
+    low = any(sh["kind"] in ("tac", "map") and sh["start"] - 0.5 <= t0 <= sh["end"] for sh in shots)
     ov.append(f'<div id="{kid}" class="clip kin{" low" if low else ""}" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="7">'
               f'<div class="kin-big">{esc(big)}</div><div class="kin-rule"></div><div class="kin-sm">{esc(small)}</div></div>')
     tw += [f'tl.fromTo("#{kid} .kin-big", {{opacity:0, scale:1.8, filter:"blur(12px)"}}, {{opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"power3.out"}}, {t0});',
@@ -405,7 +404,7 @@ tw += [f'const WM_OP = {WM_OPACITY};', f'tl.fromTo("#wm", {{opacity:0}}, {{opaci
 for _s in shots:   # the watermark also steps aside on the region map and the opening dive
     if _s["kind"] in ("map", "dive") and _s["start"] > 1.5:
         tw += [f'tl.to("#wm", {{opacity:0, duration:0.4}}, {round(_s["start"] - 0.2, 3)});',
-               *([] if any(o["kind"] in ("tac", "map", "dive") and _s["end"] - 0.5 <= o["start"] <= _s["end"] + 1.0 for o in shots) else [f'tl.to("#wm", {{opacity:WM_OP, duration:0.6}}, {round(_s["end"] + 0.4, 3)});'])]
+               *([] if any(o["kind"] in ("tac", "map", "dive") and _s["end"] - 0.5 <= o["start"] <= _s["end"] + 1.0 for o in shots) or _s["end"] + 0.4 >= CRED_START - 1.4 else [f'tl.to("#wm", {{opacity:WM_OP, duration:0.6}}, {round(_s["end"] + 0.4, 3)});'])]
 tw += [f'tl.fromTo("#credits", {{opacity:0}}, {{opacity:1, duration:1.2}}, {round(CRED_START - 0.6,3)});',
        f'tl.fromTo("#cr-bg", {{scale:1.0}}, {{scale:1.12, duration:{CREDITS_LEN}, ease:"none"}}, {round(CRED_START - 0.6,3)});',
        f'tl.fromTo("#cr-roll", {{y:1080}}, {{y:()=>-(document.querySelector("#cr-roll").offsetHeight - 760), duration:{CREDITS_LEN - 3.0}, ease:"none"}}, {round(CRED_START + 0.4,3)});']
@@ -505,7 +504,7 @@ for i, s in enumerate(shots):
     tac_list.append([cid, s["scene"], round(t1 - t0, 3), _sc["acts"]])
     # the channel watermark steps aside while a battle map (with its legend in the same corner) is on screen
     _nxt = any(o["kind"] in ("tac", "map", "dive") and t1 - 0.5 <= o["start"] <= t1 + 1.0 for o in shots)
-    tw += [f'tl.to("#wm", {{opacity:0, duration:0.4}}, {round(t0 - 0.2, 3)});'] + ([] if _nxt else [
+    tw += [f'tl.to("#wm", {{opacity:0, duration:0.4}}, {round(t0 - 0.2, 3)});'] + ([] if _nxt or t1 >= CRED_START - 1.4 else [
            f'tl.to("#wm", {{opacity:WM_OP, duration:0.6}}, {round(t1, 3)});'])   # resolved acts, reused by build_vertical
     for et, ek in tactics.tac_events(s["scene"], round(t1 - t0, 3)):
         SFX_EV.append((round(t0 + et, 3), ek))

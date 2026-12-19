@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-19T21:57+03:00",
    "note": "build OK, 8:00, footage_check OK, quran guard OK"
+  },
+  "qa": {
+   "at": "2026-12-19T22:08+03:00",
+   "note": "hyperframes check 0 errors (16:9, 9:16); contact sheets 20+14 points OK; watermark hidden on maps and credits"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/musab-doc"
