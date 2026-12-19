@@ -24,6 +24,10 @@
   "maps": {
    "at": "2026-12-19T14:03+03:00",
    "note": "region+egypt AI plates passed; babylon from shaded relief (AI failed, cap)"
+  },
+  "ambience": {
+   "at": "2026-12-19T14:04+03:00",
+   "note": "8 Epidemic sounds"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/amr-doc"
