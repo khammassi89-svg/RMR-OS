@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-20T00:34+03:00",
    "note": "16:9 7:01 -16.1 LUFS TP -1.1; YouTube staged, Facebook scheduled; 9:16 rendering"
+  },
+  "scheduled": {
+   "at": "2026-12-20T00:59+03:00",
+   "note": "all four scheduled; YouTube upload retry pending (Upload-Post quota); Short link pending"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/bilal-doc"
