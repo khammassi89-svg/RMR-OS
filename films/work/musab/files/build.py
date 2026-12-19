@@ -469,7 +469,7 @@ els.append(f'<div id="subs" data-composition-id="subs" data-composition-src="com
 def ts(x):
     h = int(x // 3600); m = int(x % 3600 // 60); s_ = x % 60
     return f"{h:02d}:{m:02d}:{s_:06.3f}".replace(".", ",")
-open(os.path.join(ROOT, "artifacts/amr.ar.srt"), "w").write(
+open(os.path.join(ROOT, "artifacts/musab.ar.srt"), "w").write(
     "\n".join(f"{i+1}\n{ts(a)} --> {ts(b)}\n{t}\n" for i, (a, b, t) in enumerate(cues)))
 print("subtitle cues", len(cues))
 

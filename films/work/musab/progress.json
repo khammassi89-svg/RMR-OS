@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-19T22:08+03:00",
    "note": "hyperframes check 0 errors (16:9, 9:16); contact sheets 20+14 points OK; watermark hidden on maps and credits"
+  },
+  "renders": {
+   "at": "2026-12-19T22:48+03:00",
+   "note": "16:9 rendered 7:59, -15.5 LUFS, TP -1.0; YouTube staged (publishAt 12-22 18:00), Facebook 12-22 21:00; 9:16 rendering"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/musab-doc"

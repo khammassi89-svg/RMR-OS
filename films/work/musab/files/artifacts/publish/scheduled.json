@@ -1,0 +1,16 @@
+{
+ "film": 10,
+ "slug": "musab",
+ "timezone": "Asia/Riyadh",
+ "youtube_video": {
+  "job_id": "4167a62221c54e13a495fd28d3a7ea45",
+  "request_id": "b67b251cafeb4b83b3f7a8a9441d2ab3",
+  "upload_at": "2026-12-19T23:02:00+03:00",
+  "youtube_publish_at": "2026-12-22T18:00:00+03:00"
+ },
+ "facebook": {
+  "job_id": "ff257e88145b42c3953ea45317349b6e",
+  "request_id": "50501611a25944da90b041fdfcc8096b",
+  "scheduled": "2026-12-22T21:00:00+03:00"
+ }
+}
