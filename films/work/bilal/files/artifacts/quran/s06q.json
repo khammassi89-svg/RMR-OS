@@ -1,0 +1,20 @@
+{
+ "out": "hf/assets/audio/s06q.wav",
+ "duration": 34.56,
+ "surah": 49,
+ "surah_name": "الحجرات",
+ "from": 13,
+ "to": 13,
+ "reciter": "minshawi",
+ "reciter_ar": "محمد صديق المنشاوي",
+ "basmala": true,
+ "matched_words": 12,
+ "verses": [
+  {
+   "n": 13,
+   "text": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ"
+  }
+ ],
+ "reference": "سورة الحجرات: ١٣",
+ "source_audio": "https://media.way2quran.com/muhammad-siddiq-al-minshawi/hafs-an-asim/049.mp3"
+}
