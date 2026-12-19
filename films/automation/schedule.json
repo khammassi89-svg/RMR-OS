@@ -172,7 +172,9 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2026-12-21",
-   "status": "producing"
+   "status": "scheduled",
+   "slug": "amr",
+   "youtube": "https://www.youtube.com/watch?v=HbPs9F-JRz8"
   },
   {
    "slot": 105,

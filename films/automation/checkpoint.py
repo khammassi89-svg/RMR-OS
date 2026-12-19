@@ -27,7 +27,7 @@ BRANCH = "claude/cool-bohr-jbeom2"
 STAGES = "script tts align footage stills maps quran ambience build qa renders scheduled".split()
 KEEP = ["artifacts/**/*.json", "artifacts/**/*.md", "artifacts/**/*.tsv", "artifacts/**/*.srt", "artifacts/**/*.txt",
         "*.py", "assets/hf_images/*.png", "assets/hf_images/*.jpg", "assets/stills/**/*.png", "assets/stills/**/*.jpg",
-        "hf/assets/map/*.jpg", "hf/assets/map/*.png", "hf/assets/audio/*.wav", "hf/assets/amb/*.wav",
+        "hf/assets/map/*.jpg", "hf/assets/map/*.png", "hf/assets/audio/*.wav", "hf/assets/amb/*.wav", "assets/sfx/*.mp3",
         "hf/assets/quran/*.wav", "hf/assets/quran/*.mp3", "hf/assets/photos/*.jpg", "hf/assets/photos/*.png"]
 MAX_FILE = 12 * 2**20
 

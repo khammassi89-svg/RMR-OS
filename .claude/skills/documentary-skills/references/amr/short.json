@@ -1,0 +1,15 @@
+{
+ "src": "renders/amr_tiktok.mp4",
+ "out": "renders/amr-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[9.9, 32.9], [223.55, 234.45], [290.5, 305.7]],
+ "hook": ["رسالة تأمره بالرجوع إن لم يدخل مصر…", "فقال: ألسنا في مصر؟"],
+ "hook_len": 3.8,
+ "title": "عمرو بن العاص · فاتح مصر",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}

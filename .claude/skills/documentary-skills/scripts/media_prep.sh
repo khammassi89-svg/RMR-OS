@@ -11,18 +11,18 @@ GRADE_STILL="eq=saturation=0.92:contrast=1.03,colorbalance=rs=0.04:gs=0.01:bs=-0
 case "$mode" in
   grade)
     in=$1 out=$2 ss=${3:-0}
-    ffmpeg -y -v error -ss "$ss" -i "$in" -t 10 -an \
+    ffmpeg -y -v error -ss "$ss" -i "$in" -t "${4:-10}" -an \
       -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,$GRADE" \
       -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p "$out" ;;
   still)
-    in=$1 out=$2 dir=${3:-in}; N=270   # 9 s at 30 fps
+    in=$1 out=$2 dir=${3:-in}; sec=${4:-9}; N=$((sec*30))   # 9 s at 30 fps by default
     case "$dir" in
       in)    z="1+0.12*on/$N"; x="iw/2-(iw/zoom/2)"; y="ih/2-(ih/zoom/2)" ;;
       out)   z="1.12-0.12*on/$N"; x="iw/2-(iw/zoom/2)"; y="ih/2-(ih/zoom/2)" ;;
       left)  z="1.12"; x="(iw-iw/zoom)*(1-on/$N)"; y="ih/2-(ih/zoom/2)" ;;
       right) z="1.12"; x="(iw-iw/zoom)*on/$N"; y="ih/2-(ih/zoom/2)" ;;
     esac
-    ffmpeg -y -v error -loop 1 -i "$in" -t 9 \
+    ffmpeg -y -v error -loop 1 -i "$in" -t "$sec" \
       -vf "scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,zoompan=z='$z':x='$x':y='$y':d=1:s=1920x1080:fps=30,$GRADE_STILL" \
       -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p "$out" ;;
   amb)

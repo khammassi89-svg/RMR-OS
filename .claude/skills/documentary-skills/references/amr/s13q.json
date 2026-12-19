@@ -1,0 +1,21 @@
+{
+ "out": "hf/assets/audio/s13q.wav",
+ "duration": 21.15,
+ "surah": 12,
+ "surah_name": "يوسف",
+ "from": 99,
+ "to": 99,
+ "reciter": "dibirov",
+ "reciter_ar": "محمد ديبيروف",
+ "basmala": true,
+ "matched_words": 11,
+ "verses": [
+  {
+   "n": 99,
+   "text": "فَلَمَّا دَخَلُواْ عَلَىٰ يُوسُفَ ءَاوَىٰٓ إِلَيۡهِ أَبَوَيۡهِ وَقَالَ ٱدۡخُلُواْ مِصۡرَ إِن شَآءَ ٱللَّهُ ءَامِنِينَ"
+  }
+ ],
+ "reference": "سورة يوسف: ٩٩",
+ "source_audio": "https://media.way2quran.com/muhammad-dybyrwf/hafs-an-asim/012.mp3",
+ "note": "tail spliced by hand: the automatic cut ended before «آمنين»; source 1688.75–1690.90 s appended, faded before «ورفع»"
+}
