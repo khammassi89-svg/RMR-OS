@@ -28,6 +28,10 @@
   "ambience": {
    "at": "2026-12-19T11:12+03:00",
    "note": "8 Epidemic sounds"
+  },
+  "build": {
+   "at": "2026-12-19T11:24+03:00",
+   "note": "8:45, 51 shots, hyperframes check 0 errors, footage_check OK"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/saad-doc"
