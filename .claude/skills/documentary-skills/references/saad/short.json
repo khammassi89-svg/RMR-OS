@@ -1,0 +1,15 @@
+{
+ "src": "renders/saad_tiktok.mp4",
+ "out": "renders/saad-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[0.5, 26.2], [171.9, 184.7], [295.4, 309.2]],
+ "hook": ["قائد جيش لا يقدر على الجلوس…", "ويدير أعظم معارك المشرق!"],
+ "hook_len": 3.8,
+ "title": "سعد بن أبي وقاص · خال النبي",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}

@@ -153,7 +153,14 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2026-12-20",
-   "status": "producing"
+   "status": "scheduled",
+   "youtube_url": "https://www.youtube.com/watch?v=8gvlRB6kPuQ",
+   "scheduled": {
+    "youtube": "2026-12-20 18:00",
+    "tiktok": "2026-12-20 20:00",
+    "facebook": "2026-12-20 21:00",
+    "short": "2026-12-21 13:00"
+   }
   },
   {
    "slot": 104,
