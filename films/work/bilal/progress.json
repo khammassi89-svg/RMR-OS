@@ -28,6 +28,10 @@
   "maps": {
    "at": "2026-12-19T23:58+03:00",
    "note": "region AI-restyled, passed ai_map_plate"
+  },
+  "ambience": {
+   "at": "2026-12-19T23:58+03:00",
+   "note": "6 Epidemic Sound tracks"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/bilal-doc"
