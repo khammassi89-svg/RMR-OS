@@ -1,0 +1,15 @@
+{
+ "src": "renders/aisha_tiktok.mp4",
+ "out": "renders/aisha-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[97.5, 107.5], [109.5, 133.9], [280.1, 291.8]],
+ "hook": ["«أيُّ الناس أحبُّ إليك؟»", "فكان الجواب اسمًا واحدًا"],
+ "hook_len": 3.8,
+ "title": "عائشة أم المؤمنين · العالمة",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}

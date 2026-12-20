@@ -32,6 +32,22 @@
   "ambience": {
    "at": "2026-12-20T10:03+03:00",
    "note": "5 Epidemic Sound beds"
+  },
+  "build": {
+   "at": "2026-12-20T21:29+03:00",
+   "note": "resumed: clips re-graded (p361350 slowed 1.3x to fit, p85016 30s), KB remade, dive remade; 6:48"
+  },
+  "qa": {
+   "at": "2026-12-20T21:31+03:00",
+   "note": "check 0 errors, 21 snapshots OK, footage_check OK (15 clips, 0 reused), quran guard OK; credit channel line bidi fix"
+  },
+  "renders": {
+   "at": "2026-12-20T23:10+03:00",
+   "note": "16:9 6:48 -15.5 LUFS TP -1.0; 9:16 6:48 -15.5/-1.0; Short 52.7s -14.7/-1.1"
+  },
+  "scheduled": {
+   "at": "2026-12-20T23:13+03:00",
+   "note": "all 4 scheduled; SHORT LINK PENDING: when YouTube job 87610093 has post_url (retry ~2026-12-21 11:54 Mecca), edit_scheduled job d6f6a151 platformContent.youtube (link line first), then checkpoint.py done aisha + batch close"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/aisha-doc"

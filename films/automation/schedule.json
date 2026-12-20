@@ -242,8 +242,9 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2026-12-26",
-   "status": "producing",
-   "slug": "aisha"
+   "status": "scheduled",
+   "slug": "aisha",
+   "scheduled": true
   },
   {
    "slot": 110,
