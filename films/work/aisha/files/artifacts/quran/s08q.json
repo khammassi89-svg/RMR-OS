@@ -1,15 +1,15 @@
 {
  "out": "hf/assets/audio/s08q.wav",
- "duration": 44.25,
+ "duration": 34.88,
  "surah": 24,
  "surah_name": "النور",
  "from": 11,
  "to": 11,
- "reciter": "muaiqly",
- "reciter_ar": "ماهر المعيقلي",
+ "reciter": "qatami",
+ "reciter_ar": "ناصر القطامي",
  "basmala": true,
  "matched_words": 21,
- "sadaqa_start": 41.7,
+ "sadaqa_start": 32.33,
  "verses": [
   {
    "n": 11,
@@ -17,6 +17,8 @@
   }
  ],
  "reference": "سورة النور: ١١",
- "source_audio": "https://www.youtube.com/watch?v=xuQUILjgknI",
- "license": "CC BY (YouTube)"
+ "source_audio": "https://www.youtube.com/watch?v=Ab46igsP6sg",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alqtami",
+ "note": "replaced Muaiqly (unofficial channel @almuaiqly10, commercial use forbidden) with Qatami official CC BY, fix 2026-12-20"
 }

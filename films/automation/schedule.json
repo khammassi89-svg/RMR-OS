@@ -215,7 +215,8 @@
    "warn": false,
    "produce_by": "2026-12-24",
    "status": "scheduled",
-   "slug": "salman"
+   "slug": "salman",
+   "youtube_url": "https://www.youtube.com/watch?v=zQEpMnDhGRY"
   },
   {
    "slot": 108,
@@ -228,7 +229,8 @@
    "warn": false,
    "produce_by": "2026-12-25",
    "status": "scheduled",
-   "slug": "khadija"
+   "slug": "khadija",
+   "youtube_url": "https://www.youtube.com/watch?v=CKY8o-yNHYI"
   },
   {
    "slot": 109,

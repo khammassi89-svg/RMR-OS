@@ -26,20 +26,12 @@
    "note": "region AI restyle PASS shift 0.39px"
   },
   "quran": {
-   "at": "2026-12-20T11:49+03:00",
-   "note": "re-cut: An-Nur 11 by Maher Al-Muaiqly (CC BY, xuQUILjgknI), new reciter rule 2026-12-20"
+   "at": "2026-12-20T16:20+03:00",
+   "note": "re-cut: An-Nur 11 by Nasser Al-Qatami (official @Alqtami, CC BY, Ab46igsP6sg); Muaiqly dropped (unofficial channel). duration 34.88, sadaqa 32.33"
   },
   "ambience": {
    "at": "2026-12-20T10:03+03:00",
    "note": "5 Epidemic Sound beds"
-  },
-  "build": {
-   "at": "2026-12-20T12:03+03:00",
-   "note": "rebuild: Muaiqly + sadaqa, drone nature under verse card (new rules 2026-12-20)"
-  },
-  "qa": {
-   "at": "2026-12-20T12:50+03:00",
-   "note": "16:9 render 6:58, -15.4 LUFS, TP -1.2; YouTube staged, Facebook scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/aisha-doc"
