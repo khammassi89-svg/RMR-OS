@@ -1,0 +1,10 @@
+{
+ "slug": "khadija",
+ "stages": {
+  "script": {
+   "at": "2026-12-20T05:20+03:00",
+   "note": "script 16 sections, 6 Firecrawl checks"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/khadija-doc"
+}
