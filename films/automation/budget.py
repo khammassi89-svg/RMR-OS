@@ -47,7 +47,7 @@ def status():
     fit = max(0, (allow - used) // per)
     return dict(week_start=ws.isoformat(), weekly_limit=limit, calibrated=bool(cfg["weekly_limit_units"]), project_allowance=allow,
                 used_this_week=used, remaining=allow - used, per_film=per, films_this_week=films_done,
-                films_that_still_fit=int(min(fit, max(0, cfg["films_per_week_target"] - films_done))),
+                films_that_still_fit=int(fit),
                 films_today=sum(1 for x in day if x["kind"] == "film"), max_films_per_day=cfg["max_films_per_day"],
                 films_per_week_possible=int(allow // per), share=share)
 
