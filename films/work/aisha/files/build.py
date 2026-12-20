@@ -35,14 +35,14 @@ PLAN = {
  "s06": [("v", "f3543859", 5), ("v", "ai_necklace", 5, "@فانقطع"), ("v", "p361350", 4, "@فأنزل"), ("v", "ai_necklace", 4, "@فقال"), ("v", "px_790640", 4, "@ثم")],
  "s07": [("m", [("madinah", None, 1.6)], 4), ("v", "ai_room", 5, "@فأشاع"), ("m", [("madinah", None, 2.2)], 3, "@ثم"), ("v", "px_4179080", 5, "@وقالت")],
  "s08": [("m", [("madinah", None, 2.0)], 1)],
- "s08q": [("v", "p98565", 5.5, 0), ("v", "p151940", 6, 0), ("v", "p133672", 4.5, 0), ("v", "p111171", 6, 0), ("v", "px_1850713", 4, 0)],
- "s09": [("m", [("madinah", None, 2.0)], 4), ("m", [("madinah", None, 2.6)], 4, "@فقالت#1"), ("m", [("madinah", None, 2.8)], 4, "@كانت")],
- "s10": [("m", [("madinah", None, 1.8)], 4), ("v", "ai_dates", 5, "@وقال"), ("m", [("madinah", None, 2.6)], 4, "@فقالت")],
+ "s08q": [("v", "p22512", 4, 0), ("v", "p85016", 6.0, 0)],
+ "s09": [("m", [("madinah", None, 2.0)], 4), ("v", "p111171", 4, "@فقالت#1"), ("m", [("madinah", None, 2.8)], 4, "@كانت")],
+ "s10": [("m", [("madinah", None, 1.8)], 4), ("v", "ai_dates", 5, "@وقال"), ("v", "p151940", 4, "@فقالت")],
  "s11": [("m", [("madinah", None, 2.2)], 5), ("v", "ai_room", 5, "@وكانت"), ("m", [("madinah", None, 3.0)], 4, "@ودُفن")],
  "s12": [("m", [("madinah", None, 1.8)], 4), ("m", [("madinah", None, 2.2)], 4, "@روت"), ("m", [("madinah", None, 2.6)], 4, "@وكانت"), ("v", "p128119", 5, "@قال"), ("v", "px_6223778", 4, "@فسألنا")],
  "s13": [("m", [("madinah", None, 1.8)], 4), ("v", "p123841", 5, "@فقسمتها"), ("m", [("madinah", None, 2.4)], 4, "@فقالت"), ("m", [("madinah", None, 2.0)], 3, "@فقالت#1")],
  "s14": [("m", [("madinah", None, 1.6)], 3), ("m", [("basra", "madinah", 1.2)], 5, "@خرجت"), ("m", [("madinah", "basra", 1.2)], 5, "@فأكرمها"), ("m", [("madinah", None, 2.6)], 4, "@وكانت")],
- "s15": [("m", [("madinah", None, 2.2)], 5), ("m", [("madinah", None, 3.0)], 4, "@وصلّى")],
+ "s15": [("m", [("madinah", None, 2.2)], 5), ("v", "p133672", 4, "@وصلّى"), ("m", [("madinah", None, 2.8)], 4, "@بين")],
  "s16": [("v", "ai_valley", 5), ("v", "px_2479326", 4, "@الثريد"), ("v", "px_6223778", 4, "@رحلت")],
 }
 
@@ -325,6 +325,8 @@ for qn, (sid, a, b, vo) in enumerate([w for w in windows if TEXT.get(w[0], {}).g
     info = json.load(open(os.path.join(ROOT, TEXT[sid]["quran"])))
     verses = " ".join(f'{v["text"]} \uFD3F{str(v["n"]).translate(AR_DIG)}\uFD3E' for v in info["verses"])
     t0, t1 = round(vo - 0.4, 3), round(b - 0.2, 3)
+    if info.get("sadaqa_start"):   # the card leaves before the narrator's «صدق الله العظيم»
+        t1 = round(vo + info["sadaqa_start"] - 0.3, 3)
     qid = f"qr{qn}"
     bas = f'<div class="q-src" style="margin-bottom:18px">{BASMALA_TXT}</div>' if info.get("basmala") else ""
     ov.append(f'<div id="{qid}" class="clip quote quran" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="7">'
@@ -397,7 +399,7 @@ PP = [l.rstrip("\n").split("\t") for l in open(os.path.join(ROOT, "artifacts/pix
 PP and sec("صور فوتوغرافية", ['<span class="lat">Pixabay · Pixabay Content License</span>'] + [f'<span class="lat">{esc(u)} — Pixabay #{i}</span>' for i, u, *_ in PP])
 sec("صور الأماكن", ["مولَّدة بالذكاء الاصطناعي"])
 sec("الخرائط", ['<span class="lat">Esri, Maxar, Earthstar Geographics</span>', "مُحسَّنة بالذكاء الاصطناعي"])
-sec("التلاوة", ["تلاوة الشيخ محمد صديق المنشاوي رحمه الله", '<span class="lat">المصدر: way2quran.com</span>'])
+sec("التلاوة", ["تلاوة الشيخ ماهر المعيقلي (CC BY)"])
 sec("تنبيه", ["يحتوي هذا الفيلم على صوت وصور مولَّدة بالذكاء الاصطناعي.",
               "لا يظهر فيه تصوير لأي نبي أو صحابي أو صحابية، والمعارك ممثلة بأشكال هندسية على الخرائط.",
               "الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط. الأقوال المنقولة من المصادر المذكورة بتصرف يسير."])
@@ -591,6 +593,7 @@ INDEX = f"""<!doctype html>
       .ti-sub {{ font-family: "Amiri", serif; font-weight: 700; color: #f3e9d2; font-size: 64px; text-shadow: 0 2px 18px rgba(0,0,0,.7); }}
       .cl-txt {{ font-family: "Amiri", serif; font-weight: 400; color: #f3e9d2; font-size: 54px; }}
       .q-shade {{ opacity: 0; position: absolute; inset: 0; background: rgba(13,9,4,.62); }}
+      .quran .q-shade {{ background: rgba(13,9,4,.42); }}
       .q-box {{ position: absolute; left: 240px; right: 240px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }}
       .q-txt {{ font-family: "Amiri", serif; font-weight: 700; color: #f3e9d2; font-size: 66px; line-height: 1.6; text-shadow: 0 3px 22px rgba(0,0,0,.8); }}
       .q-rule {{ width: 200px; height: 3px; background: #d4ad57; }}

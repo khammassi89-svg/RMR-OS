@@ -26,16 +26,16 @@
    "note": "region AI restyle PASS shift 0.39px"
   },
   "quran": {
-   "at": "2026-12-20T10:03+03:00",
-   "note": "An-Nur 11 Minshawi 38.9s"
+   "at": "2026-12-20T11:49+03:00",
+   "note": "re-cut: An-Nur 11 by Maher Al-Muaiqly (CC BY, xuQUILjgknI), new reciter rule 2026-12-20"
   },
   "ambience": {
    "at": "2026-12-20T10:03+03:00",
    "note": "5 Epidemic Sound beds"
   },
   "build": {
-   "at": "2026-12-20T10:15+03:00",
-   "note": "build.py: check 0 errors, footage_check OK (14 clips), quran guard ok"
+   "at": "2026-12-20T12:03+03:00",
+   "note": "rebuild: Muaiqly + sadaqa, drone nature under verse card (new rules 2026-12-20)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/aisha-doc"
