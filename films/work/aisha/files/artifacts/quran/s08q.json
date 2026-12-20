@@ -1,14 +1,14 @@
 {
  "out": "hf/assets/audio/s08q.wav",
- "duration": 38.94,
+ "duration": 40.9,
  "surah": 24,
  "surah_name": "النور",
  "from": 11,
  "to": 11,
- "reciter": "minshawi",
- "reciter_ar": "محمد صديق المنشاوي",
+ "reciter": "muaiqly",
+ "reciter_ar": "ماهر المعيقلي",
  "basmala": true,
- "matched_words": 18,
+ "matched_words": 21,
  "verses": [
   {
    "n": 11,
@@ -16,5 +16,6 @@
   }
  ],
  "reference": "سورة النور: ١١",
- "source_audio": "https://media.way2quran.com/muhammad-siddiq-al-minshawi/hafs-an-asim/024.mp3"
+ "source_audio": "https://www.youtube.com/watch?v=xuQUILjgknI",
+ "license": "CC BY (YouTube)"
 }
