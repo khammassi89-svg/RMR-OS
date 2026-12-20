@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-20T05:16+03:00",
    "note": "16:9 7:59 -15.2 LUFS TP -1.0; 9:16 7:59 -15.2/-1.0; Short 58.7 s -14.3/-1.5"
+  },
+  "scheduled": {
+   "at": "2026-12-20T05:18+03:00",
+   "note": "all four posts scheduled; YouTube upload auto-retry ~11:36 Mecca"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/salman-doc"
