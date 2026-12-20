@@ -8,10 +8,11 @@ Creative Commons (CC BY) video on the reciter's own YouTube channel, 48 kHz ster
 |---|---|---|---|
 | basmala/muaiqly.wav | ماهر المعيقلي | https://www.youtube.com/watch?v=3XRs0uoPEjE (سورة العنكبوت، المصحف المرتل) | 0.15–4.95 s |
 | basmala/luhaydan.wav | محمد اللحيدان | https://www.youtube.com/watch?v=50aCQ_YS-90 (سورة يوسف) | 4.25–7.15 s |
+| basmala/qatami.wav | ناصر القطامي | https://www.youtube.com/watch?v=3tE-QnhutNA (سورة العصر، المصحف المرئي 1438هـ؛ chosen by the user) | 1.35–5.00 s |
 
 A reciter with no clip here cannot be used until one is added: find a CC video on his own channel
 that opens a surah with an audible Basmala (his murattal), cut it, and add a row.
 
-**ناصر القطامي: no clip yet.** The CC videos on @Alqtami checked so far are prayer recordings with a
-silent Basmala: jICWTQC_VBo and -c-2sP76QD8 (الملك), _TTS1epr8zQ (الكهف), ika8wvdCQ1Y (الانفطار).
-Until a clip is added, `quran_clip.py --reciter qatami` stops; use muaiqly or luhaydan.
+
+`sadaqa.wav`: the narrator's «صدق الله العظيم» (channel voice, Gemini TTS en-us-arlo, reverent style, 1.95 s,
+−17 LUFS). `quran_clip.py` appends it after every recitation (user rule, 2026-12-20).

@@ -334,6 +334,8 @@ for qn, (sid, a, b, vo) in enumerate([w for w in windows if TEXT.get(w[0], {}).g
     info = json.load(open(os.path.join(ROOT, TEXT[sid]["quran"])))
     verses = " ".join(f'{v["text"]} \uFD3F{str(v["n"]).translate(AR_DIG)}\uFD3E' for v in info["verses"])
     t0, t1 = round(vo - 0.4, 3), round(b - 0.2, 3)
+    if info.get("sadaqa_start"):   # the card leaves before the narrator's «صدق الله العظيم»
+        t1 = round(vo + info["sadaqa_start"] - 0.3, 3)
     qid = f"qr{qn}"
     bas = f'<div class="q-src" style="margin-bottom:18px">{BASMALA_TXT}</div>' if info.get("basmala") else ""
     ov.append(f'<div id="{qid}" class="clip quote quran" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="7">'
@@ -598,6 +600,7 @@ INDEX = f"""<!doctype html>
       .ti-sub {{ font-family: "Amiri", serif; font-weight: 700; color: #f3e9d2; font-size: 64px; text-shadow: 0 2px 18px rgba(0,0,0,.7); }}
       .cl-txt {{ font-family: "Amiri", serif; font-weight: 400; color: #f3e9d2; font-size: 54px; }}
       .q-shade {{ opacity: 0; position: absolute; inset: 0; background: rgba(13,9,4,.62); }}
+      .quran .q-shade {{ background: rgba(13,9,4,.42); }}
       .q-box {{ position: absolute; left: 240px; right: 240px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }}
       .q-txt {{ font-family: "Amiri", serif; font-weight: 700; color: #f3e9d2; font-size: 66px; line-height: 1.6; text-shadow: 0 3px 22px rgba(0,0,0,.8); }}
       .q-rule {{ width: 200px; height: 3px; background: #d4ad57; }}
