@@ -1,0 +1,29 @@
+{
+ "film": 12,
+ "slug": "salman",
+ "timezone": "Asia/Riyadh",
+ "youtube_video": {
+  "job_id": "fd97e0d3164049b5b98ee30c82afb888",
+  "request_id": "600c4fa269b44294aa23fbd119412a05",
+  "upload_at": "2026-12-20T05:00:00+03:00",
+  "youtube_publish_at": "2026-12-24T18:00:00+03:00",
+  "status": "retryable: Upload-Post's YouTube daily upload quota reached; auto-retry about 2026-12-20 11:36 Mecca (publishAt unchanged 2026-12-24 18:00)"
+ },
+ "facebook": {
+  "job_id": "26517a7923d34a168c00c177343987dc",
+  "request_id": "cde72a2790fe4e69b4b0fb2115d0795a",
+  "scheduled": "2026-12-24T21:00:00+03:00"
+ },
+ "tiktok": {
+  "job_id": "b6f62238c0e14fb1a4c2eff95208deb1",
+  "request_id": "ab1a452d211f4ceb95f537e416739eda",
+  "scheduled": "2026-12-24T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "60e75f2fb847485d9c7ce6d2deff163a",
+  "request_id": "abbfd4108c0845ae902541b824c9f35c",
+  "scheduled": "2026-12-25T13:00:00+03:00",
+  "short_link_pending": true,
+  "first_comment": false
+ }
+}

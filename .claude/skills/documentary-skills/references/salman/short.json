@@ -1,0 +1,15 @@
+{
+ "src": "renders/salman_tiktok.mp4",
+ "out": "renders/salman-short.mp4",
+ "fonts": "hf-v/assets/fonts",
+ "segments": [[0.5, 12.7], [199.1, 214.45], [233.1, 247.0], [385.1, 395.8]],
+ "hook": ["حارسُ نارٍ في فارس…", "خرج يبحث عن الحق حتى وجده"],
+ "hook_len": 3.8,
+ "title": "سلمان الفارسي · الباحث عن الحق",
+ "subtitle": "فيلم وثائقي كامل",
+ "cta": ["شاهد الفيلم كاملًا على القناة", "واشترك ليصلك الفيلم القادم"],
+ "end_len": 6.5,
+ "end_video": "renders/short_end_subscribe.mp4",
+ "taps": [2.85, 3.87],
+ "hook_top": 820
+}
