@@ -32,6 +32,10 @@
   "ambience": {
    "at": "2026-12-20T10:03+03:00",
    "note": "5 Epidemic Sound beds"
+  },
+  "build": {
+   "at": "2026-12-20T21:29+03:00",
+   "note": "resumed: clips re-graded (p361350 slowed 1.3x to fit, p85016 30s), KB remade, dive remade; 6:48"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/aisha-doc"
