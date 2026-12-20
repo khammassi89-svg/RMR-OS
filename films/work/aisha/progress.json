@@ -20,6 +20,10 @@
   "stills": {
    "at": "2026-12-20T10:03+03:00",
    "note": "Soul 2.0 x8 (3 rejected/cropped), 1 regen x2"
+  },
+  "maps": {
+   "at": "2026-12-20T10:03+03:00",
+   "note": "region AI restyle PASS shift 0.39px"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/aisha-doc"
