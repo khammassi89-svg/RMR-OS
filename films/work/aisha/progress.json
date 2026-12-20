@@ -32,6 +32,10 @@
   "ambience": {
    "at": "2026-12-20T10:03+03:00",
    "note": "5 Epidemic Sound beds"
+  },
+  "build": {
+   "at": "2026-12-20T10:15+03:00",
+   "note": "build.py: check 0 errors, footage_check OK (14 clips), quran guard ok"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/aisha-doc"
