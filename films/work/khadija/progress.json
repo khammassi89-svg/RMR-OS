@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-20T05:23+03:00",
    "note": "15 WAVs 274.8 s, est $0.070"
+  },
+  "align": {
+   "at": "2026-12-20T05:25+03:00",
+   "note": "word_times 15 sections"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/khadija-doc"
