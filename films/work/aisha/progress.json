@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-20T09:42+03:00",
    "note": "script 17 sections + sources.md (8 Firecrawl calls)"
+  },
+  "tts": {
+   "at": "2026-12-20T10:03+03:00",
+   "note": "6 requests, est $0.072 (worst $0.216)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/aisha-doc"
