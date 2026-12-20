@@ -32,6 +32,10 @@
   "ambience": {
    "at": "2026-12-20T03:42+03:00",
    "note": "7 Epidemic Sound beds/effects downloaded for this film"
+  },
+  "build": {
+   "at": "2026-12-20T03:52+03:00",
+   "note": "build.py done: 479.45 s, 42 shots, check 0 errors, footage_check OK"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/salman-doc"
