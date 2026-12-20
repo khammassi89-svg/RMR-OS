@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-20T05:45+03:00",
    "note": "build revised: quote cards off maps; check 0 errors"
+  },
+  "qa": {
+   "at": "2026-12-20T06:17+03:00",
+   "note": "check 0 errors both cuts; contact sheet 17 points; 16:9 6:25 -15.9 LUFS TP -1.2"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/khadija-doc"
