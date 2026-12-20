@@ -41,6 +41,8 @@ CC = {"qatami": ("ناصر القطامي", "https://www.youtube.com/@Alqtami"),
       "muaiqly": ("ماهر المعيقلي", "https://www.youtube.com/@almuaiqly10"),
       "luhaydan": ("محمد اللحيدان", "https://www.youtube.com/@Alluhaydan")}
 BASMALA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../films/quran_cc/basmala")
+# The narrator's «صدق الله العظيم», said softly after every recitation (user rule 2026-12-20).
+SADAQA_WAV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../films/quran_cc/sadaqa.wav")
 TEXT_URL = "https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/{s}.json"
 CACHE = os.path.expanduser("~/.cache/siyar-quran-w2q")
 BASMALA = "بسم الله الرحمن الرحيم"
@@ -116,6 +118,8 @@ def main():
     p.add_argument("--source-url", help="YouTube watch URL of that recitation, for the credits")
     p.add_argument("--basmala-wav", help="Basmala clip of the same reciter (default films/quran_cc/basmala/<reciter>.wav)")
     p.add_argument("--no-basmala", action="store_true")
+    p.add_argument("--sadaqa-wav", help="narrator's «صدق الله العظيم» (default films/quran_cc/sadaqa.wav)")
+    p.add_argument("--no-sadaqa", action="store_true", help="leave out «صدق الله العظيم» after the verses")
     p.add_argument("--out", required=True)
     p.add_argument("--json")
     p.add_argument("--pad", type=float, default=0.35, help="seconds kept after the last word")
@@ -195,6 +199,18 @@ def main():
     sh(*args, "-filter_complex", flt, "-ar", "48000", "-ac", "2", o.out)
     for x in parts:
         os.remove(x)
+    sadaqa_start = None
+    if not o.no_sadaqa:   # 0.8 s of silence, then the narrator's «صدق الله العظيم» at its own level
+        sw = o.sadaqa_wav or SADAQA_WAV
+        if not os.path.exists(sw):
+            sys.exit(f"no «صدق الله العظيم» clip at {sw}; pass --sadaqa-wav <repo>/films/quran_cc/sadaqa.wav")
+        rec = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                    "csv=p=0", o.out], capture_output=True, text=True).stdout)
+        sadaqa_start = round(rec + 0.8, 3)
+        sh("ffmpeg", "-v", "error", "-y", "-i", o.out, "-i", sw, "-filter_complex",
+           "[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay=800|800[s];[0:a][s]concat=n=2:v=0:a=1,apad=pad_dur=0.6",
+           "-ar", "48000", "-ac", "2", tmp + ".full.wav")
+        os.replace(tmp + ".full.wav", o.out)
 
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
                                 "csv=p=0", o.out], capture_output=True, text=True).stdout)
@@ -202,7 +218,7 @@ def main():
              "dibirov": "محمد ديبيروف", "mossad": "عبد الرحمن مسعد", **{k: v[0] for k, v in CC.items()}}
     info = {"out": o.out, "duration": round(dur, 2), "surah": s, "surah_name": meta["name"],
             "from": o.a, "to": o.b, "reciter": o.reciter, "reciter_ar": names[o.reciter],
-            "basmala": with_b, "matched_words": n,
+            "basmala": with_b, "matched_words": n, "sadaqa_start": sadaqa_start,
             "verses": [{"n": i, "text": verses[i]} for i in range(o.a, o.b + 1)],
             "reference": (f"سورة {meta['name']}: {o.a}" + (f"–{o.b}" if o.b > o.a else "")).translate(AR_DIG),
             "source_audio": o.source_url if cc else RECITERS[o.reciter].format(s=s),

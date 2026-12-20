@@ -1,6 +1,6 @@
 {
  "out": "hf/assets/audio/s08q.wav",
- "duration": 40.9,
+ "duration": 44.25,
  "surah": 24,
  "surah_name": "النور",
  "from": 11,
@@ -9,6 +9,7 @@
  "reciter_ar": "ماهر المعيقلي",
  "basmala": true,
  "matched_words": 21,
+ "sadaqa_start": 41.7,
  "verses": [
   {
    "n": 11,
