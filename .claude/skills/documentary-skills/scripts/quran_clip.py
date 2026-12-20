@@ -222,7 +222,8 @@ def main():
             "verses": [{"n": i, "text": verses[i]} for i in range(o.a, o.b + 1)],
             "reference": (f"سورة {meta['name']}: {o.a}" + (f"–{o.b}" if o.b > o.a else "")).translate(AR_DIG),
             "source_audio": o.source_url if cc else RECITERS[o.reciter].format(s=s),
-            "license": "CC BY (YouTube)" if cc else "way2quran.com"}
+            "license": "CC BY (YouTube)" if cc else "way2quran.com",
+            "channel_url": CC[o.reciter][1] if cc else None}
     if o.json:
         json.dump(info, open(o.json, "w"), ensure_ascii=False, indent=1)
     print(json.dumps(info, ensure_ascii=False, indent=1))
