@@ -1,0 +1,7 @@
+{
+ "film": 12,
+ "slug": "salman",
+ "timezone": "Asia/Riyadh",
+ "youtube_video": {"job_id": "fd97e0d3164049b5b98ee30c82afb888", "request_id": "600c4fa269b44294aa23fbd119412a05", "upload_at": "2026-12-20T05:00:00+03:00", "youtube_publish_at": "2026-12-24T18:00:00+03:00"},
+ "facebook": {"job_id": "26517a7923d34a168c00c177343987dc", "request_id": "cde72a2790fe4e69b4b0fb2115d0795a", "scheduled": "2026-12-24T21:00:00+03:00"}
+}

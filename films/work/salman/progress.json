@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-20T04:43+03:00",
    "note": "check 0 errors both cuts; contact sheets 19+17 points ok; 16:9 render 7:59, -15.2 LUFS, TP -1.0"
+  },
+  "renders": {
+   "at": "2026-12-20T05:16+03:00",
+   "note": "16:9 7:59 -15.2 LUFS TP -1.0; 9:16 7:59 -15.2/-1.0; Short 58.7 s -14.3/-1.5"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/salman-doc"
