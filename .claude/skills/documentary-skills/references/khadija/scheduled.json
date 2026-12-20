@@ -2,8 +2,30 @@
  "film": 13,
  "slug": "khadija",
  "timezone": "Asia/Riyadh",
- "youtube_video": {"job_id": "eadc11084edb4d098f3acf0e2907d9d3", "request_id": "49542f35a0204e82a172efed818ffd2c", "upload_at": "2026-12-20T06:35:00+03:00", "youtube_publish_at": "2026-12-25T18:00:00+03:00", "status": "retryable: Upload-Post's YouTube daily upload quota reached; auto-retry about 2026-12-20 11:17 Mecca (publishAt unchanged 2026-12-25 18:00)"},
- "facebook": {"job_id": "c84d4d7b75554f08a098650e1fa76f6f", "request_id": "a6069616cb2f4f27bf7f31ca42c7ca68", "scheduled": "2026-12-25T21:00:00+03:00"},
- "tiktok": {"job_id": "eac75d86d05c4863b605b6c78f1a07dd", "request_id": "409922aebd2b4a63b749b50ab4dad2aa", "scheduled": "2026-12-25T20:00:00+03:00"},
- "youtube_short": {"job_id": "00339fcb2a09458c80d7796a8d9ed915", "request_id": "730b9c3094dc430a8dedce8a2e4c6242", "scheduled": "2026-12-26T13:00:00+03:00", "short_link_pending": true, "first_comment": false}
+ "youtube_video": {
+  "job_id": "eadc11084edb4d098f3acf0e2907d9d3",
+  "request_id": "49542f35a0204e82a172efed818ffd2c",
+  "upload_at": "2026-12-20T06:35:00+03:00",
+  "youtube_publish_at": "2026-12-25T18:00:00+03:00",
+  "status": "uploaded (private until publishAt)",
+  "post_url": "https://www.youtube.com/watch?v=CDRjJJL_M-0"
+ },
+ "facebook": {
+  "job_id": "c84d4d7b75554f08a098650e1fa76f6f",
+  "request_id": "a6069616cb2f4f27bf7f31ca42c7ca68",
+  "scheduled": "2026-12-25T21:00:00+03:00"
+ },
+ "tiktok": {
+  "job_id": "eac75d86d05c4863b605b6c78f1a07dd",
+  "request_id": "409922aebd2b4a63b749b50ab4dad2aa",
+  "scheduled": "2026-12-25T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "00339fcb2a09458c80d7796a8d9ed915",
+  "request_id": "730b9c3094dc430a8dedce8a2e4c6242",
+  "scheduled": "2026-12-26T13:00:00+03:00",
+  "short_link_pending": false,
+  "first_comment": false,
+  "film_link_added": "2026-12-20 (edit_scheduled)"
+ }
 }

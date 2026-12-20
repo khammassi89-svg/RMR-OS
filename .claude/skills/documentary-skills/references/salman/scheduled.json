@@ -7,7 +7,8 @@
   "request_id": "600c4fa269b44294aa23fbd119412a05",
   "upload_at": "2026-12-20T05:00:00+03:00",
   "youtube_publish_at": "2026-12-24T18:00:00+03:00",
-  "status": "retryable: Upload-Post's YouTube daily upload quota reached; auto-retry about 2026-12-20 11:36 Mecca (publishAt unchanged 2026-12-24 18:00)"
+  "status": "uploaded (private until publishAt)",
+  "post_url": "https://www.youtube.com/watch?v=THp1ONjMAko"
  },
  "facebook": {
   "job_id": "26517a7923d34a168c00c177343987dc",
@@ -23,7 +24,8 @@
   "job_id": "60e75f2fb847485d9c7ce6d2deff163a",
   "request_id": "abbfd4108c0845ae902541b824c9f35c",
   "scheduled": "2026-12-25T13:00:00+03:00",
-  "short_link_pending": true,
-  "first_comment": false
+  "short_link_pending": false,
+  "first_comment": false,
+  "film_link_added": "2026-12-20 (edit_scheduled)"
  }
 }
