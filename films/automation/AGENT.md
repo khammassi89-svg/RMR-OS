@@ -106,7 +106,7 @@ At the start of every batch, count the films marked ✅ in `films/LIBRARY.md`. W
    - You read contact sheets at 12 or more points per cut: no overlaps, no dark or wrong shots, no people in AI images, and the watermark hidden on maps and credits.
    - Loudness of the film is about −16 LUFS, and of the Short about −14 LUFS, with true peak ≤ −1 dB.
    - The film is 6–9 minutes long, the Short is under 60 s, and the TikTok cut is at most 600 s.
-   - The credits follow section 9: no tools named, the AI voice credited only as AI-generated, and an «التلاوة» section naming each reciter heard (Al-Qatami / Al-Muaiqly / Al-Luhaydan) with "(CC BY)" and no link; the YouTube description adds the source video links.
+   - The credits follow section 9: no tools named, the AI voice credited only as AI-generated, and an «التلاوة» section naming each reciter heard (Al-Qatami / Al-Muaiqly / Al-Luhaydan) with "(CC BY)" and a second line «القناة الرسمية: youtube.com/@…» (his official channel); the YouTube description adds the official channel link and the source video links.
    - Every map plate in the film passed `ai_map_plate.py` (or kept its Esri plate after two failed tries, said in the report).
    - Each recitation starts with the Basmala and ends at a verse end, its verse card matches the audio (listen to the first and last 3 s), and nothing else is heard under it: the build log shows the "quran guard … silent apart from the reciter" line.
    If a gate fails and you cannot fix it within this run, set the status to `failed_qa`, report it, and do not publish.
