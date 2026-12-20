@@ -102,5 +102,6 @@ s = sub(s, 'gsap.set("#map-cam", { x: 0, y: 0, scale: 1,',
         f'gsap.set("#map-cam", {{ x: {round(W / 2 - 913.5 * K)}, y: 0, scale: 1,')
 # labels above their pins so they stay clear of the subtitle band
 s = re.sub(r'(class="lbl" x="-?\d+") y="-?\d+"', r'\1 y="-30"', s)
+s = re.sub(r'(id="l-(?:madinah|wadiqura)" class="lbl" x="-?\d+") y="-30"', r'\1 y="-90"', s)   # low pins: lift these labels clear of the subtitle band
 open(os.path.join(HV, "compositions/map.html"), "w").write(s)
 print("vertical project written to", HV)

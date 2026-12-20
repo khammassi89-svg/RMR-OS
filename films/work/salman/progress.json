@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-20T03:52+03:00",
    "note": "build.py done: 479.45 s, 42 shots, check 0 errors, footage_check OK"
+  },
+  "qa": {
+   "at": "2026-12-20T04:43+03:00",
+   "note": "check 0 errors both cuts; contact sheets 19+17 points ok; 16:9 render 7:59, -15.2 LUFS, TP -1.0"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/salman-doc"
