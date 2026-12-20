@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-20T06:58+03:00",
    "note": "16:9 6:25 -15.9/-1.2; 9:16 6:25 -15.9/-1.2; Short 56.2 s -14.7/-1.4 (loudnorm pass)"
+  },
+  "scheduled": {
+   "at": "2026-12-20T06:58+03:00",
+   "note": "all four posts scheduled; YouTube upload auto-retry ~11:17 Mecca"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/khadija-doc"
