@@ -25,6 +25,12 @@ Immediate publishing (no `scheduledDate`) still needs a preview and the user's y
 - **File limit:** 5 GB per staged file. Upload the full-quality renders as they are; no upload copies are needed. (On the old Free plan the limit was 250 MB, which needed the HEVC/H.264 copies below.)
 - Old copy recipes, only if a limit returns: film `libx265 -b:v 3500k -tag:v hvc1`; TikTok `libx264 -b:v 3600k -profile:v high -pix_fmt yuv420p`; both `-c:a aac -b:a 192k -movflags +faststart`.
 
+## Video hosting order (set by the user, 2026-12-21)
+1. **Upload-Post staging** (below), always first.
+2. **Only if it refuses with 429 `STAGING_MONTHLY_BYTES_LIMIT`:** the channel's Google Drive: `python3 films/automation/gdrive_upload.py upload FILE.mp4` → pass the printed `url` as `videoPathOrUrl`; after the platform has published, `gdrive_upload.py delete ID`. Tested 2026-12-21: the link downloads directly.
+3. **If Drive fails** (script error, or Upload-Post cannot fetch the link): Higgsfield `media_upload` → PUT (`If-None-Match: *`) → `media_confirm` → CloudFront URL (Higgsfield refused a 576 MB file with 413: re-encode under ~500 MB first).
+SRT files always go through Upload-Post staging.
+
 ## Staging a local file
 `create_media_upload` (filename, contentType, exact byte size, mediaType) → `curl -X PUT -H "Content-Type: …" --data-binary @file <upload_url>` (the PUT URL expires in ~15–25 min, so PUT right away; big files can go in parallel with `&` and `wait`) → `complete_media_upload` returns a `media_url` (valid 6 h) for `videoPathOrUrl`.
 The SRT is staged the same way with `mediaType: "subtitle"`.
