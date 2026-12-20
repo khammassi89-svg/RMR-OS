@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-20T06:17+03:00",
    "note": "check 0 errors both cuts; contact sheet 17 points; 16:9 6:25 -15.9 LUFS TP -1.2"
+  },
+  "renders": {
+   "at": "2026-12-20T06:58+03:00",
+   "note": "16:9 6:25 -15.9/-1.2; 9:16 6:25 -15.9/-1.2; Short 56.2 s -14.7/-1.4 (loudnorm pass)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/khadija-doc"
