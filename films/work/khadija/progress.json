@@ -20,6 +20,10 @@
   "stills": {
    "at": "2026-12-20T05:36+03:00",
    "note": "4 Magnific free + 3 Soul 2.0 (0.36 cr); person removed from one, one dropped"
+  },
+  "maps": {
+   "at": "2026-12-20T05:40+03:00",
+   "note": "region plate AI-restyled, ai_map_plate PASS shift 0.27px IoU 0.97"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/khadija-doc"
