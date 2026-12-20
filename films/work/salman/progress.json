@@ -24,6 +24,10 @@
   "maps": {
    "at": "2026-12-20T03:41+03:00",
    "note": "region plate AI-restyled (nano_banana_2 2k), ai_map_plate PASS shift 1.85px IoU 0.95; dive"
+  },
+  "quran": {
+   "at": "2026-12-20T03:41+03:00",
+   "note": "s14q al-Jumu'ah 62:2-3, al-Minshawi, Basmala first, 40.5 s"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/salman-doc"
