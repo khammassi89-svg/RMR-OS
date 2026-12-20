@@ -1,0 +1,36 @@
+{
+ "out": "hf/assets/audio/s09q.wav",
+ "duration": 33.32,
+ "surah": 96,
+ "surah_name": "العلق",
+ "from": 1,
+ "to": 5,
+ "reciter": "minshawi",
+ "reciter_ar": "محمد صديق المنشاوي",
+ "basmala": true,
+ "matched_words": 14,
+ "verses": [
+  {
+   "n": 1,
+   "text": "ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ ٱلَّذِي خَلَقَ"
+  },
+  {
+   "n": 2,
+   "text": "خَلَقَ ٱلۡإِنسَٰنَ مِنۡ عَلَقٍ"
+  },
+  {
+   "n": 3,
+   "text": "ٱقۡرَأۡ وَرَبُّكَ ٱلۡأَكۡرَمُ"
+  },
+  {
+   "n": 4,
+   "text": "ٱلَّذِي عَلَّمَ بِٱلۡقَلَمِ"
+  },
+  {
+   "n": 5,
+   "text": "عَلَّمَ ٱلۡإِنسَٰنَ مَا لَمۡ يَعۡلَمۡ"
+  }
+ ],
+ "reference": "سورة العلق: ١–٥",
+ "source_audio": "https://media.way2quran.com/muhammad-siddiq-al-minshawi/hafs-an-asim/096.mp3"
+}

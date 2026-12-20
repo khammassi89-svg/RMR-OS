@@ -168,7 +168,7 @@ film	slug	source	id	used_in_films	tags
 7	abu-ubaidah	pixabay	215347	1	storm cloud, dark cloud, sky, storm, weather, rain, timelapse, landscape, hill, 
 7	abu-ubaidah	pixabay	34608	1	mountain, forest, fog, cloud, aerial, drone, hill, landscape, nature, green, mis
 7	abu-ubaidah	pixabay	386858	1	horses, galloping, herd, wildlife, river, outdoors, dust, freedom, nature, natur
-7	abu-ubaidah	pixabay	7446	1	date palm, palm tree, date, date cluster, ripe, palm frond, tree trunk, blue sky
+7	abu-ubaidah	pixabay	7446	2	date palm, palm tree, date, date cluster, ripe, palm frond, tree trunk, blue sky
 7	abu-ubaidah	pixabay	190332	1	sky, cloud, cloudscape, sunset, mountain, landscape, nature, time-lapse, evening
 7	abu-ubaidah	pixabay	14955	1	starry sky, night, star, mountain, Dolomites, South Tyrol, Schlern, Seiser Alm, 
 7	abu-ubaidah	pixabay	22555	2	nightfall, twilight, timelapse, mountain, stars, sky, dusk, evening, night, moon
@@ -290,3 +290,17 @@ film	slug	source	id	used_in_films	tags
 12	salman	pixabay	144855	1	night sky, star, starfield, Pleiades, star cluster, Mars, planet, astronomy, ast
 12	salman	freepik	3134542	1	https://www.magnific.com/free-video/sandstone-peaks-amid-hills_3134542
 12	salman	freepik	3134530	2	https://www.magnific.com/free-video/scenic-beauty-panjshir-river-kapisa_3134530
+13	khadija	pixabay	11690	1	spice, spice blend, mortar, pestle, grinding, seasoning, cooking, ingredient, he
+13	khadija	pixabay	20831	1	sunrise, dawn, mountain, mountain range, silhouette, landscape, sky, cloud, hori
+13	khadija	pixabay	3034	1	flame, fire, oil-lamp, wick, burning, lamp, light, glow, darkness, black-backgro
+13	khadija	pixabay	252050	1	moon, moonrise, night, snow, snowdrift, dune, winter, landscape, mountain, shrub
+13	khadija	pixabay	86847	1	desert, Death Valley, landscape, mountain, salt flat, basin, shrub, vegetation, 
+13	khadija	pixabay	88940	1	sunrise, mountain, mountain range, horizon, sun, dawn, mist, fog, landscape, nat
+13	khadija	pixabay	16139	1	dunes, desert, Gobi, Sahara, travel, adventure, Africa, Asia, China, sand, lands
+13	khadija	pixabay	7326	1	camel, dromedary, camel calf, animal, desert, Sahara, arid landscape, scrubland,
+13	khadija	pixabay	7612	1	dromedary, camel, herd, desert, Sahara, Tunisia, Tataouine, North Africa, arid-l
+13	khadija	pixabay	93527	1	sea, coastline, desert, mountain, Sinai, Red Sea, beach, shallow water, wave, ro
+13	khadija	pixabay	7446	2	date palm, palm tree, date, date cluster, ripe, palm frond, tree trunk, blue sky
+13	khadija	pixabay	1099	1	night, star, Milky Way, galaxy, astronomy, astrophotography, time-lapse, mountai
+13	khadija	freepik	3384982	1	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
+13	khadija	freepik	3544486	1	https://www.magnific.com/free-video/camel-wadi-rum-desert_3544486
