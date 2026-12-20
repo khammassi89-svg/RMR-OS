@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-20T10:03+03:00",
    "note": "6 requests, est $0.072 (worst $0.216)"
+  },
+  "align": {
+   "at": "2026-12-20T10:03+03:00",
+   "note": "whisper word_times"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/aisha-doc"
