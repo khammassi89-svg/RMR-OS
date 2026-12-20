@@ -20,6 +20,10 @@
   "stills": {
    "at": "2026-12-20T03:37+03:00",
    "note": "11 Magnific free stills (1 regen of Ctesiphon, rejected; birds/sheep/person cleaned or cropped)"
+  },
+  "maps": {
+   "at": "2026-12-20T03:41+03:00",
+   "note": "region plate AI-restyled (nano_banana_2 2k), ai_map_plate PASS shift 1.85px IoU 0.95; dive"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/salman-doc"

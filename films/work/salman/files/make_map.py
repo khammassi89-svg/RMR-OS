@@ -44,17 +44,15 @@ def plate(clon, clat, zf, W=1920, H=1080, out=None):
     return px
 
 PLACES = {  # lon, lat
-    "tikrit": (43.68, 34.60), "mosul": (43.13, 36.34), "baalbek": (36.20, 34.01), "damascus": (36.31, 33.51),
-    "aleppo": (37.16, 36.20), "cairo": (31.26, 30.03), "alexandria": (29.92, 31.20), "hattin": (35.45, 32.80),
-    "tiberias": (35.53, 32.79), "quds": (35.235, 31.778), "acre": (35.07, 32.93), "arsuf": (34.81, 32.20),
-    "ramla": (34.87, 31.93), "karak": (35.70, 31.18), "aila": (35.00, 29.55),
+    "isfahan": (51.67, 32.65), "dimashq": (36.29, 33.51), "mosul": (43.13, 36.34), "nusaybin": (41.21, 37.07),
+    "amuriyah": (31.02, 39.02), "wadiqura": (37.92, 26.62), "madinah": (39.61, 24.47), "madain": (44.58, 33.09),
 }
 if __name__ == "__main__":
-    C = (37.0, 33.0, 6.9)
+    C = (41.3, 32.0, 6.0)
     px = plate(*C, out=os.path.join(ROOT, "hf/assets/map/region.jpg"))
     pts = {k: px(*v) for k, v in PLACES.items()}
     json.dump(pts, open(os.path.join(ROOT, "artifacts/map_points.json"), "w"), indent=0)
     print(json.dumps(pts))
     # wide plates for the dive (same centre)
-    for z in (3.5, 5.2):
+    for z in (3.0, 4.3):
         plate(C[0], C[1], z, out=os.path.join(ROOT, f"raw/wide_{z}.jpg"))
