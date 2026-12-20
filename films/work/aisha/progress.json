@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-20T21:31+03:00",
    "note": "check 0 errors, 21 snapshots OK, footage_check OK (15 clips, 0 reused), quran guard OK; credit channel line bidi fix"
+  },
+  "renders": {
+   "at": "2026-12-20T23:10+03:00",
+   "note": "16:9 6:48 -15.5 LUFS TP -1.0; 9:16 6:48 -15.5/-1.0; Short 52.7s -14.7/-1.1"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/aisha-doc"
