@@ -28,6 +28,10 @@
   "maps": {
    "at": "2026-12-21T14:20+03:00",
    "note": "region AI restyle PASS (2nd try, shift 0.54 IoU 0.97); tac_badr + _v AI PASS; tac_uhud + _v relief plates (Esri shows modern Madinah; AI failed alignment); Higgsfield ~12 cr"
+  },
+  "ambience": {
+   "at": "2026-12-21T14:20+03:00",
+   "note": "7 Epidemic Sound beds/spots (new downloads)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/hamza-doc"
