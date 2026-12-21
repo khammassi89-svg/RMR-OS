@@ -24,6 +24,10 @@
   "stills": {
    "at": "2026-12-21T11:24+03:00",
    "note": "Magnific free x10 (0 regen), KB zoom 0.06; Higgsfield 0"
+  },
+  "maps": {
+   "at": "2026-12-21T11:29+03:00",
+   "note": "region AI restyle (Higgsfield nano_banana_2 2k, ~2 cr) PASS shift 1.79px IoU 0.96; Magnific upload host blocked by proxy"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/ibn-awf-doc"
