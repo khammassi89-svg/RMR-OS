@@ -1,0 +1,10 @@
+{
+ "slug": "hamza",
+ "stages": {
+  "script": {
+   "at": "2026-12-21T14:02+03:00",
+   "note": "script 16 sections (1 quran) + sources.md (10 Firecrawl calls)"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/hamza-doc"
+}
