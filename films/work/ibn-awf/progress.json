@@ -8,6 +8,10 @@
   "quran": {
    "at": "2026-12-21T11:05+03:00",
    "note": "Qatami 2:262 JdIKFyPmXWA dur 34.84 sadaqa 32.29, whisper OK"
+  },
+  "tts": {
+   "at": "2026-12-21T11:12+03:00",
+   "note": "5 requests, est $0.090 (worst $0.270)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/ibn-awf-doc"
