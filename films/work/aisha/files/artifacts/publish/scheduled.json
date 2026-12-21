@@ -7,7 +7,9 @@
   "job_id": "87610093cea848248a206688d5010171",
   "request_id": "5c1912bd2d12487493ea8654ad0d37a9",
   "upload_at": "2026-12-20T22:52:00+03:00",
-  "youtube_publish_at": "2026-12-26T18:00:00+03:00"
+  "youtube_publish_at": "2026-12-26T18:00:00+03:00",
+  "post_url": "https://www.youtube.com/watch?v=ZLJOcnrj1WE",
+  "uploaded_at": "2026-12-21T11:54:39+03:00"
  },
  "facebook": {
   "job_id": "fefc919aa3aa4c33a2e272d087e6bdd2",
@@ -23,8 +25,8 @@
  "youtube_short": {
   "job_id": "d6f6a151247d40869e516461bef2ba7f",
   "request_id": "587368054fe645a39f4afe3fd58d6b52",
-  "scheduled": "2026-12-27T13:00:00+03:00"
+  "scheduled": "2026-12-27T13:00:00+03:00",
+  "link_added": "2026-12-21 (edit_scheduled)"
  },
- "short_link_pending": true,
- "youtube_note": "YouTube project daily upload limit (Upload-Post side) hit at first attempt; Upload-Post retries automatically ~2026-12-21 11:54 Mecca; youtubePublishAt stays 2026-12-26 18:00 Mecca"
+ "short_link_pending": false
 }
