@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-21T14:27+03:00",
    "note": "check 0 errors, ~45 snapshots, footage_check OK (14 clips, 3 reused), badr units spread x2.3, uhud labels/swords moved, s05 kinetic dropped"
+  },
+  "renders": {
+   "at": "2026-12-21T15:29+03:00",
+   "note": "16:9 6:23 -16.0 LUFS TP -1.4 (audio loudnorm); 9:16 6:23 -16.0/-1.4; Short 52.7s -14.6/-1.1"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/hamza-doc"
