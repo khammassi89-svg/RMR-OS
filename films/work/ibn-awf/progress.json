@@ -38,8 +38,8 @@
    "note": "7:31 total (credits at 413s), 33 shots, 25 map moments, quran guard OK"
   },
   "qa": {
-   "at": "2026-12-21T11:39+03:00",
-   "note": "check 0 errors, 37 snapshots OK, footage_check OK (15 clips, 1 reused f3384981 from film 10), quran guard OK; replaced p226529 (tractor tracks) with p303923; sargh label moved off quote"
+   "at": "2026-12-21T12:29+03:00",
+   "note": "re-QA: storm clip cropped to sky (houses/road), beach clip cropped to sea (specks), p190466 dropped (composited birds); 14 clips, 1 reused; check 0 errors both cuts; first 16:9 render discarded"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/ibn-awf-doc"
