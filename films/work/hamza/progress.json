@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-21T15:29+03:00",
    "note": "16:9 6:23 -16.0 LUFS TP -1.4 (audio loudnorm); 9:16 6:23 -16.0/-1.4; Short 52.7s -14.6/-1.1"
+  },
+  "scheduled": {
+   "at": "2026-12-21T15:33+03:00",
+   "note": "all 4 scheduled (Drive host); SHORT LINK PENDING: YouTube job 58f74360 uploads 15:50 Mecca, then edit_scheduled Short 4cd493e0"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/hamza-doc"
