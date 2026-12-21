@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-21T11:33+03:00",
    "note": "7:31 total (credits at 413s), 33 shots, 25 map moments, quran guard OK"
+  },
+  "qa": {
+   "at": "2026-12-21T11:39+03:00",
+   "note": "check 0 errors, 37 snapshots OK, footage_check OK (15 clips, 1 reused f3384981 from film 10), quran guard OK; replaced p226529 (tractor tracks) with p303923; sargh label moved off quote"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/ibn-awf-doc"
