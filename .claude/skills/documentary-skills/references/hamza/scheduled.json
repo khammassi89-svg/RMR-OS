@@ -3,10 +3,33 @@
  "slug": "hamza",
  "timezone": "Asia/Riyadh",
  "hosting": "Google Drive (Upload-Post staging monthly quota reached) for the 16:9 film and the 9:16 TikTok cut; Short and SRT via Upload-Post staging",
- "gdrive_ids": {"film": "1g4oRJR-qocrTjzZ1LkpuZ3sOhhabACxZ", "tiktok": "1uTYap95XCV5_i4oPw7eZE13jyXZ43EsV", "delete_after": "Facebook and TikTok published (2026-12-28 21:00 Mecca)"},
- "youtube_video": {"job_id": "58f74360479e447f821f29749352d58b", "request_id": "d12744cbaebf4cfdbb9f96753fac19de", "upload_at": "2026-12-21T15:50:00+03:00", "youtube_publish_at": "2026-12-28T18:00:00+03:00"},
- "tiktok": {"job_id": "3ad8dc354f1d42b98928fcfda7934dd3", "request_id": "ce2545ab970c49978c74c9b929440bbe", "scheduled": "2026-12-28T20:00:00+03:00"},
- "facebook": {"job_id": "c5a4a2b7e3394358a24ac140119ed657", "request_id": "588e084d05634579895532006d12c247", "scheduled": "2026-12-28T21:00:00+03:00"},
- "youtube_short": {"job_id": "4cd493e0fe3645a28fb8a9147df74b5a", "request_id": "94cd47d0ff38463b8f47fefbf21f7827", "scheduled": "2026-12-29T13:00:00+03:00"},
- "short_link_pending": true
+ "gdrive_ids": {
+  "film": "1g4oRJR-qocrTjzZ1LkpuZ3sOhhabACxZ",
+  "tiktok": "1uTYap95XCV5_i4oPw7eZE13jyXZ43EsV",
+  "delete_after": "Facebook and TikTok published (2026-12-28 21:00 Mecca)"
+ },
+ "youtube_video": {
+  "job_id": "58f74360479e447f821f29749352d58b",
+  "request_id": "d12744cbaebf4cfdbb9f96753fac19de",
+  "upload_at": "2026-12-21T15:50:00+03:00",
+  "youtube_publish_at": "2026-12-28T18:00:00+03:00",
+  "post_url": "https://www.youtube.com/watch?v=5Qh0fCtjMXc"
+ },
+ "tiktok": {
+  "job_id": "3ad8dc354f1d42b98928fcfda7934dd3",
+  "request_id": "ce2545ab970c49978c74c9b929440bbe",
+  "scheduled": "2026-12-28T20:00:00+03:00"
+ },
+ "facebook": {
+  "job_id": "c5a4a2b7e3394358a24ac140119ed657",
+  "request_id": "588e084d05634579895532006d12c247",
+  "scheduled": "2026-12-28T21:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "4cd493e0fe3645a28fb8a9147df74b5a",
+  "request_id": "94cd47d0ff38463b8f47fefbf21f7827",
+  "scheduled": "2026-12-29T13:00:00+03:00",
+  "link_added": "2026-12-21 (edit_scheduled)"
+ },
+ "short_link_pending": false
 }
