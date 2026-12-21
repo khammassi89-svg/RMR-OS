@@ -16,6 +16,10 @@
   "quran": {
    "at": "2026-12-21T14:02+03:00",
    "note": "Qatami 22:19 dKoB2cgt698 dur 22.18 sadaqa 19.63, whisper OK"
+  },
+  "footage": {
+   "at": "2026-12-21T14:10+03:00",
+   "note": "13 pixabay + 1 freepik (3 reused: p258863 film12, p232932 film8, p57926 film9); in-point 1s; p200477 cropped (horizon village), p258863 cropped top 80% (walkers)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/hamza-doc"
