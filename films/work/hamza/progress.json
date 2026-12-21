@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-21T14:02+03:00",
    "note": "5 requests, est $0.071 (worst $0.212)"
+  },
+  "align": {
+   "at": "2026-12-21T14:02+03:00",
+   "note": "whisper word_times"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/hamza-doc"
