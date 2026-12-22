@@ -65,6 +65,7 @@ Full working configurations of both films are in `references/saladin/` and `refe
 - Keep a TSV of `id, user, tags, url` for every clip you use; the credits read it. Flag clips the creator marked as AI-generated.
 - Prep: `media_prep.sh grade in.mp4 hf/assets/video/p<id>.mp4 [start]` (10 s, 1080p, warm grade, audio removed).
 - Watch for nearly black clips, modern details and hands; reject them.
+- **Full-size check before the build (lesson from film 20):** thumbnails hide villages, parked cars, pylons, lighthouses, contrails and temples on summits. After grading, look at one frame of every clip at 960 px wide or more, and replace or crop anything modern. If a bad shot is found after the render, swap the clip and run `scripts/patch_render.py`: it re-renders only the affected seconds.
 - Fast start: `scripts/pixabay_sheet.py out.jpg 4 "query" …` makes one contact sheet of clips new to the channel and logs their URLs in `artifacts/seen.tsv`; after the build, `scripts/gen_pub.py` writes the YouTube description and publish.json from `artifacts/pub_cfg.json`.
 - Good queries: `horseman desert`, `arabian horse`, `bedouin`, `caravan desert`, `horses galloping`, `burning grass`. Look at 3 frames of each candidate (tiny preview) before downloading.
 
@@ -188,7 +189,7 @@ Steps:
 source /home/user/OpenMontage/.venv/bin/activate
 python align.py          # faster-whisper "small", word timestamps aligned to the script text
 python build.py
-cd hf && export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome HYPERFRAMES_PUPPETEER_CORE=$(npm root -g)/puppeteer-core
+cd hf && export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome HYPERFRAMES_PUPPETEER_CORE=$(npm root -g)/puppeteer-core   # npm i -g puppeteer-core if missing
 npx --yes hyperframes@0.10.36 check            # must report 0 errors
 npx --yes hyperframes@0.10.36 snapshot --at 30,60,... -o <scratch>/snaps   # read the contact sheets
 npx --yes hyperframes@0.10.36 render -q delivery -o ../renders/<slug>.mp4  # run in the background (~1 h)
