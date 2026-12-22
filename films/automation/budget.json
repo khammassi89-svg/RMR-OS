@@ -23,5 +23,11 @@
   "uploads_per_film": 4
  },
  "claude_duet_note": "Claude Duet has its own promotional credit ($500/week until 2027-01-08) that does not count toward the plan limits; Claude Code scheduled runs count toward the plan limits.",
- "batch_note": "Since 2026-12-19 the agent makes a week's films in one batch (Friday 21:07 Mecca), so up to 7 films a day; the weekly gate still applies before each film."
+ "batch_note": "Since 2026-12-19 the agent makes a week's films in one batch (Friday 21:07 Mecca), so up to 7 films a day; the weekly gate still applies before each film.",
+ "promo": {
+  "from": "2026-12-22",
+  "to": "2027-01-03",
+  "factor": 0.5,
+  "note": "Claude Holiday 2026 promotion: usage counts half toward 5-hour and weekly limits, 2026-12-21 22:00 to 2027-01-04 03:00 Mecca"
+ }
 }

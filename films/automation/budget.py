@@ -40,9 +40,11 @@ def status():
     if ov and dt.datetime.now(ZoneInfo("Asia/Riyadh")) < dt.datetime.fromisoformat(ov["until"]):
         share = ov["share"]; ws = dt.date.fromisoformat(ov["week_start"])
     r = rows(); week = [x for x in r if dt.date.fromisoformat(x["date"]) >= ws]; day = [x for x in r if x["date"] == today.isoformat()]
-    used = sum(int(x["units"]) for x in week)
+    pr = cfg.get("promo")   # e.g. Holiday 2026: usage counts half from/to (Mecca dates)
+    f = lambda x: pr["factor"] if pr and pr["from"] <= x["date"] <= pr["to"] else 1
+    used = int(sum(int(x["units"]) * f(x) for x in week))
     limit = cfg["weekly_limit_units"] or cfg["assumed_weekly_limit_units"]
-    allow = int(limit * share); per = cfg["per_film_estimate_units"]
+    allow = int(limit * share); per = int(cfg["per_film_estimate_units"] * f(dict(date=today.isoformat())))
     films_done = sum(1 for x in week if x["kind"] == "film")
     fit = max(0, (allow - used) // per)
     return dict(week_start=ws.isoformat(), weekly_limit=limit, calibrated=bool(cfg["weekly_limit_units"]), project_allowance=allow,
