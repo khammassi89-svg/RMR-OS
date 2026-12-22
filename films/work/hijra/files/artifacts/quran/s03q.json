@@ -1,0 +1,23 @@
+{
+ "out": "hf/assets/audio/s03q.wav",
+ "duration": 41.74,
+ "surah": 8,
+ "surah_name": "الأنفال",
+ "from": 30,
+ "to": 30,
+ "reciter": "qatami",
+ "reciter_ar": "ناصر القطامي",
+ "basmala": true,
+ "matched_words": 14,
+ "sadaqa_start": 39.19,
+ "verses": [
+  {
+   "n": 30,
+   "text": "وَإِذۡ يَمۡكُرُ بِكَ ٱلَّذِينَ كَفَرُواْ لِيُثۡبِتُوكَ أَوۡ يَقۡتُلُوكَ أَوۡ يُخۡرِجُوكَۚ وَيَمۡكُرُونَ وَيَمۡكُرُ ٱللَّهُۖ وَٱللَّهُ خَيۡرُ ٱلۡمَٰكِرِينَ"
+  }
+ ],
+ "reference": "سورة الأنفال: ٣٠",
+ "source_audio": "https://www.youtube.com/watch?v=QQWSssJe1DY",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alqtami"
+}
