@@ -1,6 +1,6 @@
 {
  "out": "hf/assets/audio/s14q.wav",
- "duration": 23.96,
+ "duration": 19.08,
  "surah": 16,
  "surah_name": "النحل",
  "from": 120,
@@ -8,8 +8,8 @@
  "reciter": "qatami",
  "reciter_ar": "ناصر القطامي",
  "basmala": true,
- "matched_words": 7,
- "sadaqa_start": 21.41,
+ "matched_words": 9,
+ "sadaqa_start": 16.53,
  "verses": [
   {
    "n": 120,
@@ -17,7 +17,7 @@
   }
  ],
  "reference": "سورة النحل: ١٢٠",
- "source_audio": "https://www.youtube.com/watch?v=R87l2DCP02w",
+ "source_audio": "https://www.youtube.com/watch?v=vM11HV72TlE",
  "license": "CC BY (YouTube)",
  "channel_url": "https://www.youtube.com/@Alqtami"
 }

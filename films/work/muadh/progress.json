@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-22T14:31+03:00",
    "note": "ok"
+  },
+  "qa": {
+   "at": "2026-12-22T14:38+03:00",
+   "note": "check 0 errors both cuts; contact sheets read"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/muadh-doc"
