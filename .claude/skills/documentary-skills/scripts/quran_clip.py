@@ -2,7 +2,7 @@
 """Cut a Quran recitation clip (verses A..B of a surah) for a film, with the Basmala first.
 
     python quran_clip.py --surah 8 --from 9 --to 10 --out hf/assets/audio/q01.wav \
-        --reciter qatami|muaiqly|luhaydan --source-mp3 src.mp3 --source-url https://www.youtube.com/watch?v=ID \
+        --reciter qatami|luhaydan|sobhi --source-mp3 src.mp3 --source-url https://www.youtube.com/watch?v=ID \
         [--no-basmala] [--json out.json]
 
 Reciters since 2026-12-20 (the user's choice): qatami, muaiqly, luhaydan, from the reciter's own
@@ -39,7 +39,8 @@ MOSSAD = {11, 15, 17, 25, 32, 49, 67, 73, 78, 87, 88, 93, 94, 95, 100, 101, 107,
 DIBIROV = {2, 12, 13, 17, 18, 19, 20, 24, 26, 27, 31, 32, 36, 37, 41, 44, 50, 53, 55, 56, 67, 68, 70, 72, 75, 76, 79, 89}
 CC = {"qatami": ("ناصر القطامي", "https://www.youtube.com/@Alqtami"),
       "muaiqly": ("ماهر المعيقلي", "https://www.youtube.com/@almuaiqly10"),
-      "luhaydan": ("محمد اللحيدان", "https://www.youtube.com/@Alluhaydan")}
+      "luhaydan": ("محمد اللحيدان", "https://www.youtube.com/@Alluhaydan"),
+      "sobhi": ("إسلام صبحي", "https://www.youtube.com/@islam_sobhi")}
 BASMALA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../films/quran_cc/basmala")
 # The narrator's «صدق الله العظيم», said softly after every recitation (user rule 2026-12-20).
 SADAQA_WAV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../films/quran_cc/sadaqa.wav")
@@ -139,6 +140,14 @@ def main():
     cc = o.reciter in CC
     if cc and not (o.source_mp3 and o.source_url):
         sys.exit("--source-mp3 and --source-url are required for " + o.reciter)
+    if cc:   # videos that drew a copyright claim are never used again (films/automation/recitation_blocklist.tsv)
+        import re
+        bl = next((c for c in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../films/automation/recitation_blocklist.tsv"),
+                               "/home/user/RMR-OS/films/automation/recitation_blocklist.tsv") if os.path.exists(c)), None)
+        if not bl: sys.exit("films/automation/recitation_blocklist.tsv not found: check it by hand before using this source")
+        vid = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", o.source_url)
+        if vid and any(l.split("\t")[1:2] == [vid.group(1)] for l in open(bl, encoding="utf-8")):
+            sys.exit(f"source video {vid.group(1)} is on recitation_blocklist.tsv (copyright claim): choose another video")
     mp3 = o.source_mp3 if cc else fetch(RECITERS[o.reciter].format(s=s), f"{CACHE}/{o.reciter}/{s:03d}.mp3")
     heard = transcribe(mp3)
     ref, tags = [], []
