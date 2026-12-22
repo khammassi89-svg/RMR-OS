@@ -42,7 +42,10 @@ def status():
     r = rows(); week = [x for x in r if dt.date.fromisoformat(x["date"]) >= ws]; day = [x for x in r if x["date"] == today.isoformat()]
     pr = cfg.get("promo")   # e.g. Holiday 2026: usage counts half from/to (Mecca dates)
     f = lambda x: pr["factor"] if pr and pr["from"] <= x["date"] <= pr["to"] else 1
-    used = int(sum(int(x["units"]) * f(x) for x in week))
+    mr = cfg.get("manual_reset")   # the user pressed "reset limits": count only later rows, plus the Usage page's % at that moment
+    if mr and ws.isoformat() <= mr["after_date"]:
+        week = [x for x in week if x["date"] > mr["after_date"]]
+    used = int(sum(int(x["units"]) * f(x) for x in week)) + (mr["baseline_counted"] if mr and ws.isoformat() <= mr["after_date"] else 0)
     limit = cfg["weekly_limit_units"] or cfg["assumed_weekly_limit_units"]
     allow = int(limit * share); per = int(cfg["per_film_estimate_units"] * f(dict(date=today.isoformat())))
     films_done = sum(1 for x in week if x["kind"] == "film")
