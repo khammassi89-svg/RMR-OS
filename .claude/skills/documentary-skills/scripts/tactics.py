@@ -203,6 +203,12 @@ SCENES = {
 }
 
 
+# unique ids: all scenes land in one document, and a shared id makes a direct seek (render chunks) hide shapes
+for _n, _s in SCENES.items():
+    _s["els"] = {f"{_n}-{k}": v for k, v in _s["els"].items()}
+    _s["acts"] = [(a[0], a[1], f"{_n}-{a[2]}") + tuple(a[3:]) for a in _s["acts"]]
+
+
 def plates(W=1920, H=1080):
     """Render each scene's close plate (cached) and return {scene: px(lon, lat)}.
     A tall frame (W < H) gets its own 1080x1920 plate 0.3 zoom level wider."""
