@@ -72,7 +72,7 @@ GAP = 0.8
 PRE = 1.15       # chapter card lead before narration
 XF = 0.5         # crossfade
 TITLE_LEN = 6.5
-CREDITS_LEN = 38.0
+CREDITS_LEN = 31.0
 
 windows = []     # (key, vis_start, vis_end, vo_start)
 t = 0.0
