@@ -18,33 +18,33 @@ AUD = {s["id"]: dur(os.path.join(HF, "assets/audio", s["id"] + ".wav")) for s in
 
 # ---------- map points (region plate z5.4, centre 40.6E 28.3N) ----------
 PTS = json.load(open(os.path.join(ROOT, "artifacts/map_points.json")))
-LBL = {"makkah": ("مكة", ""), "madinah": ("المدينة", ""), "jand": ("الجَنَد", "اليمن"), "homs": ("حمص", ""), "sham": ("الشام", ""), "jabiya": ("الجابية", ""), "amwas": ("عمواس", "١٨هـ"), "ghor": ("الأردن", "")}
-RIGHT = set()
-LABEL_ABOVE = {"makkah", "jand"}
+LBL = {"makkah": ("مكة", ""), "madinah": ("المدينة", ""), "jand": ("الجَنَد", "اليمن"), "homs": ("حمص", ""), "sham": ("الشام", ""), "jabiya": ("الجابية", ""), "amwas": ("عمواس", ""), "ghor": ("الأردن", "")}
+RIGHT = {"amwas", "ghor"}
+LABEL_ABOVE = {"makkah", "jand", "madinah", "sham", "homs", "jabiya"}
 
 # ---------- shot plan ----------
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
 # a map stop: (point, from_point_or_None, scale)
 PLAN = {
- "s01": [("v", "p219300", 5), ("v", "mg_yathrib", 5, "@أسلم"), ("v", "p138668", 5, "@وخرج"), ("m", [("madinah", None, 1.8)], 4, "@وودّعه")],
+ "s01": [("v", "p219300", 5), ("v", "mg_yathrib", 5, "@سنة"), ("v", "p138668", 5, "@وخرج"), ("m", [("madinah", None, 1.8)], 4, "@وداعًا")],
  "TITLE": [("v", "p232408", 1)],
- "s02": [("dive", 3.5), ("m", [("madinah", None, 2.0)], 4, "@الأنصاري"), ("v", "mg_yathrib", 5, "@أسلم"), ("v", "f3384963", 5, "@خرج"), ("m", [("makkah", "madinah", 1.4)], 5, "@مكة")],
+ "s02": [("dive", 3.5), ("m", [("madinah", None, 2.0)], 4, "@الأنصاري"), ("v", "mg_yathrib", 5, "@أسلم"), ("v", "f3384963", 5, "@ثم"), ("m", [("makkah", "madinah", 1.4)], 5, "@مكة")],
  "s03": [("v", "mg_aqaba", 5), ("m", [("makkah", None, 2.4)], 4, "@وبايعوا"), ("m", [("madinah", "makkah", 1.4)], 5, "@وعاد"), ("v", "mg_nabawi", 5, "@ثم")],
- "s04": [("m", [("madinah", None, 2.2)], 4), ("v", "mg_parchment", 5, "@يحفظه"), ("m", [("madinah", None, 1.6)], 4, "@جمع"), ("v", "mg_halaqa", 5, "@وعدّ")],
+ "s04": [("m", [("madinah", None, 2.2)], 4), ("v", "mg_parchment", 5, "@يحفظه"), ("m", [("madinah", None, 1.6)], 4, "@جمع"), ("v", "mg_halaqa", 5, "@وعدّ"), ("m", [("madinah", None, 2.6)], 4, "@خذوا")],
  "s05": [("m", [("madinah", None, 1.8)], 4), ("m", [("madinah", None, 2.6)], 4, "@أصحابه،"), ("v", "p276067", 5, "@وأعلمهم"), ("m", [("madinah", None, 1.5)], 4, "@قالها")],
- "s06": [("v", "mg_nabawi", 5), ("m", [("madinah", None, 2.2)], 4, "@ثم"), ("v", "p234735", 5, "@اللهم"), ("m", [("madinah", None, 1.5)], 4, "@وعلّمها")],
- "s07": [("m", [("makkah", "madinah", 1.5)], 5), ("v", "p226529", 5, "@أحوج"), ("m", [("makkah", None, 2.4)], 4, "@فترك"), ("v", "mg_aqaba", 5, "@فالفتى"), ("m", [("makkah", None, 1.8)], 4, "@صار")],
- "s08": [("m", [("jand", "madinah", 1.2)], 5), ("v", "mg_yemen", 5, "@وأوصاه"), ("v", "mg_grain", 5, "@الزكاة،"), ("v", "p290523", 5, "@ونهاه"), ("v", "p149817", 5, "@ثم#2")],
+ "s06": [("m", [("madinah", None, 1.6)], 4), ("v", "mg_nabawi", 5, "@بيده"), ("m", [("madinah", None, 2.2)], 4, "@ثم"), ("v", "p234735", 5, "@اللهم"), ("m", [("madinah", None, 1.5)], 4, "@وعلّمها")],
+ "s07": [("m", [("makkah", "madinah", 1.5)], 5), ("v", "p313795", 5, "@أحوج"), ("m", [("makkah", None, 2.4)], 4, "@فترك"), ("v", "mg_aqaba", 5, "@فالفتى"), ("m", [("makkah", None, 1.8)], 4, "@صار")],
+ "s08": [("m", [("jand", "madinah", 1.2)], 5), ("v", "mg_yemen", 5, "@وأوصاه"), ("v", "mg_grain", 5, "@الزكاة،"), ("v", "p290523", 5, "@ونهاه"), ("v", "p149817", 5, "@ثم#3")],
  "s09": [("m", [("madinah", None, 2.4)], 4), ("v", "mg_saddle", 5, "@راكب،"), ("v", "p367777", 5, "@يا"), ("m", [("madinah", None, 2.8)], 4, "@فبكى"), ("m", [("jand", "madinah", 1.2)], 4, "@مضى")],
- "s10": [("m", [("jand", None, 1.9)], 4), ("v", "mg_yemen", 5, "@يعلّم"), ("m", [("jand", None, 1.4)], 4, "@على"), ("v", "p130438", 5, "@يسّرا"), ("m", [("jand", None, 2.2)], 4, "@فكانا")],
+ "s10": [("m", [("jand", None, 1.9)], 4), ("v", "mg_yemen", 5, "@يعلّم"), ("m", [("jand", None, 2.6)], 4, "@على"), ("v", "p130438", 5, "@يسّرا"), ("m", [("jand", None, 2.2)], 4, "@فكانا")],
  "s11": [("m", [("jand", None, 1.6)], 4), ("v", "p199856", 5, "@توفي"), ("m", [("madinah", "jand", 1.2)], 5, "@رجع")],
- "s12": [("m", [("sham", "madinah", 1.3)], 5), ("m", [("madinah", None, 2.2)], 4, "@وشقّ"), ("v", "mg_saddle", 5, "@فأبى"), ("m", [("jabiya", None, 2.2)], 4, "@خطب")],
- "s13": [("m", [("homs", None, 1.8)], 4), ("v", "mg_mosque", 5, "@فرأى"), ("m", [("homs", None, 2.6)], 4, "@اختلفوا"), ("v", "mg_mosque", 5, "@فقال")],
- "s14": [("v", "p139340", 5), ("v", "p153976", 5, "@إن"), ("v", "mg_parchment", 5, "@ثم"), ("m", [("madinah", None, 1.5)], 4, "@وأصل")],
- "s14q": [("v", "p30850", 5, 0), ("v", "p214622", 5, 0)],
+ "s12": [("m", [("madinah", None, 1.8)], 4), ("m", [("sham", "madinah", 1.3)], 5, "@فخرج"), ("m", [("madinah", None, 2.2)], 4, "@وشقّ"), ("v", "mg_saddle", 5, "@فأبى"), ("m", [("jabiya", None, 2.2)], 4, "@خطب"), ("v", "p37647", 5, "@من")],
+ "s13": [("m", [("homs", None, 1.8)], 4), ("v", "mg_mosque", 5, "@فرأى"), ("m", [("homs", None, 2.6)], 4, "@اختلفوا"), ("v", "mg_mosque", 5, "@قالوا")],
+ "s14": [("v", "p139340", 5), ("v", "p153976", 5, "@إن"), ("v", "mg_parchment", 5, "@ثم"), ("m", [("madinah", None, 1.5)], 4, "@والقانت")],
+ "s14q": [("v", "p30850", 5, 0), ("v", "p325636", 5, 0)],
  "s15": [("m", [("sham", None, 1.6)], 4), ("m", [("amwas", "sham", 2.6)], 5, "@وأصيب"), ("v", "mg_lamp", 5, "@دخل"), ("m", [("amwas", None, 2.0)], 4, "@فدفنهما")],
- "s16": [("v", "mg_ghor", 5), ("v", "p174860", 5, "@لأنهارها"), ("v", "mg_halaqa", 5, "@لظمأ"), ("v", "mg_lamp", 5, "@فكان")],
- "s17": [("m", [("ghor", None, 2.4)], 4), ("v", "mg_ghor", 5, "@ورُوي"), ("v", "p120120", 5, "@عاش"), ("v", "p325636", 5, "@فالعمر")],
+ "s16": [("v", "mg_ghor", 5), ("v", "p174860", 5, "@لأنهارها"), ("v", "mg_halaqa", 5, "@لظمأ"), ("m", [("ghor", None, 2.2)], 4, "@فكان"), ("v", "mg_lamp", 5, "@صيام")],
+ "s17": [("m", [("ghor", None, 2.4)], 4), ("v", "mg_ghor", 5, "@ورُوي"), ("v", "p120120", 5, "@عاش"), ("v", "p238727", 5, "@فالعمر")],
 }
 
 # natural sound bed per window (in place of music): name in assets/sfx, volume under narration
@@ -289,7 +289,7 @@ QUOTES = [
     ("s08", "واتقِ", None, "«واتقِ دعوة المظلوم، فإنه ليس بينها وبين الله حجاب»", "النبي ﷺ · صحيح البخاري"),
     ("s09", "يا", "فبكى", "«يا معاذ، إنك عسى أن لا تلقاني بعد عامي هذا، ولعلك أن تمرّ بمسجدي هذا وقبري»", "النبي ﷺ · مسند أحمد"),
     ("s12", "من", None, "«من أراد الفقه فليأتِ معاذ بن جبل»", "عمر بن الخطاب · سير أعلام النبلاء"),
-    ("s14", "إن", "ثم", "«إن معاذًا كان أمّةً قانتًا لله»", "عبد الله بن مسعود · الطبقات الكبرى لابن سعد"),
+    ("s14", "إن", "الأمّة", "«إن معاذًا كان أمّةً قانتًا لله»", "عبد الله بن مسعود · الطبقات الكبرى لابن سعد"),
     ("s16", "لظمأ", "فكان", "«لظمأ الهواجر، ومكابدة الساعات، ومزاحمة العلماء بالركب عند حلق الذكر»", "معاذ بن جبل · الزهد للإمام أحمد"),
 ]
 _WT = json.load(open(os.path.join(ROOT, "artifacts/word_times.json")))
@@ -674,7 +674,7 @@ for s in shots:
             right = pt in RIGHT
             yrs = f' <tspan class="yr">{yr}</tspan>' if yr else ""
             pins_svg.append(f'<g transform="translate({x},{y})"><g id="{pid}"><circle class="ring" r="10" /><circle class="core" r="10" />'
-                            f'<text id="l-{pt}" class="lbl" x="{24 if right else -24}" y="{-26 if pt in LABEL_ABOVE else 12}" text-anchor="{"start" if right else "end"}">{name}{yrs}</text></g></g>')
+                            f'<text id="l-{pt}" class="lbl" x="{(24 if right else -24) * (1 if pt in LABEL_ABOVE else -1)}" y="{-26 if pt in LABEL_ABOVE else 12}" text-anchor="{"start" if right else "end"}">{name}{yrs}</text></g></g>')
             mtw.append(f'pin("#{pid}", {round(t0 + min(1.6, seg - 0.6),3)});')
         else:
             mtw.append(f'burst("#{pid}", {round(t0 + 1.0,3)});')
