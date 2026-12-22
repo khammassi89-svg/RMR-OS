@@ -1,0 +1,23 @@
+{
+ "out": "hf/assets/audio/s14q.wav",
+ "duration": 23.96,
+ "surah": 16,
+ "surah_name": "النحل",
+ "from": 120,
+ "to": 120,
+ "reciter": "qatami",
+ "reciter_ar": "ناصر القطامي",
+ "basmala": true,
+ "matched_words": 7,
+ "sadaqa_start": 21.41,
+ "verses": [
+  {
+   "n": 120,
+   "text": "إِنَّ إِبۡرَٰهِيمَ كَانَ أُمَّةٗ قَانِتٗا لِّلَّهِ حَنِيفٗا وَلَمۡ يَكُ مِنَ ٱلۡمُشۡرِكِينَ"
+  }
+ ],
+ "reference": "سورة النحل: ١٢٠",
+ "source_audio": "https://www.youtube.com/watch?v=R87l2DCP02w",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alqtami"
+}
