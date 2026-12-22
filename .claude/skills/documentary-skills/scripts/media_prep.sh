@@ -10,9 +10,12 @@ GRADE="eq=saturation=0.88:contrast=1.04,colorbalance=rs=0.05:gs=0.01:bs=-0.06:rm
 GRADE_STILL="eq=saturation=0.92:contrast=1.03,colorbalance=rs=0.04:gs=0.01:bs=-0.04:rm=0.03:bm=-0.03,vignette=PI/5"
 case "$mode" in
   grade)
-    in=$1 out=$2 ss=${3:-0}
+    in=$1 out=$2 ss=${3:-0} sdr=
+    # an HDR source (HLG/PQ) left as is makes hyperframes render the whole film in its 16-bit path, ~50x slower
+    ffprobe -v error -select_streams v -show_entries stream=color_transfer -of csv=p=0 "$in" | grep -qE 'arib-std-b67|smpte2084' &&
+      sdr="zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
     ffmpeg -y -v error -ss "$ss" -i "$in" -t "${4:-10}" -an \
-      -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,$GRADE" \
+      -vf "${sdr}scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,$GRADE" \
       -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p "$out" ;;
   still)
     in=$1 out=$2 dir=${3:-in}; sec=${4:-9}; N=$((sec*30))   # 9 s at 30 fps by default
