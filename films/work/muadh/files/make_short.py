@@ -6,7 +6,7 @@ short.json: {"src": "...tiktok.mp4", "out": "...short.mp4", "fonts": "hf-v/asset
 Segments are cut on whole sentences (word_times), joined with 0.2 s audio fades;
 the hook is drawn over the first seconds and the end card is the last frame, blurred, with the call to action."""
 import json, os, subprocess, sys, tempfile
-CHROME = os.environ.get("CHROME", "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
+CHROME = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'
 
 C = json.load(open(sys.argv[1]))
 ROOT = os.path.dirname(os.path.abspath(sys.argv[1]))

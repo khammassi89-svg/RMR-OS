@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-22T14:45+03:00",
    "note": "HDR clip replaced; rendering"
+  },
+  "scheduled": {
+   "at": "2026-12-22T15:49+03:00",
+   "note": "four posts scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/muadh-doc"

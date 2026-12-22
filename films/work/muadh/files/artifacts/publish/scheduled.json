@@ -1,0 +1,33 @@
+{
+ "film": 17,
+ "slug": "muadh",
+ "timezone": "Asia/Riyadh",
+ "hosting": "Google Drive for the 16:9 film and the 9:16 cut (Upload-Post staging monthly quota reached); Short and SRT via Upload-Post staging",
+ "gdrive_ids": {
+  "film": "1JloYq1vlq-hskeHDH1vibaZevuI8b7ie",
+  "tiktok": "1tKbg7h1XLZx5wFA-uIjCqX7LAitGwCF1",
+  "delete_after": "Facebook and TikTok published (2026-12-29 21:00 Mecca)"
+ },
+ "youtube_video": {
+  "job_id": "c6a3a60955c1442994e2f0a8aade2d9d",
+  "request_id": "4ace15c6c274483c8746fabbf4d9801f",
+  "youtube_publish_at": "2026-12-29T18:00:00+03:00",
+  "post_url": "https://www.youtube.com/watch?v=OIjl3xcvQ5I"
+ },
+ "tiktok": {
+  "job_id": "1cd1f7405ff842faa3fc3cc84f71fd31",
+  "request_id": "1d4f3fa82c974d80976f4b7fdf29cd69",
+  "scheduled": "2026-12-29T20:00:00+03:00"
+ },
+ "facebook": {
+  "job_id": "85f4b669ebcb4a288cc30dfc3702d58f",
+  "request_id": "df5ff64c6b854cf397c0bfe39012592b",
+  "scheduled": "2026-12-29T21:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "1f5a8e0a911c4bd1988cc0d159e62916",
+  "request_id": "98e9b2ebd4c14a1c8b2dbd10c3253ee9",
+  "scheduled": "2026-12-30T13:00:00+03:00"
+ },
+ "short_link_pending": false
+}
