@@ -14,8 +14,9 @@ case "$mode" in
     # an HDR source (HLG/PQ) left as is makes hyperframes render the whole film in its 16-bit path, ~50x slower
     ffprobe -v error -select_streams v -show_entries stream=color_transfer -of csv=p=0 "$in" | grep -qE 'arib-std-b67|smpte2084' &&
       sdr="zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
+    # shrink before the tonemap: on a 4K source it is far slower the other way round
     ffmpeg -y -v error -ss "$ss" -i "$in" -t "${4:-10}" -an \
-      -vf "${sdr}scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,$GRADE" \
+      -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,${sdr}$GRADE" \
       -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p "$out" ;;
   still)
     in=$1 out=$2 dir=${3:-in}; sec=${4:-9}; N=$((sec*30))   # 9 s at 30 fps by default

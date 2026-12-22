@@ -65,6 +65,7 @@ Full working configurations of both films are in `references/saladin/` and `refe
 - Keep a TSV of `id, user, tags, url` for every clip you use; the credits read it. Flag clips the creator marked as AI-generated.
 - Prep: `media_prep.sh grade in.mp4 hf/assets/video/p<id>.mp4 [start]` (10 s, 1080p, warm grade, audio removed).
 - Watch for nearly black clips, modern details and hands; reject them.
+- Fast start: `scripts/pixabay_sheet.py out.jpg 4 "query" …` makes one contact sheet of clips new to the channel and logs their URLs in `artifacts/seen.tsv`; after the build, `scripts/gen_pub.py` writes the YouTube description and publish.json from `artifacts/pub_cfg.json`.
 - Good queries: `horseman desert`, `arabian horse`, `bedouin`, `caravan desert`, `horses galloping`, `burning grass`. Look at 3 frames of each candidate (tiny preview) before downloading.
 
 **Drone nature footage (set by the user, 2026-12-16).** Every film mixes in real aerial and nature shots, so the eye gets a beautiful breather and a 7-minute film never feels long:
