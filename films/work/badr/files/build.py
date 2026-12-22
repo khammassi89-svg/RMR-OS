@@ -35,14 +35,14 @@ PLAN = {
  "s06": [("v", "p244839", 5), ("v", "p286278", 5, "@ما"), ("m", [("badr", None, 2.6)], 4, "@ومضى")],
  "s07": [("m", [("badr", None, 2.0)], 4), ("v", "mg_wadi", 5, "@فيه"), ("tac", "badr_camp", 5, "@ويذكر")],
  "s08": [("v", "p119064", 5), ("v", "ph_6811874", 5, "@وغلبهم"), ("m", [("badr", None, 2.4)], 4, "@ويروي"), ("v", "mg_wadi", 5, "@فقد")],
- "s09": [("v", "p233867", 5), ("v", "p226573", 5, "@فاستقبل"), ("v", "p217455", 5, "@اللهم#1"), ("m", [("badr", None, 2.2)], 4, "@فما"), ("v", "p227011", 5, "@كفاك")],
+ "s09": [("v", "p233867", 5), ("v", "p226573", 5, "@فاستقبل"), ("v", "p217455", 5, "@اللهم#1"), ("m", [("badr", None, 2.2)], 4, "@فما"), ("v", "p133966", 5, "@كفاك")],
  "s09q": [("v", "p364189", 5), ("v", "p232185", 5), ("v", "p2119", 5)],
  "s10": [("tac", "badr_duel", 5)],
- "s11": [("tac", "badr_battle", 5), ("v", "p4703", 5, "@تاركةً")],
- "s12": [("v", "p49523", 5), ("m", [("badr", None, 1.6)], 4, "@وسبعين"), ("v", "ph_5339728", 5, "@واستُشهد"), ("m", [("madinah", "badr", 1.8)], 4, "@وسبق")],
+ "s11": [("tac", "badr_battle", 5), ("v", "p70872", 5, "@تاركةً")],
+ "s12": [("v", "p90048", 5), ("m", [("badr", None, 1.6)], 4, "@وسبعين"), ("v", "ph_5339728", 5, "@واستُشهد"), ("m", [("madinah", "badr", 1.8)], 4, "@وسبق")],
  "s13": [("m", [("madinah", None, 2.4)], 4), ("v", "ph_4731740", 5, "@ففدت"), ("v", "ph_1074131", 5, "@جُعل"), ("v", "ph_6593012", 5, "@فتعلّم")],
- "s14": [("v", "p78902", 5), ("m", [("madinah", None, 1.8)], 4, "@جاء"), ("v", "ph_1866541", 5, "@من"), ("m", [("badr", None, 2.2)], 4, "@وصار")],
- "s15": [("v", "p71494", 5), ("m", [("badr", None, 1.5)], 4, "@ولم"), ("v", "p220762", 5, "@بل"), ("v", "ph_6811874", 5, "@ودعاءٍ")],
+ "s14": [("v", "p6538", 5), ("m", [("madinah", None, 1.8)], 4, "@جاء"), ("v", "ph_1866541", 5, "@من"), ("m", [("badr", None, 2.2)], 4, "@وصار")],
+ "s15": [("v", "p284559", 5), ("m", [("badr", None, 1.5)], 4, "@ولم"), ("v", "p223368", 5, "@بل"), ("v", "ph_6811874", 5, "@ودعاءٍ")],
 }
 
 # natural sound bed per window (in place of music): name in assets/sfx, volume under narration
@@ -77,11 +77,11 @@ t = 0.0
 order = [s["id"] for s in SCRIPT]
 for i, sid in enumerate(order):
     pre = PRE if TEXT[sid]["title"] else 0.8
-    if sid == "s16":
+    if sid == "s99":
         pre = 1.2
     vo = t + pre
     end = vo + AUD[sid] + GAP
-    if sid == "s16":
+    if sid == "s99":
         end = vo + AUD[sid] + 2.6
     windows.append((sid, t, end, vo))
     t = end
@@ -371,8 +371,8 @@ for fi, (sid, a, b, vo) in enumerate(windows):
     SFX_EV.append((max(0.0, t0 - 0.6), "gust"))
 
 # closing line (s17)
-_, ca, cb, cvo = win("s17")
-cvo = round(cvo + _pin("s17", "@فالعمر") + 0.1, 3)   # closing card on the last line only
+_, ca, cb, cvo = win("s15")
+cvo = round(cvo + _pin("s15", "@ودعاءٍ") + 0.1, 3)   # closing card on the last line only
 ov.append(f'<div id="closing" class="clip" data-start="{round(cvo,3)}" data-duration="{round(cb-cvo,3)}" data-track-index="6">'
           f'<div class="ti-shade"></div><div class="ti-box"><div class="cl-txt">١٧ رمضان، السنة الثانية للهجرة</div><div class="ti-name">غزوة بدر</div></div></div>')
 tw += [f'tl.fromTo("#closing .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}}, {cvo});',
