@@ -10,11 +10,11 @@ M=lambda p,f,z,cue=None:'("m", [("%s", %s, %s)], 4%s)'%(p,'"%s"'%f if f else Non
 V=lambda n,cue=None:'("v", "%s", 5%s)'%(n,', "%s"'%cue if cue else '')
 X=lambda n,cue=None:'("tac", "%s", 5%s)'%(n,', "%s"'%cue if cue else '')
 P={
-"s01":[V("p207703"),V("p79630","@أرضٌ"),V("ai_palace","@يحكمها"),V("p176303","@ركبوا"),M("aksum","makkah",1.6,"@ولحقت"),V("ai_hall","@فماذا")],
+"s01":[V("p207703"),V("p79630","@لم"),V("ai_palace","@يحكمها"),V("p176303","@ركبوا"),M("aksum","makkah",1.6,"@ولحقت"),V("ai_hall","@فماذا")],
 "TITLE":['("v", "p239779", 1)'],
-"s02":['("dive", 3.5)',M("makkah",None,2.0,"@ولم"),V("p20531","@إن"),M("aksum","makkah",1.6,"@حتى")],
+"s02":['("dive", 3.5)',M("makkah",None,1.8,"@يُضربون"),M("makkah",None,2.7,"@ولم"),V("p20531","@إن"),M("aksum","makkah",1.6,"@حتى")],
 "s03":[X("voyage")],
-"s04":[M("aksum",None,1.9),V("p213835","@وتروي"),V("p127036","@لما"),V("p161329","@أمِنّا")],
+"s04":[M("aksum",None,1.9),V("p213835","@حتى"),M("aksum","makkah",2.4,"@وتروي"),V("p127036","@لما"),V("p161329","@أمِنّا")],
 "s05":[X("envoys"),V("ai_gifts","@وبدآ"),M("aksum",None,2.4,"@ليشيروا")],
 "s06":[V("ai_hall"),M("aksum",None,2.0,"@وأبى"),V("ai_palace2","@حتى")],
 "s07":[M("aksum",None,2.6),V("p135658","@كنا"),M("makkah",None,2.2,"@ونقطع"),V("p2944","@حتى"),V("p199001","@فأمرنا"),M("aksum","makkah",1.7,"@فعدا"),V("p22724","@فخرجنا")],
@@ -47,4 +47,5 @@ block('KINETIC = [\n','\n]\n','KINETIC = [\n'+''.join(f'    {k!r},\n' for k in K
 rep('رمضان، السنة الثامنة للهجرة','السنة الخامسة من البعثة'); rep('<div class="ti-name">فتح مكة</div></div></div>','<div class="ti-name">الهجرة إلى الحبشة</div></div></div>')
 s=re.sub(r'sec\("المراجع التاريخية", \[.*?\]\)','sec("المراجع التاريخية", ["صحيح البخاري", "مسند الإمام أحمد", "السيرة النبوية، لابن هشام", "السنن الكبرى، للبيهقي"])',s)
 rep('فتح مكة · يوم العفو','الهجرة إلى الحبشة · ملك لا يُظلم عنده أحد'); s=s.replace('_pin("s14", "@ومن")','_pin("s14", "@وهكذا")').replace('fath-makkah','habasha')
+rep('.q-txt {{ font-family','.q-txt {{ text-wrap: balance; font-family')
 open('build.py','w').write(s)

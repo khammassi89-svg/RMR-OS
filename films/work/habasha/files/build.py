@@ -26,11 +26,11 @@ LABEL_ABOVE = {"makkah", "madinah", "hud"}
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
 # a map stop: (point, from_point_or_None, scale)
 PLAN = {
- "s01": [("v", "p207703", 5), ("v", "p79630", 5, "@أرضٌ"), ("v", "ai_palace", 5, "@يحكمها"), ("v", "p176303", 5, "@ركبوا"), ("m", [("aksum", "makkah", 1.6)], 4, "@ولحقت"), ("v", "ai_hall", 5, "@فماذا")],
+ "s01": [("v", "p207703", 5), ("v", "p79630", 5, "@لم"), ("v", "ai_palace", 5, "@يحكمها"), ("v", "p176303", 5, "@ركبوا"), ("m", [("aksum", "makkah", 1.6)], 4, "@ولحقت"), ("v", "ai_hall", 5, "@فماذا")],
  "TITLE": [("v", "p239779", 1)],
- "s02": [("dive", 3.5), ("m", [("makkah", None, 2.0)], 4, "@ولم"), ("v", "p20531", 5, "@إن"), ("m", [("aksum", "makkah", 1.6)], 4, "@حتى")],
+ "s02": [("dive", 3.5), ("m", [("makkah", None, 1.8)], 4, "@يُضربون"), ("m", [("makkah", None, 2.7)], 4, "@ولم"), ("v", "p20531", 5, "@إن"), ("m", [("aksum", "makkah", 1.6)], 4, "@حتى")],
  "s03": [("tac", "voyage", 5)],
- "s04": [("m", [("aksum", None, 1.9)], 4), ("v", "p213835", 5, "@وتروي"), ("v", "p127036", 5, "@لما"), ("v", "p161329", 5, "@أمِنّا")],
+ "s04": [("m", [("aksum", None, 1.9)], 4), ("v", "p213835", 5, "@حتى"), ("m", [("aksum", "makkah", 2.4)], 4, "@وتروي"), ("v", "p127036", 5, "@لما"), ("v", "p161329", 5, "@أمِنّا")],
  "s05": [("tac", "envoys", 5), ("v", "ai_gifts", 5, "@وبدآ"), ("m", [("aksum", None, 2.4)], 4, "@ليشيروا")],
  "s06": [("v", "ai_hall", 5), ("m", [("aksum", None, 2.0)], 4, "@وأبى"), ("v", "ai_palace2", 5, "@حتى")],
  "s07": [("m", [("aksum", None, 2.6)], 4), ("v", "p135658", 5, "@كنا"), ("m", [("makkah", None, 2.2)], 4, "@ونقطع"), ("v", "p2944", 5, "@حتى"), ("v", "p199001", 5, "@فأمرنا"), ("m", [("aksum", "makkah", 1.7)], 4, "@فعدا"), ("v", "p22724", 5, "@فخرجنا")],
@@ -602,7 +602,7 @@ INDEX = f"""<!doctype html>
       .quran .q-shade {{ background: rgba(13,9,4,.46); }}
       .quran .q-src {{ color: #f1d08a; }}
       .q-box {{ position: absolute; left: 240px; right: 240px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }}
-      .q-txt {{ font-family: "Amiri", serif; font-weight: 700; color: #f3e9d2; font-size: 66px; line-height: 1.6; text-shadow: 0 3px 22px rgba(0,0,0,.8); }}
+      .q-txt {{ text-wrap: balance; font-family: "Amiri", serif; font-weight: 700; color: #f3e9d2; font-size: 66px; line-height: 1.6; text-shadow: 0 3px 22px rgba(0,0,0,.8); }}
       .q-rule {{ width: 200px; height: 3px; background: #d4ad57; }}
       .q-src {{ font-family: "Amiri", serif; font-weight: 400; color: #e2b85c; font-size: 38px; }}
       .kin {{ position: absolute; left: 0; right: 0; top: 120px; z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 6px; direction: rtl; pointer-events: none; }}
