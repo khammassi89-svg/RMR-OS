@@ -20,6 +20,12 @@ Read this whole file first, then `.claude/skills/documentary-skills/SKILL.md` an
    - **Connectors:** Upload-Post (`list_users` shows the profile `default`, with YouTube and the Facebook Page 1385651431306530) and Higgsfield (`balance`), and Magnific (`account_balance`; free plan, about 20 free images a day). If Magnific is missing, carry on with Higgsfield and Pixabay and say so in the report.
 4. If any of these is missing, go to section 6 (report) and stop. Do not improvise around a missing key.
 
+## 0a. One-time fixes approved by the user (2026-12-24, in their own words in the main chat: «نعم أصلح أعيد التلاوة في فيلمي الهجرة وبدر، بحذف نسختيهما الخاصتين على يوتيوب ورفعهما من جديد بنفس موعد النشر، وصحح جنريك فيلم 25»)
+Do these before new films, mark each done here (strike it through) and in the report:
+1. Hijra (18, 12-30) and Badr (19, 12-31): re-cut the recitation so it starts at the first word of the verse and ends at its last word (no tail of the neighbouring verses; check with whisper), patch-render the changed seconds of both cuts, delete the old private YouTube videos IZm-VjxFS4I and bJ04ZSjngqg (Upload-Post manage_youtube_videos; if it cannot, ask the user in the report to delete them in YouTube Studio), upload the new films with the same release time (18:00) and Arabic SRT, replace the scheduled TikTok/Facebook/Short files, and put the new links in the Shorts and LIBRARY.md.
+2. Film 25 (عبد الرحمن الداخل): the credits wrongly call the places' images AI-generated; credit them as real photos with their source and licence, patch-render the credits, replace the scheduled files.
+3. Films with a clip repeated inside the same film (footage_check's old blind spot, e.g. film 30): the user decides; list them in the report, do not change them yet.
+
 ## 0b. Token discipline: caveman (user rule, 2026-12-17)
 Every run saves Claude tokens with the caveman skills (`.claude/skills/caveman`, `.claude/skills/ultracave`, from github.com/JuliusBrussee/caveman, Apache-2.0).
 1. Right after setup, invoke the `ultracave` skill with the Skill tool. The environment setup script copies the skills into `~/.claude/skills` before Claude starts, so `ultracave`, `caveman`, `ponytail` and `codeburn-cost` should be in your skills list; if one is not, read its `SKILL.md` under `.claude/skills/` and follow it, and say in the report which skill was missing. It stays on for the whole run. Fall back to `caveman` only where a fragment could be read two ways.
