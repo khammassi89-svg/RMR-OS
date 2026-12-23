@@ -28,7 +28,7 @@ def check(build, px=None, fp=None, film=None):
     for r in rows:
         if str(r["film"]).isdigit(): films[(r["source"], r["id"])].add(int(r["film"]))
     film = int(film) if film else max([f for v in films.values() for f in v] or [0]) + 1
-    plan = re.findall(r'\("v",\s*"([pf])(\d+)"', open(build).read())
+    plan = re.findall(r'\("v",\s*"([pf])(\d+)[a-z]?"', open(build).read())
     bad, reused = [], []
     for kind, cid in sorted(set(plan)):
         key = ("pixabay" if kind == "p" else "freepik", cid)
