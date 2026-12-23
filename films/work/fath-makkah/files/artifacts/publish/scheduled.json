@@ -1,0 +1,9 @@
+{
+ "film": 21, "slug": "fath-makkah", "timezone": "Asia/Riyadh",
+ "hosting": "Google Drive (Upload-Post staging refused with STAGING_MONTHLY_BYTES_LIMIT, resets 2027-01-01)",
+ "gdrive_ids": {"film": "1QGO_h7GS0WoprDR_zegNuRwmMotA7ngT", "delete_after": "film and tiktok: Facebook published (2027-01-02 21:00 Mecca); short: 2027-01-03 13:00"},
+ "youtube_video": {"job_id": "85753ce4608646aab59cf5cfc80ab7be", "request_id": "eb7a17efbdf941169a6655d0f311684f", "upload_scheduled": "2026-12-24T11:50:00+03:00", "youtube_publish_at": "2027-01-02T18:00:00+03:00", "post_url": null,
+  "note": "Upload set for 2026-12-24 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/fath-makkah.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done fath-makkah"},
+ "facebook": {"job_id": "86c6e3e3e5774f2a87ad7c9f177c953a", "request_id": "2f6e6e1ccaed4ebb911f8f2e8ff16877", "scheduled": "2027-01-02T21:00:00+03:00"},
+ "short_link_pending": true
+}
