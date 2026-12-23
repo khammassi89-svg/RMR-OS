@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-23T21:01+03:00",
    "note": "النص والمصادر جاهزة"
+  },
+  "footage": {
+   "at": "2026-12-23T21:01+03:00",
+   "note": "نقاط القص في prep.py"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/zallaqa-doc"
