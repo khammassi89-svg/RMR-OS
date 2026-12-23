@@ -20,6 +20,10 @@
   "quran": {
    "at": "2026-12-23T21:01+03:00",
    "note": "اللحيدان، الفتح 4، القص مفحوص. المتبقي: tts من s07 (group2 فما بعدها) بعد تجدد الحصة نحو 11:00 بتوقيت مكة، ثم align ثم build (edit_build.py جاهز)"
+  },
+  "tts": {
+   "at": "2026-12-23T23:31+03:00",
+   "note": "اكتمل الصوت"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/zallaqa-doc"
