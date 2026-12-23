@@ -6,7 +6,7 @@
  "gdrive_ids": {
   "film": "1CFamYHnujZRQhtD2uJqiOLPXToie3EN3",
   "tiktok": "1RqWZ1UqA1GMyAX-jKwxR8ov6JO92GFq1",
-  "short": "16zz8XvqKGl0GtURdbOLynSK07ee7QyEB",
+  "short": "1j41yGFUc7YKIUY8MYX8MNFqS2LFLFkw9",
   "delete_after": "film and tiktok: Facebook published (2027-01-03 21:00 Mecca); short: 2027-01-04 13:00"
  },
  "youtube_video": {
@@ -28,10 +28,11 @@
   "scheduled": "2027-01-03T20:00:00+03:00"
  },
  "youtube_short": {
-  "job_id": "35e3131da2414072b404c122e3d1913c",
-  "request_id": "8f00264fb7f34283aaf0e12d0968bd51",
+  "job_id": "08fac8b837b1457ba799b90fccc3410c",
+  "request_id": "b073ef6d27464cc89e3577ccf7233466",
   "scheduled": "2027-01-04T13:00:00+03:00"
  },
  "short_link_pending": true,
- "revision": "2026-12-23: a 0.3 s tail of the previous verse before the recitation was muted; film and TikTok files replaced and rescheduled at the same times"
+ "revision": "2026-12-23: a 0.3 s tail of the previous verse before the recitation was muted; film and TikTok files replaced and rescheduled at the same times",
+ "short_revision": "2026-12-23: narration no longer runs under the end card; file and post replaced, same time"
 }
