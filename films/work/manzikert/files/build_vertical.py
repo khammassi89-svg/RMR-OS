@@ -71,7 +71,7 @@ open(os.path.join(HV, "index.html"), "w").write(s)
 
 # ---------- tactical battle maps: rebuilt for the tall frame ----------
 import json
-if os.path.exists(os.path.join(ROOT, "artifacts/tac_shots.json")):
+if os.path.exists(os.path.join(ROOT, "artifacts/tac_shots.json")) and json.load(open(os.path.join(ROOT, "artifacts/tac_shots.json"))):
     sys.path.insert(0, ROOT)
     import tactics
     TPX = tactics.plates(W, H)
