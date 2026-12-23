@@ -1,6 +1,6 @@
 {
  "out": "hf/assets/audio/s08q.wav",
- "duration": 71.16,
+ "duration": 72.32,
  "surah": 2,
  "surah_name": "البقرة",
  "from": 249,
@@ -8,8 +8,8 @@
  "reciter": "luhaydan",
  "reciter_ar": "محمد اللحيدان",
  "basmala": true,
- "matched_words": 47,
- "sadaqa_start": 68.61,
+ "matched_words": "exact",
+ "sadaqa_start": 69.77,
  "verses": [
   {
    "n": 249,
