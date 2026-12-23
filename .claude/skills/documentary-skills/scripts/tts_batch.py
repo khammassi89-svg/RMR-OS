@@ -26,6 +26,8 @@ def tts(text, out):
         print(os.path.basename(out), attempt, r.returncode, (r.stdout + r.stderr)[-200:].replace("\n", " "), flush=True)
         if "429" in r.stdout + r.stderr or "RESOURCE_EXHAUSTED" in r.stdout + r.stderr:
             sys.exit("quota exhausted; run again after the daily reset")
+        if r.returncode == 124:   # the SDK retries a 429 silently, and every retry counts against the 100 requests a day
+            sys.exit("timed out, probably a silent 429: check the quota with one curl before running again")
     return os.path.exists(out)
 
 
