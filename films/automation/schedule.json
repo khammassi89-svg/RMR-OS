@@ -322,7 +322,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-01",
-   "status": "scheduled", "slug": "hudaybiyyah"
+   "status": "scheduled",
+   "slug": "hudaybiyyah"
   },
   {
    "slot": 116,
@@ -334,7 +335,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-02",
-   "status": "scheduled", "slug": "fath-makkah"
+   "status": "scheduled",
+   "slug": "fath-makkah"
   },
   {
    "slot": 117,
@@ -346,7 +348,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-03",
-   "status": "scheduled", "slug": "habasha"
+   "status": "scheduled",
+   "slug": "habasha"
   },
   {
    "slot": 118,
@@ -358,7 +361,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-04",
-   "status": "scheduled", "slug": "tariq"
+   "status": "scheduled",
+   "slug": "tariq"
   },
   {
    "slot": 119,
@@ -370,7 +374,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-05",
-   "status": "scheduled", "slug": "dakhil"
+   "status": "scheduled",
+   "slug": "dakhil"
   },
   {
    "slot": 120,
@@ -382,7 +387,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-06",
-   "status": "scheduled", "slug": "sindh"
+   "status": "scheduled",
+   "slug": "sindh"
   },
   {
    "slot": 121,
@@ -394,7 +400,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-07",
-   "status": "scheduled", "slug": "qutayba"
+   "status": "producing",
+   "slug": "qutayba"
   },
   {
    "slot": 122,

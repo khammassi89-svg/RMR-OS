@@ -123,6 +123,8 @@ def main():
     p.add_argument("--no-sadaqa", action="store_true", help="leave out «صدق الله العظيم» after the verses")
     p.add_argument("--out", required=True)
     p.add_argument("--json")
+    p.add_argument("--exact", nargs=2, type=float, metavar=("START", "END"),
+                   help="use this hand-checked cut of --source-mp3 (seconds) instead of the whisper match (short verses)")
     p.add_argument("--pad", type=float, default=0.35, help="seconds kept after the last word")
     o = p.parse_args()
     o.b = o.b or o.a
@@ -149,19 +151,22 @@ def main():
         if vid and any(l.split("\t")[1:2] == [vid.group(1)] for l in open(bl, encoding="utf-8")):
             sys.exit(f"source video {vid.group(1)} is on recitation_blocklist.tsv (copyright claim): choose another video")
     mp3 = o.source_mp3 if cc else fetch(RECITERS[o.reciter].format(s=s), f"{CACHE}/{o.reciter}/{s:03d}.mp3")
-    heard = transcribe(mp3)
-    ref, tags = [], []
-    if s not in (1, 9):  # recited Basmala at the head of the file
-        ref += words_of(BASMALA); tags += [0] * 4
-    for i, t in verses.items():
-        w = words_of(t); ref += w; tags += [i] * len(w)
-    sp = span(heard, ref, tags, set(range(o.a, o.b + 1)))
-    if not sp:
-        sys.exit("could not locate the verses in the recitation; check the numbers")
-    t0, t1, n = sp
-    nxt = span(heard, ref, tags, {o.b + 1})
-    # end at the pause before the next verse, so an unrecognised last word is never cut off
-    end = nxt[0] - 0.15 if nxt and 0 < nxt[0] - t1 < 6 else t1 + o.pad + 0.6
+    if o.exact:
+        t0, end, n = o.exact[0] + 0.25, o.exact[1], "exact"
+    else:
+        heard = transcribe(mp3)
+        ref, tags = [], []
+        if s not in (1, 9):  # recited Basmala at the head of the file
+            ref += words_of(BASMALA); tags += [0] * 4
+        for i, t in verses.items():
+            w = words_of(t); ref += w; tags += [i] * len(w)
+        sp = span(heard, ref, tags, set(range(o.a, o.b + 1)))
+        if not sp:
+            sys.exit("could not locate the verses in the recitation; check the numbers")
+        t0, t1, n = sp
+        nxt = span(heard, ref, tags, {o.b + 1})
+        # end at the pause before the next verse, so an unrecognised last word is never cut off
+        end = nxt[0] - 0.15 if nxt and 0 < nxt[0] - t1 < 6 else t1 + o.pad + 0.6
     tmp = o.out + ".tmp"
     os.makedirs(os.path.dirname(os.path.abspath(o.out)), exist_ok=True)
     parts = []

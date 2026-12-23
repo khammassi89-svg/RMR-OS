@@ -4,7 +4,7 @@ Skips the ledger, AI-tagged and people/road/city clips; logs every candidate and
 import json,os,subprocess,sys,csv,urllib.parse,concurrent.futures as cf
 from PIL import Image,ImageDraw
 used={l.split('\t')[3] for l in open('/home/user/RMR-OS/films/automation/footage_used.tsv')}
-used|={l.split('\t')[1] for l in open('artifacts/seen.tsv')} if os.path.exists('artifacts/seen.tsv') else set()
+used|={l.rstrip('\n').split('\t')[1] for l in open('artifacts/seen.tsv')} if os.path.exists('artifacts/seen.tsv') else set()
 def q1(q):
     u="https://pixabay.com/api/videos/?"+urllib.parse.urlencode({"key":os.environ["PIXABAY_API_KEY"],"q":q,"per_page":60,"safesearch":"true"})
     try: return json.loads(subprocess.run(["curl","-s","--fail",u],capture_output=True,text=True).stdout)["hits"]
