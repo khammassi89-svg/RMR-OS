@@ -57,6 +57,7 @@ Full working configurations of both films are in `references/saladin/` and `refe
   - For a single section with `media_prep.sh tts`, estimate the same way (text tokens + 25 audio tokens per second) and apply the same rule.
 - The free AI Studio tier allows only 10 TTS requests a day. Once it is used up, the SDK retries silently and looks like a hang (a 429 with "retry in Nh"). Check the quota with one curl before a long run.
 - So use `tts_batch.py`: it sends 3 sections per request (5 requests for 15 sections), aligns each group with whisper and cuts it back into `hf/assets/audio/<sid>.wav` at the section boundaries. It can be run again: finished groups are skipped, and it stops cleanly on a 429.
+- **Daily limit (2026-12-23):** the paid Tier 1 key allows 100 TTS requests a day for this model, reset at about 11:00 Mecca. Over the limit the SDK retries the 429 silently (it looks like a hang, and each retry counts), so `tts_batch.py` stops on the first timeout: check with one curl, then wait for the reset and do the work that needs no voice.
 - For one section on its own: `media_prep.sh tts sid "text" out.wav` (`timeout 150` with retries).
 
 ## 4. Real footage (Pixabay)
@@ -115,7 +116,8 @@ The user saw the same drone and nature clips in film after film: 160 clip placem
 - Prompt: the place in its year ("Tikrit citadel in the year 1138", "Kerak castle in 1180"), "newly built, fresh stone, intact walls, no ruins, no damage", period-accurate architecture (square Syrian minarets, no Ottoman pencil minarets, no pagoda-like domes, no bell towers), cinematic natural light, and "completely deserted, absolutely no people, no human figures, no silhouettes, no crowds, no animals, no boats, no flags, no crosses, no text, no modern objects". Generate one image per place named in the script, plus the deserts and landscapes of the route (Sinai, the Jordan ford, the Hattin hills).
 - Models still add tiny figures on cliff tops and shorelines, flags or lamp posts, rope barriers and paving, and ruined walls. Check every image at full size: regenerate, or clone a patch over a small figure with a feathered mask (better than inpaint over detailed texture), or crop.
 - In the Khalid v3 round 5 of 12 `soul_location` images still had a person (in reeds, sitting in a desert, walking on a path) or looked modern or ruined. Look at each image in two halves at 1024 px wide and zoom on anything dark and upright; clone a neighbouring patch over a small figure (`np.roll` of the image by 60–160 px, feathered mask) and check the result at 2x.
-- Review each image (step 1) before using it. Then `media_prep.sh still in.png hf/assets/video/ai_<name>.mp4 in|out|left|right` for a 9 s Ken Burns clip.
+- Review each image (step 1) before using it. Then `.venv/bin/python kenburns.py in.png hf/assets/video/ai_<name>.mp4 in|out|left|right` for a 10 s Ken Burns clip (much faster than `media_prep.sh still`, no jitter).
+- Soul 2.0 often adds people, crosses, cars or lamp posts (9 of 12 stills rejected on 2026-12-23). One `nano_banana_2` 2k image asked for as a "2x2 grid of four separate film stills" (2 credits) gives four clean 1376x768 stills: crop them apart.
 
 ## 6. Map
 
