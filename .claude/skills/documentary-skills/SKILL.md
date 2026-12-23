@@ -120,7 +120,7 @@ The user saw the same drone and nature clips in film after film: 160 clip placem
 ## 6. Map
 
 - Region plate: `make_map.py` renders an Esri World Imagery mosaic to `hf/assets/map/region.jpg` (1920x1080) at any fractional zoom, and writes the pixel position of every place to `artifacts/map_points.json` (build.py loads it into `PTS`). Khalid used zoom 5.4 centred at 40.6E 28.3N; Saladin used 6.9 at 37.0E 33.0N.
-- `make_dive.py` makes `hf/assets/map/dive.mp4` (8 s, globe to region): each level is rendered at zoom+1 at 3840x2160, so the zoom stays sharp, and the last frame matches region.jpg exactly.
+- `make_dive.py` makes `hf/assets/map/dive.mp4` (8 s, globe to region): each level is rendered at zoom+1 at 3840x2160, so the zoom stays sharp, and the last frame matches region.jpg exactly. Start at zoom 2.95 or closer: below that a 1920-wide view repeats the world and shows grey bars at the poles.
 - Put each place's pixel coordinates in `PTS`, Arabic name and Hijri year in `LBL`, and points to label on the right in `RIGHT`.
 - A map moment in `PLAN` is `("m", [(point, from_point, scale), ...], weight)`: the camera flies in, the route draws, the pin pops, and the label shows only during its own moment.
 - The opening "dive" shot (globe to region) is a video in `PLAN` as `("dive", weight)`; its weight must stay below the source length.
