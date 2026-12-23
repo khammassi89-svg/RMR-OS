@@ -1,0 +1,24 @@
+{
+ "film": 24,
+ "slug": "tariq",
+ "timezone": "Asia/Riyadh",
+ "hosting": "Google Drive (Upload-Post staging refused with STAGING_MONTHLY_BYTES_LIMIT, resets 2027-01-01)",
+ "gdrive_ids": {
+  "film": "1RTgPy10t3ua8--61DOzd1-sZ7T0M9ho6",
+  "tiktok": "1SqsuDj0nxsfuf-Ll5dAUUw1jqmxtb4jh",
+  "short": "1AHHjIT4TCbm0kEGNj9-T7cyWcIqcPwbr",
+  "delete_after": "film and tiktok: Facebook published (2027-01-04 21:00 Mecca); short: 2027-01-05 13:00"
+ },
+ "youtube_video": {
+  "job_id": "28d86f697f2e49eeafa18e9ef3f87c1e",
+  "request_id": "743ef00b7e864b679bc79bae90e72438",
+  "upload_scheduled": "2026-12-25T11:50:00+03:00",
+  "youtube_publish_at": "2027-01-04T18:00:00+03:00",
+  "post_url": null,
+  "note": "Upload set for 2026-12-25 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/tariq.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done tariq"
+ },
+ "facebook": {"job_id": "375e1730fbf8498996dfc3f282d8ccf9", "request_id": "5118421e69db4e829c9bdaaf93cbc5bd", "scheduled": "2027-01-04T21:00:00+03:00"},
+ "tiktok": {"job_id": "310127667dec4ec5981a52a6c59d4c07", "request_id": "25e1447586714d3f937dcb2bf3af1dc0", "scheduled": "2027-01-04T20:00:00+03:00"},
+ "youtube_short": {"job_id": "25e2badd55034dcca74760444f3da583", "request_id": "4b382374856f49c6a4325d6e19cfd603", "scheduled": "2027-01-05T13:00:00+03:00"},
+ "short_link_pending": true
+}

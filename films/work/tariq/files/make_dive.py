@@ -2,8 +2,8 @@ import math, subprocess, os
 from PIL import Image
 from make_map import plate
 ROOT = os.path.dirname(os.path.abspath(__file__))
-C = (-4.9, 37.75); Z0, Z1 = 2.0, 7.25
-levels = [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 7.25]
+C = (-4.9, 37.75); Z0, Z1 = 2.95, 7.25
+levels = [2.95, 3.0, 4.0, 5.0, 6.0, 7.0, 7.25]
 plates = {}
 for z in levels:
     p = os.path.join(ROOT, f"raw/dive2_{z}.jpg")
