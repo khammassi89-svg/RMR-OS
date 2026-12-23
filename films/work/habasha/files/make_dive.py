@@ -2,8 +2,8 @@ import math, subprocess, os
 from PIL import Image
 from make_map import plate
 ROOT = os.path.dirname(os.path.abspath(__file__))
-C = (39.6, 18.8); Z0, Z1 = 2.0, 6.55
-levels = [2.0, 3.0, 4.0, 5.0, 6.0, 6.55]
+C = (39.6, 18.8); Z0, Z1 = 2.95, 6.55
+levels = [2.95, 3.0, 4.0, 5.0, 6.0, 6.55]
 plates = {}
 for z in levels:
     p = os.path.join(ROOT, f"raw/dive2_{z}.jpg")
@@ -12,7 +12,7 @@ for z in levels:
     plates[z] = Image.open(p).convert("RGB")
 N = 240
 ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-r", "30", "-i", "-",
-                       "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", os.path.join(ROOT, "hf/assets/map/dive.mp4")], stdin=subprocess.PIPE)
+                       "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", os.path.join(ROOT, "raw/dive_new.mp4")], stdin=subprocess.PIPE)
 for i in range(N):
     t = i / (N - 1); e = t * t * (3 - 2 * t)
     z = Z0 + (Z1 - Z0) * e
