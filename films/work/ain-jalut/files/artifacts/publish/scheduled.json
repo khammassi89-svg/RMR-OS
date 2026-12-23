@@ -2,19 +2,34 @@
  "film": 31,
  "slug": "ain-jalut",
  "timezone": "Asia/Riyadh",
- "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive full), 8 Mbps delivery copies",
+ "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive full), 8 Mbps delivery copies; Short: Google Drive",
  "youtube_video": {
   "job_id": "925a71f27abf4793a975324e1eeb83ce",
   "request_id": "6bf9d3ecfe2741df9287c808a9a130eb",
   "upload_scheduled": "2026-12-23T22:32:00+03:00",
   "youtube_publish_at": "2027-01-11T18:00:00+03:00",
   "post_url": null,
-  "note": "Arabic subtitles attached."
+  "note": "Arabic subtitles attached. Upload-Post's shared YouTube quota was used up on 2026-12-23; it retries by itself at about 2026-12-24 11:07 Mecca (do not send again). Then: check the captions arrived, add the film link to the Short with edit_scheduled, add the links to LIBRARY.md, checkpoint.py done ain-jalut",
+  "upload_retry": "2026-12-24T11:07:00+03:00"
  },
  "facebook": {
   "job_id": "c1861e01c08940efba262f8ffe788d73",
   "request_id": "33abafeb17ca4cc2bd627c44158152ae",
   "scheduled": "2027-01-11T21:00:00+03:00"
  },
- "short_link_pending": true
+ "short_link_pending": true,
+ "gdrive_ids": {
+  "short": "1lMYUwj1QXnecBrGfZT2Ic9cweALFGgxa",
+  "delete_after": "short: 2027-01-12 13:00"
+ },
+ "tiktok": {
+  "job_id": "71905314a1fa4b6e9387c5a1287432e1",
+  "request_id": "02b50547b2d9459fa99be64520c644b4",
+  "scheduled": "2027-01-11T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "ba3f45b1f479429ab60db01aff6e54e5",
+  "request_id": "cdaccd8dfbb249fcb4de039efedf3288",
+  "scheduled": "2027-01-12T13:00:00+03:00"
+ }
 }
