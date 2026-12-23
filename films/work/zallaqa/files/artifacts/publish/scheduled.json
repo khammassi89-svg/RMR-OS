@@ -1,0 +1,8 @@
+{
+ "film": 32, "slug": "zallaqa", "timezone": "Asia/Riyadh",
+ "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive has room only for the Short), 8 Mbps delivery copies; Short: Google Drive",
+ "youtube_video": {"job_id": "76678b9a47074748a37248a5ae67c8a1", "request_id": "28ff66b534a443548a91d8fd1b06ce46", "upload_scheduled": "2026-12-24T11:20:00+03:00", "youtube_publish_at": "2027-01-12T18:00:00+03:00", "post_url": null,
+  "note": "Arabic subtitles attached by a link that expired before the upload unless Upload-Post copied it: check the captions arrived (if not, stage artifacts/zallaqa.ar.srt and use manage_youtube_videos upload_caption). Then add the film link to the Short with edit_scheduled, add the links to LIBRARY.md, checkpoint.py done zallaqa"},
+ "facebook": {"job_id": "f6ee552349b34634992949586b784ee7", "request_id": "523a34ba0751424886d94158fcde3ba7", "scheduled": "2027-01-12T21:00:00+03:00"},
+ "short_link_pending": true
+}
