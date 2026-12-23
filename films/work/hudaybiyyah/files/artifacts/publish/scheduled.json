@@ -1,9 +1,11 @@
 {
  "film": 20, "slug": "hudaybiyyah", "timezone": "Asia/Riyadh",
- "hosting": "Google Drive (Upload-Post staging refused 2026-12-23 with STAGING_MONTHLY_BYTES_LIMIT, resets 2027-01-01)",
- "gdrive_ids": {"film": "18NaUWSiCBTvNpv77i9zcryrwAerpfD41", "delete_after": "Facebook and TikTok published (2027-01-01 21:00 Mecca)"},
- "youtube_video": {"job_id": "ad7a5401bde048f58876f028cc8183e2", "request_id": "c4e1c0406e284304bb68e1908987ca37", "upload_scheduled": "2026-12-24T11:30:00+03:00", "youtube_publish_at": "2027-01-01T18:00:00+03:00", "post_url": null,
+ "hosting": "Google Drive (Upload-Post staging refused with STAGING_MONTHLY_BYTES_LIMIT, resets 2027-01-01)",
+ "gdrive_ids": {"film": "1pNQK11xoLJRaqKIExaqtMaO-BCb86s1S", "tiktok": "1yOk15eJCAN9X_mUG4HTdz1vec08dXbpC", "short": "1Fpb5ZlzK4nuGQ4W456b5AreJa9bkz9OC", "delete_after": "film and tiktok: Facebook published (2027-01-01 21:00 Mecca); short: 2027-01-02 13:00"},
+ "youtube_video": {"job_id": "6b1615714c2b477281784917ae6f1641", "request_id": "1871f962d1c641e19b3baa98d59f6017", "upload_scheduled": "2026-12-24T11:30:00+03:00", "youtube_publish_at": "2027-01-01T18:00:00+03:00", "post_url": null,
   "note": "Upload set for 2026-12-24 11:30 Mecca (at most 2 films a day; hijra and badr upload on 12-23). No subtitles attached. After it succeeds: stage artifacts/hudaybiyyah.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done hudaybiyyah"},
- "facebook": {"job_id": "c6dba64109644cf0bf301dc0c316b15a", "request_id": "0140a24bbf904404922bc7bc7243c14a", "scheduled": "2027-01-01T21:00:00+03:00"},
+ "tiktok": {"job_id": "99c767ea663b4df8a7733acfe75473f0", "request_id": "1b1f52dc027d441c9708289dd82845db", "scheduled": "2027-01-01T20:00:00+03:00"},
+ "facebook": {"job_id": "b39a4ed2584f4b94a34624a13630bf0f", "request_id": "a0d6a43e2f7c4a9a80139071cb79c4a4", "scheduled": "2027-01-01T21:00:00+03:00"},
+ "youtube_short": {"job_id": "1f9418a83e3b4e378b364663b1704a6e", "request_id": "9f89af345b9c4a26ba56df957af480fe", "scheduled": "2027-01-02T13:00:00+03:00"},
  "short_link_pending": true
 }

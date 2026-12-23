@@ -36,6 +36,10 @@
   "qa": {
    "at": "2026-12-23T01:06+03:00",
    "note": "16:9 rendered and passed; on Drive; YouTube and Facebook scheduled; TikTok + Short to do (see artifacts/publish/scheduled.json)"
+  },
+  "scheduled": {
+   "at": "2026-12-23T03:23+03:00",
+   "note": "All four scheduled; YouTube film uploads 2026-12-24 11:30 Mecca: then captions, Short link, LIBRARY link, done"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/hudaybiyyah-doc"
