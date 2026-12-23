@@ -8,21 +8,21 @@
   "delete_after": "film and tiktok: Facebook published (2027-01-07 21:00 Mecca); short: 2027-01-08 13:00"
  },
  "youtube_video": {
-  "job_id": "adf2270b3a6b47e2a3ea07d07f38bbce",
-  "request_id": "23a347573a64471a85739fd73a6c256d",
+  "job_id": "b0c0c144002845e58163aef4f114c51d",
+  "request_id": "1b730a3662644f35bf8ae767977221c5",
   "upload_scheduled": "2026-12-27T11:30:00+03:00",
   "youtube_publish_at": "2027-01-07T18:00:00+03:00",
   "post_url": null,
   "note": "Upload set for 2026-12-27 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/qutayba.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done qutayba"
  },
  "facebook": {
-  "job_id": "fdc6cca9590c4310b2f4e5f926cfae92",
-  "request_id": "0b9978f3d98043eaad58056de14419bb",
+  "job_id": "729d9e2cf0f44f1fac9e0c103254639b",
+  "request_id": "8913943c978c438093c2430725425568",
   "scheduled": "2027-01-07T21:00:00+03:00"
  },
  "tiktok": {
-  "job_id": "b5cff88e738d448580dcb29e77ecd416",
-  "request_id": "e7454c4102924819a2611c773bc5af14",
+  "job_id": "9264854433dc4618a1a57d695f8b946f",
+  "request_id": "383c4a93031d4f1eadd2eb0b29c22131",
   "scheduled": "2027-01-07T20:00:00+03:00"
  },
  "youtube_short": {
@@ -30,5 +30,6 @@
   "request_id": "ecb443591ef644f38040d4d6a5f76124",
   "scheduled": "2027-01-08T13:00:00+03:00"
  },
- "short_link_pending": true
+ "short_link_pending": true,
+ "revision": "2026-12-23: the first cut lost the first and last words of the verse; clip fixed, film re-rendered, the three posts replaced at the same times"
 }
