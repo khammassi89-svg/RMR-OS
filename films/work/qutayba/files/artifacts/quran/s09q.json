@@ -1,0 +1,23 @@
+{
+ "out": "hf/assets/audio/s09q.wav",
+ "duration": 31.28,
+ "surah": 8,
+ "surah_name": "الأنفال",
+ "from": 58,
+ "to": 58,
+ "reciter": "qatami",
+ "reciter_ar": "ناصر القطامي",
+ "basmala": true,
+ "matched_words": 10,
+ "sadaqa_start": 28.73,
+ "verses": [
+  {
+   "n": 58,
+   "text": "وَإِمَّا تَخَافَنَّ مِن قَوۡمٍ خِيَانَةٗ فَٱنۢبِذۡ إِلَيۡهِمۡ عَلَىٰ سَوَآءٍۚ إِنَّ ٱللَّهَ لَا يُحِبُّ ٱلۡخَآئِنِينَ"
+  }
+ ],
+ "reference": "سورة الأنفال: ٥٨",
+ "source_audio": "https://www.youtube.com/watch?v=QQWSssJe1DY",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alqtami"
+}
