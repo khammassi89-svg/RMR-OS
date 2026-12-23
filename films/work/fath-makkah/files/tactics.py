@@ -56,7 +56,7 @@ SCENES = {
               ("@ماءٍ", "show", "wt"), ("@الوتير،", "show", "wt_l"), ("@هاجم", "move", "bk", 39.676, 21.51), ("@ليلًا،", "show", "sw"),
               ("@وأعانتهم", "show", "q"), ("@بالسلاح.", "move", "q", 39.72, 21.47), ("@فانتقض", "scatter", "k")]),
     # s04: ten thousand from Madinah to the valleys of Makkah
-    "march": dict(**R, title="عشرة آلاف", year="رمضان ٨هـ",
+    "march": dict(**R, title="عشرة آلاف", year="٨هـ",
         legend=[("a", "المسلمون"), ("b", "قريش")],
         els={
             "mk": ("castle", 39.826, 21.42, "b"), "mk_l": ("label", 39.826, 21.42, "مكة", "below"),
