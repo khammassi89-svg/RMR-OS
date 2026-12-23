@@ -1,23 +1,27 @@
 {
  "out": "hf/assets/audio/s09q.wav",
- "duration": 38.45,
- "surah": 8,
- "surah_name": "الأنفال",
- "from": 58,
- "to": 58,
- "reciter": "qatami",
- "reciter_ar": "ناصر القطامي",
+ "duration": 54.73,
+ "surah": 3,
+ "surah_name": "آل عمران",
+ "from": 76,
+ "to": 77,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
  "basmala": true,
  "matched_words": "exact",
- "sadaqa_start": 35.9,
+ "sadaqa_start": 52.18,
  "verses": [
   {
-   "n": 58,
-   "text": "وَإِمَّا تَخَافَنَّ مِن قَوۡمٍ خِيَانَةٗ فَٱنۢبِذۡ إِلَيۡهِمۡ عَلَىٰ سَوَآءٍۚ إِنَّ ٱللَّهَ لَا يُحِبُّ ٱلۡخَآئِنِينَ"
+   "n": 76,
+   "text": "بَلَىٰۚ مَنۡ أَوۡفَىٰ بِعَهۡدِهِۦ وَٱتَّقَىٰ فَإِنَّ ٱللَّهَ يُحِبُّ ٱلۡمُتَّقِينَ"
+  },
+  {
+   "n": 77,
+   "text": "إِنَّ ٱلَّذِينَ يَشۡتَرُونَ بِعَهۡدِ ٱللَّهِ وَأَيۡمَٰنِهِمۡ ثَمَنٗا قَلِيلًا أُوْلَـٰٓئِكَ لَا خَلَٰقَ لَهُمۡ فِي ٱلۡأٓخِرَةِ وَلَا يُكَلِّمُهُمُ ٱللَّهُ وَلَا يَنظُرُ إِلَيۡهِمۡ يَوۡمَ ٱلۡقِيَٰمَةِ وَلَا يُزَكِّيهِمۡ وَلَهُمۡ عَذَابٌ أَلِيمٞ"
   }
  ],
- "reference": "سورة الأنفال: ٥٨",
- "source_audio": "https://www.youtube.com/watch?v=QQWSssJe1DY",
+ "reference": "سورة آل عمران: ٧٦–٧٧",
+ "source_audio": "https://www.youtube.com/watch?v=We3Ffnn0R0M",
  "license": "CC BY (YouTube)",
- "channel_url": "https://www.youtube.com/@Alqtami"
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
 }
