@@ -13,7 +13,7 @@
  },
  "per_film_estimate_units": 6500000,
  "films_per_week_target": 7,
- "max_films_per_day": 7,
+ "max_films_per_day": 12,
  "week_starts": "Friday",
  "external": {
   "gemini_tts_auto_limit_usd_per_film": 0.5,
