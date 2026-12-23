@@ -1,0 +1,27 @@
+{
+ "out": "hf/assets/audio/s08q.wav",
+ "duration": 31.52,
+ "surah": 19,
+ "surah_name": "مريم",
+ "from": 30,
+ "to": 31,
+ "reciter": "qatami",
+ "reciter_ar": "ناصر القطامي",
+ "basmala": true,
+ "matched_words": 11,
+ "sadaqa_start": 28.97,
+ "verses": [
+  {
+   "n": 30,
+   "text": "قَالَ إِنِّي عَبۡدُ ٱللَّهِ ءَاتَىٰنِيَ ٱلۡكِتَٰبَ وَجَعَلَنِي نَبِيّٗا"
+  },
+  {
+   "n": 31,
+   "text": "وَجَعَلَنِي مُبَارَكًا أَيۡنَ مَا كُنتُ وَأَوۡصَٰنِي بِٱلصَّلَوٰةِ وَٱلزَّكَوٰةِ مَا دُمۡتُ حَيّٗا"
+  }
+ ],
+ "reference": "سورة مريم: ٣٠–٣١",
+ "source_audio": "https://www.youtube.com/watch?v=bMegduTbc9k",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alqtami"
+}
