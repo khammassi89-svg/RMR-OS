@@ -1,0 +1,10 @@
+{
+ "slug": "badr",
+ "stages": {
+  "build": {
+   "at": "2026-12-24T02:16+03:00",
+   "note": "إصلاح 0a: تلاوة جديدة للحيدان (آل عمران 123) وتمهيد s09 جديد"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/badr-doc"
+}

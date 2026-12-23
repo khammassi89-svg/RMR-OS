@@ -1,0 +1,23 @@
+{
+ "out": "hf/assets/audio/s09q.wav",
+ "duration": 18.35,
+ "surah": 3,
+ "surah_name": "آل عمران",
+ "from": 123,
+ "to": 123,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "matched_words": "exact",
+ "sadaqa_start": 15.8,
+ "verses": [
+  {
+   "n": 123,
+   "text": "وَلَقَدۡ نَصَرَكُمُ ٱللَّهُ بِبَدۡرٖ وَأَنتُمۡ أَذِلَّةٞۖ فَٱتَّقُواْ ٱللَّهَ لَعَلَّكُمۡ تَشۡكُرُونَ"
+  }
+ ],
+ "reference": "سورة آل عمران: ١٢٣",
+ "source_audio": "https://www.youtube.com/watch?v=We3Ffnn0R0M",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
