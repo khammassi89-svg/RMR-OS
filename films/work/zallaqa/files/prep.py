@@ -3,10 +3,10 @@ import subprocess,os,sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 C={ # id: (start, crop)
-'197492':(8,None),'146323':(5,(0,.2,.8)),'83880':(4,None),'139355':(4,(.303,.06,.47)),'280932':(0,None),'16453':(4,None),'184475':(6,None),'184481':(5,None),
+'197492':(8,None),'146323':(5,(0,.2,.8)),'83880':(4,None),'139355':(4,(.303,.3,.47)),'280932':(0,None),'16453':(4,None),'184475':(6,None),'184481':(5,None),
 '98150':(2,None),'120441':(3,None),'31925':(10,None),'129822':(2,None),'184008':(1,None),'178722':(3,None),'178710':(10,None),'130877':(8,None),'172597':(0,None),'273289':(0,(.14,.06,.86)),
 '225519':(0,(0,.05,.75)),'201779':(3,(.05,.07,.86)),'37724':(0,None),'7612':(4,None),'69307':(2,None),'16138':(0,None),'178707':(20,None),'169436':(1,None),'111508':(3,None),
-'214576':(8,None),'258799':(5,None),'201308':(10,(0,.05,.49)),'141825':(4,None),'3927':(1,None),'182190':(1,(0,0,.72)),'91064':(1,None)}
+'214576':(8,None),'258799':(5,None),'201308':(10,(0,.05,.49)),'141825':(4,(0,.06,.78)),'3927':(1,None),'182190':(1,(0,0,.72)),'91064':(1,None)}
 Q={'palace':('gridA',0,0,None),'paper':('gridA',1,0,None),'marrakush':('gridA',0,1,None),'strait':('gridA',1,1,None),
 'seville':('gridB',0,0,None),'camp':('gridB',1,0,None),'courtyard':('gridB',0,1,None),'cell':('gridB',1,1,None)}
 K=[('palace','in'),('palace2','left'),('paper','in'),('paper2','right'),('marrakush','right'),('marrakush2','in'),('strait','left'),('strait2','in'),('seville','right'),('seville2','in'),
@@ -21,7 +21,7 @@ def grade(i):
     subprocess.run(['bash','media_prep.sh','grade',src,o,str(s)]+(['13'] if i in ('184481','129822','98150','182190') else []),check=True)   # verse background: 3 long shots
 def still(k):
     n,d=k;b=n.rstrip('23');o=f'hf/assets/video/ai_{n}.mp4'
-    if not os.path.exists(o): subprocess.run(['bash','media_prep.sh','still',f'assets/stills/{b}.png',o,d,'10'],check=True)
+    if not os.path.exists(o): subprocess.run(['bash','media_prep.sh','still',f'assets/stills/{b}.png',o,d,'12' if n=='palace2' else '10'],check=True)
 os.makedirs('assets/stills',exist_ok=True)
 for n,(f,gx,gy,c) in Q.items():
     im=Image.open(f'assets/hf_images/{f}.png').convert('RGB');W,H=im.size

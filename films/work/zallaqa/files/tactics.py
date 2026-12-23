@@ -39,7 +39,7 @@ def _coast_zone():
     return sea + land
 
 
-U = dict(center=(-5.8, 37.5), zoom=8.3, vcenter=(-6.0, 37.4), vzoom=8.3 + math.log2(1920 / 1080) - 0.35)      # Algeciras, Seville, Badajoz
+U = dict(center=(-5.8, 36.85), zoom=8.3, vcenter=(-6.0, 37.4), vzoom=8.3 + math.log2(1920 / 1080) - 0.35)      # Algeciras, Seville, Badajoz
 Z = dict(center=(-6.86, 38.98), zoom=11.6)      # the plain of Zallaqa, north-east of Badajoz (relief plate)
 _BASE = {"bt": ("castle", -6.97, 38.88, "a"), "bt_l": ("label", -6.97, 38.852, "بطليوس", "plain")}
 SCENES = {
