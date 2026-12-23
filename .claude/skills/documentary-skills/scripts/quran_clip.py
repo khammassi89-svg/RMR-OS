@@ -148,8 +148,11 @@ def main():
                                "/home/user/RMR-OS/films/automation/recitation_blocklist.tsv") if os.path.exists(c)), None)
         if not bl: sys.exit("films/automation/recitation_blocklist.tsv not found: check it by hand before using this source")
         vid = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", o.source_url)
-        if vid and any(l.split("\t")[1:2] == [vid.group(1)] for l in open(bl, encoding="utf-8")):
+        rows = [l.rstrip("\n").split("\t") for l in open(bl, encoding="utf-8")][1:]
+        if vid and any(r[1:2] == [vid.group(1)] for r in rows):
             sys.exit(f"source video {vid.group(1)} is on recitation_blocklist.tsv (copyright claim): choose another video")
+        if any(r[:3] == [o.reciter, "*", str(s)] for r in rows):
+            sys.exit(f"surah {s} is blocked for {o.reciter} on recitation_blocklist.tsv: choose another reciter or verse")
     mp3 = o.source_mp3 if cc else fetch(RECITERS[o.reciter].format(s=s), f"{CACHE}/{o.reciter}/{s:03d}.mp3")
     if o.exact:
         t0, end, n = o.exact[0] + 0.25, o.exact[1], "exact"
