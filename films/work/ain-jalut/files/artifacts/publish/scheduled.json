@@ -1,0 +1,20 @@
+{
+ "film": 31,
+ "slug": "ain-jalut",
+ "timezone": "Asia/Riyadh",
+ "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive full), 8 Mbps delivery copies",
+ "youtube_video": {
+  "job_id": "925a71f27abf4793a975324e1eeb83ce",
+  "request_id": "6bf9d3ecfe2741df9287c808a9a130eb",
+  "upload_scheduled": "2026-12-23T22:32:00+03:00",
+  "youtube_publish_at": "2027-01-11T18:00:00+03:00",
+  "post_url": null,
+  "note": "Arabic subtitles attached."
+ },
+ "facebook": {
+  "job_id": "c1861e01c08940efba262f8ffe788d73",
+  "request_id": "33abafeb17ca4cc2bd627c44158152ae",
+  "scheduled": "2027-01-11T21:00:00+03:00"
+ },
+ "short_link_pending": true
+}

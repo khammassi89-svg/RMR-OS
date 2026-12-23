@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-23T21:07+03:00",
    "note": "hyperframes check: 0 أخطاء في النسختين، والصور مفحوصة"
+  },
+  "renders": {
+   "at": "2026-12-23T22:16+03:00",
+   "note": "16:9 جاهز ومجدول على يوتيوب وفيسبوك؛ 9:16 قيد الإخراج، ثم الشورت"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/ain-jalut-doc"
