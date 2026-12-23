@@ -1,0 +1,23 @@
+{
+ "out": "hf/assets/audio/s08q.wav",
+ "duration": 30.5,
+ "surah": 2,
+ "surah_name": "البقرة",
+ "from": 262,
+ "to": 262,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "matched_words": "exact",
+ "sadaqa_start": 27.95,
+ "verses": [
+  {
+   "n": 262,
+   "text": "ٱلَّذِينَ يُنفِقُونَ أَمۡوَٰلَهُمۡ فِي سَبِيلِ ٱللَّهِ ثُمَّ لَا يُتۡبِعُونَ مَآ أَنفَقُواْ مَنّٗا وَلَآ أَذٗى لَّهُمۡ أَجۡرُهُمۡ عِندَ رَبِّهِمۡ وَلَا خَوۡفٌ عَلَيۡهِمۡ وَلَا هُمۡ يَحۡزَنُونَ"
+  }
+ ],
+ "reference": "سورة البقرة: ٢٦٢",
+ "source_audio": "https://www.youtube.com/watch?v=jO8-F0LflJI",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}

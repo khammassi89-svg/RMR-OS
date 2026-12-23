@@ -1,0 +1,10 @@
+{
+ "slug": "ibn-awf",
+ "stages": {
+  "build": {
+   "at": "2026-12-24T02:16+03:00",
+   "note": "إصلاح 0a: تلاوة جديدة للحيدان (البقرة 262)"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/ibn-awf-doc"
+}
