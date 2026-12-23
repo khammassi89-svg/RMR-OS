@@ -358,7 +358,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-04",
-   "status": "producing", "slug": "tariq"
+   "status": "scheduled", "slug": "tariq"
   },
   {
    "slot": 119,
