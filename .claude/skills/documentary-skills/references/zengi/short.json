@@ -1,0 +1,33 @@
+{
+"src": "renders/zengi_tiktok.mp4",
+"out": "renders/zengi-short.mp4",
+"fonts": "hf-v/assets/fonts",
+"segments": [
+[
+0.6,
+22.35
+],
+[
+150.77,
+160.72
+]
+],
+"hook": [
+"لا يأكل معي إلا",
+"من يطعن غدًا معي"
+],
+"hook_len": 3.6,
+"title": "عماد الدين زنكي",
+"subtitle": "فيلم وثائقي كامل",
+"cta": [
+"شاهد الفيلم كاملًا على القناة",
+"واشترك ليصلك الفيلم القادم"
+],
+"end_len": 6.5,
+"end_video": "renders/short_end_subscribe.mp4",
+"taps": [
+2.85,
+3.87
+],
+"hook_top": 330
+}

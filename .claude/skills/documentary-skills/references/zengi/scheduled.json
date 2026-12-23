@@ -1,0 +1,34 @@
+{
+ "film": 29,
+ "slug": "zengi",
+ "timezone": "Asia/Riyadh",
+ "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive full), 8 Mbps delivery copies; Short: Google Drive",
+ "gdrive_ids": {
+  "short": "1uwnDrbpCVH5jg7Mt9sJ2fnsr5TI0O1TZ",
+  "delete_after": "film and tiktok: Facebook published (2027-01-09 21:00 Mecca); short: 2027-01-10 13:00"
+ },
+ "youtube_video": {
+  "job_id": "b76206a4d5f84c5bafd00fee6e867364",
+  "request_id": "95ca4da484c94770b2d562ce4563ed2d",
+  "upload_scheduled": "2026-12-28T11:30:00+03:00",
+  "youtube_publish_at": "2027-01-09T18:00:00+03:00",
+  "post_url": null,
+  "note": "Upload set for 2026-12-28 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/zengi.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done zengi"
+ },
+ "facebook": {
+  "job_id": "5fd509feefde4d7e8ef8edb3e7a2782c",
+  "request_id": "495c842cc4154de68d5134c33be535c4",
+  "scheduled": "2027-01-09T21:00:00+03:00"
+ },
+ "tiktok": {
+  "job_id": "f14080e10f0248d8a2772236b6da56a3",
+  "request_id": "37817dea3aeb4f7bbc0bf5251165f32b",
+  "scheduled": "2027-01-09T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "c8aa2fbccf074882b8e33d50d4c1f95b",
+  "request_id": "148a6975b7fd4d06a9507f7203d1f838",
+  "scheduled": "2027-01-10T13:00:00+03:00"
+ },
+ "short_link_pending": true
+}

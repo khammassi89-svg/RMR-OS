@@ -426,7 +426,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-09",
-   "status": "planned"
+   "status": "scheduled",
+   "slug": "zengi"
   },
   {
    "slot": 124,
