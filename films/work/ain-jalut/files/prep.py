@@ -4,12 +4,12 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 C={ # id: (start, crop)
 '234016':(1,None),'381543':(2,None),'275871':(1,None),'58844':(1,None),'42565':(3,None),'88560':(8,None),'367099':(0,None),'232267':(2,None),'230033':(5,None),
-'126449':(5,(.1,0,.85)),'201424':(5,None),'182970':(3,None),'31629':(0,None),'140111':(2,None),'145260':(3,None),'171879':(3,None),'112058':(1,None),'188912':(2,None),
+'201489':(2,None),'201424':(5,None),'182970':(3,None),'31629':(0,None),'140111':(2,None),'145260':(3,None),'171879':(3,None),'112058':(1,None),'188912':(2,None),
 '8876':(2,(0,0,.6)),'4710':(3,None),'211302':(12,(0,0,.78)),'117628':(6,None),'47173':(20,None),'199374':(4,(.12,.05,.75)),'215021':(0,None),'386858':(0,None),
-'65097':(4,(.25,0,.75)),'70899':(4,(.52,.1,.48)),'93527':(14,None),'122706':(3,(.45,.25,.55)),'53127':(8,None),'181916':(5,None),'164360':(14,(.38,.24,.62))}
+'65097':(4,(.25,0,.75)),'70899':(4,(0,.22,.45)),'93527':(14,None),'122706':(3,(.45,.25,.55)),'53127':(8,(0,.1,.73)),'181916':(5,None),'164360':(14,(.38,.24,.62))}
 Q={'letter':('gridA',0,0,(.23,.2,.76)),'helmet':('gridA',1,0,None),'akka':('gridA',0,1,None),'dimashq':('gridA',1,1,None),
 'hall':('gridB',0,0,None),'street':('gridB',1,0,None),'baghdad':('gridB',0,1,None),'tent':('gridB',1,1,(.03,.1,.52)),
-'gate':('gate',None,None,(.21,0,.55)),'spring':('spring',None,None,None),'citadel':('citadel',None,None,(0,.05,.82)),'camp':('camp',None,None,None)}
+'gate':('gate',None,None,(.24,0,.49)),'spring':('spring',None,None,None),'citadel':('citadel',None,None,(0,.05,.82)),'camp':('camp',None,None,None)}
 K=[('letter','in'),('letter2','right'),('helmet','in'),('helmet2','left'),('akka','right'),('akka2','in'),('dimashq','in'),('dimashq2','left'),('hall','in'),('hall2','right'),('street','in'),('street2','out'),
 ('baghdad','left'),('tent','in'),('gate','out'),('gate2','right'),('spring','in'),('spring2','left'),('citadel','in'),('citadel2','left'),('camp','right'),('camp2','in')]
 def grade(i):

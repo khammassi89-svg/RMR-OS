@@ -9,7 +9,7 @@ def crop(src,base,lon,lat,z,w,h,out):
     im.crop(b).resize((w,h),Image.LANCZOS).save('hf/assets/map/'+out,quality=94)
 R=('assets/hf_images/m_region.png',(36.5,33.0,7.0))
 import shutil
-crop(*R,33.4,32.2,8.19,1080,1920,'tac_masir_v.jpg')
+crop(*R,33.4,31.92,8.19,1080,1920,'tac_masir_v.jpg')
 shutil.copy('raw/p_march.jpg','hf/assets/map/tac_masir.jpg');shutil.copy('raw/p_region.jpg','hf/assets/map/region.jpg');shutil.copy('raw/region.jpg','hf/assets/map/region.esri.jpg')
 # the AI restyle drew a walled mound at Bisan: cover it with the slope beside it
 import numpy as np

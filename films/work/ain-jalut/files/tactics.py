@@ -39,7 +39,7 @@ def _coast_zone():
     return sea + land
 
 
-R = dict(center=(33.6, 31.75), zoom=8.1, vcenter=(33.4, 32.2), vzoom=8.19)      # Salihiyya, Gaza, Acre
+R = dict(center=(33.6, 31.75), zoom=8.1, vcenter=(33.4, 31.92), vzoom=8.19)      # Salihiyya, Gaza, Acre
 J = dict(center=(35.42, 32.53), zoom=12.1, vcenter=(35.42, 32.53), vzoom=11.3)      # the valley of Ain Jalut and Bisan
 _BASE = {"aj": ("well", 35.36, 32.55), "aj_l": ("label", 35.36, 32.592, "عين جالوت", "plain"), "bs": ("castle", 35.5, 32.5, "n"), "bs_l": ("label", 35.575, 32.512, "بيسان", "plain")}
 _B0 = [(0.0, "show", k) for k in _BASE]
@@ -47,8 +47,8 @@ SCENES = {
     # s06: from Salihiyya to Gaza and Acre
     "masir": dict(**R, title="الطريق إلى الشام", year="٦٥٨هـ", legend=[("a", "جيش مصر"), ("b", "المغول"), ("c", "الفرنج")],
         els={
-            "sa": ("castle", 31.98, 30.65, "a"), "sa_l": ("label", 31.85, 31.0, "الصالحية", "plain"), "gz": ("castle", 34.46, 31.5, "b"), "gz_l": ("label", 34.05, 31.72, "غزة", "plain"),
-            "ak": ("castle", 35.08, 32.93, "c"), "ak_l": ("label", 34.65, 33.0, "عكا", "plain"), "u1": ("unit", 32.55, 30.72, "a", "sq", 6), "u2": ("unit", 31.6, 30.45, "a", "sq", 9),
+            "sa": ("castle", 31.98, 30.65, "a"), "sa_l": ("label", 32.0, 31.0, "الصالحية", "plain"), "gz": ("castle", 34.46, 31.5, "b"), "gz_l": ("label", 34.05, 31.72, "غزة", "plain"),
+            "ak": ("castle", 35.08, 32.93, "c"), "ak_l": ("label", 34.65, 33.0, "عكا", "plain"), "u1": ("unit", 32.55, 30.72, "a", "sq", 6), "u2": ("unit", 31.3, 30.85, "a", "sq", 9),
             "m1": ("unit", 34.85, 31.45, "b", "ci", 6), "ar": ("arrow", [(32.6, 30.95), (33.4, 31.05), (34.2, 31.4)], "a"), "cr": ("arrow", [(34.45, 31.8), (34.7, 32.3), (34.95, 32.75)], "a"),
         },
         acts=[(0.0, "show", "sa"), (0.0, "show", "sa_l"), (0.02, "show", "u1"), (0.03, "show", "u2"), ("@إلى", "show", "ar"), ("@إلى", "move", "u1", 34.1, 31.2), ("@غزة", "show", "gz"), ("@غزة", "show", "gz_l"), ("@جموعٌ", "show", "m1"),
