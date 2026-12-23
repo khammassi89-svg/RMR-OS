@@ -1,0 +1,23 @@
+{
+ "out": "hf/assets/audio/s07q.wav",
+ "duration": 15.7,
+ "surah": 12,
+ "surah_name": "يوسف",
+ "from": 55,
+ "to": 55,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "matched_words": "exact",
+ "sadaqa_start": 13.15,
+ "verses": [
+  {
+   "n": 55,
+   "text": "قَالَ ٱجۡعَلۡنِي عَلَىٰ خَزَآئِنِ ٱلۡأَرۡضِۖ إِنِّي حَفِيظٌ عَلِيمٞ"
+  }
+ ],
+ "reference": "سورة يوسف: ٥٥",
+ "source_audio": "https://www.youtube.com/watch?v=50aCQ_YS-90",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
