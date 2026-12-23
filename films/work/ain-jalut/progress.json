@@ -1,0 +1,10 @@
+{
+ "slug": "ain-jalut",
+ "stages": {
+  "script": {
+   "at": "2026-12-23T20:20+03:00",
+   "note": "المصادر في artifacts/sources.md"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/ain-jalut-doc"
+}
