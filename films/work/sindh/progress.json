@@ -40,6 +40,10 @@
   "renders": {
    "at": "2026-12-23T12:15+03:00",
    "note": ""
+  },
+  "scheduled": {
+   "at": "2026-12-23T12:32+03:00",
+   "note": ""
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/sindh-doc"
