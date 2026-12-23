@@ -370,7 +370,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-05",
-   "status": "producing", "slug": "dakhil"
+   "status": "scheduled", "slug": "dakhil"
   },
   {
    "slot": 120,
