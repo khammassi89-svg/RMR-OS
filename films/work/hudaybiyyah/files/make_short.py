@@ -45,7 +45,8 @@ for i, (a, b) in enumerate(C["segments"]):
     parts.append(o)
 # 2) end card: an animated subscribe card (end_video, rendered from hf-end/) with tap clicks and quiet ambience,
 #    or else the last frame blurred with the static call to action
-a_end = C["segments"][-1][1]; endv = os.path.join(tmp, "end.mp4")
+# the end card takes its sound from the credits (ambience only); from the last segment on, narration would run under the card
+a_end = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", C["src"]], capture_output=True, text=True).stdout) - 13; endv = os.path.join(tmp, "end.mp4")
 if C.get("end_video"):
     ev = os.path.join(ROOT, C["end_video"])
     el = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ev],
