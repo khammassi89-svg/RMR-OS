@@ -334,7 +334,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-02",
-   "status": "producing", "slug": "fath-makkah"
+   "status": "scheduled", "slug": "fath-makkah"
   },
   {
    "slot": 117,
@@ -346,7 +346,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-03",
-   "status": "planned"
+   "status": "producing", "slug": "habasha"
   },
   {
    "slot": 118,
