@@ -6,7 +6,7 @@ Ranges must cover the crossfades (0.5 s) around the changed shots."""
 import os, subprocess, sys
 comp, old, new, rng = sys.argv[1], *map(os.path.abspath, sys.argv[2:4]), [tuple(map(float, r.split("-"))) for r in sys.argv[4:]]
 FPS = 30
-env = dict(os.environ, CHROME="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
+env = dict(os.environ, CHROME="/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell")
 parts = []
 for a, b in rng:
     a, b = round(a * FPS) / FPS, round(b * FPS) / FPS
