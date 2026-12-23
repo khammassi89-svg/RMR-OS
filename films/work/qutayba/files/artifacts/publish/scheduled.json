@@ -4,7 +4,7 @@
  "timezone": "Asia/Riyadh",
  "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive full), as 9-10 Mbps delivery copies because that host refuses files over about 500 MB; Short: Google Drive",
  "gdrive_ids": {
-  "short": "1R96uHhD0KUVJtEs2wt-mF0dPyA2bwmi3",
+  "short": "1R5YzG5dPwjZwWJ9ta1iYLhN657nteb5v",
   "delete_after": "film and tiktok: Facebook published (2027-01-07 21:00 Mecca); short: 2027-01-08 13:00"
  },
  "youtube_video": {
@@ -26,10 +26,11 @@
   "scheduled": "2027-01-07T20:00:00+03:00"
  },
  "youtube_short": {
-  "job_id": "f152983ff21a4b2482e3e2a5f8b820b2",
-  "request_id": "ecb443591ef644f38040d4d6a5f76124",
+  "job_id": "0f6c8343b41e4269a4dd73e2b9c3f776",
+  "request_id": "542a400936d4483c984ec920c029aa44",
   "scheduled": "2027-01-08T13:00:00+03:00"
  },
  "short_link_pending": true,
- "revision": "2026-12-23: the first cut lost the first and last words of the verse; clip fixed, film re-rendered, the three posts replaced at the same times"
+ "revision": "2026-12-23: the first cut lost the first and last words of the verse; clip fixed, film re-rendered, the three posts replaced at the same times",
+ "short_revision": "2026-12-23: narration no longer runs under the end card; file and post replaced, same time"
 }
