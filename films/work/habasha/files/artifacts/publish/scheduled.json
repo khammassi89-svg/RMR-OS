@@ -4,21 +4,34 @@
  "timezone": "Asia/Riyadh",
  "hosting": "Google Drive (Upload-Post staging refused with STAGING_MONTHLY_BYTES_LIMIT, resets 2027-01-01)",
  "gdrive_ids": {
-  "film": "1oZ5gMs8Gw9ezc34RzcbNzm20HgmoZr6A",
-  "tiktok": "1-EBEmn1yKM69J-uXjdiKVk3crMoXga4k",
+  "film": "1CFamYHnujZRQhtD2uJqiOLPXToie3EN3",
+  "tiktok": "1RqWZ1UqA1GMyAX-jKwxR8ov6JO92GFq1",
   "short": "16zz8XvqKGl0GtURdbOLynSK07ee7QyEB",
   "delete_after": "film and tiktok: Facebook published (2027-01-03 21:00 Mecca); short: 2027-01-04 13:00"
  },
  "youtube_video": {
-  "job_id": "a0aaf855786b422ebb489058fa4cbc49",
-  "request_id": "69c6e4df8df247f796f1a671728ae2e8",
+  "job_id": "416ce85e6b1b4593a15a12b661e4ed2a",
+  "request_id": "22bd57b5bf6a4dd58f923691498fdffe",
   "upload_scheduled": "2026-12-25T11:30:00+03:00",
   "youtube_publish_at": "2027-01-03T18:00:00+03:00",
   "post_url": null,
   "note": "Upload set for 2026-12-25 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/habasha.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done habasha"
  },
- "facebook": {"job_id": "005ad4fd987b4c4985444be64c100d6c", "request_id": "a8f90cb8e0a84f2396888519a17a66ab", "scheduled": "2027-01-03T21:00:00+03:00"},
- "tiktok": {"job_id": "d088f3bf6fd14dc3a621ee835b41150a", "request_id": "e7ac595a40424c7ab0d07e10f5ad35a8", "scheduled": "2027-01-03T20:00:00+03:00"},
- "youtube_short": {"job_id": "35e3131da2414072b404c122e3d1913c", "request_id": "8f00264fb7f34283aaf0e12d0968bd51", "scheduled": "2027-01-04T13:00:00+03:00"},
- "short_link_pending": true
+ "facebook": {
+  "job_id": "9daa23c003bf4abaa820ff57e83b1dc8",
+  "request_id": "e60524d658354d2e9dac535253350380",
+  "scheduled": "2027-01-03T21:00:00+03:00"
+ },
+ "tiktok": {
+  "job_id": "d019abefa01b4c8394e21a9ab9e654e1",
+  "request_id": "1b228b0b4bb9413da4d58a671bb10488",
+  "scheduled": "2027-01-03T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "35e3131da2414072b404c122e3d1913c",
+  "request_id": "8f00264fb7f34283aaf0e12d0968bd51",
+  "scheduled": "2027-01-04T13:00:00+03:00"
+ },
+ "short_link_pending": true,
+ "revision": "2026-12-23: a 0.3 s tail of the previous verse before the recitation was muted; film and TikTok files replaced and rescheduled at the same times"
 }
