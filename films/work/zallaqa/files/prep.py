@@ -3,10 +3,10 @@ import subprocess,os,sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 C={ # id: (start, crop)
-'197492':(8,None),'146323':(5,(0,.2,.8)),'83880':(4,None),'139355':(4,(.18,0,.82)),'280932':(0,None),'16453':(4,None),'184475':(6,None),'184481':(5,None),'156621':(6,(.35,.1,.65)),
-'98150':(2,None),'120441':(3,None),'31925':(10,None),'129822':(2,None),'184008':(1,None),'178722':(3,None),'178710':(10,None),'130877':(8,None),'172597':(0,None),'273289':(0,None),
+'197492':(8,None),'146323':(5,(0,.2,.8)),'83880':(4,None),'139355':(4,(.303,.06,.47)),'280932':(0,None),'16453':(4,None),'184475':(6,None),'184481':(5,None),
+'98150':(2,None),'120441':(3,None),'31925':(10,None),'129822':(2,None),'184008':(1,None),'178722':(3,None),'178710':(10,None),'130877':(8,None),'172597':(0,None),'273289':(0,(.14,.06,.86)),
 '225519':(0,(0,.05,.75)),'201779':(3,(.05,.07,.86)),'37724':(0,None),'7612':(4,None),'69307':(2,None),'16138':(0,None),'178707':(20,None),'169436':(1,None),'111508':(3,None),
-'214576':(8,None),'258799':(5,None),'201308':(10,(0,.05,.55)),'141825':(4,None)}
+'214576':(8,None),'258799':(5,None),'201308':(10,(0,.05,.49)),'141825':(4,None),'3927':(1,None),'182190':(1,(0,0,.72)),'91064':(1,None)}
 Q={'palace':('gridA',0,0,None),'paper':('gridA',1,0,None),'marrakush':('gridA',0,1,None),'strait':('gridA',1,1,None),
 'seville':('gridB',0,0,None),'camp':('gridB',1,0,None),'courtyard':('gridB',0,1,None),'cell':('gridB',1,1,None)}
 K=[('palace','in'),('palace2','left'),('paper','in'),('paper2','right'),('marrakush','right'),('marrakush2','in'),('strait','left'),('strait2','in'),('seville','right'),('seville2','in'),
@@ -17,8 +17,8 @@ def grade(i):
     s,c=C[i];src=f'assets/pixabay/{i}.mp4'
     if c:
         t=f'raw/c_{i}.mp4';x,y,w=c
-        subprocess.run(['ffmpeg','-y','-v','error','-ss',str(s),'-i',src,'-t','10.2','-an','-vf',f'crop=iw*{w}:iw*{w}*9/16:iw*{x}:ih*{y}','-c:v','libx264','-crf','14','-preset','fast',t],check=True);src,s=t,0
-    subprocess.run(['bash','media_prep.sh','grade',src,o,str(s)],check=True)
+        subprocess.run(['ffmpeg','-y','-v','error','-ss',str(s),'-i',src,'-t','13.2','-an','-vf',f'crop=iw*{w}:iw*{w}*9/16:iw*{x}:ih*{y}','-c:v','libx264','-crf','14','-preset','fast',t],check=True);src,s=t,0
+    subprocess.run(['bash','media_prep.sh','grade',src,o,str(s)]+(['13'] if i in ('184481','129822','98150','182190') else []),check=True)   # verse background: 3 long shots
 def still(k):
     n,d=k;b=n.rstrip('23');o=f'hf/assets/video/ai_{n}.mp4'
     if not os.path.exists(o): subprocess.run(['bash','media_prep.sh','still',f'assets/stills/{b}.png',o,d,'10'],check=True)
