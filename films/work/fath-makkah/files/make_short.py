@@ -29,7 +29,7 @@ def png(html, name):
 
 
 hook = png(f"""<div class=c style="top:{C.get("hook_top", 250)}px;font-size:74px;line-height:1.45;text-shadow:0 4px 24px #000,0 0 6px #000">
-{'<br>'.join(C['hook'])}</div>""", "hook")
+<span style="background:rgba(13,9,4,.5);border-radius:18px;padding:4px 26px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{'<br>'.join(C['hook'])}</span></div>""", "hook")
 end = png(f"""<div class=c style="top:620px;font-family:Ruqaa;font-size:120px;color:#e9c77a;text-shadow:0 4px 30px #000">{C['title']}</div>
 <div class=c style="top:800px;font-size:58px;opacity:.9">{C['subtitle']}</div>
 <div class=c style="top:940px;height:2px;left:390px;right:390px;background:#e9c77a"></div>

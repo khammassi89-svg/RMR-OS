@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-23T04:27+03:00",
    "note": "16:9 passed, on Drive, YouTube and Facebook scheduled; TikTok + Short to do (artifacts/publish/scheduled.json)"
+  },
+  "scheduled": {
+   "at": "2026-12-23T05:18+03:00",
+   "note": "All four scheduled; YouTube film uploads 2026-12-24 11:50 Mecca: then captions, Short link, LIBRARY link, done"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/fath-makkah-doc"
