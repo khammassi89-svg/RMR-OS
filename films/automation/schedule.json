@@ -413,7 +413,8 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-01-08",
-   "status": "planned"
+   "status": "scheduled",
+   "slug": "manzikert"
   },
   {
    "slot": 123,
