@@ -1,0 +1,31 @@
+{
+ "out": "hf/assets/audio/s13q.wav",
+ "duration": 36.27,
+ "surah": 48,
+ "surah_name": "الفتح",
+ "from": 1,
+ "to": 3,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "matched_words": 18,
+ "sadaqa_start": 33.72,
+ "verses": [
+  {
+   "n": 1,
+   "text": "إِنَّا فَتَحۡنَا لَكَ فَتۡحٗا مُّبِينٗا"
+  },
+  {
+   "n": 2,
+   "text": "لِّيَغۡفِرَ لَكَ ٱللَّهُ مَا تَقَدَّمَ مِن ذَنۢبِكَ وَمَا تَأَخَّرَ وَيُتِمَّ نِعۡمَتَهُۥ عَلَيۡكَ وَيَهۡدِيَكَ صِرَٰطٗا مُّسۡتَقِيمٗا"
+  },
+  {
+   "n": 3,
+   "text": "وَيَنصُرَكَ ٱللَّهُ نَصۡرًا عَزِيزًا"
+  }
+ ],
+ "reference": "سورة الفتح: ١–٣",
+ "source_audio": "https://www.youtube.com/watch?v=1EG7ZW2SV_w",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}

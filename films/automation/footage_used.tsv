@@ -253,7 +253,7 @@ film	slug	source	id	used_in_films	tags
 10	musab	pixabay	93914	1	sunrise, fog, sea-of-fog, mountain, mountain-ridge, cloud, cloudscape, dawn, twi
 10	musab	pixabay	37900	1	sun, cloud, sky, sunset, sunlight, timelapse, cloudscape, golden-hour, sunbeam, 
 10	musab	pixabay	140567	1	desert, sand, sand dune, dune ridge, hill, landscape, sunrise, sun, golden hour,
-10	musab	freepik	3384913	1	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
+10	musab	freepik	3384913	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
 10	musab	freepik	3384981	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384981
 11	bilal	pixabay	344326	1	desert, sand dune, dune, aerial, drone, landscape, sand, arid, wilderness, golde
 11	bilal	pixabay	65097	1	desert, sunrise, Dead Sea, Israel, aerial, drone, dawn, rocky ridge, cliff, vall
@@ -302,7 +302,7 @@ film	slug	source	id	used_in_films	tags
 13	khadija	pixabay	93527	1	sea, coastline, desert, mountain, Sinai, Red Sea, beach, shallow water, wave, ro
 13	khadija	pixabay	7446	2	date palm, palm tree, date, date cluster, ripe, palm frond, tree trunk, blue sky
 13	khadija	pixabay	1099	1	night, star, Milky Way, galaxy, astronomy, astrophotography, time-lapse, mountai
-13	khadija	freepik	3384982	1	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
+13	khadija	freepik	3384982	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
 13	khadija	freepik	3544486	1	https://www.magnific.com/free-video/camel-wadi-rum-desert_3544486
 8	saad	pixabay	347325	1	mountain peaks, clouds, sunset, aerial, drone (recitation background, fix 2026-12-20)
 8	saad	pixabay	144966	1	snowy mountains, valley, river, aerial, drone (recitation background, fix 2026-12-20)
@@ -425,3 +425,39 @@ film	slug	source	id	used_in_films	tags
 19	badr	pixabay	284559	1	Namibia, Africa, Atlantic Ocean, desert, sand dune, beach, coastline, shoreline,
 19	badr	pixabay	223368	1	sky, cloud, cumulus, sun, sunlight, sunbeam, blue-sky, white, blue, weather, atm
 19	badr	pixabay	6538	1	winton, rock, desert, aerial view, landscape, dry, land, mountain, earth, drone 
+20	hudaybiyyah	pixabay	4006	1	sea, wave, golden, sand, sunrise, ocean, water, surf, beach, nature, summer, tro
+20	hudaybiyyah	pixabay	7215	1	moon, night, darkness, night sky, full moon, clouds, lunar, silhouette, atmosphe
+20	hudaybiyyah	pixabay	12383	1	reed, coastal-grass, wind, dune, Rømø, Denmark, North-Sea, beach, sand, lagoon, 
+20	hudaybiyyah	pixabay	16722	1	aerial-view, overhead, desert, arid, dry-riverbed, dry-creek, scrubland, shrub, 
+20	hudaybiyyah	pixabay	43953	1	badlands, rock formation, New Mexico, desert, geology, landscape, erosion, sands
+20	hudaybiyyah	pixabay	45707	1	waterfall, stream, water, cascade, flow, stone, moss, leaf, bubble, pond, ripple
+20	hudaybiyyah	pixabay	70875	1	desert, sand, sand dune, mountain, landscape, dry, arid, shrub, horizon, sky, bl
+20	hudaybiyyah	pixabay	70901	1	storm, desert, arid, dust, dry, sandstorm, weather, outdoors, nature, sand, atmo
+20	hudaybiyyah	pixabay	88206	1	mountain, Alps, peak, cloud, sky, blue, landscape, nature, scenic, alpine, mount
+20	hudaybiyyah	pixabay	89454	1	brook, stream, creek, river, freshwater, flowing water, current, ripple, waterwa
+20	hudaybiyyah	pixabay	89772	1	drought, landscape, plain, nature, arid, dry riverbed, desert, parched soil, ero
+20	hudaybiyyah	pixabay	90570	1	Big Bogdo, mountain, Baskunchak Lake, salt lake, red hill, rocky terrain, rock, 
+20	hudaybiyyah	pixabay	90574	1	Big Bogdo, Bogdo Mountain, Baskunchak, Russia, Astrakhan Oblast, mountain, hill,
+20	hudaybiyyah	pixabay	110108	1	mountain, waterfall, canyon, gorge, cliff, rock, stream, river, water, nature, l
+20	hudaybiyyah	pixabay	110596	1	grassland, dry grass, field, solitary tree, tree, cloudy sky, cloud, horizon, co
+20	hudaybiyyah	pixabay	111825	1	dry creek, streambed, riverbed, rock, boulder, stone, shallow water, drought, dr
+20	hudaybiyyah	pixabay	118948	1	nature, sunset, oak tree, meadow, grassland, dry grass, tree, field, woodland, h
+20	hudaybiyyah	pixabay	127428	1	Mars, Martian landscape, red planet, rocky terrain, rock formation, balancing ro
+20	hudaybiyyah	pixabay	127468	1	cloud, storm-cloud, cloudscape, sky, storm, weather, overcast, cumulus-cloud, cu
+20	hudaybiyyah	pixabay	143027	1	waterfall, cascade, river, stream, gorge, canyon, rock, boulder, pool, turquoise
+20	hudaybiyyah	pixabay	153821	1	mountain, Himalaya, Nepal, Mardi Himal, Dhaulagiri, sunrise, dawn, golden hour, 
+20	hudaybiyyah	pixabay	154977	1	badlands, erosion, desert, aerial-view, landscape, rock, ridge, gully, geology, 
+20	hudaybiyyah	pixabay	183960	1	ocean, beach, sunset, waves, dawn, dusk, foam, reflection, ripple, sand, sea, se
+20	hudaybiyyah	pixabay	186390	1	mountain, mountain peak, snow-capped, mountain range, valley, alpine landscape, 
+20	hudaybiyyah	pixabay	197491	1	ocean, wave, sea, surf, rock, seafoam, cloud, sky, horizon, coast, shoreline, se
+20	hudaybiyyah	pixabay	200444	1	Matka Canyon, North Macedonia, Skopje, canyon, gorge, river, mountain, limestone
+20	hudaybiyyah	pixabay	207701	1	desert, arid landscape, badlands, Tabernas, Spain, landscape, hill, rocky, sands
+20	hudaybiyyah	pixabay	210344	1	star, night sky, starfield, astronomy, space, universe, cosmos, desert, landscap
+20	hudaybiyyah	pixabay	220060	1	mountain, karst, limestone, peak, cloud, fog, mist, landscape, nature, aerial, V
+20	hudaybiyyah	pixabay	222259	1	beach, ocean, sea, sand, dune, coastal grass, dune grass, coast, shoreline, wave
+20	hudaybiyyah	pixabay	224739	1	cloud, cloudscape, moving-cloud, mountain, mountain-range, landscape, sky, blue-
+20	hudaybiyyah	pixabay	248632	1	desert, barren, landscape, mountain, plateau, badlands, arid, wilderness, earth,
+20	hudaybiyyah	pixabay	348904	1	wave, rock, horizon, ocean, sun, beach, sea, shore, coast, coastline, stone, sea
+20	hudaybiyyah	pixabay	353078	1	wave, rock, splash, sunset, sea, shore, seascape, coastline, splashing, coast, b
+20	hudaybiyyah	freepik	3384913	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
+20	hudaybiyyah	freepik	3384982	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
