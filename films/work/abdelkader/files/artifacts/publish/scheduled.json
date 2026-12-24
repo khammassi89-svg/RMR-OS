@@ -1,6 +1,6 @@
 {
  "film": 35, "slug": "abdelkader",
- "youtube_video": {"job_id": "d3ed50fc8c9547b8afac1c83996a5d8c", "request_id": "c220ea67c59846a1b386957111e31443", "upload": "2026-12-24T19:37:00+03:00", "public_at": "2027-01-15T18:00:00+03:00"},
+ "youtube_video": {"job_id": "d3ed50fc8c9547b8afac1c83996a5d8c", "request_id": "c220ea67c59846a1b386957111e31443", "post_url": "https://www.youtube.com/watch?v=dvMd5lbDtD0", "public_at": "2027-01-15T18:00:00+03:00"},
  "facebook": {"job_id": "b8afa85af2f943a5ad3c0193a788e7f4", "request_id": "327e9753b50f4a539396bce224b80df5", "scheduled": "2027-01-15T21:00:00+03:00"},
  "drive": {"film": "1fyHfRlADXvZIr4Z7iDyQeiHhJXMZlGax"}, "short_link_pending": true
 }
