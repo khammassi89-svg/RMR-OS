@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-24T11:11+03:00",
    "note": "7:29, checks 0 errors"
+  },
+  "renders": {
+   "at": "2026-12-24T13:15+03:00",
+   "note": "33 scheduled; Short link pending"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/fatih-doc"
