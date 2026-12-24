@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-24T15:16+03:00",
    "note": "checked"
+  },
+  "renders": {
+   "at": "2026-12-24T17:01+03:00",
+   "note": "all four posts scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/suleiman-doc"
