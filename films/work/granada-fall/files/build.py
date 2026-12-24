@@ -330,7 +330,6 @@ for qn, (sid, a, b, vo) in enumerate([w for w in windows if TEXT.get(w[0], {}).g
 
 # kinetic callouts: a year or number stamps onto the screen on its cue word (section, cue, nth match, big, small)
 KINETIC = [
-    ('s04', 'عشرة', 0, '١٠٬٠٠٠', 'دخلوا الحامة'),
     ('s06', 'ألفين', 0, '٢٠٠٠ أسير', 'في جبال مالقة'),
     ('s09', 'سبعة', 0, '٧ أشهر', 'من القتال'),
     ('s11', 'سبعةً', 0, '٦٧ شرطًا', 'لتسليم المدينة'),
