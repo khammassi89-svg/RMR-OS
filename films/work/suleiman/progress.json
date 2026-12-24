@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-24T14:25+03:00",
    "note": "voice gemini-3.8-flash-tts"
+  },
+  "align": {
+   "at": "2026-12-24T14:28+03:00",
+   "note": "whisper word times"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/suleiman-doc"
