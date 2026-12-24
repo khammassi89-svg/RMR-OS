@@ -3,14 +3,16 @@ import subprocess,os,sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageFilter
 import cv2,numpy as np
-C={'5744':(6,None),'128663':(1,None),'16495':(1,None),'16722':(1,None),'30633':(1,None),'3384913':(1,None),'40014':(1,None),'40339':(0,(0,.05,.8)),'48662':(2,None),'65098':(1,None),'70898':(2,None),'79087':(0,(0,.1,.62)),'85356':(1,None),'87641':(0,None),'87642':(3,None),
-'88178':(2,None),'113622':(0,None),'114739':(1,None,18),'117391':(3,None),'133215':(1,None),'133218':(1,None),'135122':(1,(.0,.4,.6)),'135623':(4.5,(0,.08,.8)),'150207':(2,None),'181178':(1,(.45,.08,.55)),'186245':(6,None),'189291':(1,None),'191985':(1,(.1,.1,.6)),'197911':(1,None),'197996':(0,None),
-'206995':(10,None),'207702':(1,None),'213766':(1,None),'214392':(1,None,18),'218833':(1,None),'22658':(3,(.3,.3,.7)),'228699':(1,None),'231493':(1,None),'239234':(0,None),'241922':(0,None),'245580':(1,None),'284562':(1,None),'285356':(1,None),'299153':(1,None),
-'344326':(0,None),'348116':(0,None),'370881':(1,None),'381510':(0,(0,.1,.8)),'46144':(1,None),'105021':(1,None),'105031':(1,None),'161939':(0,None)}
-Q={'school':(1,0,0,None),'book':(1,1,0,None),'camp':(1,0,1,None),'cell':(1,1,1,None),'glasses':(2,0,0,None),'wire':(2,1,0,None),'court':(2,0,1,None),'chain':(2,1,1,None),'town':(3,0,0,(.03,.03,.94)),'well':(3,1,0,(.03,.03,.94)),'zawiya':(3,0,1,(.03,.03,.94)),'rifle':(3,1,1,(.03,.03,.94))}
-PH={}
-K=[(n+x,d) for n,(p,q) in {'school':('in','right'),'book':('in','out'),'camp':('left','in'),'cell':('in','out'),'glasses':('in','left'),'wire':('right','in'),'court':('in','right'),'chain':('left','in'),'town':('right','in'),'well':('in','left'),'zawiya':('in','out'),'rifle':('in','right')}.items() for x,d in (('',p),('_b',q))]
-KP=[(n+x,d) for n,(p,q) in {'arrest':('in','right'),'rhuma':('in','left'),'portrait':('in','out')}.items() for x,d in (('',p),('_b',q))]
+C={'309258':(0,None),'203712':(1,(0,0,.55)),'226496':(1,None),'348144':(1,None),'63342':(1,None),'151744':(1,None),'2780':(1,None),'1701':(1,None),'53126':(1,None),'28245':(1,None),'166439':(1,None),'42084':(0,None),'273317':(.5,None),'203926':(1,None),'232357':(1,None),
+'134201':(0,None),'134199':(1,(0,.1,.7)),'231006':(1,None),'212253':(1,None),'231737':(8,None,16),'66506':(3,None,16),'45567':(1,(.33,.1,.65),16),'192011':(1,(.2,.2,.6)),'128121':(1,None),'118033':(3,(.3,0,.7)),'22226':(1,(0,0,.85)),'57400':(1,None),'214855':(1,(.2,.05,.7)),'144674':(1,None),
+'182136':(6.3,None),'351544':(3,None),'190120':(1,None),'152483':(1,(.25,.1,.7)),'92330':(1,None),'103447':(1,(.02,.1,.8)),'61146':(1,None),'41155':(1,None),'33893':(5,None),'210305':(1,None),'2219':(1,(0,0,.8))}
+Q={'letter':(1,0,0,None),'market':(1,1,0,None),'lane':(1,0,1,None),'camp':(1,1,1,None),'snowtown':(2,0,0,None),'mosque':(2,1,0,None),'ship':(2,0,1,(.03,.06,.88)),'fezhouse':(2,1,1,None)}
+PH={'alcazaba':('7427510',(0,.12,.98,1)),'comares':('3689538',(0,0,1,1)),'partal':('3107982',(.02,0,.96,1)),'pool':('85214',(0,.02,1,1)),'gate':('182837',(0,0,1,1)),'arch':('182840',(.05,0,.9,.9)),'door':('4517680',(0,.08,1,1)),'muqarnas':('1588842',(.03,0,.95,1)),'columns':('503198',(0,.1,1,1)),
+'stucco':('4968922',(0,.1,1,1)),'inscr':('2179526',(0,.25,1,1)),'ghalib':('277781',(0,.2,1,1)),'pattern':('1666991',(0,.1,1,1)),'mirador':('402358',(0,.03,.93,1)),'ceiling':('1437189',(0,.05,1,1)),'towers':('872600',(0,.15,.95,1)),'walk':('4259228',(0,.08,1,1)),'tiles':('4286970',(0,.15,1,1)),'windows':('402359',(.18,0,.82,1)),'partal2':('2420200',(0,.1,1,1)),'shield':('4286970',(.2,.05,.6,1))}
+FIX={'lane':[(.205,.33,.23,.50),(.465,.33,.51,.42),(.475,.30,.50,.35)],'snowtown':[(.505,.395,.535,.42)]}  # meter box, wall lamp; specks on the wall walk
+D=['in','right','out','left']
+K=[(n+x,D[(i+2*(x!=''))%4]) for i,n in enumerate(Q) for x in ('','_b')]
+KP=[(n+x,D[(i+2*(x!=''))%4]) for i,n in enumerate(PH) for x in ('','_b')]
 LEN=__import__('json').load(open('artifacts/lens.json'))
 def grade(i):
     if 'p'+i not in LEN:return
@@ -34,18 +36,13 @@ def stills():
         im=Image.open(f'raw/g{g}.png').convert('RGB');W,H=im.size;im=im.crop((cx*(W//2+8)+4,cy*(H//2+8)+4,W//2-12+cx*(W//2+8),H//2-12+cy*(H//2+8)));W,H=im.size
         c=c or (.01,.01,.98)
         x,y,w=c;im=im.crop((int(x*W),int(y*H),int((x+w)*W),int(min(H,y*H+w*W*9/16))))
+        if n in FIX: im=inpaint(im,FIX[n])
         im.resize((1920,1080),Image.LANCZOS).save(f'assets/stills/ai_{n}.png')
     for n,(i,(x,y,w,h)) in PH.items():
         im=Image.open(f'assets/photos/{i}.jpg').convert('RGB');W,H=im.size
         cw=w*W;ch=min(H,cw*9/16);cw=ch*16/9;y0=min(y*H,H-ch);im.crop((int(x*W),int(y0),int(x*W+cw),int(y0+ch))).resize((1920,1080),Image.LANCZOS).save(f'assets/stills/ph_{n}.png')
-def hist():
-    # public-domain photos: soft old scans, so they sit on a blurred copy of themselves and are not blown up to full frame
-    for n,(x,y,w,h) in {'arrest':(.02,.02,.96,.86),'rhuma':(0,.0,1,1),'portrait':(0,0,1,1)}.items():
-        im=Image.open(f'assets/photos/w_{n}.png').convert('RGB');W,H=im.size;im=im.crop((int(x*W),int(y*H),int((x+w)*W),int((y+h)*H)));W,H=im.size
-        k=max(1920/W,1080/H);bg=im.resize((int(W*k)+1,int(H*k)+1)).crop((0,0,1920,1080)).filter(ImageFilter.GaussianBlur(38)).point(lambda v:int(v*.45))
-        k=min(1500/W,960/H);f=im.resize((int(W*k),int(H*k)),Image.LANCZOS);bg.paste(f,((1920-f.width)//2,(1080-f.height)//2));bg.save(f'assets/stills/wm_{n}.png')
 if __name__=='__main__':
-    '--skip' in sys.argv or (stills(),hist())
+    '--skip' in sys.argv or stills()
     if 1 or len(sys.argv)<2:
-        with ThreadPoolExecutor(2) as ex: list(ex.map(still,[(a,b,'ai') for a,b in K]+[(a,b,'wm') for a,b in KP])); list(ex.map(grade,C))
+        with ThreadPoolExecutor(2) as ex: list(ex.map(still,[(a,b,'ai') for a,b in K]+[(a,b,'ph') for a,b in KP])); list(ex.map(grade,C))
         print('PREP DONE')

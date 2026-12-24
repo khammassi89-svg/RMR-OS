@@ -12,6 +12,10 @@
   "align": {
    "at": "2026-12-25T00:32+03:00",
    "note": "word times"
+  },
+  "footage": {
+   "at": "2026-12-25T00:35+03:00",
+   "note": "42 clips picked, in-points in prep.py"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/granada-fall-doc"
