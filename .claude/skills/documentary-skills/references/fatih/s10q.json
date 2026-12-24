@@ -1,0 +1,23 @@
+{
+ "out": "hf/assets/audio/s10q.wav",
+ "duration": 54.9,
+ "surah": 3,
+ "surah_name": "آل عمران",
+ "from": 26,
+ "to": 26,
+ "reciter": "qatami",
+ "reciter_ar": "ناصر القطامي",
+ "basmala": true,
+ "matched_words": "exact",
+ "sadaqa_start": 52.35,
+ "verses": [
+  {
+   "n": 26,
+   "text": "قُلِ ٱللَّهُمَّ مَٰلِكَ ٱلۡمُلۡكِ تُؤۡتِي ٱلۡمُلۡكَ مَن تَشَآءُ وَتَنزِعُ ٱلۡمُلۡكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُۖ بِيَدِكَ ٱلۡخَيۡرُۖ إِنَّكَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٞ"
+  }
+ ],
+ "reference": "سورة آل عمران: ٢٦",
+ "source_audio": "https://www.youtube.com/watch?v=OfE2jLUxlbA",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alqtami"
+}

@@ -28,7 +28,7 @@ Immediate publishing (no `scheduledDate`) still needs a preview and the user's y
 ## Video hosting order (set by the user, 2026-12-21)
 1. **Upload-Post staging** (below), always first.
 2. **Only if it refuses with 429 `STAGING_MONTHLY_BYTES_LIMIT`:** the channel's Google Drive: `python3 films/automation/gdrive_upload.py upload FILE.mp4` → pass the printed `url` as `videoPathOrUrl`; after the platform has published, `gdrive_upload.py delete ID`. Tested 2026-12-21: the link downloads directly.
-3. **If Drive fails** (script error, or Upload-Post cannot fetch the link): Higgsfield `media_upload` → PUT (`If-None-Match: *`) → `media_confirm` → CloudFront URL (Higgsfield refused a 576 MB file with 413: re-encode under ~500 MB first). On 2026-12-24 from 08:43 Mecca Upload-Post answered "Google Drive URL does not point to a video file" for new Drive files (sharing was correct); try Drive once, then go to Higgsfield.
+3. **If Drive fails** (script error, or Upload-Post cannot fetch the link): Higgsfield `media_upload` → PUT (`If-None-Match: *`) → `media_confirm` → CloudFront URL (Higgsfield refused a 576 MB file with 413: re-encode under ~500 MB first). On 2026-12-24 from 08:43 Mecca Upload-Post answered "Google Drive URL does not point to a video file" for new Drive files (sharing was correct); try Drive once, then go to Higgsfield. Seen again for a 768 MB file on 2026-12-24 13:00, while a 46 MB Short was accepted: use Drive for files under 100 MB and Higgsfield (8 Mbps copy, under 500 MB) for the film and the TikTok cut.
 SRT files always go through Upload-Post staging.
 
 ## Staging a local file
