@@ -10,7 +10,7 @@ it sees only the files it uploads itself).
   gdrive_upload.py delete FILE_ID    -> deletes a file this tool uploaded (after publication)
   gdrive_upload.py check             -> verifies the credentials work (no upload)
 """
-import json, os, sys
+import mimetypes, json, os, sys
 import requests
 
 FOLDER_NAME = "Siyar uploads (temp)"
@@ -49,7 +49,7 @@ def upload(path):
     size = os.path.getsize(path)
     meta = {"name": os.path.basename(path), "parents": [folder(h)]}
     r = requests.post("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id",
-                      headers={**h, "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
+                      headers={**h, "X-Upload-Content-Type": mimetypes.guess_type(path)[0] or "video/mp4", "X-Upload-Content-Length": str(size)},
                       json=meta, timeout=60)
     r.raise_for_status()
     session = r.headers["Location"]

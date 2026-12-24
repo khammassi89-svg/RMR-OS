@@ -12,9 +12,9 @@
   "job_id": "2c676afc53a54c9b92d07da5b16566df",
   "request_id": "731a81f7525948b3aecd10988de1bbeb",
   "upload_scheduled": "2026-12-23T11:50:00+03:00",
-  "note": "Upload set for 2026-12-23 11:50 Mecca, after the reset of the shared YouTube daily limit; private, public 2026-12-31 18:00. No subtitles attached yet. After it succeeds: stage artifacts/badr.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done badr",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked",
   "youtube_publish_at": "2026-12-31T18:00:00+03:00",
-  "post_url": null
+  "post_url": "https://www.youtube.com/watch?v=u7b71yI4ECA"
  },
  "tiktok": {
   "job_id": "00a896f4191948398fd6b218b94fb50b",
@@ -31,6 +31,5 @@
   "request_id": "a266d9bee8ea4cf181f3c008bd95ccf4",
   "gdrive_id": "1pIr0EQcbZ4GEe2HqxCnn2GwBgRDtSf0X",
   "scheduled": "2027-01-01T13:00:00+03:00"
- },
- "short_link_pending": true
+ }
 }

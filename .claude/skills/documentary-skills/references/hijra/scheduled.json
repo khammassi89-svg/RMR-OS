@@ -11,9 +11,9 @@
  "youtube_video": {
   "job_id": "7379536805dd41b7997f360c91c8c55c",
   "request_id": "ad5a1a2a901b46f08f90f56171a2d711",
-  "note": "2026-12-22 17:50 Mecca: YouTube daily upload limit of Upload-Post's shared project; Upload-Post retries by itself 2026-12-23 about 11:34 Mecca. After it succeeds: check subtitles[].success (the staged SRT link expired 2026-12-22 23:15 Mecca; if missing, stage artifacts/hijra.ar.srt again and use manage_youtube_videos upload_caption), add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done hijra",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked",
   "youtube_publish_at": "2026-12-30T18:00:00+03:00",
-  "post_url": null,
+  "post_url": "https://www.youtube.com/watch?v=ZRJt2i8hNjY",
   "upload_at": "2026-12-24T11:06:00+03:00"
  },
  "tiktok": {
@@ -31,7 +31,6 @@
   "request_id": "c9d6611128934f25a7f9b8e3ed560e8d",
   "scheduled": "2026-12-31T13:00:00+03:00"
  },
- "short_link_pending": true,
  "replaced": {
   "youtube_video": {
    "job_id": "cda6db98416343ccbd01943995e94c95",
