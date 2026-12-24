@@ -1,0 +1,23 @@
+{
+ "out": "hf/assets/audio/s07q.wav",
+ "duration": 41.5,
+ "surah": 3,
+ "surah_name": "آل عمران",
+ "from": 134,
+ "to": 134,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "matched_words": "exact",
+ "sadaqa_start": 38.95,
+ "verses": [
+  {
+   "n": 134,
+   "text": "ٱلَّذِينَ يُنفِقُونَ فِي ٱلسَّرَّآءِ وَٱلضَّرَّآءِ وَٱلۡكَٰظِمِينَ ٱلۡغَيۡظَ وَٱلۡعَافِينَ عَنِ ٱلنَّاسِۗ وَٱللَّهُ يُحِبُّ ٱلۡمُحۡسِنِينَ"
+  }
+ ],
+ "reference": "سورة آل عمران: ١٣٤",
+ "source_audio": "https://www.youtube.com/watch?v=We3Ffnn0R0M",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
