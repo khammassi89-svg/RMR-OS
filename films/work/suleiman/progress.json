@@ -12,6 +12,10 @@
   "align": {
    "at": "2026-12-24T14:28+03:00",
    "note": "whisper word times"
+  },
+  "stills": {
+   "at": "2026-12-24T14:32+03:00",
+   "note": "stills, photos, clip in-points in prep.py"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/suleiman-doc"
