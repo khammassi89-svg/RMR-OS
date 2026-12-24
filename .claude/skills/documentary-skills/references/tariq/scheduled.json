@@ -2,7 +2,7 @@
  "film": 24,
  "slug": "tariq",
  "timezone": "Asia/Riyadh",
- "hosting": "Google Drive (Upload-Post staging refused with STAGING_MONTHLY_BYTES_LIMIT, resets 2027-01-01)",
+ "hosting": "Higgsfield media_upload (film, TikTok; Upload-Post got a web page from the Drive links on 2026-12-24 08:43 Mecca); Short: Google Drive",
  "gdrive_ids": {
   "film": "1jnSOZ_t5UT-e3uExFroLWRflULQvA2LV",
   "tiktok": "15PxG9Vlwl2_-ofj-2voXBD2_lLLDiyYl",
@@ -10,21 +10,21 @@
   "delete_after": "film and tiktok: Facebook published (2027-01-04 21:00 Mecca); short: 2027-01-05 13:00"
  },
  "youtube_video": {
-  "job_id": "8857c734ce364138bdfeb815ab2765ff",
-  "request_id": "ca913df604264cebba195951f34caa9b",
+  "job_id": "e8b82ce63aac499c8f5068f89d5570e8",
+  "request_id": "1c6d37eeb73243f69f434f789a0c5887",
   "upload_scheduled": "2026-12-24T11:55:00+03:00",
   "youtube_publish_at": "2027-01-04T18:00:00+03:00",
   "post_url": null,
   "note": "Upload set for 2026-12-25 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/tariq.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done tariq"
  },
  "facebook": {
-  "job_id": "dac188646d9f4d12970e043f8fa5e0a1",
-  "request_id": "994385a8fcd94c6c9f31e48fe05518f7",
+  "job_id": "d9ad129915384ecf8c42981d009f06a0",
+  "request_id": "2eb62e86b2e34d74b67010457109ec6d",
   "scheduled": "2027-01-04T21:00:00+03:00"
  },
  "tiktok": {
-  "job_id": "164659bf5e5341e387d6b02040023b9c",
-  "request_id": "b55a0e242c1849f884ab3e944f209904",
+  "job_id": "1e5e73ead6b74576945aeed609f43762",
+  "request_id": "8fbd917540644901bf6fb8739a53c5b2",
   "scheduled": "2027-01-04T20:00:00+03:00"
  },
  "youtube_short": {
@@ -35,16 +35,16 @@
  "short_link_pending": true,
  "replaced": {
   "youtube_video": {
-   "job_id": "28d86f697f2e49eeafa18e9ef3f87c1e",
-   "request_id": "743ef00b7e864b679bc79bae90e72438"
+   "job_id": "8857c734ce364138bdfeb815ab2765ff",
+   "request_id": "ca913df604264cebba195951f34caa9b"
   },
   "facebook": {
-   "job_id": "375e1730fbf8498996dfc3f282d8ccf9",
-   "request_id": "5118421e69db4e829c9bdaaf93cbc5bd"
+   "job_id": "dac188646d9f4d12970e043f8fa5e0a1",
+   "request_id": "994385a8fcd94c6c9f31e48fe05518f7"
   },
   "tiktok": {
-   "job_id": "310127667dec4ec5981a52a6c59d4c07",
-   "request_id": "25e1447586714d3f937dcb2bf3af1dc0"
+   "job_id": "164659bf5e5341e387d6b02040023b9c",
+   "request_id": "b55a0e242c1849f884ab3e944f209904"
   }
  },
  "recut": "2026-12-24: repeated clips replaced"

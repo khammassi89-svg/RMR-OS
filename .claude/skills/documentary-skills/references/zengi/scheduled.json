@@ -2,27 +2,30 @@
  "film": 29,
  "slug": "zengi",
  "timezone": "Asia/Riyadh",
- "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive full), 8 Mbps delivery copies; Short: Google Drive",
+ "hosting": "Higgsfield media_upload (film, TikTok); Short: Google Drive",
  "gdrive_ids": {
   "short": "1uwnDrbpCVH5jg7Mt9sJ2fnsr5TI0O1TZ",
-  "delete_after": "film and tiktok: Facebook published (2027-01-09 21:00 Mecca); short: 2027-01-10 13:00"
+  "delete_after": "film and tiktok: Facebook published (2027-01-09 21:00 Mecca); short: 2027-01-10 13:00",
+  "film": "1j84xYDlbrg7hISMSrmTLCEWg6faz_B31",
+  "tiktok": "1TNPZxJz3FwD6hNzDhsAG_nDC_jR-lec7"
  },
  "youtube_video": {
-  "job_id": "b76206a4d5f84c5bafd00fee6e867364",
-  "request_id": "95ca4da484c94770b2d562ce4563ed2d",
-  "upload_scheduled": "2026-12-28T11:30:00+03:00",
+  "job_id": "a7525044cd1144cba6680ce31bddd391",
+  "request_id": "f0e4f9fef43c42519feec87396a1c5aa",
+  "upload_scheduled": "2026-12-24T12:26:00+03:00",
   "youtube_publish_at": "2027-01-09T18:00:00+03:00",
   "post_url": null,
-  "note": "Upload set for 2026-12-28 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/zengi.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done zengi"
+  "note": "Re-cut with the new recitation; captions attached; check the upload after 12:25 Mecca on 2026-12-24, then link the Short and LIBRARY.md",
+  "upload_retry": null
  },
  "facebook": {
-  "job_id": "5fd509feefde4d7e8ef8edb3e7a2782c",
-  "request_id": "495c842cc4154de68d5134c33be535c4",
+  "job_id": "4384bfd7d7ed45e5999e3936fa29c544",
+  "request_id": "0beaf2fb8917457fb33f4bea1865df2a",
   "scheduled": "2027-01-09T21:00:00+03:00"
  },
  "tiktok": {
-  "job_id": "f14080e10f0248d8a2772236b6da56a3",
-  "request_id": "37817dea3aeb4f7bbc0bf5251165f32b",
+  "job_id": "f430cfa291784018a6021ba449937d96",
+  "request_id": "432cee200a224e16ab68d135d3cb2edb",
   "scheduled": "2027-01-09T20:00:00+03:00"
  },
  "youtube_short": {
@@ -30,5 +33,19 @@
   "request_id": "148a6975b7fd4d06a9507f7203d1f838",
   "scheduled": "2027-01-10T13:00:00+03:00"
  },
- "short_link_pending": true
+ "short_link_pending": true,
+ "replaced": {
+  "youtube_video": {
+   "job_id": "afd9402c51bb45f384d0b27082a9586c",
+   "request_id": "63cec82341594e489821d4724a53ef1f"
+  },
+  "facebook": {
+   "job_id": "75de1dcdb8034568aa03e9f828c69201",
+   "request_id": "7e173babe2ad4035b2f4fac17ae6c64c"
+  },
+  "tiktok": {
+   "job_id": "72b45eb774d74043bde1efa07c0f3c9c",
+   "request_id": "c46c8df408ff4ccbb3ac42144647783f"
+  }
+ }
 }

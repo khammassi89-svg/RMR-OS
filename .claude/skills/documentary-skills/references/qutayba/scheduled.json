@@ -2,28 +2,28 @@
  "film": 27,
  "slug": "qutayba",
  "timezone": "Asia/Riyadh",
- "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive full), as 9-10 Mbps delivery copies because that host refuses files over about 500 MB; Short: Google Drive",
+ "hosting": "Higgsfield media_upload (film, TikTok); Short: Google Drive",
  "gdrive_ids": {
   "short": "1R96uHhD0KUVJtEs2wt-mF0dPyA2bwmi3",
   "delete_after": "film and tiktok: Facebook published (2027-01-07 21:00 Mecca); short: 2027-01-08 13:00",
   "film": "172uw_DaBCHGj_tS5pIQyFbYW7KOYr9lw"
  },
  "youtube_video": {
-  "job_id": "32b650feca694888b8450dd785d43c8a",
-  "request_id": "18685c586051453699724daad4167602",
-  "upload_scheduled": "2026-12-24T12:10:00+03:00",
+  "job_id": "473ea52e509c4bc291e776b637d61378",
+  "request_id": "f7a0723baa844f17bfde363b45b0cdba",
+  "upload_scheduled": "2026-12-24T12:11:00+03:00",
   "youtube_publish_at": "2027-01-07T18:00:00+03:00",
   "post_url": null,
-  "note": "Upload set for 2026-12-27 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/qutayba.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done qutayba"
+  "note": "Re-cut with the new recitation; captions attached; check the upload after 12:10 Mecca on 2026-12-24, then link the Short and LIBRARY.md"
  },
  "facebook": {
-  "job_id": "e23beadfe0204bdd813bea2921dd38b0",
-  "request_id": "a672d6ec7cac435a8094a4b68c8f1564",
+  "job_id": "35bfddec727b4d829d344bdc1d73b8d6",
+  "request_id": "853eb557a19a4ccaa6f22838431d11a6",
   "scheduled": "2027-01-07T21:00:00+03:00"
  },
  "tiktok": {
-  "job_id": "b5cff88e738d448580dcb29e77ecd416",
-  "request_id": "e7454c4102924819a2611c773bc5af14",
+  "job_id": "b576371d13ce4858a6bd21aa38c7b326",
+  "request_id": "aa66b8331c8b49c7b352978279e9a9f7",
   "scheduled": "2027-01-07T20:00:00+03:00"
  },
  "youtube_short": {
@@ -34,12 +34,16 @@
  "short_link_pending": true,
  "replaced": {
   "youtube_video": {
-   "job_id": "adf2270b3a6b47e2a3ea07d07f38bbce",
-   "request_id": "23a347573a64471a85739fd73a6c256d"
+   "job_id": "32b650feca694888b8450dd785d43c8a",
+   "request_id": "18685c586051453699724daad4167602"
   },
   "facebook": {
-   "job_id": "fdc6cca9590c4310b2f4e5f926cfae92",
-   "request_id": "0b9978f3d98043eaad58056de14419bb"
+   "job_id": "e23beadfe0204bdd813bea2921dd38b0",
+   "request_id": "a672d6ec7cac435a8094a4b68c8f1564"
+  },
+  "tiktok": {
+   "job_id": "3bfb2367818c448f891292f8b53e86fd",
+   "request_id": "986a1c639ab942699cc33a8c138dcb05"
   }
  },
  "recut": "2026-12-24: new recitation, Al-Luhaydan 3:76-77; repeated clips replaced"

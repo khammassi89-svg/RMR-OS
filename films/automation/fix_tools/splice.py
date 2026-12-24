@@ -20,7 +20,7 @@ for k,(t,a,b) in enumerate(S):
         if t=='new' and n>60:
             I=['-i',p]; g='[0:v]fps=30,format=yuv420p,setsar=1[b]'; L='b'; m=1
             if k and S[k-1][0]=='old': I+=['-ss',f'{max(0,q(S[k-1][2])-.004):.4f}','-t','1','-i',old]; g+=f';[{m}:v]fps=30,trim=end_frame={X},format=yuva420p,setsar=1,fade=t=out:s=0:n={X}:alpha=1[x];[{L}][x]overlay=eof_action=pass[c]'; L='c'; m+=1
-            if k+1<len(S) and S[k+1][0]=='old': I+=['-ss',f'{max(0,q(S[k+1][1])-X/F-.004):.4f}','-t','1','-i',old]; g+=f';[{m}:v]fps=30,trim=end_frame={X},format=yuva420p,setsar=1,fade=t=in:s=0:n={X}:alpha=1,setpts=PTS+{(n-X)/F:.5f}/TB[y];[{L}][y]overlay=eof_action=pass[d]'; L='d'
+            if k+1<len(S) and S[k+1][0]=='old': I+=['-ss',f'{max(0,q(S[k+1][1])-X/F-.004):.4f}','-t','1','-i',old]; g+=f';[{m}:v]fps=30,trim=end_frame={X},format=yuva420p,setsar=1,fade=t=in:s=0:n={X}:alpha=1,setpts=PTS+{(n-X)/F:.5f}/TB[y];[{L}][y]overlay=eof_action=repeat[d]'; L='d'
             ff(*I,'-filter_complex',g,'-map',f'[{L}]','-frames:v',str(n),'-an','-pix_fmt','yuv420p','-threads','3','-c:v','libx264','-crf','16','-preset','veryfast','-bf','2','-g','60','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','30000',v+'.t.mp4')
         else: ff('-ss',f'{max(0,ss-.004):.4f}','-i',src,'-frames:v',str(n),'-an','-vf','fps=30,format=yuv420p,setsar=1','-threads','3','-c:v','libx264','-crf','16','-preset','veryfast','-bf','2','-g','60','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','30000',v+'.t.mp4')
         os.replace(v+'.t.mp4',v)

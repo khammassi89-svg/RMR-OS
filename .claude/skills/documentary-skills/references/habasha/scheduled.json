@@ -4,27 +4,27 @@
  "timezone": "Asia/Riyadh",
  "hosting": "Google Drive (Upload-Post staging refused with STAGING_MONTHLY_BYTES_LIMIT, resets 2027-01-01)",
  "gdrive_ids": {
-  "film": "1U5jwokxwbbTCpVgU_CeYNgwloLY5jjx8",
-  "tiktok": "1BroHoDrJ4-Rwajy9qKQClPwFrMDFWM7i",
+  "film": "16dEu6sQRLNJ8hEuFOZf5QDBZ7diSQK8S",
+  "tiktok": "1yw-6Egi_psSREFALqzw_TQwP57S56iFs",
   "short": "16zz8XvqKGl0GtURdbOLynSK07ee7QyEB",
   "delete_after": "film and tiktok: Facebook published (2027-01-03 21:00 Mecca); short: 2027-01-04 13:00"
  },
  "youtube_video": {
-  "job_id": "14457ac8e59a40099c15d963e9137559",
-  "request_id": "de54065a809d4662b5be99193cd871ad",
+  "job_id": "c28734e8a3dc4feba01a51dbc7af631a",
+  "request_id": "206e9f70a3184996b503fa133128590f",
   "upload_scheduled": "2026-12-24T11:52:00+03:00",
   "youtube_publish_at": "2027-01-03T18:00:00+03:00",
   "post_url": null,
   "note": "Upload set for 2026-12-25 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/habasha.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done habasha"
  },
  "facebook": {
-  "job_id": "60f0d601f1fc45959d9d236d81f6f186",
-  "request_id": "f8aff079602d41058bc1c1161fc7fcbb",
+  "job_id": "553caf465f634192b146fdccb52e239a",
+  "request_id": "fa0d73fffa1c4129a84ad58ac63d238a",
   "scheduled": "2027-01-03T21:00:00+03:00"
  },
  "tiktok": {
-  "job_id": "64616480096d402eaab28e23c2bd5730",
-  "request_id": "d144f986f292417490968db42f8d9416",
+  "job_id": "6425b9358cf74af4b259fa15d45ae68a",
+  "request_id": "949fd240de91453a81b974c0ef7ef789",
   "scheduled": "2027-01-03T20:00:00+03:00"
  },
  "youtube_short": {
@@ -35,16 +35,16 @@
  "short_link_pending": true,
  "replaced": {
   "youtube_video": {
-   "job_id": "a0aaf855786b422ebb489058fa4cbc49",
-   "request_id": "69c6e4df8df247f796f1a671728ae2e8"
+   "job_id": "14457ac8e59a40099c15d963e9137559",
+   "request_id": "de54065a809d4662b5be99193cd871ad"
   },
   "facebook": {
-   "job_id": "005ad4fd987b4c4985444be64c100d6c",
-   "request_id": "a8f90cb8e0a84f2396888519a17a66ab"
+   "job_id": "60f0d601f1fc45959d9d236d81f6f186",
+   "request_id": "f8aff079602d41058bc1c1161fc7fcbb"
   },
   "tiktok": {
-   "job_id": "d088f3bf6fd14dc3a621ee835b41150a",
-   "request_id": "e7ac595a40424c7ab0d07e10f5ad35a8"
+   "job_id": "64616480096d402eaab28e23c2bd5730",
+   "request_id": "d144f986f292417490968db42f8d9416"
   }
  },
  "recut": "2026-12-24: repeated clips replaced"

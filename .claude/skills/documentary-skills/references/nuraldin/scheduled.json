@@ -2,27 +2,27 @@
  "film": 30,
  "slug": "nuraldin",
  "timezone": "Asia/Riyadh",
- "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive full), 8 Mbps delivery copies; Short: Google Drive",
+ "hosting": "Higgsfield media_upload (film, TikTok); Short: Google Drive",
  "gdrive_ids": {
   "short": "1uSw0Qfi27DNX85KOOnkn8LqFOHx9CneP",
   "delete_after": "film and tiktok: Facebook published (2027-01-10 21:00 Mecca); short: 2027-01-11 13:00"
  },
  "youtube_video": {
-  "job_id": "ff27f6d16588491f8471ee40ca147071",
-  "request_id": "d1626eff2e994fa6b7aaaacf871892aa",
-  "upload_scheduled": "2026-12-28T11:50:00+03:00",
+  "job_id": "ac033ccfe0d54e9d94141d21c7056abe",
+  "request_id": "efc5bef0415748cb87ae5dd45b6a9c07",
+  "upload_scheduled": "2026-12-24T12:31:00+03:00",
   "youtube_publish_at": "2027-01-10T18:00:00+03:00",
   "post_url": null,
-  "note": "Upload set for 2026-12-28 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/nuraldin.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done nuraldin"
+  "note": "Re-cut (repeated clips replaced); captions attached; check the upload after 12:31 Mecca on 2026-12-24, then link the Short and LIBRARY.md"
  },
  "facebook": {
-  "job_id": "9d6d65bb86ab4fcfae3e4d6341a40a23",
-  "request_id": "d53befd2b35a499095b0158602fc9a27",
+  "job_id": "3c10f17bf1db4521af7188f871fe5b5d",
+  "request_id": "de186f0419a54bb2b75d0ca1dfbee322",
   "scheduled": "2027-01-10T21:00:00+03:00"
  },
  "tiktok": {
-  "job_id": "14c0c9252bc240d8bbee29224c7063b7",
-  "request_id": "b69de572d68049f9b3e1f9870a77f2f6",
+  "job_id": "9eb6e3e739cc4b88a99a4c024ee915b3",
+  "request_id": "a0d54ad2ad8b4d9a82b0e834f95e8c46",
   "scheduled": "2027-01-10T20:00:00+03:00"
  },
  "youtube_short": {
@@ -30,5 +30,19 @@
   "request_id": "8d285481dd5c40a2a9f123453d228e96",
   "scheduled": "2027-01-11T13:00:00+03:00"
  },
- "short_link_pending": true
+ "short_link_pending": true,
+ "replaced": {
+  "youtube_video": {
+   "job_id": "ff27f6d16588491f8471ee40ca147071",
+   "request_id": "d1626eff2e994fa6b7aaaacf871892aa"
+  },
+  "facebook": {
+   "job_id": "9d6d65bb86ab4fcfae3e4d6341a40a23",
+   "request_id": "d53befd2b35a499095b0158602fc9a27"
+  },
+  "tiktok": {
+   "job_id": "14c0c9252bc240d8bbee29224c7063b7",
+   "request_id": "b69de572d68049f9b3e1f9870a77f2f6"
+  }
+ }
 }
