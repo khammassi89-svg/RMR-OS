@@ -5,19 +5,20 @@
  "hosting": "film and TikTok: Higgsfield public CloudFront URL (Upload-Post staging refused until 2027-01-01, Google Drive full), as 9-10 Mbps delivery copies because that host refuses files over about 500 MB; Short: Google Drive",
  "gdrive_ids": {
   "short": "1R96uHhD0KUVJtEs2wt-mF0dPyA2bwmi3",
-  "delete_after": "film and tiktok: Facebook published (2027-01-07 21:00 Mecca); short: 2027-01-08 13:00"
+  "delete_after": "film and tiktok: Facebook published (2027-01-07 21:00 Mecca); short: 2027-01-08 13:00",
+  "film": "172uw_DaBCHGj_tS5pIQyFbYW7KOYr9lw"
  },
  "youtube_video": {
-  "job_id": "adf2270b3a6b47e2a3ea07d07f38bbce",
-  "request_id": "23a347573a64471a85739fd73a6c256d",
-  "upload_scheduled": "2026-12-27T11:30:00+03:00",
+  "job_id": "32b650feca694888b8450dd785d43c8a",
+  "request_id": "18685c586051453699724daad4167602",
+  "upload_scheduled": "2026-12-24T12:10:00+03:00",
   "youtube_publish_at": "2027-01-07T18:00:00+03:00",
   "post_url": null,
   "note": "Upload set for 2026-12-27 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/qutayba.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done qutayba"
  },
  "facebook": {
-  "job_id": "fdc6cca9590c4310b2f4e5f926cfae92",
-  "request_id": "0b9978f3d98043eaad58056de14419bb",
+  "job_id": "e23beadfe0204bdd813bea2921dd38b0",
+  "request_id": "a672d6ec7cac435a8094a4b68c8f1564",
   "scheduled": "2027-01-07T21:00:00+03:00"
  },
  "tiktok": {
@@ -30,5 +31,16 @@
   "request_id": "ecb443591ef644f38040d4d6a5f76124",
   "scheduled": "2027-01-08T13:00:00+03:00"
  },
- "short_link_pending": true
+ "short_link_pending": true,
+ "replaced": {
+  "youtube_video": {
+   "job_id": "adf2270b3a6b47e2a3ea07d07f38bbce",
+   "request_id": "23a347573a64471a85739fd73a6c256d"
+  },
+  "facebook": {
+   "job_id": "fdc6cca9590c4310b2f4e5f926cfae92",
+   "request_id": "0b9978f3d98043eaad58056de14419bb"
+  }
+ },
+ "recut": "2026-12-24: new recitation, Al-Luhaydan 3:76-77; repeated clips replaced"
 }
