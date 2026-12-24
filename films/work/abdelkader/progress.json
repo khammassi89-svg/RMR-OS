@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-24T18:04+03:00",
    "note": "both cuts built, check 0 errors"
+  },
+  "qa": {
+   "at": "2026-12-24T18:08+03:00",
+   "note": "check 0 errors and sheets read, both cuts"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/abdelkader-doc"
