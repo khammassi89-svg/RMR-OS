@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-24T13:15+03:00",
    "note": "33 scheduled; Short link pending"
+  },
+  "scheduled": {
+   "at": "2026-12-24T13:15+03:00",
+   "note": "33 scheduled; Short link pending"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/fatih-doc"
