@@ -23,8 +23,8 @@
   "scheduled": "2027-01-03T21:00:00+03:00"
  },
  "tiktok": {
-  "job_id": "d088f3bf6fd14dc3a621ee835b41150a",
-  "request_id": "e7ac595a40424c7ab0d07e10f5ad35a8",
+  "job_id": "64616480096d402eaab28e23c2bd5730",
+  "request_id": "d144f986f292417490968db42f8d9416",
   "scheduled": "2027-01-03T20:00:00+03:00"
  },
  "youtube_short": {
@@ -41,6 +41,10 @@
   "facebook": {
    "job_id": "005ad4fd987b4c4985444be64c100d6c",
    "request_id": "a8f90cb8e0a84f2396888519a17a66ab"
+  },
+  "tiktok": {
+   "job_id": "d088f3bf6fd14dc3a621ee835b41150a",
+   "request_id": "e7ac595a40424c7ab0d07e10f5ad35a8"
   }
  },
  "recut": "2026-12-24: repeated clips replaced"

@@ -4,22 +4,22 @@
  "timezone": "Asia/Riyadh",
  "hosting": "Google Drive (Upload-Post staging refused with STAGING_MONTHLY_BYTES_LIMIT, resets 2027-01-01)",
  "gdrive_ids": {
-  "film": "1qLVtNjopLSbJ5tp-mW0ZgfWaSDlXZ_Z7",
+  "film": "1CpBoTw8wA13mdFmqBbfydLKJn82PxJbo",
   "tiktok": "12Z1f-ZvOaJGskKybYuSI1jdjNe6P_30p",
   "short": "1sc_hYu0RSK6Vbt0HgmfYmm86nR05QTF1",
   "delete_after": "film and tiktok: Facebook published (2027-01-05 21:00 Mecca); short: 2027-01-06 13:00"
  },
  "youtube_video": {
-  "job_id": "2a098c2681f84c1cbae21073b7d32f39",
-  "request_id": "89e1810dc298453a89b8131351e2eb10",
-  "upload_scheduled": "2026-12-26T11:30:00+03:00",
+  "job_id": "bdc921ae6cfe495d930777356f5476a6",
+  "request_id": "380d6491b4b545579621bd0e283e6367",
+  "upload_scheduled": "2026-12-24T12:00:00+03:00",
   "youtube_publish_at": "2027-01-05T18:00:00+03:00",
   "post_url": null,
   "note": "Upload set for 2026-12-26 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/dakhil.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done dakhil"
  },
  "facebook": {
-  "job_id": "13061e61084440b7927e160232c5c100",
-  "request_id": "1381178c043841eda8a24749821e3148",
+  "job_id": "fdaae8fd73a142d2b2ba5f9127f3d14c",
+  "request_id": "9b4e7723f2ff46d6803ddb24245ac081",
   "scheduled": "2027-01-05T21:00:00+03:00"
  },
  "tiktok": {
@@ -32,5 +32,16 @@
   "request_id": "82776797f40e4da48dd29e384de97270",
   "scheduled": "2027-01-06T13:00:00+03:00"
  },
- "short_link_pending": true
+ "short_link_pending": true,
+ "replaced": {
+  "youtube_video": {
+   "job_id": "2a098c2681f84c1cbae21073b7d32f39",
+   "request_id": "89e1810dc298453a89b8131351e2eb10"
+  },
+  "facebook": {
+   "job_id": "13061e61084440b7927e160232c5c100",
+   "request_id": "1381178c043841eda8a24749821e3148"
+  }
+ },
+ "recut": "2026-12-24: repeated clips replaced, photo credits corrected"
 }
