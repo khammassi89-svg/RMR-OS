@@ -24,6 +24,10 @@
   "footage": {
    "at": "2026-12-24T15:16+03:00",
    "note": "49 clips, prep.py holds in-points"
+  },
+  "quran": {
+   "at": "2026-12-24T15:16+03:00",
+   "note": "checked"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/suleiman-doc"
