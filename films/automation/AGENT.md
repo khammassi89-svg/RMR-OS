@@ -35,6 +35,7 @@ Do these before new films, mark each done here (strike it through) and in the re
 - Done: all 15 YouTube uploads succeeded with Arabic captions (films 20 and 21 got theirs by `upload_caption`), every Short carries its film's new link, LIBRARY.md is updated.
 - Closed: the old private videos Km1OGYcb_pc (15), IZm-VjxFS4I (18) and bJ04ZSjngqg (19) were deleted by the user on 2026-12-24.
 - Known and left as is: one frame (33 ms) jumps in films 15 (4:03), 28 (6:47) and 29 (3:59); in the vertical cut of 19 a map label touches a subtitle for about one second (1:42); film 30 is 5:51 long.
+- Lesson (film 36): run `footage_check.py` from the repository path; a copy in the project folder finds no ledger and reports 0 reused clips. `scripts/render.sh` now uses 3 workers (about 25 minutes a cut instead of an hour).
 - Lesson: look at every new clip at 640 px or more per frame, start and end of the shot, before rendering. Thumbnails hid hikers, an angler, a road, a mast, a pier light and houses in 14 clips.
 
 ## 0b. Token discipline: caveman (user rule, 2026-12-17)
