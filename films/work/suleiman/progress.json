@@ -32,6 +32,10 @@
   "ambience": {
    "at": "2026-12-24T15:16+03:00",
    "note": "checked"
+  },
+  "build": {
+   "at": "2026-12-24T15:16+03:00",
+   "note": "checked"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/suleiman-doc"
