@@ -9,7 +9,7 @@ def crop(src,base,lon,lat,z,w,h,out,bw=1920,bh=1920):
     im.crop(b).resize((w,h),Image.LANCZOS).save('hf/assets/map/'+out,quality=94)
 if __name__=='__main__':
     import tactics
-    B={'nuzul':('banghazi',20.15,32.09,10.45),'banghazi':('banghazi',20.15,32.09,10.45),'jabal':('jabal',21.75,32.45,9.2),'fence':('fence',23.0,30.6,7.4)}
+    B={'hama':('lushana',-4.30,37.35,10.2),'lushana':('lushana',-4.30,37.35,10.2),'malaqa':('malaqa',-4.38,36.72,10.6),'hisar':('hisar',-3.56,37.10,10.6),'thalj':('hisar',-3.56,37.10,10.6)}
     for n,b in B.items():
         s=tactics.SCENES[n];src=f'hf/assets/map/sq_{b[0]}_4k.png';b=b[1:]
         crop(src,b,*s['center'],s['zoom'],1920,1080,f'tac_{n}.jpg');crop(src,b,*s['vcenter'],s['vzoom'],1080,1920,f'tac_{n}_v.jpg')

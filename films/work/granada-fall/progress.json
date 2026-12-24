@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-25T00:20+03:00",
    "note": "gemini-3.8-flash-tts, 7.4 min"
+  },
+  "align": {
+   "at": "2026-12-25T00:32+03:00",
+   "note": "word times"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/granada-fall-doc"
