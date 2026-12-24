@@ -16,6 +16,10 @@
   "quran": {
    "at": "2026-12-24T10:27+03:00",
    "note": "Aal Imran 26, Al-Qatami, exact 517.7-564.2"
+  },
+  "footage": {
+   "at": "2026-12-24T10:32+03:00",
+   "note": "41 clips, pixabay.tsv, in-points in prep.py"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/fatih-doc"

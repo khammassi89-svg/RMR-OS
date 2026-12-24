@@ -1,6 +1,6 @@
 import subprocess,csv,os
 from concurrent.futures import ThreadPoolExecutor as T
-ids="228691 58474 50986 217491 217516 278374 140113".split()
+ids="54097 104192 41284 88467 220121 136688 123043".split()
 db={l.split('\t')[1]:l.rstrip('\n').split('\t') for l in open('artifacts/seen.tsv')}
 def g(i):
     o=f'assets/pixabay/{i}.mp4'
@@ -17,4 +17,4 @@ if __name__=='__main__':
                 try:S.paste(Image.open(f'raw/f_{i}_{k}.jpg'),(k*640,r*360))
                 except Exception as e:print(i,e)
             d.text((5,r*360+5),i,fill='yellow')
-        S.save(f'raw/d{p//7}.jpg',quality=82)
+        S.save(f'raw/e{p//7}.jpg',quality=82)
