@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-24T17:29+03:00",
    "note": "14 sections, gemini-3.8-flash-tts, about 0.09 USD"
+  },
+  "align": {
+   "at": "2026-12-24T17:31+03:00",
+   "note": "whisper word times"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/abdelkader-doc"
