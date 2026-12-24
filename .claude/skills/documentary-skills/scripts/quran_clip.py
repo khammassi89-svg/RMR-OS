@@ -151,7 +151,7 @@ def main():
         rows = [l.rstrip("\n").split("\t") for l in open(bl, encoding="utf-8")][1:]
         if vid and any(r[1:2] == [vid.group(1)] for r in rows):
             sys.exit(f"source video {vid.group(1)} is on recitation_blocklist.tsv (copyright claim): choose another video")
-        if any(r[:3] == [o.reciter, "*", str(s)] for r in rows):
+        if any(r[:2] == [o.reciter, "*"] and r[2] in (str(s), "*") for r in rows):
             sys.exit(f"surah {s} is blocked for {o.reciter} on recitation_blocklist.tsv: choose another reciter or verse")
     mp3 = o.source_mp3 if cc else fetch(RECITERS[o.reciter].format(s=s), f"{CACHE}/{o.reciter}/{s:03d}.mp3")
     if o.exact:
