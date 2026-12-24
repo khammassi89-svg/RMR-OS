@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-25T00:52+03:00",
    "note": "check 0 errors both cuts"
+  },
+  "qa": {
+   "at": "2026-12-25T01:02+03:00",
+   "note": "contact sheets of both cuts passed, renders started"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/granada-fall-doc"
