@@ -44,11 +44,11 @@ def plate(clon, clat, zf, W=1920, H=1080, out=None):
     return px
 
 PLACES = {  # lon, lat
-    "jazair": (3.06, 36.75), "muaskar": (0.14, 35.4), "wahran": (-0.63, 35.7), "tafna": (-1.45, 35.25), "tanja": (-5.8, 35.77), "sawira": (-9.77, 31.51), "makkah": (39.83, 21.42), "baghdad": (44.4, 33.3),
-    "dimashq": (36.3, 33.51), "amboise": (0.98, 47.41), "istanbul": (28.965, 41.012), "zmala": (2.5, 34.6),
+    "butnan": (23.95, 31.75), "jaghbub": (24.52, 29.75), "kufra": (23.3, 24.2), "qusur": (20.9, 32.35), "jalu": (21.55, 29.03), "banghazi": (20.07, 32.12),
+    "qahira": (31.24, 30.04), "makkah": (39.83, 21.42), "slonta": (21.72, 32.59), "suluq": (20.25, 31.67),
 }
 if __name__ == "__main__":
-    C = (17.5, 36.5, 5.0)
+    C = (26.5, 28.6, 6.0)
     px = plate(*C, out=os.path.join(ROOT, "hf/assets/map/region.jpg"))
     pts = {k: px(*v) for k, v in PLACES.items()}
     json.dump(pts, open(os.path.join(ROOT, "artifacts/map_points.json"), "w"), indent=0)
@@ -57,5 +57,5 @@ if __name__ == "__main__":
     for z in ():
         plate(C[0], C[1], z, out=os.path.join(ROOT, f"raw/wide_{z}.jpg"))
     # square tactical bases (1920x1920): the 16:9 and the 9:16 crops both come from one AI plate
-    for n, lo, la, z in (("macta", -0.11, 35.70, 11.4), ("hisar", -2.6, 34.2, 6.4)):
+    for n, lo, la, z in (("banghazi", 20.15, 32.09, 10.45), ("jabal", 21.75, 32.45, 9.2), ("fence", 23.0, 30.6, 7.4)):
         plate(lo, la, z, 1920, 1920, out=os.path.join(ROOT, f"raw/sq_{n}.jpg"))

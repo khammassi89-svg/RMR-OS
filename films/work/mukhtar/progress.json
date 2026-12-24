@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-24T21:28+03:00",
    "note": "gemini-3.8-flash-tts"
+  },
+  "align": {
+   "at": "2026-12-24T21:42+03:00",
+   "note": "in-points in prep.py"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/mukhtar-doc"

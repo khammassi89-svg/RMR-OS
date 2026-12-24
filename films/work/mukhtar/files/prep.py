@@ -3,21 +3,20 @@ import subprocess,os,sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageFilter
 import cv2,numpy as np
-C={'515':(0,None),'2166':(6,None),'2686':(2,None),'5748':(0,None),'9451':(0,None),'15544':(2,None),'26296':(1,None),'30217':(2,None),'30338':(1,None),'30343':(1,None),'37305':(3,None),'38971':(10,None),
-'51240':(14,(.15,.42,.58)),'68706':(12,None),'71631':(4,None),'84017':(0,None),'85160':(0,None),'91747':(0,(.12,.2,.72)),'110618':(0,None),'123536':(2,None),'123661':(3,None),'129350':(0,(.35,0,.65)),'133581':(0,(.18,.1,.82)),'138120':(0,(.15,.2,.6)),
-'138276':(2,(.3,.3,.7)),'140246':(3,None),'142584':(2,None),'145093':(5,None),'172185':(1,(0,.45,1)),'172756':(2.5,None),'172940':(3,None),'184067':(1,(0,.2,1)),'186518':(1,None),'203678':(1,None),'204990':(2,None),'206294':(8.5,(0,.555,1)),
-'212993':(1,(.1,0,.55)),'217516':(1,None),'218958':(1,None),'234685':(3,None),'236740':(0,(.15,0,.65)),'237366':(0,None),'238405':(8,None),'260661':(3,None,16),'175492':(8,None,16),'238431':(3,None,16),'278374':(1,None),'314643':(0,None)}
-Q={'camp':(1,0,0,None),'door':(1,1,0,(.0,.0,.62)),'lane':(1,1,0,(.4,0,.6)),'desk':(1,0,1,None),'citadel':(1,1,1,None),'tree':(2,0,0,None),'fort':(2,1,0,None),'coins':(2,0,1,None),'study':(2,1,1,None)}
-PH={'umayyad':('3120492',(0,.1,1,None)),'amboise':('1122154',(.05,.32,.5,None)),'rock':('4492751',(0,.12,1,None)),'dune':('5568253',(0,.12,1,None)),'sands':('2797462',(0,.1,1,None)),'sun':('4492753',(0,.1,1,None)),
-'hoggar':('673777',(.25,0,.75,None)),'hall':('1680993',(0,.1,1,None)),'madrasa':('1717190',(0,.1,1,None))}
-K=[(n+x,d) for n,(p,q) in {'camp':('in','right'),'door':('in','out'),'lane':('in','left'),'desk':('in','left'),'citadel':('right','in'),'tree':('in','left'),'fort':('left','in'),'coins':('in','right'),'study':('in','left')}.items() for x,d in (('',p),('_b',q))]
-KP=[(n+x,d) for n,(p,q) in {'umayyad':('right','in'),'amboise':('in','left'),'rock':('in','right'),'dune':('left','in'),'sands':('right','out'),'sun':('in','left'),'hoggar':('left','in'),'hall':('in','out'),'madrasa':('in','out')}.items() for x,d in (('',p),('_b',q))]
+C={'5744':(6,None),'7387':(0,(.18,.28,.62)),'16495':(1,None),'16722':(1,None),'30633':(1,None),'3384913':(1,None),'40014':(1,None),'40339':(0,None),'48662':(2,None),'65098':(1,None),'70898':(2,None),'79087':(0,(0,.1,.62)),'85356':(1,None),'87641':(0,None),'87642':(3,None),
+'88178':(2,None),'113622':(0,None),'114739':(1,None,18),'117391':(3,None),'133215':(1,None),'133218':(1,None),'135122':(1,(.0,.4,.6)),'135623':(8.5,None),'150207':(2,None),'181178':(1,None),'186245':(6,None),'189291':(1,None),'191985':(1,(.1,.1,.6)),'197911':(1,None),'197996':(0,None),
+'206995':(10,None),'207702':(1,None),'213633':(6,None),'213766':(1,None),'214392':(1,None,18),'218833':(1,None),'22658':(3,(.3,.3,.7)),'228699':(1,None),'231493':(1,None),'239234':(0,None),'241922':(0,None),'245580':(1,None),'284562':(1,None),'285356':(1,None),'299153':(1,None),
+'344326':(0,None),'348116':(0,None),'370881':(1,None),'381510':(0,(0,.1,.8)),'46144':(1,None),'105021':(1,None),'105031':(1,None),'161939':(0,None)}
+Q={'school':(1,0,0,None),'book':(1,1,0,None),'camp':(1,0,1,None),'cell':(1,1,1,None),'glasses':(2,0,0,None),'wire':(2,1,0,None),'court':(2,0,1,None),'chain':(2,1,1,None),'town':(3,0,0,(.03,.03,.94)),'well':(3,1,0,(.03,.03,.94)),'zawiya':(3,0,1,(.03,.03,.94)),'rifle':(3,1,1,(.03,.03,.94))}
+PH={}
+K=[(n+x,d) for n,(p,q) in {'school':('in','right'),'book':('in','out'),'camp':('left','in'),'cell':('in','out'),'glasses':('in','left'),'wire':('right','in'),'court':('in','right'),'chain':('left','in'),'town':('right','in'),'well':('in','left'),'zawiya':('in','out'),'rifle':('in','right')}.items() for x,d in (('',p),('_b',q))]
+KP=[(n+x,d) for n,(p,q) in {'arrest':('in','right'),'rhuma':('in','left'),'portrait':('in','out')}.items() for x,d in (('',p),('_b',q))]
 LEN=__import__('json').load(open('artifacts/lens.json'))
 def grade(i):
     if 'p'+i not in LEN:return
     o=f'hf/assets/video/p{i}.mp4'
     if os.path.exists(o):return
-    s,c,*L=C[i];L=f'{min(L[0] if L else 10,LEN.get("p"+i,0)+1.2):.1f}';src=f'assets/pixabay/{i}.mp4'
+    s,c,*L=C[i];L=f'{min(L[0] if L else 10,LEN.get("p"+i,0)+1.2):.1f}';src=next(f for f in (f'assets/pixabay/{i}.mp4',f'assets/freepik/{i}.mp4') if os.path.exists(f))
     if c:
         t=f'raw/c_{i}.mp4';x,y,w=c
         subprocess.run(['ffmpeg','-y','-v','error','-ss',str(s),'-i',src,'-t','10.2','-an','-vf',f'crop=iw*{w}:iw*{w}*9/16:iw*{x}:min(ih*{y}\\,ih-iw*{w}*9/16),scale=1920:1080','-c:v','libx264','-crf','14','-preset','veryfast',t],check=True);src,s=t,0
@@ -39,8 +38,14 @@ def stills():
     for n,(i,(x,y,w,h)) in PH.items():
         im=Image.open(f'assets/photos/{i}.jpg').convert('RGB');W,H=im.size
         cw=w*W;ch=min(H,cw*9/16);cw=ch*16/9;y0=min(y*H,H-ch);im.crop((int(x*W),int(y0),int(x*W+cw),int(y0+ch))).resize((1920,1080),Image.LANCZOS).save(f'assets/stills/ph_{n}.png')
+def hist():
+    # public-domain photos: soft old scans, so they sit on a blurred copy of themselves and are not blown up to full frame
+    for n,(x,y,w,h) in {'arrest':(.02,.02,.96,.86),'rhuma':(0,.0,1,1),'portrait':(0,0,1,1)}.items():
+        im=Image.open(f'assets/photos/w_{n}.png').convert('RGB');W,H=im.size;im=im.crop((int(x*W),int(y*H),int((x+w)*W),int((y+h)*H)));W,H=im.size
+        k=max(1920/W,1080/H);bg=im.resize((int(W*k)+1,int(H*k)+1)).crop((0,0,1920,1080)).filter(ImageFilter.GaussianBlur(38)).point(lambda v:int(v*.45))
+        k=min(1500/W,960/H);f=im.resize((int(W*k),int(H*k)),Image.LANCZOS);bg.paste(f,((1920-f.width)//2,(1080-f.height)//2));bg.save(f'assets/stills/wm_{n}.png')
 if __name__=='__main__':
-    '--skip' in sys.argv or stills()
+    '--skip' in sys.argv or (stills(),hist())
     if 1 or len(sys.argv)<2:
-        with ThreadPoolExecutor(2) as ex: list(ex.map(still,[(a,b,'ai') for a,b in K]+[(a,b,'ph') for a,b in KP])); list(ex.map(grade,C))
+        with ThreadPoolExecutor(2) as ex: list(ex.map(still,[(a,b,'ai') for a,b in K]+[(a,b,'wm') for a,b in KP])); list(ex.map(grade,C))
         print('PREP DONE')

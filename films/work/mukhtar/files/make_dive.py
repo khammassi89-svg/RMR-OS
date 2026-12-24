@@ -2,15 +2,15 @@ import math, subprocess, os
 from PIL import Image
 from make_map import plate
 ROOT = os.path.dirname(os.path.abspath(__file__))
-C = (17.5, 36.5); Z0, Z1 = 2.95, 5.0
-levels = [2.95, 3.4, 3.9, 4.5, 5.0]
+C = (26.5, 28.6); Z0, Z1 = 2.95, 6.0
+levels = [2.95, 3.5, 4.1, 4.7, 5.3, 6.0]
 plates = {}
 for z in levels:
     p = os.path.join(ROOT, f"raw/dive2_{z}.jpg")
     if not os.path.exists(p):
         plate(C[0], C[1], z + 1, W=3840, H=2160, out=p)  # 2x density: same framing as a 1920 view at z
     plates[z] = Image.open(p).convert("RGB")
-N = 240
+N = 186
 ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-r", "30", "-i", "-",
                        "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", os.path.join(ROOT, "hf/assets/map/dive.mp4")], stdin=subprocess.PIPE)
 for i in range(N):
