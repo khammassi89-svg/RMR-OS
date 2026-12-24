@@ -14,8 +14,8 @@
   "request_id": "22bd57b5bf6a4dd58f923691498fdffe",
   "upload_scheduled": "2026-12-25T11:30:00+03:00",
   "youtube_publish_at": "2027-01-03T18:00:00+03:00",
-  "post_url": null,
-  "note": "Upload set for 2026-12-25 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/habasha.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done habasha"
+  "post_url": "https://www.youtube.com/watch?v=gjZSe-TsFaI",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "facebook": {
   "job_id": "9daa23c003bf4abaa820ff57e83b1dc8",
@@ -32,7 +32,6 @@
   "request_id": "b073ef6d27464cc89e3577ccf7233466",
   "scheduled": "2027-01-04T13:00:00+03:00"
  },
- "short_link_pending": true,
  "revision": "2026-12-23: a 0.3 s tail of the previous verse before the recitation was muted; film and TikTok files replaced and rescheduled at the same times",
  "short_revision": "2026-12-23: narration no longer runs under the end card; file and post replaced, same time"
 }

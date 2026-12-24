@@ -14,8 +14,8 @@
   "request_id": "206e9f70a3184996b503fa133128590f",
   "upload_scheduled": "2026-12-24T11:52:00+03:00",
   "youtube_publish_at": "2027-01-03T18:00:00+03:00",
-  "post_url": null,
-  "note": "Upload set for 2026-12-25 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/habasha.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done habasha"
+  "post_url": "https://www.youtube.com/watch?v=gjZSe-TsFaI",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "facebook": {
   "job_id": "553caf465f634192b146fdccb52e239a",
@@ -31,7 +31,6 @@
   "job_id": "08fac8b837b1457ba799b90fccc3410c",
   "scheduled": "2027-01-04T13:00:00+03:00"
  },
- "short_link_pending": true,
  "replaced": {
   "youtube_video": {
    "job_id": "14457ac8e59a40099c15d963e9137559",

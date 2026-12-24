@@ -13,14 +13,13 @@
   "job_id": "eabb2a91780347f9a71f80d87647a837",
   "upload_scheduled": "2026-12-24T11:50:00+03:00",
   "youtube_publish_at": "2027-01-02T18:00:00+03:00",
-  "post_url": null,
-  "note": "Upload set for 2026-12-24 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/fath-makkah.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done fath-makkah"
+  "post_url": "https://www.youtube.com/watch?v=BHC2w2id0qQ",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "facebook": {
   "job_id": "8af85da3c5784d2f8321fa2e15986eb8",
   "scheduled": "2027-01-02T21:00:00+03:00"
  },
- "short_link_pending": true,
  "tiktok": {
   "job_id": "3730631535f34a6ba6e2e0678f7d027c",
   "scheduled": "2027-01-02T20:00:00+03:00"

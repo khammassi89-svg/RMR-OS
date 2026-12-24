@@ -14,8 +14,8 @@
   "request_id": "1871f962d1c641e19b3baa98d59f6017",
   "upload_scheduled": "2026-12-24T11:30:00+03:00",
   "youtube_publish_at": "2027-01-01T18:00:00+03:00",
-  "post_url": null,
-  "note": "Upload set for 2026-12-24 11:30 Mecca (at most 2 films a day; hijra and badr upload on 12-23). No subtitles attached. After it succeeds: stage artifacts/hudaybiyyah.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done hudaybiyyah"
+  "post_url": "https://www.youtube.com/watch?v=8eyyHJ90PfM",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "tiktok": {
   "job_id": "99c767ea663b4df8a7733acfe75473f0",
@@ -32,6 +32,5 @@
   "request_id": "43d58d8665604dd0b4d3fa656c3be648",
   "scheduled": "2027-01-02T13:00:00+03:00"
  },
- "short_link_pending": true,
  "short_revision": "2026-12-23: narration no longer runs under the end card; file and post replaced, same time"
 }

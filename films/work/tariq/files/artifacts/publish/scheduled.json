@@ -14,8 +14,8 @@
   "request_id": "2035a3d6ef11456ebdab761be5e8c669",
   "upload_scheduled": "2026-12-25T11:50:00+03:00",
   "youtube_publish_at": "2027-01-04T18:00:00+03:00",
-  "post_url": null,
-  "note": "Upload set for 2026-12-25 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/tariq.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done tariq"
+  "post_url": "https://www.youtube.com/watch?v=5R3liyHx-TQ",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "facebook": {
   "job_id": "f612abef5f4a48259c9c7c6a44530ec5",
@@ -32,7 +32,6 @@
   "request_id": "4b13fd29a517403ba209b34bd6236f55",
   "scheduled": "2027-01-05T13:00:00+03:00"
  },
- "short_link_pending": true,
  "revision": "2026-12-23: a half-second tail of the previous verse before the recitation was muted; film and TikTok files replaced and rescheduled at the same times",
  "short_revision": "2026-12-23: narration no longer runs under the end card; file and post replaced, same time"
 }
