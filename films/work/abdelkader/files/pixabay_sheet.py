@@ -20,9 +20,9 @@ for q in qs:
         if k>=n: break
 def th(c):
     h=c[1];p=f"/tmp/th/{h['id']}.jpg"
-    if not os.path.exists(p): subprocess.run(["curl","-s","-o",p,h["videos"]["small"]["thumbnail"]])
+    if not os.path.exists(p): subprocess.run(["curl","-s","--fail","--retry","4","--retry-max-time","170","-o",p,h["videos"]["small"]["thumbnail"]])
     return p
-with cf.ThreadPoolExecutor(8) as ex: P=list(ex.map(th,C))
+with cf.ThreadPoolExecutor(1) as ex: P=list(ex.map(th,C))
 W=300;H=169;S=Image.new("RGB",(6*W,(len(C)+5)//6*(H+14)));d=ImageDraw.Draw(S)
 db=open('artifacts/seen.tsv','a')
 for k,((q,h),p) in enumerate(zip(C,P)):
