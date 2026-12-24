@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-25T02:36+03:00",
    "note": "both cuts and the Short"
+  },
+  "scheduled": {
+   "at": "2026-12-25T02:36+03:00",
+   "note": "four posts"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/granada-fall-doc"
