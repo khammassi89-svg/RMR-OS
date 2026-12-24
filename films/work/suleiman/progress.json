@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-24T14:20+03:00",
    "note": "script, sources and recitation done"
+  },
+  "tts": {
+   "at": "2026-12-24T14:25+03:00",
+   "note": "voice gemini-3.8-flash-tts"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/suleiman-doc"
