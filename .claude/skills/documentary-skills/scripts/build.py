@@ -458,7 +458,7 @@ for sid, a, b, vo in windows:
 for i, c in enumerate(cues):
     c[1] = max(c[1] + 0.25, c[0] + 0.9)
     if i + 1 < len(cues):
-        c[1] = min(c[1], cues[i + 1][0] - 0.04)
+        c[1] = min(c[1], cues[i + 1][0] - 0.12)   # the next line starts 0.08 s early: no overlap
     c[0] = max(0.0, c[0] - 0.08)
 sub_divs, sub_tw = [], []
 for i, (t0, t1, txt) in enumerate(cues):

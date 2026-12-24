@@ -17,7 +17,7 @@ case "$mode" in
     # shrink before the tonemap: on a 4K source it is far slower the other way round
     ffmpeg -y -v error -ss "$ss" -i "$in" -t "${4:-10}" -an \
       -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,${sdr}$GRADE" \
-      -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p "$out" ;;
+      -c:v libx264 -crf 16 -preset veryfast -pix_fmt yuv420p "$out" ;;
   still)
     in=$1 out=$2 dir=${3:-in}; sec=${4:-9}; N=$((sec*30))   # 9 s at 30 fps by default
     case "$dir" in
@@ -26,9 +26,9 @@ case "$mode" in
       left)  z="1.12"; x="(iw-iw/zoom)*(1-on/$N)"; y="ih/2-(ih/zoom/2)" ;;
       right) z="1.12"; x="(iw-iw/zoom)*on/$N"; y="ih/2-(ih/zoom/2)" ;;
     esac
-    ffmpeg -y -v error -loop 1 -i "$in" -t "$sec" \
-      -vf "scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,zoompan=z='$z':x='$x':y='$y':d=1:s=1920x1080:fps=30,$GRADE_STILL" \
-      -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p "$out" ;;
+    ffmpeg -y -v error -i "$in" \
+      -vf "scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,zoompan=z='$z':x='$x':y='$y':d=$N:s=1920x1080:fps=30,$GRADE_STILL" \
+      -c:v libx264 -crf 16 -preset veryfast -pix_fmt yuv420p "$out" ;;
   amb)
     in=$1 out=$2 len=$3
     ffmpeg -y -v error -stream_loop -1 -i "$in" -t "$len" \

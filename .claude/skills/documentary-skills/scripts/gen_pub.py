@@ -26,11 +26,12 @@ for q in quran:
 D += ["لقطات الفيديو الحقيقية (Pixabay Content License):", *[f"- {r[2]} — {r[4]}" for r in rows("pixabay.tsv")], ""]
 if rows("freepik.tsv"): D += ["لقطات من Freepik:", *[f"- {r[1]} — {r[3]}" for r in rows("freepik.tsv")], ""]
 if rows("pixabay_photos.tsv"): D += ["صور فوتوغرافية (Pixabay Content License):", *[f"- {r[1]} — {r[3]}" for r in rows("pixabay_photos.tsv")], ""]
-D += ["صور الأماكن والأشياء: مولَّدة بالذكاء الاصطناعي.", "الخرائط: Esri, Maxar, Earthstar Geographics، مُحسَّنة بالذكاء الاصطناعي.",
+D += [("صور أخرى للأماكن والأشياء" if rows("pixabay_photos.tsv") else "صور الأماكن والأشياء") + ": مولَّدة بالذكاء الاصطناعي.", "الخرائط: Esri, Maxar, Earthstar Geographics، مُحسَّنة بالذكاء الاصطناعي.",
       "يحتوي الفيلم على صوت وصور مولَّدة بالذكاء الاصطناعي. لا يظهر فيه تصوير لأي نبي أو صحابي أو صحابية. الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط.",
       "", "سِيَر | Siyar — مكتبتك إلى عبق التاريخ", C["tags_line"]]
 desc = "\n".join(D)
-assert len(desc.encode()) < 5000 * 2 and len(desc) < 5000, len(desc)
+if len(desc.encode()) > 4990: desc = desc.replace("https://pixabay.com", "pixabay.com")   # YouTube's limit is 5000 bytes, not characters
+assert len(desc.encode()) < 5000, len(desc.encode())
 assert len(C["title"]) + 20 < 100 and len(",".join(C["tags"])) < 480 and len(C["tiktok"]) <= 150, "title, tags or caption too long"
 open("artifacts/youtube_description.txt", "w").write(desc)
 rec = "\n\n" + "\n".join(f"التلاوة: الشيخ {q['reciter_ar']} (CC BY)، القناة الرسمية: {q['channel_url']}" for q in quran) if quran else ""
