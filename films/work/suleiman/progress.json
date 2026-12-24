@@ -20,6 +20,10 @@
   "maps": {
    "at": "2026-12-24T14:32+03:00",
    "note": "4 AI plates, tactics"
+  },
+  "footage": {
+   "at": "2026-12-24T15:16+03:00",
+   "note": "49 clips, prep.py holds in-points"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/suleiman-doc"
