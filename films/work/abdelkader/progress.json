@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-24T19:25+03:00",
    "note": "film rendered and scheduled on YouTube and Facebook; vertical render, TikTok and Short left"
+  },
+  "scheduled": {
+   "at": "2026-12-24T20:36+03:00",
+   "note": "all four posts scheduled; Short link pending"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/abdelkader-doc"

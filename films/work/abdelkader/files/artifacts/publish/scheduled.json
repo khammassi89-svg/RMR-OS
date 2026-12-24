@@ -1,6 +1,18 @@
 {
- "film": 35, "slug": "abdelkader",
- "youtube_video": {"job_id": "d3ed50fc8c9547b8afac1c83996a5d8c", "request_id": "c220ea67c59846a1b386957111e31443", "post_url": "https://www.youtube.com/watch?v=dvMd5lbDtD0", "public_at": "2027-01-15T18:00:00+03:00"},
- "facebook": {"job_id": "b8afa85af2f943a5ad3c0193a788e7f4", "request_id": "327e9753b50f4a539396bce224b80df5", "scheduled": "2027-01-15T21:00:00+03:00"},
- "drive": {"film": "1fyHfRlADXvZIr4Z7iDyQeiHhJXMZlGax"}, "short_link_pending": true
+ "film": 35,
+ "slug": "abdelkader",
+ "timezone": "Asia/Riyadh",
+ "hosting": "Google Drive for all three videos (Upload-Post staging full until 2027-01-01); SRT: Upload-Post staging",
+ "gdrive_ids": {
+  "film": "1JBLn2wiBdmRqEVCjSTC8pIA2_N4O8d3g",
+  "tiktok": "1iBwL64p3eW2aHAR1Sfs4mYcjcKdP8RaF",
+  "short": "1pEXdOhHMXZZEw7M0YeCXS7gbghJj-bao",
+  "delete_after": "film: Facebook published (2027-01-15 21:00 Mecca); tiktok: 2027-01-15 20:00; short: 2027-01-16 13:00"
+ },
+ "youtube_video": {"job_id": "11acb3609cea44f3bfb84939930c357b", "request_id": "a95226817d504b9f93670c9581e28350", "youtube_publish_at": "2027-01-15T18:00:00+03:00", "post_url": ""},
+ "tiktok": {"job_id": "7b551cd434b247dfb98ee078c564db48", "request_id": "72f2ba738cec478ba5e4a6e617bc3163", "scheduled": "2027-01-15T20:00:00+03:00"},
+ "facebook": {"job_id": "6fdec993d79e465cb16ae31a8f101bc7", "request_id": "2cdaff2b12ea496cbc6152173cf4557a", "scheduled": "2027-01-15T21:00:00+03:00"},
+ "youtube_short": {"job_id": "16f16b283fc04790a889e314b610c495", "request_id": "19068e27839041b28946e0f006f2f990", "scheduled": "2027-01-16T13:00:00+03:00"},
+ "short_link_pending": true,
+ "claimed_old_upload": {"id": "dvMd5lbDtD0", "note": "private, Al-Qatami 5:8, Content ID claim; still set to go public 2027-01-15 18:00: the user must delete it"}
 }
