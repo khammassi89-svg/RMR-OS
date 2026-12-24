@@ -16,6 +16,6 @@ print(','.join(map(str,sorted(t))))
 P
 )
 for h in hf hf-v; do rm -rf /tmp/sn_${s}_$h; (cd $h; npx --yes hyperframes@0.10.36 snapshot --at $T -o /tmp/sn_${s}_$h > /tmp/sn_${s}_$h.log 2>&1); done
-ffmpeg -v error -y -pattern_type glob -i "/tmp/sn_${s}_hf/frame-*.png" -vf "scale=480:270,tile=4x9" -frames:v 1 /home/user/fix/sn_${s}.jpg
-ffmpeg -v error -y -pattern_type glob -i "/tmp/sn_${s}_hf-v/frame-*.png" -vf "scale=216:384,tile=9x4" -frames:v 1 /home/user/fix/sn_${s}_v.jpg
+ffmpeg -v error -y -pattern_type glob -i "/tmp/sn_${s}_hf/frame-*.png" -vf "scale=480:270,tile=4x$(( ($(ls /tmp/sn_${s}_hf/frame-*.png|wc -l)+3)/4 ))" -frames:v 1 /home/user/fix/sn_${s}.jpg
+ffmpeg -v error -y -pattern_type glob -i "/tmp/sn_${s}_hf-v/frame-*.png" -vf "scale=216:384,tile=9x$(( ($(ls /tmp/sn_${s}_hf-v/frame-*.png|wc -l)+8)/9 ))" -frames:v 1 /home/user/fix/sn_${s}_v.jpg
 echo "P2DONE $s $T"

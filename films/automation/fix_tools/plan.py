@@ -1,6 +1,6 @@
 """plan.py <slug>: rebuild the timeline with the new PLAN, list changed ranges, grade new clips, match neighbours, write segs."""
 import sys,os,json,re,subprocess
-s=sys.argv[1]; P=f'/home/user/OpenMontage/projects/{s}-doc'; Q={'hijra':['s03q'],'badr':['s09','s09q'],'qutayba':['s09','s09q'],'zengi':['s08','s08q'],'ain-jalut':['s07','s07q']}.get(s,[])
+os.chdir("/home/user/fix"); s=sys.argv[1]; P=f'/home/user/OpenMontage/projects/{s}-doc'; Q={'ibn-awf':['s08q'],'hijra':['s03q'],'badr':['s09','s09q'],'qutayba':['s09','s09q'],'zengi':['s08','s08q'],'ain-jalut':['s07','s07q']}.get(s,[])
 N=json.load(open('new.json')).get(s,{}); C=json.load(open('crops.json')); os.makedirs(P+'/hf/assets/video',exist_ok=True)
 if '--grade' in sys.argv:
     ids=[v for v in N.values() if v.isdigit()]+(['205455'] if s=='qutayba' else [])

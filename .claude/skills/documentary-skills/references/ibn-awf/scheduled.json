@@ -4,16 +4,16 @@
  "timezone": "Asia/Riyadh",
  "hosting": "Google Drive (Upload-Post staging monthly quota reached: 24.8 of 25 GB) for the 16:9 film and the 9:16 TikTok cut; Short and SRT via Upload-Post staging",
  "gdrive_ids": {
-  "film": "1ETSL9QyhEyypmmSnFLChzqP3PyicwNZj",
+  "film": "1d_UP0jZA8mhF2-_AfleRMCw2QKGX7pFj",
   "tiktok": "15AEearaR_xHighjTcBPoCf5Nu6SlXUWt",
   "delete_after": "Facebook and TikTok published (2026-12-27 21:00 Mecca)"
  },
  "youtube_video": {
-  "job_id": "5ca4082b7b9f4d2ea954428032eb72f7",
-  "request_id": "1ce277835cc844f795f01e12b4aa7993",
-  "upload_at": "2026-12-21T14:05:00+03:00",
+  "job_id": "695a3e49bed041f6a9e39ba1ef9ed338",
+  "request_id": "3688493d5d6b454788a5368bd9715501",
+  "upload_at": "2026-12-24T03:50:00+03:00",
   "youtube_publish_at": "2026-12-27T18:00:00+03:00",
-  "post_url": "https://www.youtube.com/watch?v=Km1OGYcb_pc"
+  "post_url": null
  },
  "tiktok": {
   "job_id": "222b9b253aa94515bb2d4551e2ae56fd",
@@ -21,8 +21,8 @@
   "scheduled": "2026-12-27T20:00:00+03:00"
  },
  "facebook": {
-  "job_id": "28532508d9434eef9a0f39cd85a60358",
-  "request_id": "55aa3e36411743b4b4a498898c7a2a34",
+  "job_id": "92f590606f034a32a392c548cbbbd0db",
+  "request_id": "d4fc79d8003a4f42bfde088e0094622b",
   "scheduled": "2026-12-27T21:00:00+03:00"
  },
  "youtube_short": {
@@ -31,5 +31,17 @@
   "scheduled": "2026-12-28T13:00:00+03:00",
   "link_added": "2026-12-21 (edit_scheduled)"
  },
- "short_link_pending": false
+ "short_link_pending": true,
+ "replaced": {
+  "youtube_video": {
+   "job_id": "5ca4082b7b9f4d2ea954428032eb72f7",
+   "request_id": "1ce277835cc844f795f01e12b4aa7993",
+   "post_url": "https://www.youtube.com/watch?v=Km1OGYcb_pc"
+  },
+  "facebook": {
+   "job_id": "28532508d9434eef9a0f39cd85a60358",
+   "request_id": "55aa3e36411743b4b4a498898c7a2a34"
+  }
+ },
+ "recut": "2026-12-24: new recitation, Al-Luhaydan 2:262"
 }

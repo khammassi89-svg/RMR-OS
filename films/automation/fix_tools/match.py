@@ -33,7 +33,7 @@ def one(i):
         f=f'{P}/assets/pixabay/{m.group(1)}.mp4'; S=hp(src(f,5)); best=(-9,0)
         for k in range(len(S)):
             j=[k+round(o*5) for o in off]
-            if j[-1]>=len(S): break
+            if j[-1]>=len(S) or (k and k+(need-.3)*5>len(S)): break
             c=float(np.mean([F[q]@S[j[q]] for q in range(3)]));
             if c>best[0]: best=(c,k/5)
         if best[0]<0: return f'{i} {name} FAIL'
@@ -56,6 +56,7 @@ def one(i):
     best=(-9,)
     for d in('in','out','left','right'):
         for sec in(9,10,12):
+            if sec<need-.25: continue
             fr=[]
             for o in off:
                 e=min(1,o/sec); z=kk*{'in':1+.12*e,'out':1.12-.12*e}.get(d,1.12); x=(w-1920/z)*{'left':1-e,'right':e}.get(d,.5); y=(h-1080/z)/2
