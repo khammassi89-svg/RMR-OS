@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-24T10:27+03:00",
    "note": "film 33"
+  },
+  "tts": {
+   "at": "2026-12-24T10:27+03:00",
+   "note": "film 33"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/fatih-doc"
