@@ -18,7 +18,7 @@ for s in S:
         q = json.load(open(s["quran"])); quran.append(q); ch.append(f"{ts(start[s['id']])} تلاوة: {q['reference']}")
     elif s["title"]:
         ch.append(f"{ts(max(0, start[s['id']] - 1.1))} {s['title']}")
-ch.append(f"{ts(start[S[-1]['id']] - .7)} الخاتمة")
+if not S[-1]["title"]: ch.append(f"{ts(start[S[-1]['id']] - .7)} الخاتمة")
 D = [C["hook"], "", "الفصول:", *ch, "", "المراجع:", *[f"- {r}" for r in C["refs"]], ""]
 for q in quran:
     D += [f"التلاوة: تلاوة الشيخ {q['reciter_ar']} (CC BY) ({q['reference']})", f"- القناة الرسمية للشيخ: {q['channel_url']}",
