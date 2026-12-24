@@ -1,15 +1,15 @@
 {
  "out": "hf/assets/audio/s03q.wav",
- "duration": 41.74,
+ "duration": 24.83,
  "surah": 8,
  "surah_name": "الأنفال",
  "from": 30,
  "to": 30,
- "reciter": "qatami",
- "reciter_ar": "ناصر القطامي",
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
  "basmala": true,
- "matched_words": 14,
- "sadaqa_start": 39.19,
+ "matched_words": "exact",
+ "sadaqa_start": 22.28,
  "verses": [
   {
    "n": 30,
@@ -17,7 +17,7 @@
   }
  ],
  "reference": "سورة الأنفال: ٣٠",
- "source_audio": "https://www.youtube.com/watch?v=QQWSssJe1DY",
+ "source_audio": "https://www.youtube.com/watch?v=QFexSexdtcY",
  "license": "CC BY (YouTube)",
- "channel_url": "https://www.youtube.com/@Alqtami"
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
 }

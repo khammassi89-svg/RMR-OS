@@ -4,17 +4,18 @@
  "timezone": "Asia/Riyadh",
  "hosting": "Google Drive for the 16:9 film and the 9:16 cut (Upload-Post staging monthly quota reached); Short on Drive too for film 19; SRT via Upload-Post staging",
  "gdrive_ids": {
-  "film": "1Y6Vn5YVEIL9kGDzmNoNMvnTI76A-Zqt3",
+  "film": "1MG7OeTS3SYpruf_C94vfzV7Oi5IyRuJF",
   "tiktok": "1dhxokcsgvFswDnW7AirjsQ-EiWOjaOhV",
   "delete_after": "Facebook and TikTok published (2026-12-31 21:00 Mecca)"
  },
  "youtube_video": {
-  "job_id": "2c676afc53a54c9b92d07da5b16566df",
-  "request_id": "731a81f7525948b3aecd10988de1bbeb",
+  "job_id": "6c887890b6164f5183e224d331101d9c",
+  "request_id": "36b6430b3557421794d1190b0554ec20",
   "upload_scheduled": "2026-12-23T11:50:00+03:00",
   "note": "Upload set for 2026-12-23 11:50 Mecca, after the reset of the shared YouTube daily limit; private, public 2026-12-31 18:00. No subtitles attached yet. After it succeeds: stage artifacts/badr.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done badr",
   "youtube_publish_at": "2026-12-31T18:00:00+03:00",
-  "post_url": null
+  "post_url": null,
+  "upload_at": "2026-12-24T11:10:00+03:00"
  },
  "tiktok": {
   "job_id": "00a896f4191948398fd6b218b94fb50b",
@@ -22,8 +23,8 @@
   "scheduled": "2026-12-31T20:00:00+03:00"
  },
  "facebook": {
-  "job_id": "9d7f3b4aaef64decb0080a40bf516cd1",
-  "request_id": "f30c20f908064643980339e932fc32f8",
+  "job_id": "87fec40f8b564dd48391a66442acc485",
+  "request_id": "c491daf389e54fa0a31d435746110019",
   "scheduled": "2026-12-31T21:00:00+03:00"
  },
  "youtube_short": {
@@ -32,5 +33,16 @@
   "gdrive_id": "1pIr0EQcbZ4GEe2HqxCnn2GwBgRDtSf0X",
   "scheduled": "2027-01-01T13:00:00+03:00"
  },
- "short_link_pending": false
+ "short_link_pending": true,
+ "replaced": {
+  "youtube_video": {
+   "job_id": "2c676afc53a54c9b92d07da5b16566df",
+   "request_id": "731a81f7525948b3aecd10988de1bbeb"
+  },
+  "facebook": {
+   "job_id": "9d7f3b4aaef64decb0080a40bf516cd1",
+   "request_id": "f30c20f908064643980339e932fc32f8"
+  }
+ },
+ "recut": "2026-12-24: new recitation, Al-Luhaydan 3:123"
 }

@@ -1,23 +1,23 @@
 {
  "out": "hf/assets/audio/s09q.wav",
- "duration": 30.97,
- "surah": 8,
- "surah_name": "الأنفال",
- "from": 9,
- "to": 9,
- "reciter": "qatami",
- "reciter_ar": "ناصر القطامي",
+ "duration": 18.35,
+ "surah": 3,
+ "surah_name": "آل عمران",
+ "from": 123,
+ "to": 123,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
  "basmala": true,
- "matched_words": 10,
- "sadaqa_start": 28.42,
+ "matched_words": "exact",
+ "sadaqa_start": 15.8,
  "verses": [
   {
-   "n": 9,
-   "text": "إِذۡ تَسۡتَغِيثُونَ رَبَّكُمۡ فَٱسۡتَجَابَ لَكُمۡ أَنِّي مُمِدُّكُم بِأَلۡفٖ مِّنَ ٱلۡمَلَـٰٓئِكَةِ مُرۡدِفِينَ"
+   "n": 123,
+   "text": "وَلَقَدۡ نَصَرَكُمُ ٱللَّهُ بِبَدۡرٖ وَأَنتُمۡ أَذِلَّةٞۖ فَٱتَّقُواْ ٱللَّهَ لَعَلَّكُمۡ تَشۡكُرُونَ"
   }
  ],
- "reference": "سورة الأنفال: ٩",
- "source_audio": "https://www.youtube.com/watch?v=QQWSssJe1DY",
+ "reference": "سورة آل عمران: ١٢٣",
+ "source_audio": "https://www.youtube.com/watch?v=We3Ffnn0R0M",
  "license": "CC BY (YouTube)",
- "channel_url": "https://www.youtube.com/@Alqtami"
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
 }

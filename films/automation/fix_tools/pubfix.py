@@ -20,6 +20,7 @@ for k,b in d.items():
     for kk in('description','caption','title'):
         if kk in b: b[kk]=fix(b[kk])
 v=d['youtube_video']; v['description']='\n'.join(re.sub(r'^(\d+):(\d\d)(\s)',sh,l) for l in v['description'].split('\n'))
+v['description']=re.sub(r'^(\d+:\d\d) تلاوة: .*$',lambda m:m[1]+' تلاوة: '+q['reference'].replace(':',''),v['description'],flags=re.M)
 # clip list follows the build
 rows={r[1]:r for r in (l.rstrip('\n').split('\t') for l in open(P+'artifacts/pixabay.tsv')) if len(r)>4}
 used=[]
