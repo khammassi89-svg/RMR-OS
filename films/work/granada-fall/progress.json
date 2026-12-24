@@ -1,0 +1,10 @@
+{
+ "slug": "granada-fall",
+ "stages": {
+  "script": {
+   "at": "2026-12-25T00:15+03:00",
+   "note": "14 sections, sources from Nafh al-Tib 4/510-530"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/granada-fall-doc"
+}
