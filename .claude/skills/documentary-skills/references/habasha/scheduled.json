@@ -28,8 +28,7 @@
   "scheduled": "2027-01-03T20:00:00+03:00"
  },
  "youtube_short": {
-  "job_id": "35e3131da2414072b404c122e3d1913c",
-  "request_id": "8f00264fb7f34283aaf0e12d0968bd51",
+  "job_id": "08fac8b837b1457ba799b90fccc3410c",
   "scheduled": "2027-01-04T13:00:00+03:00"
  },
  "short_link_pending": true,
@@ -45,6 +44,9 @@
   "tiktok": {
    "job_id": "64616480096d402eaab28e23c2bd5730",
    "request_id": "d144f986f292417490968db42f8d9416"
+  },
+  "youtube_short": {
+   "job_id": "35e3131da2414072b404c122e3d1913c"
   }
  },
  "recut": "2026-12-24: repeated clips replaced"

@@ -5,9 +5,7 @@
  "hosting": "Higgsfield media_upload (film, TikTok); Short: Google Drive",
  "gdrive_ids": {
   "short": "1uwnDrbpCVH5jg7Mt9sJ2fnsr5TI0O1TZ",
-  "delete_after": "film and tiktok: Facebook published (2027-01-09 21:00 Mecca); short: 2027-01-10 13:00",
-  "film": "1j84xYDlbrg7hISMSrmTLCEWg6faz_B31",
-  "tiktok": "1TNPZxJz3FwD6hNzDhsAG_nDC_jR-lec7"
+  "delete_after": "film and tiktok: Facebook published (2027-01-09 21:00 Mecca); short: 2027-01-10 13:00"
  },
  "youtube_video": {
   "job_id": "a7525044cd1144cba6680ce31bddd391",
@@ -47,5 +45,9 @@
    "job_id": "72b45eb774d74043bde1efa07c0f3c9c",
    "request_id": "c46c8df408ff4ccbb3ac42144647783f"
   }
+ },
+ "media_urls": {
+  "film": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LymwXbtriRzlOfRt7k5iDFYQVE/9ecfd4bf-3998-48ca-8b10-df86b0a30f0f.mp4",
+  "tiktok": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LymwXbtriRzlOfRt7k5iDFYQVE/57458a10-8e56-4f04-9106-76ac3b506731.mp4"
  }
 }

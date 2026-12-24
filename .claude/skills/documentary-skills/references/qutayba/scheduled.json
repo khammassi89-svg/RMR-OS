@@ -5,8 +5,7 @@
  "hosting": "Higgsfield media_upload (film, TikTok); Short: Google Drive",
  "gdrive_ids": {
   "short": "1R96uHhD0KUVJtEs2wt-mF0dPyA2bwmi3",
-  "delete_after": "film and tiktok: Facebook published (2027-01-07 21:00 Mecca); short: 2027-01-08 13:00",
-  "film": "172uw_DaBCHGj_tS5pIQyFbYW7KOYr9lw"
+  "delete_after": "film and tiktok: Facebook published (2027-01-07 21:00 Mecca); short: 2027-01-08 13:00"
  },
  "youtube_video": {
   "job_id": "473ea52e509c4bc291e776b637d61378",
@@ -27,8 +26,7 @@
   "scheduled": "2027-01-07T20:00:00+03:00"
  },
  "youtube_short": {
-  "job_id": "f152983ff21a4b2482e3e2a5f8b820b2",
-  "request_id": "ecb443591ef644f38040d4d6a5f76124",
+  "job_id": "0f6c8343b41e4269a4dd73e2b9c3f776",
   "scheduled": "2027-01-08T13:00:00+03:00"
  },
  "short_link_pending": true,
@@ -44,7 +42,14 @@
   "tiktok": {
    "job_id": "3bfb2367818c448f891292f8b53e86fd",
    "request_id": "986a1c639ab942699cc33a8c138dcb05"
+  },
+  "youtube_short": {
+   "job_id": "f152983ff21a4b2482e3e2a5f8b820b2"
   }
  },
- "recut": "2026-12-24: new recitation, Al-Luhaydan 3:76-77; repeated clips replaced"
+ "recut": "2026-12-24: new recitation, Al-Luhaydan 3:76-77; repeated clips replaced",
+ "media_urls": {
+  "film": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LymwXbtriRzlOfRt7k5iDFYQVE/00061dad-6e8a-42bc-bc2a-a5576c29e883.mp4",
+  "tiktok": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LymwXbtriRzlOfRt7k5iDFYQVE/e7f23a3e-1ae4-49e1-b836-a8e638cabd01.mp4"
+ }
 }

@@ -10,27 +10,37 @@
   "short": "1dnpKxrWmrIR2AKv70WvFmujXfzCjalU6"
  },
  "youtube_video": {
-  "job_id": "85753ce4608646aab59cf5cfc80ab7be",
-  "request_id": "eb7a17efbdf941169a6655d0f311684f",
+  "job_id": "eabb2a91780347f9a71f80d87647a837",
   "upload_scheduled": "2026-12-24T11:50:00+03:00",
   "youtube_publish_at": "2027-01-02T18:00:00+03:00",
   "post_url": null,
   "note": "Upload set for 2026-12-24 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/fath-makkah.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done fath-makkah"
  },
  "facebook": {
-  "job_id": "86c6e3e3e5774f2a87ad7c9f177c953a",
-  "request_id": "2f6e6e1ccaed4ebb911f8f2e8ff16877",
+  "job_id": "8af85da3c5784d2f8321fa2e15986eb8",
   "scheduled": "2027-01-02T21:00:00+03:00"
  },
  "short_link_pending": true,
  "tiktok": {
-  "job_id": "89d72d20764b43aeb62e8cf3d5729bbb",
-  "request_id": "8b6cb144a089454ba026bb99c471d6ee",
+  "job_id": "3730631535f34a6ba6e2e0678f7d027c",
   "scheduled": "2027-01-02T20:00:00+03:00"
  },
  "youtube_short": {
-  "job_id": "189eee30bfd143da93e5e3efb3bb80b6",
-  "request_id": "05fbb43085da43cc91bf3eca6693ca8c",
+  "job_id": "5fed3584293b46d79d25e5a7722e321a",
   "scheduled": "2027-01-03T13:00:00+03:00"
+ },
+ "replaced": {
+  "youtube_video": {
+   "job_id": "85753ce4608646aab59cf5cfc80ab7be"
+  },
+  "tiktok": {
+   "job_id": "89d72d20764b43aeb62e8cf3d5729bbb"
+  },
+  "facebook": {
+   "job_id": "86c6e3e3e5774f2a87ad7c9f177c953a"
+  },
+  "youtube_short": {
+   "job_id": "189eee30bfd143da93e5e3efb3bb80b6"
+  }
  }
 }

@@ -4,8 +4,6 @@
  "timezone": "Asia/Riyadh",
  "hosting": "Higgsfield media_upload (film, TikTok; Upload-Post got a web page from the Drive links on 2026-12-24 08:43 Mecca); Short: Google Drive",
  "gdrive_ids": {
-  "film": "1jnSOZ_t5UT-e3uExFroLWRflULQvA2LV",
-  "tiktok": "15PxG9Vlwl2_-ofj-2voXBD2_lLLDiyYl",
   "short": "1AHHjIT4TCbm0kEGNj9-T7cyWcIqcPwbr",
   "delete_after": "film and tiktok: Facebook published (2027-01-04 21:00 Mecca); short: 2027-01-05 13:00"
  },
@@ -28,8 +26,7 @@
   "scheduled": "2027-01-04T20:00:00+03:00"
  },
  "youtube_short": {
-  "job_id": "25e2badd55034dcca74760444f3da583",
-  "request_id": "4b382374856f49c6a4325d6e19cfd603",
+  "job_id": "b9a7f32493524ff69cb54f98dd6c7f76",
   "scheduled": "2027-01-05T13:00:00+03:00"
  },
  "short_link_pending": true,
@@ -45,7 +42,14 @@
   "tiktok": {
    "job_id": "164659bf5e5341e387d6b02040023b9c",
    "request_id": "b55a0e242c1849f884ab3e944f209904"
+  },
+  "youtube_short": {
+   "job_id": "25e2badd55034dcca74760444f3da583"
   }
  },
- "recut": "2026-12-24: repeated clips replaced"
+ "recut": "2026-12-24: repeated clips replaced",
+ "media_urls": {
+  "film": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LymwXbtriRzlOfRt7k5iDFYQVE/bb8c2574-792e-4c92-bbdd-b7199ecc3b6b.mp4",
+  "tiktok": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LymwXbtriRzlOfRt7k5iDFYQVE/8b581e0b-3ec6-4cda-be0d-bebcafe41dd2.mp4"
+ }
 }
