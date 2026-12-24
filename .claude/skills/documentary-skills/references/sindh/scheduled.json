@@ -4,27 +4,27 @@
  "timezone": "Asia/Riyadh",
  "hosting": "Google Drive (Upload-Post staging refused with STAGING_MONTHLY_BYTES_LIMIT, resets 2027-01-01)",
  "gdrive_ids": {
-  "film": "1CDXn74_E0YLQ-ass77XmRNjqPd4yYGRF",
-  "tiktok": "1ZtUwrh11Z0BTNQ_s-T_6Fv55DQcXpXTx",
+  "film": "1Iw9lhpIeqWVRA_i1wVgXKce5K_uC061I",
+  "tiktok": "1d999Z_RBDu4plcpK-qMRAuJhRYS1sPBd",
   "short": "1Yr3xuyrKqkFTNQ7n-tGQ5wfyeF8iE01W",
   "delete_after": "film and tiktok: Facebook published (2027-01-06 21:00 Mecca); short: 2027-01-07 13:00"
  },
  "youtube_video": {
-  "job_id": "18a969abf1524505a8fd3df96807c045",
-  "request_id": "6301328a64ff49e789f475cd65220bd8",
-  "upload_scheduled": "2026-12-26T11:50:00+03:00",
+  "job_id": "8b1cc721d12b4ce59c5fb17c6e92fb84",
+  "request_id": "a86967a65c9f496db50beee107a4d312",
+  "upload_scheduled": "2026-12-24T12:05:00+03:00",
   "youtube_publish_at": "2027-01-06T18:00:00+03:00",
   "post_url": null,
   "note": "Upload set for 2026-12-26 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/sindh.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done sindh"
  },
  "facebook": {
-  "job_id": "9e475b82bd074955845525ffa563cde1",
-  "request_id": "1b97c6e7c1834c7fae507af20d8bb98f",
+  "job_id": "4e931ce4cff64d8a9ff05b2a287265c5",
+  "request_id": "758a602e7fa642599fa9fb6f7c617b7f",
   "scheduled": "2027-01-06T21:00:00+03:00"
  },
  "tiktok": {
-  "job_id": "da1dbc1e1322421d9cbc617777d8235f",
-  "request_id": "e6707d4810464f8eb823ec1c3d541846",
+  "job_id": "2652f1d2eb984b92a273736caf82f0f8",
+  "request_id": "90b2f73b64834b688f387176b023fe90",
   "scheduled": "2027-01-06T20:00:00+03:00"
  },
  "youtube_short": {
@@ -32,5 +32,21 @@
   "request_id": "3d1281a4f93a4e1a960020aad0e1f70e",
   "scheduled": "2027-01-07T13:00:00+03:00"
  },
- "short_link_pending": true
+ "short_link_pending": true,
+ "replaced": {
+  "youtube_video": {
+   "job_id": "18a969abf1524505a8fd3df96807c045",
+   "request_id": "6301328a64ff49e789f475cd65220bd8"
+  },
+  "facebook": {
+   "job_id": "9e475b82bd074955845525ffa563cde1",
+   "request_id": "1b97c6e7c1834c7fae507af20d8bb98f"
+  },
+  "tiktok": {
+   "job_id": "da1dbc1e1322421d9cbc617777d8235f",
+   "request_id": "e6707d4810464f8eb823ec1c3d541846"
+  }
+ },
+ "recut": "2026-12-24: repeated clips replaced",
+ "recut_done": true
 }

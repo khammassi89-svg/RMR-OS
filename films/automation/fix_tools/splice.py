@@ -12,7 +12,7 @@ for k,(t,a,b) in enumerate(S):
     if t=='new':
         p=os.path.abspath(f'renders/sp_{comp}_{a:.3f}-{b:.3f}.mp4')
         if not os.path.exists(p):
-            subprocess.run(['npx','--yes','hyperframes@0.10.36','render','-q','delivery','--start',f'{a:.6f}','--end',f'{b:.6f}','-o',p],cwd=comp,env=env,check=True,stdout=open(f'renders/sp_{comp}.log','a'),stderr=subprocess.STDOUT)
+            subprocess.run(['npx','--yes','hyperframes@0.10.36','render','-w','3','-q','delivery','--start',f'{a:.6f}','--end',f'{b:.6f}','-o',p],cwd=comp,env=env,check=True,stdout=open(f'renders/sp_{comp}.log','a'),stderr=subprocess.STDOUT)
         print('rendered',round(a,2),round(b,2),flush=True); src,ss=p,0
     else: src,ss=old,a
     X=8   # frames of dissolve between the old render and a patch, at both ends
