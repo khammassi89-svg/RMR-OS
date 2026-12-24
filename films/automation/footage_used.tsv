@@ -216,7 +216,7 @@ film	slug	source	id	used_in_films	tags
 8	saad	pixabay	186588	1	sky, cloud, storm, sun, sunlight, sunbeam, dark-cloud, cloudscape, weather, natu
 8	saad	freepik	3134530	2	https://www.magnific.com/free-video/scenic-beauty-panjshir-river-kapisa_3134530
 9	amr	pixabay	102339	1	bird, dove, pigeon, flock, flight, flying, wing, wildlife, nature, cliff, rock, 
-9	amr	pixabay	113622	1	desert, sand, sand-dune, Sahara, landscape, arid, wilderness, nature, footprint,
+9	amr	pixabay	113622	2	desert, sand, sand-dune, Sahara, landscape, arid, wilderness, nature, footprint,
 9	amr	pixabay	121876	1	wheat, wheat field, grain, crop, cereal, agriculture, farming, harvest, ripe, go
 9	amr	pixabay	128773	1	sunset, sea, ocean, sun, horizon, reflection, sky, orange, red, dusk, twilight, 
 9	amr	pixabay	130459	1	papyrus, sedge, aquatic plant, pond, water, reflection, ripple, reed, green, sta
@@ -240,9 +240,9 @@ film	slug	source	id	used_in_films	tags
 10	musab	pixabay	53315	1	grass, dry-grass, grass-seedhead, wild-grass, plant, nature, wind, swaying, back
 10	musab	pixabay	61947	1	ocean wave, sea, surf, sea foam, rocky cliff, coastline, wave crash, splash, tur
 10	musab	pixabay	70579	1	mountain, desert, rocky, arid, landscape, aerial-view, panorama, wilderness, rid
-10	musab	pixabay	70898	1	rocky-ground, gravel, desert, arid, dust, dust-storm, haze, barren, dryland, pla
+10	musab	pixabay	70898	2	rocky-ground, gravel, desert, arid, dust, dust-storm, haze, barren, dryland, pla
 10	musab	pixabay	125071	1	candle holder, candle, flame, fire, lantern, metal, ornate, perforated, pattern,
-10	musab	pixabay	128663	1	desert, sand, dune, landscape, nature, arid, golden, orange, sand-dune, ridge, w
+10	musab	pixabay	128663	2	desert, sand, dune, landscape, nature, arid, golden, orange, sand-dune, ridge, w
 10	musab	pixabay	136608	1	palm tree, date palm, palm frond, leaf, blue sky, clear sky, tropical, greenery,
 10	musab	pixabay	217850	1	rock, sea, sunset, water, shore, wave, coast, stone, reflection, ripple, seascap
 10	musab	pixabay	22183	1	ocean, sea, wave, shoreline, beach, sunset, seascape, coast, water, seafoam, san
@@ -253,9 +253,9 @@ film	slug	source	id	used_in_films	tags
 10	musab	pixabay	93914	1	sunrise, fog, sea-of-fog, mountain, mountain-ridge, cloud, cloudscape, dawn, twi
 10	musab	pixabay	37900	1	sun, cloud, sky, sunset, sunlight, timelapse, cloudscape, golden-hour, sunbeam, 
 10	musab	pixabay	140567	1	desert, sand, sand dune, dune ridge, hill, landscape, sunrise, sun, golden hour,
-10	musab	freepik	3384913	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
+10	musab	freepik	3384913	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
 10	musab	freepik	3384981	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384981
-11	bilal	pixabay	344326	1	desert, sand dune, dune, aerial, drone, landscape, sand, arid, wilderness, golde
+11	bilal	pixabay	344326	2	desert, sand dune, dune, aerial, drone, landscape, sand, arid, wilderness, golde
 11	bilal	pixabay	65097	2	desert, sunrise, Dead Sea, Israel, aerial, drone, dawn, rocky ridge, cliff, vall
 11	bilal	pixabay	69320	1	desert, mountain, Iran, arid, rocky, landscape, wilderness, blue sky, dryness, b
 11	bilal	pixabay	23567	1	mountain, night, moon, moonlight, cloud, star, night-sky, mountain-range, snow, 
@@ -310,7 +310,7 @@ film	slug	source	id	used_in_films	tags
 9	amr	pixabay	216057	1	Amazon forest, mist, aerial, drone (recitation background, fix 2026-12-20)
 10	musab	pixabay	146169	1	cloudscape, sunset sky (recitation background, fix 2026-12-20)
 10	musab	pixabay	204660	1	sky, clouds, drone (recitation background, fix 2026-12-20)
-11	bilal	pixabay	284562	1	desert mountains, Namibia, aerial (recitation background, fix 2026-12-20)
+11	bilal	pixabay	284562	2	desert mountains, Namibia, aerial (recitation background, fix 2026-12-20)
 11	bilal	pixabay	284577	1	desert mountains, Namibia, aerial (recitation background, fix 2026-12-20)
 12	salman	pixabay	239782	1	mountain forest, sea of clouds, aerial (recitation background, fix 2026-12-20)
 12	salman	pixabay	222601	1	rocky peak in clouds (recitation background, fix 2026-12-20)
@@ -342,7 +342,7 @@ film	slug	source	id	used_in_films	tags
 15	ibn-awf	pixabay	275633	1	sea, ocean, wave, rock, rocky-shore, coastline, shoreline, sunrise, sunlight, re
 15	ibn-awf	pixabay	317982	1	Australia, outback, aerial view, drone, rock formation, cliff, escarpment, deser
 15	ibn-awf	pixabay	303923	1	palm tree, desert, sand, dune, blue sky, fan palm, tree, arid, landscape, sunlig
-15	ibn-awf	freepik	30633	1	https://www.magnific.com/free-video/camels-row_30633
+15	ibn-awf	freepik	30633	2	https://www.magnific.com/free-video/camels-row_30633
 15	ibn-awf	freepik	3384951	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384951
 15	ibn-awf	freepik	3384981	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384981
 16	hamza	pixabay	87275	1	gemsbok, oryx, antelope, mammal, wildlife, horn, herd, resting, lying, alert, Af
@@ -428,7 +428,7 @@ film	slug	source	id	used_in_films	tags
 20	hudaybiyyah	pixabay	4006	1	sea, wave, golden, sand, sunrise, ocean, water, surf, beach, nature, summer, tro
 20	hudaybiyyah	pixabay	7215	1	moon, night, darkness, night sky, full moon, clouds, lunar, silhouette, atmosphe
 20	hudaybiyyah	pixabay	12383	1	reed, coastal-grass, wind, dune, Rømø, Denmark, North-Sea, beach, sand, lagoon, 
-20	hudaybiyyah	pixabay	16722	1	aerial-view, overhead, desert, arid, dry-riverbed, dry-creek, scrubland, shrub, 
+20	hudaybiyyah	pixabay	16722	2	aerial-view, overhead, desert, arid, dry-riverbed, dry-creek, scrubland, shrub, 
 20	hudaybiyyah	pixabay	43953	1	badlands, rock formation, New Mexico, desert, geology, landscape, erosion, sands
 20	hudaybiyyah	pixabay	45707	1	waterfall, stream, water, cascade, flow, stone, moss, leaf, bubble, pond, ripple
 20	hudaybiyyah	pixabay	70875	1	desert, sand, sand dune, mountain, landscape, dry, arid, shrub, horizon, sky, bl
@@ -459,7 +459,7 @@ film	slug	source	id	used_in_films	tags
 20	hudaybiyyah	pixabay	248632	1	desert, barren, landscape, mountain, plateau, badlands, arid, wilderness, earth,
 20	hudaybiyyah	pixabay	348904	1	wave, rock, horizon, ocean, sun, beach, sea, shore, coast, coastline, stone, sea
 20	hudaybiyyah	pixabay	353078	1	wave, rock, splash, sunset, sea, shore, seascape, coastline, splashing, coast, b
-20	hudaybiyyah	freepik	3384913	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
+20	hudaybiyyah	freepik	3384913	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
 20	hudaybiyyah	freepik	3384982	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
 21	fath-makkah	pixabay	1154	1	clouds, sky, cloudscape, atmosphere, weather, cumulus, aerial, blue, white, natu
 21	fath-makkah	pixabay	7262	1	beach, shore, aerial-view, reef, sea, palm-trees, vacation, water, travel, natur
@@ -596,7 +596,7 @@ film	slug	source	id	used_in_films	tags
 28	manzikert	pixabay	380990	1	horses, herd, mountains, forest, trees, slope, valley, pasture, landscape, dust,
 28	manzikert	pixabay	380991	1	horses, herd, mountains, forest, trees, dust, slope, pasture, landscape, wildlif
 28	manzikert	pixabay	2266	1	mountains, clouds, fog, mist, hills, nature, sunset, landscape, serene, tranquil
-28	manzikert	pixabay	79087	1	horses, galloping, countryside, animal, mountain, wild horse, dust, freedom, mam
+28	manzikert	pixabay	79087	2	horses, galloping, countryside, animal, mountain, wild horse, dust, freedom, mam
 28	manzikert	pixabay	277097	1	mountain, landscape, snow, nature, travel, fog, Himalayas, adventure, scenic, ou
 28	manzikert	pixabay	233748	1	mountain, hill, forest, valley, landscape, nature, meadow, grassland, mountain-r
 28	manzikert	pixabay	58275	1	mountain, peak, rock, ridge, aerial, drone, landscape, nature, highland, summit,
@@ -935,3 +935,55 @@ film	slug	source	id	used_in_films	tags
 35	abdelkader	pixabay	260661	1	misty, sunrise, panoramic, hills, mist, earthy, serene, tranquil, lush, greenery
 35	abdelkader	pixabay	278374	1	drone, aerial view, forest, winter, snow, snow-covered tree, conifer, spruce, la
 35	abdelkader	pixabay	314643	1	drone, aerial, beach, landscape, ocean, coastline, nature, technology, uav, seas
+36	mukhtar	pixabay	5744	1	forest, woodland, tree, canopy, aerial, drone, landscape, nature, green, hill, v
+36	mukhtar	pixabay	16495	1	clouds, sky, sky clouds, nature, weather, air, summer, cloudscape, cloudy, cumul
+36	mukhtar	pixabay	40014	1	wave, ocean, sea, rock, reef, coast, shore, aerial, overhead, surf, foam, water,
+36	mukhtar	pixabay	40339	1	mountain, ridge, landscape, aerial, drone, flyover, hillside, autumn, shrubland,
+36	mukhtar	pixabay	48662	1	mountain, mountain range, alpine, ridge, peak, rocky, landscape, nature, wildern
+36	mukhtar	pixabay	65098	1	forest, tree, pine, cypress, evergreen, woodland, aerial view, drone, landscape,
+36	mukhtar	pixabay	85356	1	landscape, aerial-view, drone, rocky-landscape, scrubland, shrub, woodland, vall
+36	mukhtar	pixabay	87642	1	hill, grassland, hillside, landscape, nature, countryside, rock, shrub, tree, eu
+36	mukhtar	pixabay	88178	1	sea, coast, rocky coast, headland, mountain, hill, water, wave, seascape, landsc
+36	mukhtar	pixabay	114739	1	alpine, mountain, stream, river, lake, drone, aerial, landscape, nature, valley,
+36	mukhtar	pixabay	117391	1	grass, meadow, wild grass, grass seedhead, plant, stem, leaf, breeze, wind, sway
+36	mukhtar	pixabay	133215	1	sea, ocean, bay, rocky-coast, coastline, rock, water, turquoise, blue, mediterra
+36	mukhtar	pixabay	133218	1	sea, ocean, coast, rocky-coast, rock, cove, bay, wave, turquoise-water, clear-wa
+36	mukhtar	pixabay	135623	1	forest, hill, rocky hillside, aerial view, drone, drone flight, woodland, shrubl
+36	mukhtar	pixabay	150207	1	cloud, sky, storm, nature, cloudscape, weather, dark cloud, cumulus cloud, blue 
+36	mukhtar	pixabay	186245	1	storm cloud, cloud, sky, storm, weather, sunlight, sunbeam, sun, evening, forest
+36	mukhtar	pixabay	189291	1	fog, mist, mountain, forest, tree, conifer, evergreen, autumn, foliage, cloud, c
+36	mukhtar	pixabay	191985	1	mountain, forest, Rocky Mountains, Colorado, aerial view, drone, evergreen, coni
+36	mukhtar	pixabay	206995	1	rocky coast, turquoise water, Mediterranean Sea, coastline, ocean wave, rock, ro
+36	mukhtar	pixabay	213766	1	mountain, hill, rock, rock formation, rocky outcrop, sky, cloud, blue sky, overc
+36	mukhtar	pixabay	214392	1	ocean, sea, beach, shoreline, wave, surf, seafoam, aerial, drone, turquoise, san
+36	mukhtar	pixabay	218833	1	forest, mountain, fog, mist, cloud, ridge, hillside, treetop, woodland, landscap
+36	mukhtar	pixabay	228699	1	ocean, wave, rocky coast, cliff, shoreline, rock, sea, surf, whitewater, sea foa
+36	mukhtar	pixabay	245580	1	kefalonia, greece, island, landscape, summer, trees, hill, green
+36	mukhtar	pixabay	348116	1	beach, sea, nature, ocean, sand, summer, coast, shore, landscape, waves, travel,
+36	mukhtar	pixabay	381510	1	aerial, drone, lake, mountain, turquoise, scenic, reservoir, wilderness, travel,
+36	mukhtar	pixabay	207702	1	arid-landscape, desert, badlands, rocky-terrain, dry-soil, shrub, scrubland, hil
+36	mukhtar	pixabay	105021	1	aerial, landscape, badland, mountain, ridge, desert, arid, terrain, wilderness, 
+36	mukhtar	pixabay	105031	1	landscape, nature, sky, cloud, mountain, mountain range, desert, arid, ridge, ba
+36	mukhtar	pixabay	299153	1	mountain, stream, rock, boulder, forest, conifer, evergreen, valley, gorge, wild
+36	mukhtar	pixabay	181178	1	mountain, mountain peak, valley, mountain range, ridge, cliff, rock, green, fore
+36	mukhtar	pixabay	161939	1	white stork, stork, bird, flight, flying, wing, blue sky, cloud, slow motion, wi
+36	mukhtar	pixabay	231493	1	cloud, sky, sunset, dusk, twilight, evening, cloudscape, storm-cloud, dark-cloud
+36	mukhtar	pixabay	197996	1	sky, cloud, storm-cloud, storm, rain, sunset, dusk, mountain, mountain-ridge, la
+36	mukhtar	pixabay	241922	1	sunset, mountain, sun, tree, landscape, nature, sky, orange, evening, sunlight, 
+36	mukhtar	pixabay	239234	1	sunset, sun, cloud, evening sky, dusk, horizon, silhouette, hill, landscape, twi
+36	mukhtar	pixabay	197911	1	storm, cloud, rain, sky, mountain, landscape, weather, time-lapse, dark-cloud, r
+36	mukhtar	pixabay	135122	1	alpine meadow, dry grass, mountain, Alps, snowcapped mountain, mountain range, v
+36	mukhtar	pixabay	285356	1	nature, landscape, mountain, background, forest, rocks, trees, woods, path, bugs
+36	mukhtar	pixabay	46144	1	sky, cloud, storm cloud, sunset, sunrise, sunlight, cloudscape, weather, overcas
+36	mukhtar	pixabay	370881	1	sunset, sun, silhouette, twilight, horizon, nature, landscape, dusk, evening, su
+36	mukhtar	pixabay	22658	1	nature, mountain, mountain range, glacier, alpine, forest, evergreen, valley, gr
+36	mukhtar	pixabay	113622	2	desert, sand, sand-dune, Sahara, landscape, arid, wilderness, nature, footprint,
+36	mukhtar	pixabay	344326	2	desert, sand dune, dune, aerial, drone, landscape, sand, arid, wilderness, golde
+36	mukhtar	pixabay	79087	2	horse, herd, gallop, running, aerial, drone, countryside, pasture, ranch, dust, 
+36	mukhtar	pixabay	284562	2	desert, Namibia, Africa, aerial-view, drone, landscape, arid, mountain, ridge, v
+36	mukhtar	pixabay	16722	2	aerial-view, overhead, desert, arid, dry-riverbed, dry-creek, scrubland, shrub, 
+36	mukhtar	pixabay	70898	2	rocky-ground, gravel, desert, arid, dust, dust-storm, haze, barren, dryland, pla
+36	mukhtar	pixabay	87641	1	hill, hillside, grassland, shrub, tree, rock, rocky terrain, aerial view, drone 
+36	mukhtar	pixabay	128663	2	desert, sand, dune, landscape, nature, arid, golden, orange, sand-dune, ridge, w
+36	mukhtar	freepik	3384913	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
+36	mukhtar	freepik	30633	2	https://www.magnific.com/free-video/camels-row_30633
