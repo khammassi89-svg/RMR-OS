@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-24T22:07+03:00",
    "note": ""
+  },
+  "renders": {
+   "at": "2026-12-24T23:49+03:00",
+   "note": "rendered, QA passed, short scheduled job 52e259bd391e4ab4a184eff88a9db046"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/mukhtar-doc"
