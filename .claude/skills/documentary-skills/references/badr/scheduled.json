@@ -5,7 +5,7 @@
  "hosting": "Google Drive for the 16:9 film and the 9:16 cut (Upload-Post staging monthly quota reached); Short on Drive too for film 19; SRT via Upload-Post staging",
  "gdrive_ids": {
   "film": "1MG7OeTS3SYpruf_C94vfzV7Oi5IyRuJF",
-  "tiktok": "1dhxokcsgvFswDnW7AirjsQ-EiWOjaOhV",
+  "tiktok": "1dhbXHN1XV_-S8ADjEbLtROQv3b3P2C0l",
   "delete_after": "Facebook and TikTok published (2026-12-31 21:00 Mecca)"
  },
  "youtube_video": {
@@ -18,8 +18,8 @@
   "upload_at": "2026-12-24T11:10:00+03:00"
  },
  "tiktok": {
-  "job_id": "00a896f4191948398fd6b218b94fb50b",
-  "request_id": "72b31f97abea420e979b44b1e40fa3f2",
+  "job_id": "ce9f6b425a5743028efdc6960f771f42",
+  "request_id": "b526bcdc63d24f079c052b60803ff55b",
   "scheduled": "2026-12-31T20:00:00+03:00"
  },
  "facebook": {
@@ -42,6 +42,10 @@
   "facebook": {
    "job_id": "9d7f3b4aaef64decb0080a40bf516cd1",
    "request_id": "f30c20f908064643980339e932fc32f8"
+  },
+  "tiktok": {
+   "job_id": "00a896f4191948398fd6b218b94fb50b",
+   "request_id": "72b31f97abea420e979b44b1e40fa3f2"
   }
  },
  "recut": "2026-12-24: new recitation, Al-Luhaydan 3:123"
