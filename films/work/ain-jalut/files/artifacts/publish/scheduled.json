@@ -8,8 +8,8 @@
   "request_id": "6bf9d3ecfe2741df9287c808a9a130eb",
   "upload_scheduled": "2026-12-23T22:32:00+03:00",
   "youtube_publish_at": "2027-01-11T18:00:00+03:00",
-  "post_url": null,
-  "note": "Arabic subtitles attached. Upload-Post's shared YouTube quota was used up on 2026-12-23; it retries by itself at about 2026-12-24 11:07 Mecca (do not send again). Then: check the captions arrived, add the film link to the Short with edit_scheduled, add the links to LIBRARY.md, checkpoint.py done ain-jalut",
+  "post_url": "https://www.youtube.com/watch?v=tOpP3xOXA1s",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked",
   "upload_retry": "2026-12-24T11:07:00+03:00"
  },
  "facebook": {
@@ -17,7 +17,6 @@
   "request_id": "33abafeb17ca4cc2bd627c44158152ae",
   "scheduled": "2027-01-11T21:00:00+03:00"
  },
- "short_link_pending": true,
  "gdrive_ids": {
   "short": "1lMYUwj1QXnecBrGfZT2Ic9cweALFGgxa",
   "delete_after": "short: 2027-01-12 13:00"

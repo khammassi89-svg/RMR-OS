@@ -12,8 +12,8 @@
   "request_id": "f7a0723baa844f17bfde363b45b0cdba",
   "upload_scheduled": "2026-12-24T12:11:00+03:00",
   "youtube_publish_at": "2027-01-07T18:00:00+03:00",
-  "post_url": null,
-  "note": "Re-cut with the new recitation; captions attached; check the upload after 12:10 Mecca on 2026-12-24, then link the Short and LIBRARY.md"
+  "post_url": "https://www.youtube.com/watch?v=4XoQjaAzzO8",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "facebook": {
   "job_id": "35bfddec727b4d829d344bdc1d73b8d6",
@@ -29,7 +29,6 @@
   "job_id": "0f6c8343b41e4269a4dd73e2b9c3f776",
   "scheduled": "2027-01-08T13:00:00+03:00"
  },
- "short_link_pending": true,
  "replaced": {
   "youtube_video": {
    "job_id": "32b650feca694888b8450dd785d43c8a",

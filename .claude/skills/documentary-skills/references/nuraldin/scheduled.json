@@ -12,8 +12,8 @@
   "request_id": "efc5bef0415748cb87ae5dd45b6a9c07",
   "upload_scheduled": "2026-12-24T12:31:00+03:00",
   "youtube_publish_at": "2027-01-10T18:00:00+03:00",
-  "post_url": null,
-  "note": "Re-cut (repeated clips replaced); captions attached; check the upload after 12:31 Mecca on 2026-12-24, then link the Short and LIBRARY.md"
+  "post_url": "https://www.youtube.com/watch?v=D6hdrFjlOcI",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "facebook": {
   "job_id": "3c10f17bf1db4521af7188f871fe5b5d",
@@ -30,7 +30,6 @@
   "request_id": "8d285481dd5c40a2a9f123453d228e96",
   "scheduled": "2027-01-11T13:00:00+03:00"
  },
- "short_link_pending": true,
  "replaced": {
   "youtube_video": {
    "job_id": "ff27f6d16588491f8471ee40ca147071",

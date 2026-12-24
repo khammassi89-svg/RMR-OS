@@ -12,8 +12,8 @@
   "request_id": "2ce412ac00b44035b3204389222cd818",
   "upload_scheduled": "2026-12-27T11:50:00+03:00",
   "youtube_publish_at": "2027-01-08T18:00:00+03:00",
-  "post_url": null,
-  "note": "Upload set for 2026-12-27 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/manzikert.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done manzikert"
+  "post_url": "https://www.youtube.com/watch?v=f-xqONzGrAg",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "facebook": {
   "job_id": "fcee829862514dbba8b32c5874c86959",
@@ -29,6 +29,5 @@
   "job_id": "b9eacd8c32c9442aa0fbfee355eeb964",
   "request_id": "f78a289bdac5493fa0e46e6d6b3dce28",
   "scheduled": "2027-01-09T13:00:00+03:00"
- },
- "short_link_pending": true
+ }
 }

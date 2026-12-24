@@ -14,8 +14,8 @@
   "request_id": "6301328a64ff49e789f475cd65220bd8",
   "upload_scheduled": "2026-12-26T11:50:00+03:00",
   "youtube_publish_at": "2027-01-06T18:00:00+03:00",
-  "post_url": null,
-  "note": "Upload set for 2026-12-26 11:50 Mecca. No subtitles attached. After it succeeds: stage artifacts/sindh.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done sindh"
+  "post_url": "https://www.youtube.com/watch?v=N2UYvC-E3r4",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "facebook": {
   "job_id": "9e475b82bd074955845525ffa563cde1",
@@ -32,6 +32,5 @@
   "request_id": "35f4022299304814bcaa7c2ea99fd8dd",
   "scheduled": "2027-01-07T13:00:00+03:00"
  },
- "short_link_pending": true,
  "short_revision": "2026-12-23: narration no longer runs under the end card; file and post replaced, same time"
 }

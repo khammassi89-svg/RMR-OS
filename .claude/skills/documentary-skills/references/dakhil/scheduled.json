@@ -12,8 +12,8 @@
   "request_id": "b994630d5fea43468659ecdc7580a787",
   "upload_scheduled": "2026-12-24T12:00:00+03:00",
   "youtube_publish_at": "2027-01-05T18:00:00+03:00",
-  "post_url": null,
-  "note": "Upload set for 2026-12-26 11:30 Mecca. No subtitles attached. After it succeeds: stage artifacts/dakhil.ar.srt and add it with manage_youtube_videos upload_caption, add the film link to the Short with edit_scheduled, add it to LIBRARY.md, then checkpoint.py done dakhil"
+  "post_url": "https://www.youtube.com/watch?v=rQpON_woUyU",
+  "note": "uploaded 2026-12-24 (private until youtube_publish_at), Arabic captions attached, Short linked"
  },
  "facebook": {
   "job_id": "52770eb75a4c4348b703ba10a8e8095d",
@@ -29,7 +29,6 @@
   "job_id": "43b2f8bff48140e180d250b3ff2075db",
   "scheduled": "2027-01-06T13:00:00+03:00"
  },
- "short_link_pending": true,
  "replaced": {
   "youtube_video": {
    "job_id": "bdc921ae6cfe495d930777356f5476a6",
