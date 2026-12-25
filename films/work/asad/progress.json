@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-25T05:44+03:00",
    "note": "film, tiktok and short rendered and checked"
+  },
+  "scheduled": {
+   "at": "2026-12-25T05:45+03:00",
+   "note": "all four posts scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/asad-doc"
