@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-26T00:30+03:00",
    "note": "script done"
+  },
+  "tts": {
+   "at": "2026-12-26T00:31+03:00",
+   "note": "tts done"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/quds-doc"
