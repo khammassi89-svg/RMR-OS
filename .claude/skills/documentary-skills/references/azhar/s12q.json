@@ -1,15 +1,15 @@
 {
  "out": "hf/assets/audio/s12q.wav",
- "duration": 33.68,
+ "duration": 29.85,
  "surah": 18,
  "surah_name": "الكهف",
  "from": 65,
  "to": 66,
- "reciter": "sobhi",
- "reciter_ar": "إسلام صبحي",
+ "reciter": "obada",
+ "reciter_ar": "محمد عبادة",
  "basmala": true,
- "matched_words": 15,
- "sadaqa_start": 31.13,
+ "matched_words": "exact",
+ "sadaqa_start": 27.3,
  "verses": [
   {
    "n": 65,
@@ -21,7 +21,7 @@
   }
  ],
  "reference": "سورة الكهف: ٦٥–٦٦",
- "source_audio": "https://www.youtube.com/watch?v=pLP-x3JD1tw",
+ "source_audio": "https://www.youtube.com/watch?v=c3YZbShLyBM",
  "license": "CC BY (YouTube)",
- "channel_url": "https://www.youtube.com/@islam_sobhi"
+ "channel_url": "https://www.youtube.com/@mohoobada"
 }

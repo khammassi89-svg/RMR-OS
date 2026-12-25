@@ -1,15 +1,15 @@
 {
  "out": "hf/assets/audio/s10q.wav",
- "duration": 28.57,
+ "duration": 27.05,
  "surah": 2,
  "surah_name": "البقرة",
  "from": 269,
  "to": 269,
- "reciter": "sobhi",
- "reciter_ar": "إسلام صبحي",
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
  "basmala": true,
  "matched_words": "exact",
- "sadaqa_start": 26.02,
+ "sadaqa_start": 24.5,
  "verses": [
   {
    "n": 269,
@@ -17,7 +17,7 @@
   }
  ],
  "reference": "سورة البقرة: ٢٦٩",
- "source_audio": "https://www.youtube.com/watch?v=zSH15dIl7D0",
+ "source_audio": "https://www.youtube.com/watch?v=jO8-F0LflJI",
  "license": "CC BY (YouTube)",
- "channel_url": "https://www.youtube.com/@islam_sobhi"
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
 }

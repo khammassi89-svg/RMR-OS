@@ -1,8 +1,39 @@
 {
- "youtube_video": {"job_id": "91bdb6229eef4a7eb221a0814b510028", "video_id": "JSfV9lPYO30", "public_at": "2027-01-20T18:00:00+03:00", "playlist": "PLRM2Pmr5fKvA"},
- "tiktok": {"job_id": "4dceac1022eb456c936326df88482ba9", "request_id": "dd405928995d4a0a9323d48ede2bab25", "scheduled": "2027-01-20T20:00:00+03:00"},
- "facebook": {"job_id": "62e772b4d8314c8387c6dd3b7fab2dc6", "scheduled": "2027-01-20T21:00:00+03:00"},
- "youtube_short": {"job_id": "e5c82db5439948cf806fe95c67bafc6c", "request_id": "6aa181c55b5342d1a3c19fd6eac4cea3", "scheduled": "2027-01-21T13:00:00+03:00"},
- "short_link_pending": false,
- "drive": {"film": "1D7oMx_06PGPHnI8rQlGrXLBPJdmSSeu7", "tiktok": "1BdvgH74AFIHsYbkaN-7vYhLFBDqDwNHQ", "short": "1g_WHrqBhNP8iwNo8zHai8yC6Vjniyb0t"}
+ "youtube_video": {
+  "job_id": "c5f0114983e744c1a9ee419b2057b214",
+  "request_id": "fffc5094472f40339f5f3579fd24d5f7",
+  "upload": "2026-12-25T20:56:00+03:00",
+  "public_at": "2027-01-20T18:00:00+03:00"
+ },
+ "tiktok": {
+  "job_id": "4dceac1022eb456c936326df88482ba9",
+  "request_id": "dd405928995d4a0a9323d48ede2bab25",
+  "scheduled": "2027-01-20T20:00:00+03:00"
+ },
+ "facebook": {
+  "job_id": "8e309896a5214101a8261a6a2297f6bc",
+  "request_id": "cefafbffe52447449ef3899df26d505e",
+  "scheduled": "2027-01-20T21:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "e5c82db5439948cf806fe95c67bafc6c",
+  "request_id": "6aa181c55b5342d1a3c19fd6eac4cea3",
+  "scheduled": "2027-01-21T13:00:00+03:00"
+ },
+ "short_link_pending": true,
+ "drive": {
+  "film": "1SrFgGCJjK5th7bvO0rt3tMB-5Oy46TnQ",
+  "tiktok": "1BdvgH74AFIHsYbkaN-7vYhLFBDqDwNHQ",
+  "short": "1g_WHrqBhNP8iwNo8zHai8yC6Vjniyb0t"
+ },
+ "replaced": {
+  "reason": "Content ID claim on Islam Sobhi's Al-Baqarah; re-cut with Al-Luhaydan 2026-12-25",
+  "youtube_old": "JSfV9lPYO30",
+  "facebook_cancelled": "62e772b4d8314c8387c6dd3b7fab2dc6",
+  "drive_old": {
+   "film": "1D7oMx_06PGPHnI8rQlGrXLBPJdmSSeu7",
+   "tiktok": "1BdvgH74AFIHsYbkaN-7vYhLFBDqDwNHQ",
+   "short": "1g_WHrqBhNP8iwNo8zHai8yC6Vjniyb0t"
+  }
+ }
 }
