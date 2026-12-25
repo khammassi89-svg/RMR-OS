@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-25T14:00+03:00",
    "note": "check 0 errors both cuts; snapshots reviewed"
+  },
+  "qa": {
+   "at": "2026-12-25T14:00+03:00",
+   "note": "check 0 errors both cuts; snapshots reviewed"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/qurtuba-doc"
