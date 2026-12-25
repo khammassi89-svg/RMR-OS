@@ -3,10 +3,10 @@ import subprocess,os,sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageFilter
 import cv2,numpy as np
-C={i:(1,None) for i in "65093 35785 178693 159778 144557 132655 41699 25301 14866 3728 304838".split()}
-C|={'45914':(.2,None),'126788':(.3,None),'131292':(10,None),'331030':(12,(.28,0,.72)),'241694':(6,None),'199813':(.5,None,12.6),'103394':(16.5,None,12.6),'59037':(1,None,12.6)}
+C={i:(1,None) for i in "65093 35785 178693 159778 144557 132655 41699 25301 14866 304838".split()}
+C|={'3728':(7.6,None),'45914':(.2,None),'126788':(.3,None),'131292':(10,None),'331030':(12,(.28,0,.72)),'241694':(6,None),'199813':(.5,None,12.6),'103394':(16.5,None,12.6),'59037':(1,None,12.6)}
 Q={n:(None,[]) for n in 'madina raqq sakhra namudhaj khizana dhahab bakhur bab minbar layl maktab bina'.split()}
-PH={'qiyama':('3911083',(.4,.47,.6,1)),'mafatih':('846706',(0,.1,1,1)),'qufl':('4990755',(0,.08,.98,1)),'miftah':('3195032',(.1,0,.9,1)),'bab_n':('94321',(.08,.08,.84,1)),'sur2':('556055',(0,.12,.98,1)),'zuqaq2':('7829509',(.12,.17,.66,1)),'zaytun1':('333973',(0,.1,1,1)),'zaytun2':('3687482',(0,.1,1,1)),'zaytun3':('3465274',(0,.1,1,1)),'aqsa1':('3911093',(0,.12,1,1)),'aqsa2':('4258930',(.08,.16,.78,1)),'aqsa3':('3911095',(.12,.2,.86,1)),'qubab':('1226973',(0,0,.95,1)),'qubba1':('4657867',(0,.1,1,1)),'qubba2':('4945844',(0,.12,1,1)),'aqwas':('6481240',(.05,.02,.9,1)),'zafaran1':('2835249',(0,.12,1,1)),'zuqaq1':('7033163',(.34,.1,.66,1)),'hajar':('1328645',(0,.1,1,1)),'dhahabi':('108849',(0,.1,1,1)),'midhana':('3387065',(0,.12,1,1)),'sur1':('3146450',(0,.1,1,1)),'janub':('107946',(0,.08,.94,1)),'babd':('1044637',(.1,.02,.76,1)),'bab_gh':('676492',(.1,.02,.74,1))}
+PH={'qiyama':('3911083',(.4,.47,.6,1)),'mafatih':('846706',(0,.1,1,1)),'qufl':('4990755',(0,.08,.98,1)),'miftah':('3195032k',(0,.2,1,1)),'bab_n':('94321',(.08,.06,.84,1)),'sur2':('556055',(0,.12,.98,1)),'zuqaq2':('7829509',(.12,.17,.66,1)),'zaytun1':('333973',(0,.1,1,1)),'zaytun2':('3687482',(0,.1,1,1)),'zaytun3':('3465274',(0,.1,1,1)),'aqsa1':('3911093',(0,.12,1,1)),'aqsa2':('4258930',(.08,.16,.78,1)),'aqsa3':('3911095',(.12,.2,.86,1)),'qubab':('1226973',(0,0,.95,1)),'qubba1':('4657867',(0,.1,1,1)),'qubba2':('4945844',(0,.12,1,1)),'aqwas':('6481240',(.05,.02,.9,1)),'zafaran1':('2835249',(0,.12,1,1)),'zuqaq1':('7033163',(.34,.1,.66,1)),'hajar':('1328645',(0,.1,1,1)),'dhahabi':('108849',(0,.1,1,1)),'ghurub':('3241421',(.1,.12,.9,1)),'zalij':('3147104',(0,.1,1,1)),'sur1':('3146450',(0,.1,1,1)),'janub':('107946',(0,.08,.94,1)),'babd':('1044637',(.1,.02,.76,1)),'bab_gh':('676492',(.1,.02,.74,1))}
 D=['in','right','out','left']
 K=[(n+x,D[(i+2*(x!='')+(x=='_c'))%4]) for i,n in enumerate(Q) for x in ('','_b')]
 KP=[(n+x,D[(i+2*(x!='')+(x in('_c','_d'))+2*(x=='_d'))%4]) for i,n in enumerate(PH) for x in ('','_b','_c','_d')]
@@ -37,7 +37,7 @@ def stills():
         im=Image.open(f'assets/hf_images/{n}.png').convert('RGB');im=inpaint(im,bx) if bx else im;W,H=im.size
         x,y,w=c or (.0,.0,1);im.crop((int(x*W),int(y*H),int((x+w)*W),int(min(H,y*H+w*W*9/16)))).resize((1920,1080),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,60,2)).save(f'assets/stills/ai_{n}.png')
     for n,(i,(x,y,w,h)) in PH.items():
-        im=Image.open(f'assets/photos/{i}.jpg').convert('RGB');W,H=im.size;im=inpaint(im,[(.36,.30,.405,.605)],7) if n=='midhana' else inpaint(im,[(.368,.36,.386,.397),(.404,.37,.413,.398),(.4795,.304,.4865,.327)],5) if n=='aqsa2' else im
+        im=Image.open(f'assets/photos/{i}.jpg').convert('RGB');W,H=im.size;im=inpaint(im,[(.4735,.633,.4862,.655),(.5885,.6185,.6012,.6405)],4) if n=='bab_n' else inpaint(im,[(.368,.36,.386,.397),(.404,.37,.413,.398),(.4795,.304,.4865,.327)],5) if n=='aqsa2' else im
         cw=w*W;ch=min(H,cw*9/16);cw=ch*16/9;y0=min(y*H,H-ch);im.crop((int(x*W),int(y0),int(x*W+cw),int(y0+ch))).resize((1920,1080),Image.LANCZOS).point(lambda v:int(255*(v/255)**1)).save(f'assets/stills/ph_{n}.png')
 if __name__=='__main__':
     '--skip' in sys.argv or stills()

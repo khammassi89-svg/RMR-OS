@@ -4,7 +4,7 @@ sys.path.insert(0,'.')
 from make_map import world_px
 C=(31.25,30.03);Z=13;CX,CY=world_px(*C,Z);N=256*2**Z
 def ll(x,y):
-    X,Y=CX+x,CY+y;return (round(X/N*360-180,5),round(math.degrees(math.atan(math.sinh(math.pi*(1-2*Y/N)))),5))
+    X,Y=CX+x*.85,CY+y*.85-112;return (round(X/N*360-180,5),round(math.degrees(math.atan(math.sinh(math.pi*(1-2*Y/N)))),5))
 def rect(x0,y0,x1,y1): return [ll(x0,y0),ll(x1,y0),ll(x1,y1),ll(x0,y1)]
 box=lambda x,y,r:rect(x-r,y-r,x+r,y+r)
 clay=dict(center=C,zoom=Z,vcenter=C,vzoom=Z)
@@ -16,7 +16,7 @@ S={}
 SQ=dict(center=(35.0,32.05),zoom=8.6,vcenter=(35.0,32.0),vzoom=8.6)
 Q=(35.23,31.78)
 e={'cq':('castle',*Q,'a'),'lq':('label',*Q,'القدس','above'),'lb':('label',33.0,32.3,'البحر المتوسط','plain'),'lm':('label',36.25,31.35,'البحر الميت','plain')}
-S['hadaba']=dict(SQ,title='بين بحرين',year='القدس على هضبتها',legend=[('a','القدس')],els=e,acts=[(0.0,'show','cq'),(0.0,'show','lq'),('@المتوسط','show','lb'),('@الميت','show','lm')])
+S['hadaba']=dict(SQ,title='بين بحرين',year='القدس على هضبتها',legend=[('a','القدس')],els=e,acts=[(0.0,'show','cq'),(0.0,'show','lq'),('@المتوسط','show','lb'),('@والبحر','show','lm')])
 e={'cq':('castle',*Q,'a'),'lq':('label',*Q,'القدس','right'),'u1':('unit',35.55,33.75,'b','ci',12),'ar':('arrow',[(35.5,33.7),(34.7,32.8),(35.12,31.98)],'b'),'lt':('label',36.3,33.75,'من جهة أنطاكية','plain')}
 S['zahf']=dict(SQ,title='الصليبيون على الأسوار',year='٤٩٢هـ',legend=[('a','أهل القدس'),('b','الصليبيون')],els=e,acts=[(0.0,'show','cq'),(0.0,'show','lq'),(0.0,'show','u1'),(0.03,'show','lt'),(0.05,'show','ar'),(0.08,'move','u1',35.0,32.12),('@دخلوها','side','cq','b')])
 e={'zn':('zone',[(34.72,32.12),(35.0,31.98),(35.3,31.9),(35.33,31.62),(35.1,31.62),(34.95,31.85),(34.7,31.98)],'b'),'cq':('castle',*Q,'a'),'lq':('label',*Q,'القدس','below'),'rg':('ring',*Q,46,'a'),'lm':('label',36.2,31.78,'المسجد للمسلمين','plain'),'cy':('castle',34.75,32.05,'b'),'ly':('label',34.75,32.05,'يافا','above')}
