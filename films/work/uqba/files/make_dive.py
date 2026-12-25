@@ -10,7 +10,7 @@ for z in levels:
     if not os.path.exists(p):
         plate(C[0], C[1], z + 1, W=3840, H=2160, out=p)  # 2x density: same framing as a 1920 view at z
     plates[z] = Image.open(p).convert("RGB")
-N = 186
+N = 240
 ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-r", "30", "-i", "-",
                        "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", os.path.join(ROOT, "hf/assets/map/dive.mp4")], stdin=subprocess.PIPE)
 for i in range(N):
