@@ -591,7 +591,7 @@ def tac_html(name, dur, px, W=1920, H=1080):
       </div>
     </div>
     <div id="grade" data-layout-ignore></div>
-    <div id="tit">{esc(sc["title"])}<span>{esc(sc["year"])}</span></div>
+    <div id="tit">{esc(sc["title"])}&#8204; <span>{esc(sc["year"])}</span></div>
     <div id="leg">{legend}</div>
     <div id="cr" data-layout-ignore>Imagery: Esri, Maxar, Earthstar Geographics</div>
   </div>
