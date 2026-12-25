@@ -8,6 +8,10 @@
   "stills": {
    "at": "2026-12-25T03:35+03:00",
    "note": "17 Magnific stills (free), 0 regenerations"
+  },
+  "tts": {
+   "at": "2026-12-25T03:46+03:00",
+   "note": "gemini-3.8-flash-tts, 14 sections, about 0.11 USD, atempo 1.025"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/asad-doc"
