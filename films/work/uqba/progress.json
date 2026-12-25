@@ -20,6 +20,10 @@
   "quran": {
    "at": "2026-12-25T06:31+03:00",
    "note": ""
+  },
+  "footage": {
+   "at": "2026-12-25T06:35+03:00",
+   "note": "in-points in prep.py"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/uqba-doc"
