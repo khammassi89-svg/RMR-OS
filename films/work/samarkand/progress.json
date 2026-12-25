@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-25T21:51+03:00",
    "note": "checks 0 errors, snapshots read; 16:9 render started"
+  },
+  "renders": {
+   "at": "2026-12-25T22:58+03:00",
+   "note": "film, vertical and Short rendered and checked; YouTube job ba92099484874fd19e46e0e3e09882a8, Facebook cbc0055ead234f4991e9e9d8f87a8dd0 scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/samarkand-doc"
