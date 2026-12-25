@@ -91,9 +91,12 @@ for gi, g in enumerate(GROUPS):
             si = owner[blk.a + k]; t0, t1 = ww[blk.b + k][1], ww[blk.b + k][2]
             first.setdefault(si, t0); last[si] = t1
     audio, sr = sf.read(gw)
+    mono = audio if audio.ndim == 1 else audio.mean(1); h = int(.02 * sr)
+    en = [float((mono[k * h:(k + 1) * h] ** 2).mean()) for k in range(len(mono) // h)]
     cuts = [0.0]
-    for si in range(1, len(g)):
-        cuts.append((last[si - 1] + first[si]) / 2)
+    for si in range(1, len(g)):   # the quietest 0.18 s near whisper's boundary: its word times can be 0.6 s off (film 39 lost a word end)
+        k = round((last[si - 1] + first[si]) / 2 / .02); r = range(max(4, k - 35), min(len(en) - 4, k + 35))
+        cuts.append(min(r, key=lambda j: sum(en[j - 4:j + 5])) * .02 + .01)
     cuts.append(len(audio) / sr)
     for si, s in enumerate(g):
         a, z = int(cuts[si] * sr), int(cuts[si + 1] * sr)

@@ -31,6 +31,7 @@ D += [("صور أخرى للأماكن والأشياء" if rows("pixabay_photos
       "", "سِيَر | Siyar — مكتبتك إلى عبق التاريخ", C["tags_line"]]
 desc = "\n".join(D)
 if len(desc.encode()) > 4990: desc = desc.replace("https://pixabay.com", "pixabay.com")   # YouTube's limit is 5000 bytes, not characters
+if len(desc.encode()) > 4990: desc = re.sub(r"^- (\S.*?) — (pixabay\.com)", r"\1 \2", desc, flags=re.M)   # many clips: shorter lines, same links
 assert len(desc.encode()) < 5000, len(desc.encode())
 assert len(C["title"]) + 20 < 100 and len(",".join(C["tags"])) < 480 and len(C["tiktok"]) <= 150, "title, tags or caption too long"
 open("artifacts/youtube_description.txt", "w").write(desc)
