@@ -32,6 +32,10 @@
   "footage": {
    "at": "2026-12-25T04:08+03:00",
    "note": "45 Pixabay clips, all new; in-points in prep.py"
+  },
+  "build": {
+   "at": "2026-12-25T04:08+03:00",
+   "note": "both cuts built, 8:58"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/asad-doc"
