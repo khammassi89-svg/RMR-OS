@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-26T00:57+03:00",
    "note": "build ok; rendering"
+  },
+  "qa": {
+   "at": "2026-12-26T00:57+03:00",
+   "note": "qa ok; rendering"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/quds-doc"
