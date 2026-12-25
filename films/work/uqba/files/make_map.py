@@ -44,11 +44,11 @@ def plate(clon, clat, zf, W=1920, H=1080, out=None):
     return px
 
 PLACES = {  # lon, lat
-    "tunis": (10.18, 36.80), "qayrawan": (10.10, 35.68), "susa": (10.64, 35.83), "mazar": (12.59, 37.65), "siraqusa": (15.29, 37.06), "balarm": (13.36, 38.12), "qasryana": (14.28, 37.57),
+    "qayrawan": (10.10, 35.68), "barqa": (20.9, 32.5), "zawila": (15.1, 26.17), "misr": (31.23, 30.0), "dimashq": (36.3, 33.5), "sirt": (16.6, 31.2), "tanja": (-5.8, 35.77), "sus": (-9.4, 30.4), "taharda": (5.9, 34.85), "tahart": (1.32, 35.37), "andalus": (-4.7, 37.9), "siqilliya": (14.0, 37.6),
 }
-SQ = (("rihla", 27.0, 31.0, 5.1), ("mazar", 12.68, 37.68, 10.7), ("siraqusa", 15.20, 37.09, 11.0), ("siqilliya", 14.0, 37.45, 8.0))
+SQ = (("gharb", 10.0, 31.0, 5.4), ("fazzan", 15.0, 25.4, 6.5), ("qayrawan", 10.3, 35.6, 8.6), ("tahuda", 5.75, 35.05, 9.8))
 if __name__ == "__main__":
-    C = (12.6, 36.7, 7.0)
+    C = (10.0, 31.5, 5.45)
     px = plate(*C, out=os.path.join(ROOT, "hf/assets/map/region.jpg"))
     pts = {k: px(*v) for k, v in PLACES.items()}
     json.dump(pts, open(os.path.join(ROOT, "artifacts/map_points.json"), "w"), indent=0)

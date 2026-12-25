@@ -1,0 +1,23 @@
+{
+ "out": "hf/assets/audio/s10q.wav",
+ "duration": 28.33,
+ "surah": 2,
+ "surah_name": "البقرة",
+ "from": 207,
+ "to": 207,
+ "reciter": "obada",
+ "reciter_ar": "محمد عبادة",
+ "basmala": true,
+ "matched_words": "exact",
+ "sadaqa_start": 25.78,
+ "verses": [
+  {
+   "n": 207,
+   "text": "وَمِنَ ٱلنَّاسِ مَن يَشۡرِي نَفۡسَهُ ٱبۡتِغَآءَ مَرۡضَاتِ ٱللَّهِۚ وَٱللَّهُ رَءُوفُۢ بِٱلۡعِبَادِ"
+  }
+ ],
+ "reference": "سورة البقرة: ٢٠٧",
+ "source_audio": "https://www.youtube.com/watch?v=pNd2amw7ZAo",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@mohoobada"
+}
