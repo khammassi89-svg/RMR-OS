@@ -5,7 +5,7 @@ User rule 2026-12-19: a stopped film is continued from its last finished stage, 
   python3 checkpoint.py restore <slug> <project_dir>               copy them back (opus -> wav) and print the stages done
   python3 checkpoint.py status [slug]                              stages done per film in progress
   python3 checkpoint.py done <slug>                                film scheduled: remove films/work/<slug>/ and push
-  python3 checkpoint.py lock | unlock                              run lock with heartbeat (another live run -> exit 3)
+  python3 checkpoint.py lock | unlock                                run lock with heartbeat (another live run -> exit 3)
   python3 checkpoint.py pending                                    exit 0 and say what to do, or exit 1: nothing to do
   python3 checkpoint.py batch open <film numbers...> | close       the week's batch (films/work/BATCH.json)
 
@@ -130,7 +130,7 @@ def batch(cmd, *films):
 def pending():
     if os.path.exists(LOCK):
         d = json.load(open(LOCK))
-        if dt.datetime.now(ZoneInfo("Asia/Riyadh")) - dt.datetime.fromisoformat(d["heartbeat"]) < dt.timedelta(hours=3):
+        if dt.datetime.now(ZoneInfo("Asia/Riyadh")) - dt.datetime.fromisoformat(d["heartbeat"]) < dt.timedelta(minutes=90):
             print("another run is live: nothing to do"); sys.exit(1)
     gate = subprocess.run([sys.executable, os.path.join(ROOT, "films/automation/budget.py"), "gate"], capture_output=True)
     if gate.returncode != 0:
@@ -163,7 +163,7 @@ def lock():
         d = json.load(open(LOCK))
         age = dt.datetime.now(ZoneInfo("Asia/Riyadh")) - dt.datetime.fromisoformat(d["heartbeat"])
         mine = d.get("session") == os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID", "?")
-        if age < dt.timedelta(hours=3) and not mine:
+        if age < dt.timedelta(minutes=90) and not mine:
             print(f"another run is live (heartbeat {d['heartbeat']}): stop"); sys.exit(3)
     heartbeat()
     push("run lock", [LOCK])
