@@ -1,6 +1,31 @@
 {
- "youtube_video": {"job_id": "967742d017d44f218dd50b622f635b03", "request_id": "fd38eb769a45424dbf4c4112e1cf95ed", "upload": "2026-12-25T15:36:00+03:00", "public_at": "2027-01-21T18:00:00+03:00"},
- "facebook": {"job_id": "1d6ccf46c0ea45c9a44dc11c8fe0ff44", "request_id": "509eb105ada84da08069a84685190d6e", "scheduled": "2027-01-21T21:00:00+03:00"},
- "short_link_pending": true,
- "drive": {"film": "1amgvOoLug7evuqPHSat9JPFSvM3QEJlr"}
+ "youtube_video": {
+  "job_id": "967742d017d44f218dd50b622f635b03",
+  "request_id": "fd38eb769a45424dbf4c4112e1cf95ed",
+  "upload": "2026-12-25T15:36:00+03:00",
+  "public_at": "2027-01-21T18:00:00+03:00",
+  "video_id": "gDwyMubGttI",
+  "playlist": "PLRM2Pmr5fKvA"
+ },
+ "facebook": {
+  "job_id": "1d6ccf46c0ea45c9a44dc11c8fe0ff44",
+  "request_id": "509eb105ada84da08069a84685190d6e",
+  "scheduled": "2027-01-21T21:00:00+03:00"
+ },
+ "short_link_pending": false,
+ "drive": {
+  "film": "1amgvOoLug7evuqPHSat9JPFSvM3QEJlr",
+  "tiktok": "1XVIMyyvZMeluTON1Mk1R47vQr8jNHDj7",
+  "short": "1aHg_CIegdajWv9LmJXVH21CuX8QlXY4x"
+ },
+ "tiktok": {
+  "job_id": "c60a7d483dcc40c6b81f0ddca4ae51c6",
+  "request_id": "850398277a264ffa8dfd0957401e65e7",
+  "scheduled": "2027-01-21T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "7ca8de2533914f0da68d5ea5e29c8e47",
+  "request_id": "850b38428f7443538902844823e150ea",
+  "scheduled": "2027-01-22T13:00:00+03:00"
+ }
 }

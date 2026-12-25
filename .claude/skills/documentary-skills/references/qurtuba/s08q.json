@@ -1,0 +1,35 @@
+{
+ "out": "hf/assets/audio/s08q.wav",
+ "duration": 33.58,
+ "surah": 26,
+ "surah_name": "الشعراء",
+ "from": 128,
+ "to": 131,
+ "reciter": "obada",
+ "reciter_ar": "محمد عبادة",
+ "basmala": true,
+ "matched_words": "exact",
+ "sadaqa_start": 31.03,
+ "verses": [
+  {
+   "n": 128,
+   "text": "أَتَبۡنُونَ بِكُلِّ رِيعٍ ءَايَةٗ تَعۡبَثُونَ"
+  },
+  {
+   "n": 129,
+   "text": "وَتَتَّخِذُونَ مَصَانِعَ لَعَلَّكُمۡ تَخۡلُدُونَ"
+  },
+  {
+   "n": 130,
+   "text": "وَإِذَا بَطَشۡتُم بَطَشۡتُمۡ جَبَّارِينَ"
+  },
+  {
+   "n": 131,
+   "text": "فَٱتَّقُواْ ٱللَّهَ وَأَطِيعُونِ"
+  }
+ ],
+ "reference": "سورة الشعراء: ١٢٨–١٣١",
+ "source_audio": "https://www.youtube.com/watch?v=z0mI6eq6Chs",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@mohoobada"
+}
