@@ -130,7 +130,7 @@ def batch(cmd, *films):
 def pending():
     if os.path.exists(LOCK):
         d = json.load(open(LOCK))
-        if dt.datetime.now(ZoneInfo("Asia/Riyadh")) - dt.datetime.fromisoformat(d["heartbeat"]) < dt.timedelta(hours=3):
+        if dt.datetime.now(ZoneInfo("Asia/Riyadh")) - dt.datetime.fromisoformat(d["heartbeat"]) < dt.timedelta(minutes=90):
             print("another run is live: nothing to do"); sys.exit(1)
     gate = subprocess.run([sys.executable, os.path.join(ROOT, "films/automation/budget.py"), "gate"], capture_output=True)
     if gate.returncode != 0:
@@ -163,7 +163,7 @@ def lock():
         d = json.load(open(LOCK))
         age = dt.datetime.now(ZoneInfo("Asia/Riyadh")) - dt.datetime.fromisoformat(d["heartbeat"])
         mine = d.get("session") == os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID", "?")
-        if age < dt.timedelta(hours=3) and not mine:
+        if age < dt.timedelta(minutes=90) and not mine:
             print(f"another run is live (heartbeat {d['heartbeat']}): stop"); sys.exit(3)
     heartbeat()
     push("run lock", [LOCK])
