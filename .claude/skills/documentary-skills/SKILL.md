@@ -18,7 +18,7 @@ The settings in section 10 are the approved standard: start every new film from 
   renders/                     final MP4s
 ```
 
-Scripts in `scripts/`: `build.py` (the generator), `build_vertical.py`, `tactics.py` (battle maps), `align.py`, `media_prep.sh`, `tts_batch.py`, `make_map.py`, `make_dive.py`, `stylize_plates.py`, `relief_plates.py`.
+Scripts in `scripts/`: `build.py` (the generator), `build_vertical.py`, `tactics.py` (battle maps), `align.py`, `voice_check.py` (narration pauses and gaps), `media_prep.sh`, `tts_batch.py`, `make_map.py`, `make_dive.py`, `stylize_plates.py`, `relief_plates.py`.
 Copy them into the project and edit `PTS`, `LBL`, `RIGHT`, `PLAN`, `AMB_SEC`, `QUOTES`, `KINETIC`, the title and closing lines, the references and `tactics.SCENES` for the new subject.
 Full working configurations of both films are in `references/saladin/` and `references/khalid/` (build.py, tactics.py, script.json, youtube_description.txt).
 
@@ -191,6 +191,8 @@ Steps:
 ```bash
 source /home/user/OpenMontage/.venv/bin/activate
 python align.py          # faster-whisper "small", word timestamps aligned to the script text
+python voice_check.py    # narration flow: exit 1 on a mid-sentence pause > 0.9 s, missing words, clipping
+                         # pause -> voice_check.py --fix, then align.py again; "words" -> re-voice that section
 python build.py
 cd hf && export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome HYPERFRAMES_PUPPETEER_CORE=$(npm root -g)/puppeteer-core   # npm i -g puppeteer-core if missing
 npx --yes hyperframes@0.10.36 check            # must report 0 errors
