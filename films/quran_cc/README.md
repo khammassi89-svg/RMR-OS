@@ -9,6 +9,7 @@ Creative Commons (CC BY) video on the reciter's own YouTube channel, 48 kHz ster
 | basmala/muaiqly.wav | ماهر المعيقلي | https://www.youtube.com/watch?v=3XRs0uoPEjE (سورة العنكبوت، المصحف المرتل) | 0.15–4.95 s |
 | basmala/luhaydan.wav | محمد اللحيدان | https://www.youtube.com/watch?v=50aCQ_YS-90 (سورة يوسف) | 4.25–7.15 s |
 | basmala/qatami.wav | ناصر القطامي | https://www.youtube.com/watch?v=3tE-QnhutNA (سورة العصر، المصحف المرئي 1438هـ؛ chosen by the user) | 1.35–5.00 s |
+| basmala/obada.wav | محمد عبادة | https://www.youtube.com/watch?v=0TIVyaqrWrg (سورة النمل، الآية ٣٠، من قناته الرسمية؛ البسملة من نص الآية) | 513.22–518.65 s |
 
 A reciter with no clip here cannot be used until one is added: find a CC video on his own channel
 that opens a surah with an audible Basmala (his murattal), cut it, and add a row.
