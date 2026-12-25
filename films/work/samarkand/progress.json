@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-25T22:58+03:00",
    "note": "film, vertical and Short rendered and checked; YouTube job ba92099484874fd19e46e0e3e09882a8, Facebook cbc0055ead234f4991e9e9d8f87a8dd0 scheduled"
+  },
+  "scheduled": {
+   "at": "2026-12-25T23:13+03:00",
+   "note": "all four posts scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/samarkand-doc"
