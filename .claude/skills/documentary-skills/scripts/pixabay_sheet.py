@@ -10,6 +10,7 @@ def q1(q):
     try: return json.loads(subprocess.run(["curl","-s","--fail",u],capture_output=True,text=True).stdout)["hits"]
     except Exception as e: print("fail",q); return []
 out,n,qs=sys.argv[1],int(sys.argv[2]),sys.argv[3:]
+os.makedirs("/tmp/th",exist_ok=True)
 C=[];ids=set()
 for q in qs:
     k=0

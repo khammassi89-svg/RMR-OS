@@ -3,14 +3,15 @@
   "job_id": "9861fe4b52604b47bd32d688d2352f15",
   "request_id": "74def3cc2138467fab7b441487d2c2fa",
   "upload": "2026-12-25T11:12:00+03:00",
-  "public_at": "2027-01-18T18:00:00+03:00"
+  "public_at": "2027-01-18T18:00:00+03:00",
+  "video_id": "DIc5avPfcxE"
  },
  "facebook": {
   "job_id": "961faddd67804df7aeb18deab2813ce1",
   "request_id": "234a6a4419ef4e8cb3cdfdc9e88794bf",
   "scheduled": "2027-01-18T21:00:00+03:00"
  },
- "short_link_pending": true,
+ "short_link_pending": false,
  "drive": {
   "film": "1N2cIWkliAXo9tFHNtvt_p1YQ71aZETRv",
   "tiktok": "1Q2cV5Ca0c-es18Y_r30QoRVUN5QQf3YE",

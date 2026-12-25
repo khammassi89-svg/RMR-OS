@@ -4,7 +4,8 @@
   "request_id": "8a894a141a444a419ee6e477d95b24f7",
   "upload": "2026-12-25T11:05:00+03:00",
   "public_at": "2027-01-17T18:00:00+03:00",
-  "failed": "2026-12-25T02:50+03:00 youtube_project_daily_upload_limit (resets 11:00 Mecca): upload again from Drive with youtubePublishAt 2027-01-17T15:00:00Z and the Arabic SRT"
+  "failed": "2026-12-25T02:50+03:00 youtube_project_daily_upload_limit (resets 11:00 Mecca): upload again from Drive with youtubePublishAt 2027-01-17T15:00:00Z and the Arabic SRT",
+  "video_id": "Mp4p_TBOQAY"
  },
  "tiktok": {
   "job_id": "4dee6fdcfc8a4f0da112182bf092548a",
@@ -21,7 +22,7 @@
   "request_id": "ed6fb23437e74d939cd361971d2cd62d",
   "scheduled": "2027-01-18T13:00:00+03:00"
  },
- "short_link_pending": true,
+ "short_link_pending": false,
  "drive": {
   "film": "1gR96CIxgeHxWDjTLsWLBcfV3uBzikagl",
   "tiktok": "1v_xwuBobOLwexfPgDPgu-aRKVVqloe8s",
