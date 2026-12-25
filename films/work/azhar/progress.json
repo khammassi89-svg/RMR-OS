@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-25T17:00+03:00",
    "note": "8:55, 105 shots, 33 new clips; trimmed (s10 dropped)"
+  },
+  "qa": {
+   "at": "2026-12-25T17:02+03:00",
+   "note": "checks 0 errors both cuts, every shot viewed"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/azhar-doc"
