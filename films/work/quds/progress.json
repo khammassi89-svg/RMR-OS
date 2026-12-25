@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-26T00:57+03:00",
    "note": "qa ok; rendering"
+  },
+  "renders": {
+   "at": "2026-12-26T01:57+03:00",
+   "note": "both cuts rendered, -15.1 LUFS"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/quds-doc"
