@@ -28,6 +28,10 @@
   "tts": {
    "at": "2026-12-25T11:17+03:00",
    "note": "gemini-3.8-flash-tts, about $0.12"
+  },
+  "align": {
+   "at": "2026-12-25T11:17+03:00",
+   "note": "gemini-3.8-flash-tts, about $0.12"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/baghdad-doc"
