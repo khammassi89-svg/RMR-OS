@@ -1,6 +1,6 @@
 # فيلم 44: القدس عبر العصور · المصادر والتحقق (2026-12-26)
 
-10 نداءات Firecrawl من 20، والباقي بأداة البحث WebSearch.
+نحو 9 نداءات Firecrawl من 20، والباقي بأداة البحث WebSearch.
 
 1. مفتاح كنيسة القيامة (عائلتا جودة ونسيبة المسلمتان): https://www.aljazeera.net/politics/2016/3/30/ و https://www.albayan.ae/supplements/ramadan/scent-of-love/2019-06-03-1.3575454 (بالبحث). تاريخ بداية الأمانة مختلف فيه (638 أو 1187 أو 1612)، فلم يُذكر في النص.
 2. العهدة العمرية برواية الطبري: https://www.islamweb.net/ar/fatwa/45881/ و http://www.almasalik.com/locationPassage.do?locationId=30892&passageId=7964 (بالبحث: «لا تسكن كنائسهم ولا تهدم»).

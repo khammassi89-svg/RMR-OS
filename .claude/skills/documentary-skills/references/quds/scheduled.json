@@ -1,0 +1,32 @@
+{
+ "youtube_video": {
+  "job_id": "e858c2958b7e4742b3d0782a3b7c95a0",
+  "request_id": "ef03e8c5305b4fa48649de996d90fc4e",
+  "upload": "2026-12-26T02:12:00+03:00",
+  "public_at": "2027-01-24T18:00:00+03:00",
+  "video_id": null,
+  "note": "2026-12-26 02:12 Mecca: youtube_project_daily_upload_limit; Upload-Post retries by itself at about 11:46 Mecca",
+  "captions_to_check": true
+ },
+ "tiktok": {
+  "job_id": "02d986fab76c4d7e9458d34bee1c50c2",
+  "request_id": "5130f71873bc49ccbede5241829ed4e8",
+  "scheduled": "2027-01-24T20:00:00+03:00"
+ },
+ "facebook": {
+  "job_id": "67a24c5e46d0459c945e725fdd77bb62",
+  "request_id": "440a6b381fe54a96bb325f6be1953136",
+  "scheduled": "2027-01-24T21:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "054fedfbdc6543fba2cc9be09e75ad2e",
+  "request_id": "18462bbea45d411b89261ea8328df37f",
+  "scheduled": "2027-01-25T13:00:00+03:00"
+ },
+ "short_link_pending": true,
+ "drive": {
+  "film": "1K_FG11GV5stGZbJKCRUvju2GgM8MsQ41",
+  "tiktok": "15iOPXjTpC4jG205fUwob9q-GXzXUNKZG",
+  "short": "1mtIWG3MKrk-Z4fL4PvNNgbBCW4i5Q6x4"
+ }
+}
