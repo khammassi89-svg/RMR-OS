@@ -44,11 +44,11 @@ def plate(clon, clat, zf, W=1920, H=1080, out=None):
     return px
 
 PLACES = {  # lon, lat
-    "gharnata": (-3.59, 37.18), "qurtuba": (-4.78, 37.88), "ishbiliya": (-5.98, 37.39), "balansiya": (-0.38, 39.47), "malaqa": (-4.42, 36.72), "mariyya": (-2.46, 36.84),
-    "wadiash": (-3.14, 37.30), "lushana": (-4.49, 37.41), "basta": (-2.77, 37.49), "malila": (-2.94, 35.29), "fas": (-4.98, 34.05), "tilimsan": (-1.31, 34.88),
+    "tunis": (10.18, 36.80), "qayrawan": (10.10, 35.68), "susa": (10.64, 35.83), "mazar": (12.59, 37.65), "siraqusa": (15.29, 37.06), "balarm": (13.36, 38.12), "qasryana": (14.28, 37.57),
 }
+SQ = (("rihla", 27.0, 31.0, 5.1), ("mazar", 12.68, 37.68, 10.7), ("siraqusa", 15.20, 37.09, 11.0), ("siqilliya", 14.0, 37.45, 8.0))
 if __name__ == "__main__":
-    C = (-2.9, 36.7, 7.0)
+    C = (12.6, 36.7, 7.0)
     px = plate(*C, out=os.path.join(ROOT, "hf/assets/map/region.jpg"))
     pts = {k: px(*v) for k, v in PLACES.items()}
     json.dump(pts, open(os.path.join(ROOT, "artifacts/map_points.json"), "w"), indent=0)
@@ -57,5 +57,5 @@ if __name__ == "__main__":
     for z in ():
         plate(C[0], C[1], z, out=os.path.join(ROOT, f"raw/wide_{z}.jpg"))
     # square tactical bases (1920x1920): the 16:9 and the 9:16 crops both come from one AI plate
-    for n, lo, la, z in (("hama", -3.85, 37.12, 10.2), ("malaqa", -4.38, 36.72, 10.6), ("lushana", -4.30, 37.35, 10.2), ("hisar", -3.56, 37.10, 10.6)):
+    for n, lo, la, z in SQ:
         plate(lo, la, z, 1920, 1920, out=os.path.join(ROOT, f"raw/sq_{n}.jpg"))
