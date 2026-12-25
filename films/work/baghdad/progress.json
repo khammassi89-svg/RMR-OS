@@ -16,6 +16,10 @@
   "stills": {
    "at": "2026-12-25T10:50+03:00",
    "note": "12 stills from 3 grids (6 credits), photos cropped"
+  },
+  "maps": {
+   "at": "2026-12-25T10:50+03:00",
+   "note": "region and Iraq plates pass ai_map_plate; site plate failed and is not used (schematic scenes on a clay texture)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/baghdad-doc"
