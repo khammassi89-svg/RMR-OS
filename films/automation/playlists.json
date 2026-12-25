@@ -1,0 +1,105 @@
+{
+ "_note": "YouTube playlists by LIBRARY.md category (user request 2026-12-25). 'order' lists the full films' YouTube ids in the order they should appear; 'added' = already in the playlist. Each run fills missing items (add_video with position = index in order), keeping at least 400 units of the daily YouTube allowance (youtube_read quota). New films: append their YouTube id to the right list right after the upload.",
+ "companions": {
+  "title": "الصحابة وأمهات المؤمنين | أفلام وثائقية",
+  "id": "PLYyqqRKnaWoU",
+  "library_section": 2,
+  "order": [
+   "dQCnySLmGVo",
+   "5B44ZNEqJFg",
+   "UwrQ7TzFZV4",
+   "Ds82qhL1ihU",
+   "6Ln9oFGbPf8",
+   "6WS4H9x2vLI",
+   "zK8n_WqZb2g",
+   "tc67RWWxWtw",
+   "gPTS1ozHIBQ",
+   "GOIHAYRwgIA",
+   "zQEpMnDhGRY",
+   "CKY8o-yNHYI",
+   "ZLJOcnrj1WE",
+   "TjtxK052oko",
+   "5Qh0fCtjMXc",
+   "OIjl3xcvQ5I"
+  ],
+  "added": [
+   "dQCnySLmGVo",
+   "5B44ZNEqJFg",
+   "6Ln9oFGbPf8"
+  ]
+ },
+ "sira": {
+  "title": "أحداث السيرة النبوية | أفلام وثائقية",
+  "id": "PLJrKR9qry7aY",
+  "library_section": 3,
+  "order": [
+   "ZRJt2i8hNjY",
+   "u7b71yI4ECA",
+   "8eyyHJ90PfM",
+   "BHC2w2id0qQ",
+   "gjZSe-TsFaI"
+  ],
+  "added": []
+ },
+ "leaders": {
+  "title": "القادة والأحداث الفاصلة | أفلام وثائقية",
+  "id": "PLcCXy4Tx-mn8",
+  "library_section": 4,
+  "order": [
+   "IYuDv3y26QM",
+   "Bxv_s_ME6ac",
+   "5R3liyHx-TQ",
+   "rQpON_woUyU",
+   "N2UYvC-E3r4",
+   "4XoQjaAzzO8",
+   "f-xqONzGrAg",
+   "jgADuqjAwB0",
+   "D6hdrFjlOcI",
+   "tOpP3xOXA1s",
+   "JPsbZtGiyRg",
+   "XsbFiCHxk6U",
+   "cd5-i8_3SGs",
+   "nUNf2vdqB1c",
+   "Jxjiu8nykm4"
+  ],
+  "added": [
+   "IYuDv3y26QM"
+  ],
+  "pending_upload": [
+   "granada-fall (film 37)"
+  ]
+ },
+ "scholars": {
+  "title": "العلماء المسلمون | أفلام وثائقية",
+  "id": "PLB0mCbSIbPOU",
+  "library_section": 6,
+  "order": [
+   "_rSVDT-wSIw"
+  ],
+  "added": [
+   "_rSVDT-wSIw"
+  ]
+ },
+ "cities": {
+  "title": "مدن وحضارات | أفلام وثائقية",
+  "id": null,
+  "library_section": 5,
+  "order": [],
+  "added": [],
+  "create_when": "its first film is uploaded (Baghdad, film 40)"
+ },
+ "innovations": {
+  "title": "ابتكارات وإنجازات أفادت العالم | أفلام وثائقية",
+  "id": null,
+  "library_section": 7,
+  "order": [],
+  "added": []
+ },
+ "good_stories": {
+  "title": "حكايات الخير الحقيقية | أفلام وثائقية",
+  "id": null,
+  "library_section": 8,
+  "order": [],
+  "added": []
+ }
+}
