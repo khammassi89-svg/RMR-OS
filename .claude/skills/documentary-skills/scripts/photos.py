@@ -11,7 +11,7 @@ for q in sys.argv[2:]:
         if n>=6: break
 S=Image.new('RGB',(6*300,(len(C)+5)//6*184));f=open('artifacts/ph_seen.tsv','a')
 for k,(q,h) in enumerate(C):
-    b=subprocess.run(['curl','-s','--fail','--retry','6','--retry-max-time','40',h['previewURL'].replace('_150.','_340.')],capture_output=True).stdout
+    b=subprocess.run(['curl','-s','--fail','--retry','6','--retry-max-time','40',h['webformatURL']],capture_output=True).stdout
     try:S.paste(Image.open(io.BytesIO(b)).convert('RGB').resize((300,170)),(k%6*300,k//6*184+14))
     except Exception:pass
     ImageDraw.Draw(S).text((k%6*300+3,k//6*184+1),f"{h['id']} {q[:26]}",fill='yellow');f.write(f"{h['id']}\t{h['user']}\t{h['largeImageURL']}\t{h['pageURL']}\n")
