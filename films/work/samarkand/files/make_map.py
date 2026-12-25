@@ -44,7 +44,7 @@ def plate(clon, clat, zf, W=1920, H=1080, out=None):
     return px
 
 PLACES = {  # lon, lat
-    "bukhara": (64.42, 39.77), "samarqand": (66.96, 39.65), "baghdad": (44.4, 33.3), "sin": (87.0, 42.5), "sanaa": (44.2, 15.35), "dimashq": (36.3, 33.5), "hijaz": (39.83, 21.42), "hind": (77.2, 28.6),
+    "bukhara": (64.42, 39.77), "samarqand": (66.96, 39.65), "baghdad": (44.4, 33.3), "sin": (87.0, 42.5), "sanaa": (44.2, 15.35), "dimashq": (36.3, 33.5), "hijaz": (39.4, 25.6), "hind": (77.2, 28.6),
 }
 SQ = (("nahr", 65.4, 39.6, 7.3),)
 if __name__ == "__main__":

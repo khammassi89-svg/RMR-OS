@@ -9,7 +9,7 @@ def block(start,end,new):
     i=t.index(start);j=t.index(end,i)+len(end);t=t[:i]+new+t[j:]
 sub("'Cairo and al-Azhar'","'Samarkand and Bukhara'")
 t=re.sub(r'LBL = \{.*\}','LBL = {"bukhara": ("بخارى", ""), "samarqand": ("سمرقند", ""), "baghdad": ("بغداد", ""), "sin": ("الصين", ""), "sanaa": ("صنعاء", ""), "dimashq": ("دمشق", ""), "hijaz": ("الحجاز", "")}',t,1)
-t=re.sub(r'LABEL_ABOVE = \{.*\}','LABEL_ABOVE = {"samarqand", "bukhara", "sin", "sanaa", "hijaz", "baghdad", "dimashq"}',t,1)
+t=re.sub(r'LABEL_ABOVE = \{.*\}','LABEL_ABOVE = {"bukhara", "sin", "sanaa", "hijaz", "baghdad", "dimashq"}',t,1)
 block('PLAN = {','\n}\n',open('plan.txt').read())
 block('AMB_SEC = {','\n}\n','''AMB_SEC = {
  "s01": [("wind_light", 0.06)], "s02": [("water", 0.05)], "s03": [("birds", 0.06)], "s04": [("wind_light", 0.06)], "s05": [("birds", 0.05)], "s06": [("doves", 0.05)], "s07": [("wind_light", 0.05)],
@@ -33,7 +33,6 @@ block('KINETIC = [\n','\n]\n','''KINETIC = [
     ('s04', 'اثنا', 0, '١٢ بابًا', 'من حديد'),
     ('s08', 'سنة', 0, '٢٥٦هـ', 'وفاة الإمام البخاري'),
     ('s09', 'عشرون', 0, '٢٠ ألف مقاتل', 'في بخارى'),
-    ('s12', 'اتخذ', 0, '٧٧١هـ', 'سمرقند عاصمة تيمور'),
     ('s13', 'تسعة', 0, '٩٠٠ عام', 'ومئذنة بخارى واقفة'),
 ]
 ''')
@@ -44,5 +43,7 @@ t=t[:i]+'["معجم البلدان، لياقوت الحموي", "تحفة ال�
 t=re.sub('تلاوة الشيخ [^<"(]*\\(CC BY\\)','تلاوة الشيخ محمد اللحيدان (CC BY)',t);t=re.sub('youtube.com/@(islam_sobhi|mohoobada)','youtube.com/@Alluhaydan',t)
 sub('<div class="cr-name">القاهرة والأزهر · ألف عام من العلم</div>','<div class="cr-name">سمرقند وبخارى · لؤلؤتا طريق الحرير</div>')
 sub('artifacts/azhar.ar.srt','artifacts/samarkand.ar.srt')
+sub('''            mtw.append(f'draw("#r{route_n}",''','''            mtw.append(f'tl.to("#r{route_n}", {{opacity:0, duration:0.4}}, {round(b + 0.6,3)});')
+            mtw.append(f'draw("#r{route_n}",''')
 open('build.py','w').write(t)
 print([l[:140] for l in t.split('\n') if re.search('الأزهر|القاهر|azhar|مصر|Alqtami|qahira',l)])
