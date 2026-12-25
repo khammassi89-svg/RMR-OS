@@ -8,7 +8,7 @@ def crop(src,base,lon,lat,z,w,h,out,bw=1920,bh=1920):
     b=[round(v) for v in (x-hw,y-hh,x+hw,y+hh)];assert b[0]>=-1 and b[1]>=-1 and b[2]<=W+1 and b[3]<=H+1,(out,b,W,H)
     im.crop(b).resize((w,h),Image.LANCZOS).save('hf/assets/map/'+out,quality=94)
 clay=Image.open('raw/clay.jpg').convert('RGB')
-r,g,b=clay.split();clay=Image.merge('RGB',(r.point(lambda v:min(255,int(v*1.02))),g.point(lambda v:int(v*.93)),b.point(lambda v:int(v*.86))))
+r,g,b=clay.split();clay=Image.merge('RGB',(r.point(lambda v:min(255,int(v*.60))),g.point(lambda v:int(v*.53)),b.point(lambda v:int(v*.47))))
 for n,s in tactics.SCENES.items():
     if s['zoom']==13:
         clay.save(f'hf/assets/map/tac_{n}.jpg',quality=93);clay.rotate(90,expand=True).save(f'hf/assets/map/tac_{n}_v.jpg',quality=93)
