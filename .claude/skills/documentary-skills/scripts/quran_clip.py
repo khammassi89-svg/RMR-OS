@@ -2,7 +2,7 @@
 """Cut a Quran recitation clip (verses A..B of a surah) for a film, with the Basmala first.
 
     python quran_clip.py --surah 8 --from 9 --to 10 --out hf/assets/audio/q01.wav \
-        --reciter qatami|luhaydan|sobhi --source-mp3 src.mp3 --source-url https://www.youtube.com/watch?v=ID \
+        --reciter luhaydan|sobhi|obada|alsayed --source-mp3 src.mp3 --source-url https://www.youtube.com/watch?v=ID \
         [--no-basmala] [--json out.json]
 
 Reciters since 2026-12-20 (the user's choice): qatami, muaiqly, luhaydan, from the reciter's own
@@ -40,7 +40,9 @@ DIBIROV = {2, 12, 13, 17, 18, 19, 20, 24, 26, 27, 31, 32, 36, 37, 41, 44, 50, 53
 CC = {"qatami": ("ناصر القطامي", "https://www.youtube.com/@Alqtami"),
       "muaiqly": ("ماهر المعيقلي", "https://www.youtube.com/@almuaiqly10"),
       "luhaydan": ("محمد اللحيدان", "https://www.youtube.com/@Alluhaydan"),
-      "sobhi": ("إسلام صبحي", "https://www.youtube.com/@islam_sobhi")}
+      "sobhi": ("إسلام صبحي", "https://www.youtube.com/@islam_sobhi"),
+      "obada": ("محمد عبادة", "https://www.youtube.com/@mohoobada"),
+      "alsayed": ("أحمد السيد", "https://www.youtube.com/@alsayyed_ah")}
 BASMALA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../films/quran_cc/basmala")
 # The narrator's «صدق الله العظيم», said softly after every recitation (user rule 2026-12-20).
 SADAQA_WAV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../films/quran_cc/sadaqa.wav")
