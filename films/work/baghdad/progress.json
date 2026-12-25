@@ -20,6 +20,10 @@
   "maps": {
    "at": "2026-12-25T10:50+03:00",
    "note": "region and Iraq plates pass ai_map_plate; site plate failed and is not used (schematic scenes on a clay texture)"
+  },
+  "ambience": {
+   "at": "2026-12-25T10:50+03:00",
+   "note": "6 Epidemic sounds"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/baghdad-doc"
