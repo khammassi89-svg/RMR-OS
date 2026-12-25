@@ -24,6 +24,10 @@
   "maps": {
    "at": "2026-12-25T13:30+03:00",
    "note": "gemini-3.8-flash-tts; Obada 26:128-131; 2 AI plates PASS"
+  },
+  "quran": {
+   "at": "2026-12-25T13:30+03:00",
+   "note": "gemini-3.8-flash-tts; Obada 26:128-131; 2 AI plates PASS"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/qurtuba-doc"
