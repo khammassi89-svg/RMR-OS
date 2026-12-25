@@ -12,7 +12,9 @@ Creative Commons (CC BY) video on the reciter's own YouTube channel, 48 kHz ster
 | basmala/obada.wav | محمد عبادة | https://www.youtube.com/watch?v=0TIVyaqrWrg (سورة النمل، الآية ٣٠، من قناته الرسمية؛ البسملة من نص الآية) | 513.22–518.65 s |
 | basmala/sobhi.wav | إسلام صبحي | https://www.youtube.com/watch?v=gKFc-02i6Jw (أذكار الصباح، من قناته الرسمية؛ البسملة بعد الاستعاذة) | 2.98–6.75 s |
 
-A reciter with no clip here cannot be used until one is added: find a CC video on his own channel
+`narrator.wav`: the narrator's «بسم الله الرحمن الرحيم» (Gemini TTS en-us-arlo, 5.4 s, −17 LUFS), used by quran_clip.py when the reciter has no clip here (user rule 2026-12-25).
+
+Before 2026-12-25, a reciter with no clip here could not be used until one was added: find a CC video on his own channel
 that opens a surah with an audible Basmala (his murattal), cut it, and add a row.
 
 

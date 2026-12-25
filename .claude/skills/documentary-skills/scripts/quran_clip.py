@@ -2,7 +2,7 @@
 """Cut a Quran recitation clip (verses A..B of a surah) for a film, with the Basmala first.
 
     python quran_clip.py --surah 8 --from 9 --to 10 --out hf/assets/audio/q01.wav \
-        --reciter luhaydan|sobhi|obada|alsayed --source-mp3 src.mp3 --source-url https://www.youtube.com/watch?v=ID \
+        --reciter luhaydan|obada|alsayed|niazi|rizgar|allahony --source-mp3 src.mp3 --source-url https://www.youtube.com/watch?v=ID \
         [--no-basmala] [--json out.json]
 
 Reciters since 2026-12-20 (the user's choice): qatami, muaiqly, luhaydan, from the reciter's own
@@ -42,7 +42,10 @@ CC = {"qatami": ("ناصر القطامي", "https://www.youtube.com/@Alqtami"),
       "luhaydan": ("محمد اللحيدان", "https://www.youtube.com/@Alluhaydan"),
       "sobhi": ("إسلام صبحي", "https://www.youtube.com/@islam_sobhi"),
       "obada": ("محمد عبادة", "https://www.youtube.com/@mohoobada"),
-      "alsayed": ("أحمد السيد", "https://www.youtube.com/@alsayyed_ah")}
+      "alsayed": ("أحمد السيد", "https://www.youtube.com/@alsayyed_ah"),
+      "niazi": ("فهد عزيز نيازي", "https://www.youtube.com/@fahadazizniazi"),
+      "rizgar": ("رزكار الكردي", "https://www.youtube.com/@rizgarkurdy"),
+      "allahony": ("مصطفى اللاهوني", "https://www.youtube.com/@allahony")}
 BASMALA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../films/quran_cc/basmala")
 # The narrator's «صدق الله العظيم», said softly after every recitation (user rule 2026-12-20).
 SADAQA_WAV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../films/quran_cc/sadaqa.wav")
@@ -177,10 +180,14 @@ def main():
     parts = []
 
     with_b = not o.no_basmala and s != 9
+    basmala_by = o.reciter
     if with_b and cc:
         bw = o.basmala_wav or os.path.join(BASMALA_DIR, o.reciter + ".wav")
         if not os.path.exists(bw):
-            sys.exit(f"no Basmala clip at {bw}; pass --basmala-wav <repo>/films/quran_cc/basmala/{o.reciter}.wav")
+            # user rule 2026-12-25: a reciter with no recorded Basmala gets the narrator's
+            # «بسم الله الرحمن الرحيم» (channel voice), then the recitation starts
+            bw = os.path.join(BASMALA_DIR, "narrator.wav"); basmala_by = "narrator"
+            print(f"no Basmala recording for {o.reciter}: using the narrator's Basmala ({bw})")
         sh("ffmpeg", "-v", "error", "-y", "-i", bw, "-ar", "48000", "-ac", "2", tmp + ".b.wav")
         parts.append(tmp + ".b.wav")
         sh("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
@@ -237,7 +244,7 @@ def main():
              "dibirov": "محمد ديبيروف", "mossad": "عبد الرحمن مسعد", **{k: v[0] for k, v in CC.items()}}
     info = {"out": o.out, "duration": round(dur, 2), "surah": s, "surah_name": meta["name"],
             "from": o.a, "to": o.b, "reciter": o.reciter, "reciter_ar": names[o.reciter],
-            "basmala": with_b, "matched_words": n, "sadaqa_start": sadaqa_start,
+            "basmala": with_b, "basmala_by": basmala_by if with_b else None, "matched_words": n, "sadaqa_start": sadaqa_start,
             "verses": [{"n": i, "text": verses[i]} for i in range(o.a, o.b + 1)],
             "reference": (f"سورة {meta['name']}: {o.a}" + (f"–{o.b}" if o.b > o.a else "")).translate(AR_DIG),
             "source_audio": o.source_url if cc else RECITERS[o.reciter].format(s=s),
