@@ -22,7 +22,7 @@ if not S[-1]["title"]: ch.append(f"{ts(start[S[-1]['id']] - .7)} الخاتمة"
 D = [C["hook"], "", "الفصول:", *ch, "", "المراجع:", *[f"- {r}" for r in C["refs"]], ""]
 for q in quran:
     D += [f"التلاوة: تلاوة الشيخ {q['reciter_ar']} (CC BY) ({q['reference']})", f"- القناة الرسمية للشيخ: {q['channel_url']}",
-          f"- مصدر التلاوة (CC BY): {q['source_audio']}", ""]
+          f"- مصدر التلاوة (CC BY): {q['source_audio']}", *([f"- مصدر البسملة (CC BY): {C['basmala_url']}"] if C.get("basmala_url") else []), ""]
 D += ["لقطات الفيديو الحقيقية (Pixabay Content License):", *[f"- {r[2]} — {r[4]}" for r in rows("pixabay.tsv")], ""]
 if rows("freepik.tsv"): D += ["لقطات من Freepik:", *[f"- {r[1]} — {r[3]}" for r in rows("freepik.tsv")], ""]
 if rows("pixabay_photos.tsv"): D += ["صور فوتوغرافية (Pixabay Content License):", "، ".join(f"{r[1]} #{r[0]}" for r in rows("pixabay_photos.tsv")), ""]
