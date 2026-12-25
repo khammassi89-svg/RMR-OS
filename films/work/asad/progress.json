@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-25T04:11+03:00",
    "note": "both checks 0 errors, 46 frames read per cut"
+  },
+  "renders": {
+   "at": "2026-12-25T05:44+03:00",
+   "note": "film, tiktok and short rendered and checked"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/asad-doc"
