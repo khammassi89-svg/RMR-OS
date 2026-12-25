@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-25T04:08+03:00",
    "note": "both cuts built, 8:58"
+  },
+  "qa": {
+   "at": "2026-12-25T04:11+03:00",
+   "note": "both checks 0 errors, 46 frames read per cut"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/asad-doc"
