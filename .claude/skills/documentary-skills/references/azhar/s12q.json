@@ -1,0 +1,27 @@
+{
+ "out": "hf/assets/audio/s12q.wav",
+ "duration": 33.68,
+ "surah": 18,
+ "surah_name": "الكهف",
+ "from": 65,
+ "to": 66,
+ "reciter": "sobhi",
+ "reciter_ar": "إسلام صبحي",
+ "basmala": true,
+ "matched_words": 15,
+ "sadaqa_start": 31.13,
+ "verses": [
+  {
+   "n": 65,
+   "text": "فَوَجَدَا عَبۡدٗا مِّنۡ عِبَادِنَآ ءَاتَيۡنَٰهُ رَحۡمَةٗ مِّنۡ عِندِنَا وَعَلَّمۡنَٰهُ مِن لَّدُنَّا عِلۡمٗا"
+  },
+  {
+   "n": 66,
+   "text": "قَالَ لَهُۥ مُوسَىٰ هَلۡ أَتَّبِعُكَ عَلَىٰٓ أَن تُعَلِّمَنِ مِمَّا عُلِّمۡتَ رُشۡدٗا"
+  }
+ ],
+ "reference": "سورة الكهف: ٦٥–٦٦",
+ "source_audio": "https://www.youtube.com/watch?v=pLP-x3JD1tw",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@islam_sobhi"
+}
