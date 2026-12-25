@@ -1,0 +1,10 @@
+{
+ "slug": "baghdad",
+ "stages": {
+  "script": {
+   "at": "2026-12-25T10:43+03:00",
+   "note": "14 sections, sources verified (17 Firecrawl calls)"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/baghdad-doc"
+}
