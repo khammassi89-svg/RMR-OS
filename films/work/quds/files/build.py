@@ -27,10 +27,10 @@ LABEL_ABOVE = {"halab", "baghdad", "dimashq", "istanbul"}
 # a map stop: (point, from_point_or_None, scale)
 PLAN = {
  "s01": [("v", "p45914", 5), ("v", "ph_qiyama", 5, "@أمام"), ("v", "ph_mafatih", 5, "@وفي"), ("v", "ph_qufl", 5, "@وعائلةٌ"), ("v", "ph_miftah", 5, "@توارثتا"), ("v", "ph_bab_n", 5, "@لا"), ("v", "ph_sur2", 5, "@وترك"), ("v", "ph_zuqaq2", 5, "@هذه#1")],
- "TITLE": [("v", "p126788", 5)],
+ "TITLE": [("v", "p178693", 5)],
  "s02": [("dive", 4), ("tac", "hadaba", 5, "@بين"), ("v", "p65093", 5, "@لا"), ("v", "p14866", 5, "@المطر"), ("v", "ph_zaytun1", 5, "@ومع"), ("m", [("quds", None, 1.3), ("makkah", "quds", 1.2)], 5, "@وإليها"), ("v", "ph_aqsa1", 5, "@وإليها#1")],
  "s02q": [("v", "p199813", 5), ("v", "p103394", 5), ("v", "p59037", 5)],
- "s03": [("v", "ai_madina", 5), ("v", "ph_zaytun2", 5, "@وطلب"), ("m", [("madinah", None, 1.3), ("quds", "madinah", 1.3)], 4, "@فجاء"), ("v", "ai_raqq", 5, "@وكتب"), ("v", "p178693", 5, "@لأنفسهم"), ("v", "ai_raqq_b", 5, "@ثم"), ("v", "ai_madina_b", 5, "@ودخل"), ("v", "ai_sakhra", 5, "@فوجد"), ("v", "ai_sakhra_b", 5, "@في")],
+ "s03": [("v", "ai_madina", 5), ("v", "ph_zaytun2", 5, "@وطلب"), ("m", [("madinah", None, 1.3), ("quds", "madinah", 1.3)], 4, "@فجاء"), ("v", "ai_raqq", 5, "@وكتب"), ("v", "ph_zaytun1_b", 5, "@لأنفسهم"), ("v", "ai_raqq_b", 5, "@ثم"), ("v", "ai_madina_b", 5, "@ودخل"), ("v", "ai_sakhra", 5, "@فوجد"), ("v", "ai_sakhra_b", 5, "@في")],
  "s04": [("v", "p35785", 5), ("v", "ph_zaytun3", 5, "@وأراد"), ("v", "ai_namudhaj", 5, "@جمع"), ("v", "ai_namudhaj_b", 5, "@فأعجبه"), ("v", "p131292", 5, "@وسلّمه"), ("v", "ai_khizana", 5, "@بقيت"), ("v", "ph_qubab", 5, "@فكتب"), ("v", "p304838", 5, "@فردّا"), ("v", "ai_dhahab", 5, "@فأمر"), ("v", "ai_dhahab_b", 5, "@ويُفرغ"), ("v", "ph_qubba2", 5, "@ويقولون")],
  "s05": [("v", "ai_bakhur", 5), ("v", "ph_zafaran1", 5, "@وماء"), ("v", "ai_bakhur_b", 5, "@توضع"), ("v", "ph_zuqaq1", 5, "@فتخرج"), ("v", "ph_aqwas", 5, "@وينادي"), ("v", "ph_zuqaq2_b", 5, "@فإذا")],
  "s06": [("v", "ph_aqsa2", 5), ("v", "ph_zaytun2_b", 5, "@مدح"), ("v", "p132655", 5, "@قال"), ("v", "ph_zuqaq1_b", 5, "@ثم"), ("v", "ph_hajar", 5, "@وضرائب"), ("v", "ph_qubba1", 5, "@ونقل"), ("v", "ph_aqsa2_b", 5, "@هكذا")],

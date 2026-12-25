@@ -12,6 +12,10 @@
   "align": {
    "at": "2026-12-26T00:31+03:00",
    "note": "align done"
+  },
+  "footage": {
+   "at": "2026-12-26T00:34+03:00",
+   "note": "18 Pixabay clips, in-points in prep.py"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/quds-doc"
