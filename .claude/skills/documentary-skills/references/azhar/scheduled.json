@@ -1,20 +1,18 @@
 {
  "youtube_video": {
-  "job_id": "3799834d14fb4108bc90b2f1b91df992",
-  "request_id": "b7b4ec05ab84433599c0af70c0534df6",
-  "upload": "2026-12-25T18:35:00+03:00",
-  "public_at": "2027-01-22T18:00:00+03:00",
-  "video_id": "HMLCL946Imw",
-  "playlist": "PLRM2Pmr5fKvA"
+  "job_id": "cdc912e7b1bd48d8aa602b2a95bf765f",
+  "request_id": "8cb465b3e6424d97a40f49fb234b6efd",
+  "upload": "2026-12-25T21:03:00+03:00",
+  "public_at": "2027-01-22T18:00:00+03:00"
  },
  "facebook": {
-  "job_id": "7d587949617146f7a78008bfdade15d7",
-  "request_id": "156687ef97d6417c81802d186995fa23",
+  "job_id": "15a930f3cd774e478edaecbee6938745",
+  "request_id": "468159cbc5ae4dfdbf1c2ee0a074b166",
   "scheduled": "2027-01-22T21:00:00+03:00"
  },
- "short_link_pending": false,
+ "short_link_pending": true,
  "drive": {
-  "film": "11ak6TBVuada4xn0Ept8xLx25gQNhnuht",
+  "film": "1hfWbR66a9AYoovtrOyj4SpH9Kl86tFou",
   "tiktok": "1DMuA6gdfp28qHd-BjtBQ2Pisd4zQT6NC",
   "short": "1BcBI11wslhpbGQmlWv3AlhFNayNctz5b"
  },
@@ -27,5 +25,15 @@
   "job_id": "6ab6ae25136e47f49e2b0c93a87c13c7",
   "request_id": "9bbe32f8bf7e48e9a807efc74b6d11bd",
   "scheduled": "2027-01-23T13:00:00+03:00"
+ },
+ "replaced": {
+  "reason": "Content ID claim on Islam Sobhi's Al-Kahf; re-cut with Mohamed Obada 2026-12-25",
+  "youtube_old": "HMLCL946Imw",
+  "facebook_cancelled": "7d587949617146f7a78008bfdade15d7",
+  "drive_old": {
+   "film": "11ak6TBVuada4xn0Ept8xLx25gQNhnuht",
+   "tiktok": "1DMuA6gdfp28qHd-BjtBQ2Pisd4zQT6NC",
+   "short": "1BcBI11wslhpbGQmlWv3AlhFNayNctz5b"
+  }
  }
 }
