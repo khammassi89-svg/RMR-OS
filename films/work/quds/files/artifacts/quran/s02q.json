@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s02q.wav",
+ "duration": 28.91,
+ "surah": 17,
+ "surah_name": "الإسراء",
+ "from": 1,
+ "to": 1,
+ "reciter": "obada",
+ "reciter_ar": "محمد عبادة",
+ "basmala": true,
+ "basmala_by": "obada",
+ "matched_words": "exact",
+ "sadaqa_start": 26.36,
+ "verses": [
+  {
+   "n": 1,
+   "text": "سُبۡحَٰنَ ٱلَّذِيٓ أَسۡرَىٰ بِعَبۡدِهِۦ لَيۡلٗا مِّنَ ٱلۡمَسۡجِدِ ٱلۡحَرَامِ إِلَى ٱلۡمَسۡجِدِ ٱلۡأَقۡصَا ٱلَّذِي بَٰرَكۡنَا حَوۡلَهُۥ لِنُرِيَهُۥ مِنۡ ءَايَٰتِنَآۚ إِنَّهُۥ هُوَ ٱلسَّمِيعُ ٱلۡبَصِيرُ"
+  }
+ ],
+ "reference": "سورة الإسراء: ١",
+ "source_audio": "https://www.youtube.com/watch?v=k0WRcIQ0VVE",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@mohoobada"
+}
