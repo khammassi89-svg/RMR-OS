@@ -67,6 +67,13 @@ for a, b in css.items():
 # chapter card should not carry a right-aligned rule
 s = sub(s, 'tl.fromTo("#cr-roll", {y:1080}', f'tl.fromTo("#cr-roll", {{y:{H}}}')
 s = sub(s, 'offsetHeight - 760)', 'offsetHeight - 1500)')
+# artifacts/focus.json {clip name: subject centre 0..1}: keep an off-centre subject inside the tall crop
+FOC = os.path.join(ROOT, "artifacts/focus.json")
+if os.path.exists(FOC):
+    import json
+    for n, c in json.load(open(FOC)).items():
+        x = max(0, min(100, round((c * IMG_W - W / 2) / (IMG_W - W) * 100)))
+        s = re.sub(rf'(src="assets/video/{re.escape(n)}\.mp4"[^>]*style=")', rf'\g<1>object-position:{x}% 50%;', s)
 open(os.path.join(HV, "index.html"), "w").write(s)
 
 # ---------- tactical battle maps: rebuilt for the tall frame ----------

@@ -243,7 +243,7 @@ When the script quotes the Quran, the verse is heard in a real recitation, never
 ## 8. Vertical cut for TikTok, Shorts and Reels
 
 `python build_vertical.py` runs build.py, then writes `hf-v/` at 1080x1920:
-- Footage is centre-cropped.
+- Footage is centre-cropped, unless `artifacts/focus.json` gives the clip a subject centre (0..1).
 - The map plate is scaled to fill the height and the camera is recentred, with labels above their pins.
 - The chapter card sits in the upper third, quotes and the title are narrower, and the credits use the full width.
 - Subtitles sit 560 px above the bottom, clear of the TikTok UI, at 54 px.
