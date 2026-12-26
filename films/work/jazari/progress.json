@@ -4,6 +4,10 @@
   "quran": {
    "at": "2026-12-27T01:05+03:00",
    "note": "script, sources, tts lite, align, map PASS, recitation 36:38-40"
+  },
+  "qa": {
+   "at": "2026-12-27T02:29+03:00",
+   "note": "روجعت اللقطات في النسختين وينتظر التصدير"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/jazari-doc"
