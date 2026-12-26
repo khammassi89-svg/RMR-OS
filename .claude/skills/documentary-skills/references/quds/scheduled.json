@@ -4,9 +4,9 @@
   "request_id": "ef03e8c5305b4fa48649de996d90fc4e",
   "upload": "2026-12-26T02:12:00+03:00",
   "public_at": "2027-01-24T18:00:00+03:00",
-  "video_id": null,
-  "note": "2026-12-26 02:12 Mecca: youtube_project_daily_upload_limit; Upload-Post retries by itself at about 11:46 Mecca",
-  "captions_to_check": true
+  "video_id": "cRKHG9svz0k",
+  "note": "uploaded 2026-12-26 11:46 Mecca by the automatic retry; Arabic captions arrived",
+  "captions_to_check": false
  },
  "tiktok": {
   "job_id": "02d986fab76c4d7e9458d34bee1c50c2",
@@ -23,7 +23,7 @@
   "request_id": "18462bbea45d411b89261ea8328df37f",
   "scheduled": "2027-01-25T13:00:00+03:00"
  },
- "short_link_pending": true,
+ "short_link_pending": false,
  "drive": {
   "film": "1K_FG11GV5stGZbJKCRUvju2GgM8MsQ41",
   "tiktok": "15iOPXjTpC4jG205fUwob9q-GXzXUNKZG",
