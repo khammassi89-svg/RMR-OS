@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-26T03:34+03:00",
    "note": "gemini-3.8-flash-tts, 1 pass"
+  },
+  "align": {
+   "at": "2026-12-26T03:35+03:00",
+   "note": "clean"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/umayyad-doc"
