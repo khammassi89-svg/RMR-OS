@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-26T13:23+03:00",
    "note": "gemini-3.8-flash-tts, 5 requests"
+  },
+  "align": {
+   "at": "2026-12-26T13:23+03:00",
+   "note": "trim .6, voice check"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/haytham-doc"
