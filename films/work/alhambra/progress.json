@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-26T06:25+03:00",
    "note": "voice made, trimmed"
+  },
+  "align": {
+   "at": "2026-12-26T06:25+03:00",
+   "note": "aligned, voice_check clean"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/alhambra-doc"
