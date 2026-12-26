@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-26T13:23+03:00",
    "note": "script and sources"
+  },
+  "tts": {
+   "at": "2026-12-26T13:23+03:00",
+   "note": "gemini-3.8-flash-tts, 5 requests"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/haytham-doc"
