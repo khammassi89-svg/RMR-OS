@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-26T03:18+03:00",
    "note": "Damascus script, 15 sections, sources checked"
+  },
+  "tts": {
+   "at": "2026-12-26T03:34+03:00",
+   "note": "gemini-3.8-flash-tts, 1 pass"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/umayyad-doc"

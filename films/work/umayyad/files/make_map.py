@@ -44,9 +44,9 @@ def plate(clon, clat, zf, W=1920, H=1080, out=None):
     return px
 
 PLACES = {  # lon, lat
-    "quds": (35.23, 31.78), "madinah": (39.6, 24.47), "makkah": (39.83, 21.42), "dimashq": (36.3, 33.5), "halab": (37.16, 36.2), "baghdad": (44.4, 33.3), "siqilliya": (14.2, 37.6), "istanbul": (28.95, 41.0), "maghrib": (-6.0, 33.0),
+    "dimashq": (36.3, 33.51), "makkah": (39.83, 21.42), "gharnata": (-3.6, 37.18), "baghdad": (44.4, 33.3), "halab": (37.16, 36.2), "samarqand": (66.96, 39.65), "madinah": (39.6, 24.47), "istanbul": (28.95, 41.0),
 }
-SQ = (("sham", 35.2, 32.0, 8.0),)
+SQ = (("sham", 38.0, 33.4, 6.6),)
 if __name__ == "__main__":
     C = (31.0, 32.0, 5.0)
     px = plate(*C, out=os.path.join(ROOT, "hf/assets/map/region.jpg"))
