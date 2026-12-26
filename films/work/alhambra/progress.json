@@ -1,0 +1,10 @@
+{
+ "slug": "alhambra",
+ "stages": {
+  "script": {
+   "at": "2026-12-26T06:17+03:00",
+   "note": "script and sources"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/alhambra-doc"
+}
