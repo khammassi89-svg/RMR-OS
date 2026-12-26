@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-27T00:17+03:00",
    "note": "script and sources"
+  },
+  "tts": {
+   "at": "2026-12-27T00:28+03:00",
+   "note": "flash-lite voice; map AI plate PASS"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/battuta-doc"
