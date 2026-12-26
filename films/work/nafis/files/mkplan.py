@@ -1,4 +1,4 @@
-M={'dim':'[("dimashq", None, 2.0)]','rihla':'[("dimashq", None, 1.9), ("qahira", "dimashq", 2.1)]','berlin':'[("berlin", None, 1.7)]','far':'[("qahira", None, 1.35), ("berlin", "qahira", 1.35)]','fri':'[("freiburg", None, 1.7)]'}
+M={'dim':'[("dimashq", None, 2.0)]','rihla':'[("dimashq", None, 1.9), ("qahira", "dimashq", 2.1)]','berlin':'[("berlin", None, 1.7)]','far':'[("berlin", None, 2.2)]','fri':'[("freiburg", None, 1.7)]'}
 P={
 "s01":"p233623 m:berlin@ألمانيا ai_makhtut@عربيٍّ p24516@القلب p44777@الدم ai_raff@كان#1 ai_zuqaq@لكنّ ai_rufuf@اسمه",
 "TITLE":"p214938",
@@ -12,7 +12,7 @@ P={
 "s09":"p358693 t:dawra@قال p6998@هذه p91069@القلب ai_qalam_b@بل p140648@ونعرف",
 "s10":"ai_majlis2_b p14207@لكنه p366849@لكلّ p330898@والدم p364783@قال",
 "s10q":"p81518/12 p126442/11",
-"s11":"ai_maktab_b t:shamil@فهرسه ai_qalam2_b@ورُوي p41300@تبقى ai_waraq2_b@ومن ai_iwan@وكان#1",
+"s11":"ai_maktab_b t:shamil@فهرسه ai_qalam2_b@قال p41300@تبقى ai_waraq2_b@ومن ai_iwan@وكان#1",
 "s12":"ai_kas ai_iwan2@وقد ai_kas2@بشيءٍ ai_kas_b@فأبى ai_zuqaq_b@ومات ai_iwan_b@فترك ai_asirra@كلّها ai_bimar@البيمارستان",
 "s13":"ai_raff_b t:zaman@السادس ai_makhtut2@هل m:far@أما",
 "s14":"ai_makhtut_b m:fri@وكتب ai_makhtut2_b@وتحقّق ai_asirra2@فعرف ai_maktab2_b@يدير p129525@طريق ai_zuqaq2_b@ردّ ai_bimar_b@لأنه",

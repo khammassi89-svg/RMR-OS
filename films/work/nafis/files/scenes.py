@@ -23,16 +23,16 @@ def seg(e,a,k,x0,y0,x1,y1,n,side,t0,dt,cue=None):   # a ray drawn piece by piece
         f,g=(i+.08)/n,(i+.92)/n;q=f'{k}{i}';e[q]=('zone',ray(x0+(x1-x0)*f,y0+(y1-y0)*f,x0+(x1-x0)*g,y0+(y1-y0)*g),side)
         a.append((f'{cue}+{round(t0+dt*i,2)}' if cue else round(t0+dt*i,3),'show',q))
 el=lambda x,y,rx,ry:[ll(x+rx*math.cos(k/36*2*math.pi),y+ry*math.sin(k/36*2*math.pi)) for k in range(36)]
-heart=lambda:{'ho':('zone',[ll(235*math.cos(k/40*2*math.pi)*(1-.28*max(0,math.sin(k/40*2*math.pi))),75+165*math.sin(k/40*2*math.pi)) for k in range(40)],'n'),'rv':('zone',el(-108,70,78,96),'b'),'lv':('zone',el(108,70,78,96),'a'),'lr':lab('الأيمن',-108,70),'ll':lab('الأيسر',108,70)}
+heart=lambda:{'ho':('walls' if 0 else 'zone',[ll(235*math.cos(k/40*2*math.pi)*(1-.28*max(0,math.sin(k/40*2*math.pi))),75+165*math.sin(k/40*2*math.pi)) for k in range(40)],'n'),'rv':('zone',el(-108,70,78,96),'b'),'lv':('zone',el(108,70,78,96),'a'),'lr':lab('الأيمن',-108,70),'ll':lab('الأيسر',108,70)}
 # Galen: hidden pores in the wall between the two sides
 e=heart();a=[(0.0,'show',q) for q in e]
 for k in range(4): e[f'po{k}']=('zone',rect(-24,8+38*k,24,18+38*k),'c');a.append((f'@مسامّ+{.15*k:.2f}','show',f'po{k}'))
-seg(e,a,'pt',-85,122,85,122,6,'c',.7,.07,'@مسامّ')
+seg(e,a,'pt',-85,100,85,100,6,'c',.7,.07,'@مسامّ')
 e['lj']=lab('الجدار بينهما',0,-125);a.append(('@الجدار','show','lj'))
 S['jalinus']=dict(clay,title='قول جالينوس',year='رسمٌ توضيحي للقلب',legend=[('b','الجانب الأيمن'),('a','الجانب الأيسر'),('c','المسامّ التي ظنّها')],els=e,acts=a)
 # two chambers, not three
 e=heart();a=[(0.0,'show',q) for q in e]
-e['bt']=('zone',el(0,-10,26,58),'c');a+=[(0.0,'show','bt'),('@بطنان','fade','bt')]
+e['bt']=('zone',el(0,-10,26,58),'c');a+=[(0.0,'show','bt'),('@بطنان','fade','bt',0)]
 e['wa']=('zone',rect(-12,-30,12,175),'c');a.append(('@الجدار','show','wa'))
 e['l2']=lab('بطنان فقط',0,-125);a.append(('@بطنان','show','l2'))
 S['bitnan']=dict(clay,title='بطنان لا ثلاثة',year='رسمٌ توضيحي للقلب',legend=[('b','البطن الأيمن'),('a','البطن الأيسر')],els=e,acts=a)
@@ -61,3 +61,11 @@ t=open('ref/tactics.py').read();i=t.index('SCENES = {');j=t.index('\n}\n',i)+3
 t=t[:i]+'SCENES = {\n'+''.join(f'    "{k}": {v!r},\n' for k,v in S.items())+'}\n'+t[j:]
 t=re.sub(r'name in \([^)]*\) else "Imagery',f'name in {tuple(CL)!r} else "Imagery',t)
 open('tactics.py','w').write(t)
+# strong shapes on a dark clay plate (the template is kept in the skill)
+from PIL import Image
+t=open('tactics.py').read()
+t=t.replace('fill-opacity=".38" stroke="{f}" stroke-width="5" stroke-dasharray="14 8"','fill-opacity=".72" stroke="{f}" stroke-width="5"').replace('"b": ("#8fa3b8"','"b": ("#7ba7d4"')
+open('tactics.py','w').write(t)
+im=Image.open('/home/user/RMR-OS/.claude/skills/documentary-skills/templates/clay.jpg').point(lambda v:int(v*.52))
+for n in S:
+    im.save(f'hf/assets/map/tac_{n}.jpg',quality=93);im.rotate(90,expand=True).save(f'hf/assets/map/tac_{n}_v.jpg',quality=93)
