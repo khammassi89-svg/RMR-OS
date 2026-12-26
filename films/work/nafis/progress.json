@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-26T22:37+03:00",
    "note": "16:9 rendered and on Drive; YouTube+Facebook scheduled (artifacts/publish/scheduled.json); vertical rendering"
+  },
+  "scheduled": {
+   "at": "2026-12-26T23:03+03:00",
+   "note": "all four"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/nafis-doc"
