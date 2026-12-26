@@ -16,6 +16,10 @@
   "tts": {
    "at": "2026-12-26T21:31+03:00",
    "note": "gemini-3.8-flash-lite-tts, whole film (flash daily cap)"
+  },
+  "stills": {
+   "at": "2026-12-26T21:31+03:00",
+   "note": "five nano_banana_2 grids"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/nafis-doc"
