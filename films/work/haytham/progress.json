@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-26T13:48+03:00",
    "note": "check 0 errors"
+  },
+  "qa": {
+   "at": "2026-12-26T13:48+03:00",
+   "note": "contact sheets ok, footage OK, voice clean"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/haytham-doc"
