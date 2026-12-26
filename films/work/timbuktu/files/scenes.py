@@ -59,7 +59,7 @@ for i,(x,y) in enumerate(P):
 for i in range(18):
     x,y=P[i%9];e[f't{i}']=('unit',*ll(-190+(i%9)*48,-190+(i//9)*50),'a','sq',1);a+=[(0.0,'show',f't{i}'),(round(.10+.02*i,2),'move',f't{i}',*ll(x-16+32*(i//9),y))]
 a+=[('@غرق','fade','b2',.12),('@غرق','fade','t2',.12),('@غرق','fade','t11',.12)]
-S['tawzi']=dict(clay,title='صندوقان في كل قارب',year='شتاء ٢٠١٣م',legend=[('a','الصناديق'),('n','القوارب'),('b','النهر')],els=e,acts=a)
+S['tawzi']=dict(clay,title='قليلٌ في كل قارب',year='شتاء ٢٠١٣م',legend=[('a','الصناديق'),('n','القوارب'),('b','النهر')],els=e,acts=a)
 CL=list(S)
 t=open('ref/tactics.py').read();i=t.index('SCENES = {');j=t.index('\n}\n',i)+3
 t=t[:i]+'SCENES = {\n'+''.join(f'    "{k}": {v!r},\n' for k,v in S.items())+'}\n'+t[j:]
