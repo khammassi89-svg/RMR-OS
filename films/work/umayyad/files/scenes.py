@@ -4,7 +4,7 @@ sys.path.insert(0,'.')
 from make_map import world_px
 C=(31.25,30.03);Z=13;CX,CY=world_px(*C,Z);N=256*2**Z
 def ll(x,y):
-    X,Y=CX+x*.85,CY+y*.85-112;return (round(X/N*360-180,5),round(math.degrees(math.atan(math.sinh(math.pi*(1-2*Y/N)))),5))
+    X,Y=CX+x*1.15,CY+y*1.15-60;return (round(X/N*360-180,5),round(math.degrees(math.atan(math.sinh(math.pi*(1-2*Y/N)))),5))
 def rect(x0,y0,x1,y1): return [ll(x0,y0),ll(x1,y0),ll(x1,y1),ll(x0,y1)]
 box=lambda x,y,r:rect(x-r,y-r,x+r,y+r)
 def line(ps,w):
@@ -13,7 +13,8 @@ def line(ps,w):
         a,b=ps[max(0,i-1)],ps[min(len(ps)-1,i+1)];l=math.hypot(b[0]-a[0],b[1]-a[1]);nx,ny=-(b[1]-a[1])/l*w/2,(b[0]-a[0])/l*w/2
         L.append(ll(x+nx,y+ny));R.append(ll(x-nx,y-ny))
     return L+R[::-1]
-clay=dict(center=C,zoom=Z,vcenter=C,vzoom=Z)
+clay=dict(center=C,zoom=Z,vcenter=C,vzoom=Z-.436)
+circ=lambda x,y,r:[ll(x+r*math.cos(k/36*2*math.pi),y+r*math.sin(k/36*2*math.pi)) for k in range(36)]
 lab=lambda t,x,y:('label',*ll(x,y),t,'plain')
 S={}
 # the river and its branches
@@ -45,25 +46,25 @@ D=(36.3,33.51)
 SQ=dict(center=(38.0,33.2),zoom=7.0,vcenter=(38.0,33.4),vzoom=6.75)
 e={'cd':('castle',*D,'a'),'ld':('label',*D,'دمشق','below')}
 a=[(0.0,'show','cd'),(0.0,'show','ld')]
-for i,(p,q,t,lx,ly) in enumerate((((37.16,36.2),(36.2,35.0),'حلب',38.1,36.6),((44.0,33.6),(40.5,35.0),'العراق',44.0,32.7),((31.6,30.3),(33.2,32.6),'مصر',31.9,29.6),((39.4,27.4),(38.6,30.6),'الحجاز',39.8,26.9),((40.2,36.9),(38.6,35.7),'الجزيرة',41.2,37.2))):
+for i,(p,q,t,lx,ly) in enumerate((((37.16,36.2),(36.2,35.0),'حلب',38.1,36.6),((44.0,33.6),(40.5,35.0),'العراق',44.0,32.7),((31.6,30.3),(33.2,32.6),'مصر',31.9,29.6),((39.4,27.4),(38.6,30.6),'الحجاز',39.8,26.9))):
     ex,ey=p[0]+(D[0]-p[0])*.88,p[1]+(D[1]-p[1])*.88;e[f'r{i}']=('arrow',[p,q,(ex,ey)],'n');e[f'l{i}']=('label',lx,ly,t,'plain');a+=[(round(.06+.15*i,2),'show',f'l{i}'),(round(.08+.15*i,2),'show',f'r{i}')]
 S['rasas']=dict(SQ,title='رصاصٌ من كل إقليم',year='سقف الجامع',legend=[('n','طرق الرصاص')],els=e,acts=a)
 # the fire of 461
 e={'jm':('walls',rect(-260,-170,260,40),'a'),'lj':lab('الجامع',0,-60),'kh':('zone',rect(-110,110,110,210),'n'),'lk':lab('دار الإمارة',0,262),'f1':('fire',*ll(0,160),1.7),'f2':('fire',*ll(-60,10),1.5),'f3':('fire',*ll(110,-30),1.6),'f4':('fire',*ll(-170,-90),1.6),'f5':('fire',*ll(200,-120),1.5),
  'u1':('unit',*ll(-380,150),'b','ci',7),'u2':('unit',*ll(380,150),'n','tri',7)}
-S['harik']=dict(clay,title='النار تنتقل إلى الجامع',year='شعبان ٤٦١هـ',legend=[('a','الجامع'),('n','الدار المجاورة')],els=e,acts=[(0.0,'show',k) for k in ('jm','lj','kh','lk','u1','u2')]+[(.05,'move','u1',*ll(-230,150)),(.05,'move','u2',*ll(230,150)),('@وأُلقيت','show','f1'),('@فوصلت','show','f2'),('@فوصلت+0.5','show','f3'),('@فوصلت+0.9','show','f4'),('@فوصلت+1.3','show','f5')])
+S['harik']=dict(clay,title='النار تنتقل إلى الجامع',year='شعبان ٤٦١هـ',legend=[('a','الجامع'),('n','الدار المجاورة')],els=e,acts=[(0.0,'show',k) for k in ('jm','lj','kh','lk','u1','u2')]+[(.05,'move','u1',*ll(-230,150)),(.05,'move','u2',*ll(230,150)),('@وأُلقيت','show','f1'),('@فوصلت','show','f2'),('@فوصلت+0.2','show','f3'),('@فوصلت+0.4','show','f4'),('@فوصلت+0.6','show','f5')])
 # the water clock: twelve doors, two bowls
 e={};a=[]
 for i in range(12):
     t=math.pi*(1-i/11);x,y=330*math.cos(t),70-250*math.sin(t);e[f'd{i}']=('zone',box(x,y,27),'n');a+=[(0.0,'show',f'd{i}'),(round(.12+.066*i,3),'side',f'd{i}','a')]
 for k,x in (('l',-130),('r',130)):
-    e['w'+k]=('ring',*ll(x,190),44,'a');e['f'+k]=('zone',[ll(x-24,0),ll(x+24,0),ll(x,46)],'a');e['a'+k]=('arrow',[ll(x,55),ll(x,95),ll(x,135)],'a');a+=[(0.0,'show','w'+k),(0.0,'show','f'+k),(.3,'show','a'+k)]
+    e['w'+k]=('zone',circ(x,190,44),'a');e['f'+k]=('zone',[ll(x-24,0),ll(x+24,0),ll(x,46)],'a');e['a'+k]=('arrow',[ll(x,55),ll(x,95),ll(x,135)],'a');a+=[(0.0,'show','w'+k),(0.0,'show','f'+k),(.3,'show','a'+k)]
 e['lt']=lab('بازٍ وطست',0,195);a.append((.1,'show','lt'))
 S['saa']=dict(clay,title='ساعة باب جيرون',year='اثنا عشر بابًا',legend=[('n','بابٌ مفتوح'),('a','بابٌ أُغلق')],els=e,acts=a)
 # the moon model, side by side
 e={};a=[]
 for k,x,c,t in (('s',-235,'a','ابن الشاطر'),('k',235,'b','كوبرنيكوس')):
-    e['o'+k]=('ring',*ll(x,0),165,c);e['p'+k]=('ring',*ll(x+118,-118),56,c);e['q'+k]=('ring',*ll(x+165,-150),20,'n');e['e'+k]=('zone',box(x,0,12),'n');e['l'+k]=lab(t,x,255)
+    e['o'+k]=('zone',circ(x,0,165),c);e['p'+k]=('zone',circ(x+117,-117,56),c);e['q'+k]=('zone',circ(x+157,-157,20),'n');e['e'+k]=('zone',box(x,0,12),'n');e['l'+k]=lab(t,x,255)
     z=0.0 if k=='s' else '@كوبرنيكوس';a+=[((round(.05*j,2) if k=='s' else (z if j==0 else f'{z}+{.3*j:.1f}')),'show',q+k) for j,q in enumerate('leopq')]
 S['qamar']=dict(clay,title='نموذجان للقمر',year='دائرةٌ على دائرة',legend=[('a','دمشق · القرن الثامن الهجري'),('b','بولندا · القرن العاشر الهجري')],els=e,acts=a)
 # a committee in every quarter, then the cart road

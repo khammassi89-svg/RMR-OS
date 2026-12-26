@@ -4,9 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageFilter
 import cv2,numpy as np
 C={i:(1,None) for i in "165947 80292 201359 67722 287510 216134 210602 31440 246486".split()}
-C|={'176665':(1,(0,0,.5)),'179344':(1,(.1,0,.62)),'190335':(.5,(.1,0,.72)),'220945':(1,None),'36098':(5,None),'62545':(.3,None),'140026':(1,(.2,0,.62),15.5),'103396':(1,(0,0,.62),15.5),'160472':(.1,None,11.6),'243399':(2,None,15.5)}
-Q={n:(None,[]) for n in 'sahn zuqaq ghouta bab fusayfisa karma ifriz rasas mismar harik ramad mujallad saa saalayl mizwala araba jadid bina hammam'.split()}|{
- 'jami':((.4,.08,.6),[]),'sahn2':((.38,.38,.55),[]),'zuqaq2':((.42,.38,.58),[]),'bab2':((.22,.1,.58),[]),'fusayfisa2':((.0,.02,.56),[]),'ifriz2':((.42,.22,.56),[]),'karma2':((.3,.05,.62),[]),'rasas2':((.45,.3,.55),[]),'mizan':((.1,.35,.55),[]),'mismar2':((.25,.2,.55),[]),
+C|={'176665':(1,(0,0,.5)),'179344':(1,(.1,0,.62)),'190335':(.5,(.05,.2,.52)),'220945':(1,None),'36098':(5,None),'62545':(.3,None),'140026':(1,(.2,0,.62),15.5),'103396':(1,(0,0,.62),15.5),'160472':(.1,None,11.6),'243399':(2,None,15.5)}
+Q={n:(None,[]) for n in 'sahn zuqaq ghouta bab fusayfisa karma ifriz rasas mismar harik ramad mujallad saa saalayl mizwala araba jadid bina hammam manara sahnlayl qubbad shubbak bayt alwah naqqash sanduq'.split()}|{
+ 'manara':((.02,0,.55),[]),'qubbad':((.15,.0,.7),[]),'jami':((.4,.08,.6),[]),'sahn2':((.38,.38,.55),[]),'zuqaq2':((.42,.38,.58),[]),'bab2':((.22,.1,.58),[]),'fusayfisa2':((.0,.02,.56),[]),'ifriz2':((.42,.22,.56),[]),'karma2':((.3,.05,.62),[]),'rasas2':((.45,.3,.55),[]),'mizan':((.1,.35,.55),[]),'mismar2':((.25,.2,.55),[]),
  'harik2':((.0,.0,.5),[]),'ramad2':((.25,.15,.5),[]),'mujallad2':((.38,.28,.55),[]),'saa2':((.05,.45,.5),[]),'saalayl2':((.14,.04,.5),[]),'mizwala2':((.18,.42,.58),[]),'jadid2':((.25,.4,.55),[]),'bina2':((.0,.42,.55),[])}
 PH={'jami':('3120492',(0,.12,1,1)),'jami2':('4033529',(0,.04,.8,1)),'qubba':('4033529',(0,0,.5,1)),'qubba2':('4033529',(.03,0,.66,1)),'saqf':('4033529',(0,.2,.5,1)),'wudu':('1886421',(.08,0,.84,1)),'wudu2':('1886421',(.22,.08,.56,1)),'shajara':('1886421',(.46,0,.5,1)),'riwaq':('4033533',(.42,.05,.58,1)),'riwaq2':('4033533',(.45,.35,.55,1)),'khazna':('3120492',(.05,.17,.5,1)),'khazna2':('3120492',(0,.3,.62,1)),'shaqf':('5141532',(.49,.56,.51,1)),'masamir':('1314070',(0,.1,1,1)),'rufuf':('1157904',(0,.08,1,1))}
 D=['in','right','out','left']
@@ -41,6 +41,8 @@ def fixai(n):
     if n=='mizwala':im=soft(im,(0,.44,1,.505),2.2);im=inpaint(im,[(.555,.255,.62,.31)],4)
     if n=='ghouta':im=inpaint(im,[(.56,0,.74,.10)],4)
     if n=='karma':im=patch(im,(.615,.85,.70,.93),-.12,.0)
+    if n=='manara':im=soft(im,(0,.51,.24,.6),2);im=soft(im,(.385,.44,1,.7),2.5)
+    if n=='qubbad':im=soft(im,(.44,.17,.555,.32),3)
     if n=='zuqaq':im=soft(im,(.40,.43,.52,.60),1.5)
     return im
 def fixph(i,im):
