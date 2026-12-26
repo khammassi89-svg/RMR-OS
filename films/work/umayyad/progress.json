@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-26T03:57+03:00",
    "note": "88+ shots, both cuts"
+  },
+  "qa": {
+   "at": "2026-12-26T03:59+03:00",
+   "note": "check 0 errors both cuts, contact sheets read"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/umayyad-doc"
