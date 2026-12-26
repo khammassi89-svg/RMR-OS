@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-26T03:59+03:00",
    "note": "check 0 errors both cuts, contact sheets read"
+  },
+  "renders": {
+   "at": "2026-12-26T05:22+03:00",
+   "note": "both cuts and the Short"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/umayyad-doc"
