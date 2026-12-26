@@ -38,8 +38,8 @@
    "note": "done"
   },
   "qa": {
-   "at": "2026-12-26T19:52+03:00",
-   "note": "done"
+   "at": "2026-12-26T20:31+03:00",
+   "note": "16:9 rendered and scheduled (YouTube, Facebook; ids in publish/scheduled.json); vertical rendering"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/biruni-doc"
