@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-26T20:31+03:00",
    "note": "16:9 rendered and scheduled (YouTube, Facebook; ids in publish/scheduled.json); vertical rendering"
+  },
+  "renders": {
+   "at": "2026-12-26T20:55+03:00",
+   "note": "both cuts and the Short rendered, QA passed"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/biruni-doc"
