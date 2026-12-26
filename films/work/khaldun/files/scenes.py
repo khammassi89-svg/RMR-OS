@@ -47,7 +47,7 @@ S['ajyal']=dict(clay,title='ثلاثة أجيال',year='عمر الدولة ف�
 # twelve quires about the Maghrib
 e={};a=[]
 for k in range(12):
-    x,y=330-(k%6)*132,-75+(k//6)*170;e[f'kr{k}']=('zone',rect(x-48,y-62,x+48,y+62),'b' if k%2 else 'a');a.append((f'@اثنتي+{.09*k:.2f}','show',f'kr{k}'))
+    x,y=330-(k%6)*132,-75+(k//6)*170;e[f'kr{k}']=('zone',rect(x-48,y-62,x+48,y+62),'b' if k%2 else 'a');a.append((f'@خلدون+{.16*k:.2f}','show',f'kr{k}'))
 S['karras']=dict(clay,title='اثنتا عشرة كرّاسة',year='بلاد المغرب مكتوبةً لتيمورلنك',legend=[('a','كراريس صغيرة في وصف المغرب')],els=e,acts=a)
 CL=list(S)
 t=open('ref/tactics.py').read();i=t.index('SCENES = {');j=t.index('\n}\n',i)+3

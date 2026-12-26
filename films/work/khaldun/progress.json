@@ -4,6 +4,10 @@
   "maps": {
    "at": "2026-12-27T00:57+03:00",
    "note": "script, sources, tts lite, align, recitation 2:156-157, map PASS"
+  },
+  "qa": {
+   "at": "2026-12-27T01:32+03:00",
+   "note": "المرحلة qa مكتملة"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/khaldun-doc"
