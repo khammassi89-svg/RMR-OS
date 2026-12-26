@@ -1,21 +1,21 @@
-M={'kath':'[("kath", None, 1.8)]','rayy':'[("kath", None, 1.7), ("rayy", "kath", 1.7)]','two':'[("baghdad", None, 1.35), ("kath", "baghdad", 1.35)]','jurjan':'[("jurjan", None, 1.9)]','ghazna':'[("kath", None, 1.7), ("ghazna", "kath", 1.7)]','sinjar':'[("sinjar", None, 1.9)]','nandana':'[("nandana", None, 1.9)]'}
+M={'dim':'[("dimashq", None, 2.0)]','rihla':'[("dimashq", None, 1.9), ("qahira", "dimashq", 2.1)]','berlin':'[("berlin", None, 1.7)]','far':'[("qahira", None, 1.35), ("berlin", "qahira", 1.35)]','fri':'[("freiburg", None, 1.7)]'}
 P={
-"s01":"ai_qimma p226572@ينتظر ai_usturlab@آلةٌ p138917@نظر ai_qimma2@وقاس p203406@زاويةٌ ph_skardu@ومن ai_kura@حسب p134738@اسمه",
-"TITLE":"p181014",
-"s02":"ph_khiva dive@سنة m:kath@كاث ai_kath@ومن ai_kutub@معناها ai_kutub2@تعلّم ai_usturlab_b@وفي ai_kura2@وحسب",
-"s03":"ai_kath_b m:rayy@ففرّ ai_zuqaq@فقيرًا ph_qimam@وهناك ai_suds@آلةً ai_suds2@ليكون ai_layl@لكنّ ai_suds_b@ثقل ai_usturlab2@تعلّم ai_kura_b@مهما",
-"s04":"ai_layl_b ai_kusuf2_b@القمر ai_kusuf@ويرصده t:kusuf@الكسوف p285511@ومن m:two@تبعد",
-"s05":"m:jurjan ai_jurjan@كتب ai_kutub_b@كتاب ai_khizana@تقاويم ai_qasr@وعرض ai_qasr2@فأبى ph_khiva_b@وروى ai_zuqaq_b@مرّ ai_kusuf2@فهمّ ai_fajr@وأنشد",
-"s06":"m:ghazna ai_qasr_b@ويحكي ai_diwan@وهمّ ai_usturlab2_b@إمام ai_ghazna@وحمله ph_afghan@وجد ai_kabul@حين ai_kabul2@صنع",
-"s07":"ai_ghazna2 p47615@حكى p146629@شمسًا ai_diwan2@فغضب ai_ghazna_b@فقال p134822@بل#1 ai_kura2_b@ثم p200449@ونجا",
-"s08":"p302807 ai_nakhl@وتعلّم ai_fina@وكتب ai_nakhl2@ثم ai_fina2@وقال ai_nakhl_b@وإنما p395065@نقل ai_fina_b@ترك",
-"s09":"p206370 m:sinjar@أرسل ai_habl@فمشوا ai_habl2@حتى p140469@وجدوها ai_kabul_b@أراد ai_habl_b@أرضًا p236234@لكنه",
-"s10":"m:nandana ai_nandana@قرب t:irtifa@قاس ai_nandana2@ذراعًا ai_qimma_b@فقستُ t:muthallath@ووجد",
-"s11":"p303014 p199958@على ai_fajr2@والمعروف ai_layl2@لكنّ ai_habl2_b@قارن ai_fajr_b@وقال p139312@قال",
-"s11q":"p119242/12 p199956/11",
-"s12":"p225544 ai_biir@الذين ai_biir2@يُخرجون ph_fossil@كُسرت p122640@فكتب p259359@فهم p155558@يصير#1 ai_mizan@ووزن ai_mizan2@إناءٍ ai_mizan_b@ثقل",
-"s13":"ai_khizana_b ai_fidda@وبلغ p219323@بحمل ai_fidda2@فردّ ai_fajr2_b@وقيل ai_ghurfa@إلا",
-"s14":"ai_ghurfa2 ai_nandana_b@فسأله ai_kutub2_b@قال ai_ghurfa_b@فأجابه ai_layl2_b@ألا ai_ghurfa2_b@فأعادها ai_zuqaq2@وخرج ai_ghazna2_b@توفّي ph_afghan_b@قاس ai_qimma2_b@وبقي",
+"s01":"p233623 m:berlin@ألمانيا ai_makhtut@فوقعت p24516@القلب p44777@الدم ai_raff@كان ai_zuqaq@لكنّ ai_rufuf@اسمه",
+"TITLE":"p214938",
+"s02":"ai_dimashq dive@قرب m:dim@دمشق ph_umawi@وتعلّم ai_attar@شيخ ai_rufuf2@ولم m:rihla@رحل ph_tulun@وجلس",
+"s03":"ai_aqlam ai_maktab2@الحائط ai_maktab@يكتب#0 p22589@وصفوه ai_qalam@تعب ai_aqlam2@وتناول",
+"s04":"ai_zuqaq2 ai_hammam@حمّامًا ai_hammam2@وبينما ai_thiyab@الثياب ai_waraq@دواةً ai_waraq2@وأخذ p2344@عاد ph_tulun_b@كانت",
+"s05":"ai_majlis p215149@كان ai_majlis2@فصلّيا ai_rufuf_b@ينتقلان p137002@كان#1 p203922@وابن ai_fajr@وبقيا ai_fajr2@فقال ai_rufuf2_b@وأما",
+"s06":"ai_attar2 ai_taam@غذاءً p167320@وما ai_attar_b@وضاق ai_taam2@إذا ai_asirra_b@وشكا p203878@وأنا ai_aqlam_b@لم#1",
+"s07":"ai_attar2_b ai_raff2@جالينوس t:jalinus@قال p384776@لم ai_majlis_b@لكنّ ai_waraq_b@وقال ph_umawi_b@ومضت",
+"s08":"ai_fajr_b ai_aqlam2_b@كتب p186706@الشريعة ai_qalam2@وأنه ai_fajr2_b@لكنه p40727@وافق t:bitnan@بلغ p132432@والتشريح",
+"s09":"p358693 t:dawra@قال p6998@هذه p91069@القلب ai_qalam_b@عروقٍ p140648@ونعرف",
+"s10":"ai_majlis2_b p14207@لكنه p366849@لكلّ p330898@والدم p364783@قال",
+"s10q":"p81518/12 p126442/11",
+"s11":"ai_maktab_b t:shamil@فهرسه ai_qalam2_b@ورُوي p41300@تبقى ai_waraq2_b@ومن ai_iwan@وكان#1",
+"s12":"ai_kas ai_iwan2@وقد ai_kas2@بشيءٍ ai_kas_b@فأبى ai_zuqaq_b@ومات ai_iwan_b@فترك ai_bimar@وقفًا ai_asirra@المرضى ai_bimar2@البيمارستان",
+"s13":"ai_raff_b t:zaman@السادس ai_makhtut2@هل ai_raff2_b@ما m:far@أما",
+"s14":"ai_makhtut_b m:fri@فرايبورغ ai_makhtut2_b@وتحقّق ai_asirra2@فعرف ai_maktab2_b@الحائط p129525@طريق ai_zuqaq2_b@ردّ ai_bimar_b@لأنه",
 }
 o=['PLAN = {']
 for k,v in P.items():

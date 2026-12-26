@@ -22,36 +22,40 @@ def seg(e,a,k,x0,y0,x1,y1,n,side,t0,dt,cue=None):   # a ray drawn piece by piece
     for i in range(n):
         f,g=(i+.08)/n,(i+.92)/n;q=f'{k}{i}';e[q]=('zone',ray(x0+(x1-x0)*f,y0+(y1-y0)*f,x0+(x1-x0)*g,y0+(y1-y0)*g),side)
         a.append((f'{cue}+{round(t0+dt*i,2)}' if cue else round(t0+dt*i,3),'show',q))
-# one eclipse seen from two cities, an hour apart by the local night
-hand=lambda x,y,deg,r,w=9:line([(x,y),(x+r/2*math.sin(math.radians(deg)),y-r/2*math.cos(math.radians(deg))),(x+r*math.sin(math.radians(deg)),y-r*math.cos(math.radians(deg)))],w)
-e={'mn':('zone',circ(0,-150,58),'n'),'lm':lab('القمر',0,-68),'dk':('zone',circ(350,60,78),'n'),'db':('zone',circ(-350,60,78),'n'),'lk':lab('كاث',350,170),'lb':lab('بغداد',-350,170)}
-a=[(0.0,'show',q) for q in e]
-e['mr']=('zone',circ(0,-150,62),'b');a.append(('@واحد','show','mr'))
-seg(e,a,'ry',-55,-120,-285,10,6,'a',.1,.07,'@واحد');seg(e,a,'rz',55,-120,285,10,6,'a',.1,.07,'@واحد')
-e['hb']=('zone',hand(-350,60,-60,64),'a');e['hk']=('zone',hand(350,60,-30,64),'a');a+=[('@قارنا','show','hb'),('@قارنا+0.5','show','hk')]
-e['hg']=('zone',hand(350,60,-60,64,5),'b');a.append(('@ساعة#1','show','hg'))
-e['ls']=lab('الفرق نحو ساعة',0,75);a.append(('@ساعة#1','show','ls'))
-S['kusuf']=dict(clay,title='كسوفٌ واحد وليلان',year='رسمٌ توضيحي',legend=[('n','ساعة الليل في كل مدينة'),('a','لحظة الكسوف')],els=e,acts=a)
-# the height of the mountain from two places on the plain
-e={'gr':('zone',rect(-560,140,560,150),'n'),'mt':('zone',[ll(150,138),ll(240,20),ll(285,-40),ll(340,-150),ll(395,-50),ll(450,30),ll(540,138)],'c')};a=[(0.0,'show','gr'),(0.0,'show','mt')]
-for q,x,c in(('p1',-460,'@موضعين'),('p2',-130,'@موضعين+0.6')):
-    e[q]=('zone',circ(x,140,17),'a');a.append((c,'show',q))
-seg(e,a,'sa',-460,132,336,-146,9,'a',.2,.06,'@موضعين');seg(e,a,'sb',-130,132,336,-146,6,'a',.8,.06,'@موضعين')
-e['pl']=('zone',line([(340,-148),(340,0),(340,138)],10),'b');e['lh']=lab('٦٥٢ ذراعًا',340,-205);a+=[('@ستمئةٍ','show','pl'),('@ستمئةٍ','show','lh')]
-e['l1']=lab('الموضع الأول',-430,205);e['l2']=lab('الموضع الثاني',-130,205);a+=[('@موضعين+0.2','show','l1'),('@موضعين+0.8','show','l2')]
-S['irtifa']=dict(clay,title='ارتفاع الجبل من السهل',year='قرب قلعة نندنة',legend=[('a','خطّ النظر إلى القمة'),('b','ارتفاع الجبل')],els=e,acts=a)
-# the dip of the horizon and the one triangle: summit, horizon, centre of the Earth
-r,cy,py=185,75,-215;th=math.acos(r/(cy-py));tx,ty=r*math.sin(th),cy-r*math.cos(th)
-e={'er':('zone',circ(0,cy,r),'c'),'pk':('zone',[ll(-34,cy-r+4),ll(0,py),ll(34,cy-r+4)],'n')};a=[(0.0,'show','er'),(0.0,'show','pk')]
-seg(e,a,'hz',0,py,330,py,7,'n',.0,.05,'@منخفضًا')
-x2,y2=tx+(tx)*.55,ty+(ty-py)*.55
-seg(e,a,'sg',0,py,x2,y2,8,'a',.5,.05,'@منخفضًا')
-e['ld']=lab('٣٤ دقيقة',285,-160);a.append(('@أربعًا','show','ld'))
-e['lq']=lab('القمة',-85,py+5);a.append(('@القمة','show','lq'))
-e['ho']=('zone',circ(tx,ty,13),'a');e['lu']=lab('الأفق',tx+85,ty+22);a+=[('@الأفق#1','show','ho'),('@الأفق#1','show','lu')]
-e['ce']=('zone',circ(0,cy,13),'a');e['lc']=lab('مركز الأرض',0,cy+62);a+=[('@مركز','show','ce'),('@مركز','show','lc')]
-seg(e,a,'rd',tx,ty,0,cy,5,'b',.0,.05,'@ارتسم');seg(e,a,'rh',0,cy,0,py,7,'b',.3,.05,'@ارتسم')
-S['muthallath']=dict(clay,title='مثلثٌ واحد يكفي',year='الزاوية مكبَّرة للتوضيح',legend=[('c','الأرض'),('a','خطّ النظر إلى الأفق'),('b','نصف القطر')],els=e,acts=a)
+el=lambda x,y,rx,ry:[ll(x+rx*math.cos(k/36*2*math.pi),y+ry*math.sin(k/36*2*math.pi)) for k in range(36)]
+heart=lambda:{'ho':('zone',[ll(235*math.cos(k/40*2*math.pi)*(1-.28*max(0,math.sin(k/40*2*math.pi))),75+165*math.sin(k/40*2*math.pi)) for k in range(40)],'n'),'rv':('zone',el(-108,70,78,96),'b'),'lv':('zone',el(108,70,78,96),'a'),'lr':lab('الأيمن',-108,70),'ll':lab('الأيسر',108,70)}
+# Galen: hidden pores in the wall between the two sides
+e=heart();a=[(0.0,'show',q) for q in e]
+for k in range(4): e[f'po{k}']=('zone',rect(-24,8+38*k,24,18+38*k),'c');a.append((f'@مسامّ+{.15*k:.2f}','show',f'po{k}'))
+seg(e,a,'pt',-85,122,85,122,6,'c',.7,.07,'@مسامّ')
+e['lj']=lab('الجدار بينهما',0,-125);a.append(('@الجدار','show','lj'))
+S['jalinus']=dict(clay,title='قول جالينوس',year='رسمٌ توضيحي للقلب',legend=[('b','الجانب الأيمن'),('a','الجانب الأيسر'),('c','المسامّ التي ظنّها')],els=e,acts=a)
+# two chambers, not three
+e=heart();a=[(0.0,'show',q) for q in e]
+e['bt']=('zone',el(0,-10,26,58),'c');a+=[(0.0,'show','bt'),('@بطنان','fade','bt')]
+e['wa']=('zone',rect(-12,-30,12,175),'c');a.append(('@الجدار','show','wa'))
+e['l2']=lab('بطنان فقط',0,-125);a.append(('@بطنان','show','l2'))
+S['bitnan']=dict(clay,title='بطنان لا ثلاثة',year='رسمٌ توضيحي للقلب',legend=[('b','البطن الأيمن'),('a','البطن الأيسر')],els=e,acts=a)
+# the way of the blood: right side, lung, left side
+e=heart();a=[(0.0,'show',q) for q in e]
+e['wa']=('zone',rect(-12,-20,12,170),'c');a.append((0.0,'show','wa'))
+e['g1']=('zone',el(-190,-165,120,52),'c');e['g2']=('zone',el(190,-165,120,52),'c');e['lg']=lab('الرئة',0,-165);a+=[('@الرئة','show',q) for q in('g1','g2','lg')]
+seg(e,a,'u',-120,30,-190,-160,7,'b',-.3,.09,'@يصعد')
+seg(e,a,'h',-95,-165,-45,-165,2,'b',.0,.1,'@فيخالط');seg(e,a,'i',45,-165,95,-165,2,'a',.3,.1,'@فيخالط')
+seg(e,a,'d',190,-160,120,30,7,'a',.0,.09,'@ينفذ')
+S['dawra']=dict(clay,title='طريق الدم عند ابن النفيس',year='الدورة الدموية الصغرى',legend=[('b','دمٌ خارج إلى الرئة'),('a','دمٌ عائد مع الهواء')],els=e,acts=a)
+# three hundred volumes planned, eighty finished
+e={};a=[]
+for k in range(30):
+    x,y=-405+90*(k%10),-90+95*(k//10);e[f'mj{k}']=('zone',box(x,y,33),'n');a.append((0.0,'show',f'mj{k}'))
+    if k<8: e[f'mg{k}']=('zone',box(x,y,33),'a');a.append((f'@ثمانين+{.09*k-.3:.2f}','show',f'mg{k}'))
+S['shamil']=dict(clay,title='الشامل في الطبّ',year='كلّ مربّع عشرة مجلّدات',legend=[('n','ما دلّ عليه الفهرس: ٣٠٠'),('a','ما أتمّه: ٨٠')],els=e,acts=a)
+# the time line
+e={'ln':('zone',rect(-530,46,530,54),'n')};a=[(0.0,'show','ln')]
+X=lambda y:-480+(y-1250)/(1950-1250)*960
+for q,y,n,yy,s,c in(('na',1288,'ابن النفيس',-40,'a',0.0),('sr',1553,'سرفيتوس',-40,'b','@سرفيتوس'),('ko',1559,'كولومبو',140,'b','@كولومبو'),('hv',1628,'هارفي',-40,'b','@هارفي')):
+    e[q]=('zone',circ(X(y),50,17),s);e['l'+q]=lab(n,X(y),yy);a+=[(c,'show',q),(c,'show','l'+q)]
+S['zaman']=dict(clay,title='قرونٌ بينهم',year='على خطّ الزمن',legend=[('a','القاهرة، القرن السابع الهجري'),('b','أوروبا')],els=e,acts=a)
 CL=list(S)
 t=open('ref/tactics.py').read();i=t.index('SCENES = {');j=t.index('\n}\n',i)+3
 t=t[:i]+'SCENES = {\n'+''.join(f'    "{k}": {v!r},\n' for k,v in S.items())+'}\n'+t[j:]
