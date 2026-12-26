@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-26T23:04+03:00",
    "note": "0 errors, sheets checked; flash-lite voice"
+  },
+  "renders": {
+   "at": "2026-12-26T23:36+03:00",
+   "note": "16:9 on Drive, YouTube+Facebook scheduled (artifacts/publish/scheduled.json); vertical rendering, then Short (short.json ready)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/idrisi-doc"
