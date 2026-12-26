@@ -1,0 +1,28 @@
+{
+ "out": "hf/assets/audio/s09q.wav",
+ "duration": 17.65,
+ "surah": 51,
+ "surah_name": "الذاريات",
+ "from": 20,
+ "to": 21,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 15.1,
+ "verses": [
+  {
+   "n": 20,
+   "text": "وَفِي ٱلۡأَرۡضِ ءَايَٰتٞ لِّلۡمُوقِنِينَ"
+  },
+  {
+   "n": 21,
+   "text": "وَفِيٓ أَنفُسِكُمۡۚ أَفَلَا تُبۡصِرُونَ"
+  }
+ ],
+ "reference": "سورة الذاريات: ٢٠–٢١",
+ "source_audio": "https://www.youtube.com/watch?v=qa6JmL6Ji2E",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}

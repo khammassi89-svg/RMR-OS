@@ -1,0 +1,1 @@
+ffmpeg -y -v error -i renders/$1.mp4 -c:v libx264 -preset veryfast -b:v 7000k -maxrate 9000k -bufsize 14000k -profile:v high -pix_fmt yuv420p -threads 3 -af volume=$2 -c:a aac -b:a 192k -movflags +faststart renders/up_$1.mp4; echo "exit $?" > up_$1.done
