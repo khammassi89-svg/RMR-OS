@@ -12,5 +12,3 @@ r,g,b=clay.split();clay=Image.merge('RGB',(r.point(lambda v:min(255,int(v*.60)))
 for n,s in tactics.SCENES.items():
     if s['zoom']==13:
         clay.save(f'hf/assets/map/tac_{n}.jpg',quality=93);clay.rotate(90,expand=True).save(f'hf/assets/map/tac_{n}_v.jpg',quality=93)
-    else:
-        a=('raw/sq_sham_4k.png',m.SQ[0][1:]);crop(*a,*s['center'],s['zoom'],1920,1080,f'tac_{n}.jpg');crop(*a,*s['vcenter'],s['vzoom'],1080,1920,f'tac_{n}_v.jpg')

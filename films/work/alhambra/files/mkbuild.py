@@ -7,40 +7,41 @@ def sub(a,b,n=1):
 def block(start,end,new):
     global t
     i=t.index(start);j=t.index(end,i)+len(end);t=t[:i]+new+t[j:]
-sub("'al-Quds through the ages'","'Damascus and the Umayyad Mosque'")
-sub('GAP = 0.5','GAP = 0.4');sub('CREDITS_LEN = 34.0','CREDITS_LEN = 33.0')
-t=re.sub(r'LBL = \{.*\}','LBL = {"dimashq": ("دمشق", ""), "madinah": ("المدينة المنورة", ""), "makkah": ("مكة المكرمة", ""), "gharnata": ("غرناطة", ""), "samarqand": ("سمرقند", ""), "istanbul": ("القسطنطينية", "")}',t,1)
-t=re.sub(r'LABEL_ABOVE = \{.*\}','LABEL_ABOVE = {"dimashq", "istanbul", "samarqand", "gharnata"}',t,1)
+sub("'Damascus and the Umayyad Mosque'","'Granada and the Alhambra'")
+t=re.sub(r'LBL = \{.*\}','LBL = {"gharnata": ("غرناطة", ""), "arjuna": ("أرجونة", ""), "wadiash": ("وادي آش", ""), "fas": ("فاس", ""), "qurtuba": ("قرطبة", ""), "ishbiliya": ("إشبيلية", "")}',t,1)
+t=re.sub(r'LABEL_ABOVE = \{.*\}','LABEL_ABOVE = {"arjuna", "fas", "wadiash"}',t,1)
 block('PLAN = {','\n}\n',open('plan.txt').read())
 block('AMB_SEC = {','\n}\n','''AMB_SEC = {
- "s01": [("doves", 0.06)], "s02": [("water", 0.05)], "s03": [("wind_light", 0.05)], "s04": [("birds", 0.05)], "s05": [("birds", 0.05)], "s06": [("doves", 0.05)], "s07": [("wind_light", 0.05)],
- "s08": [("doves", 0.05)], "s09": [("wind_light", 0.07)], "s10": [("crickets", 0.05)], "s11": [("water", 0.05)], "s12": [("crickets", 0.05)], "s13": [("wind_light", 0.06)], "s14": [("birds", 0.05)],
- "TITLE": [("wind_light", 0.18)], "CREDITS": [("water", 0.15)],
+ "s01": [("fountain", 0.05)], "s02": [("wind_light", 0.05)], "s03": [("water", 0.06)], "s04": [("birds", 0.05)], "s05": [("crickets", 0.05)], "s06": [("wind_light", 0.05)], "s07": [("crickets", 0.06)],
+ "s08": [("sea", 0.06)], "s09": [("fountain", 0.06)], "s10": [("birds", 0.05)], "s11": [("wind_light", 0.05)], "s12": [("crickets", 0.04)], "s13": [("wind_light", 0.06)], "s14": [("fountain", 0.06)],
+ "TITLE": [("birds", 0.16)], "CREDITS": [("fountain", 0.13)],
 }
 ''')
-sub('if sid == "s13":','if sid == "s14":')
-sub('<div class="ti-name">القدس</div><div class="ti-rule"></div><div class="ti-sub">عبر العصور</div>','<div class="ti-name">دمشق</div><div class="ti-rule"></div><div class="ti-sub">حكاية الجامع الأموي</div>')
+sub('<div class="ti-name">دمشق</div><div class="ti-rule"></div><div class="ti-sub">حكاية الجامع الأموي</div>','<div class="ti-name">الحمراء</div><div class="ti-rule"></div><div class="ti-sub">جدرانٌ تتكلّم</div>')
 block('QUOTES = [\n','\n]\n','''QUOTES = [
-    ('s02', 'إن', None, '«إن كانت الجنة في الأرض، فدمشق لا شكّ فيها»', 'نقله ابن جبير · رحلة ابن جبير'),
-    ('s04', 'إنكم', 'فأحببت', '«إنكم تفخرون على الناس بأربع: بهوائكم، ومائكم، وفاكهتكم، وحمّاماتكم»', 'الوليد بن عبد الملك · البداية والنهاية لابن كثير'),
-    ('s06', 'أما', 'فختموا', '«أما إذا فعلتم ذلك فهو صدقةٌ لله، يكون في سقف هذا المسجد»', 'صاحبة الرصاص · البداية والنهاية لابن كثير'),
-    ('s08', 'كنت', 'وبلغ', '«ما كنت أظن أن يبني المسلمون مثل هذا البناء»', 'رسول ملك الروم · البداية والنهاية لابن كثير'),
-    ('s11', 'تتخيّله', None, '«بتدبيرٍ عجيب تتخيّله الأوهام سحرًا»', 'ابن جبير في وصف الساعة · رحلة ابن جبير'),
-    ('s14', 'فكان', 'احترقت', '«فكان هذا الوقف جبرًا للقلوب»', 'ابن بطوطة · تحفة النظّار'),
+    ('s03', 'يخصف', 'ولمّا', '«يخصف النعل، ويلبس الخشن»', 'ابن الخطيب · الإحاطة في أخبار غرناطة'),
+    ('s08', 'نشأ', 'ثلاثة', '«نشأ ضئيلًا كالشهاب يتوقّد»', 'في وصف ابن زمرك · نفح الطيب للمقّري'),
+    ('s09', 'تشابه', 'ومن', '«تشابه جارٍ للعيون بجامدٍ ۞ فلم ندرِ أيًّا منهما كان جاريا»', 'ابن زمرك · منقوش على حوض الأسود'),
+    ('s10', 'أنا', 'القاعة', '«أنا الروض قد أصبحتُ بالحسن حاليا ۞ تأمّل جمالي تستفد شرح حاليا»', 'ابن زمرك · منقوش في قاعة الأختين'),
+    ('s11', 'بعدنا', None, '«بعدنا وإن جاورتنا البيوت ۞ وجئنا بوعظٍ ونحن صموت»', 'لسان الدين بن الخطيب يرثي نفسه'),
+    ('s12', 'وعند', None, '«وعند الله تجتمع الخصوم»', 'المقّري · نفح الطيب'),
 ]
 ''')
 block('KINETIC = [\n','\n]\n','''KINETIC = [
-    ('s09', 'إحدى', 0, '٤٦١هـ', 'الحريق الأول'),
-    ('s10', 'ثمانين', 0, '٨٠ مجلدًا', 'تاريخ دمشق لابن عساكر'),
-    ('s13', 'ألفٍ', 0, '١٨٩٣م', 'حريق الجامع'),
+    ('s02', 'خمسٍ', 0, '٦٣٥هـ', 'ابن الأحمر في غرناطة'),
+    ('s04', 'عشرة', 0, '١٠٬٠٠٠ نقش', 'على جدران الحمراء'),
+    ('s05', 'ثمانية', 0, '٨٠١٧ قطعة', 'في سقفٍ واحد'),
+    ('s06', 'خمسٍ', 0, '٧٥٥هـ', 'عيد الفطر'),
+    ('s10', 'ستًّا', 0, '٦٦ قصيدة', 'في ٦٦ عيدًا'),
+    ('s11', 'ستٍّ', 0, '٧٧٦هـ', 'سجن فاس'),
 ]
 ''')
-sub('win("s13")','win("s14")');sub('_pin("s13", "@ويدير")','_pin("s14", "@وتعال")')
-sub('<div class="cl-txt">القدس</div><div class="ti-name">عبر العصور</div>','<div class="cl-txt">دمشق</div><div class="ti-name">حكاية الجامع الأموي</div>')
-i=t.index('["تاريخ الرسل والملوك، للطبري"');j=t.index(']',i)+1
-t=t[:i]+'["البداية والنهاية، لابن كثير", "تاريخ دمشق، لابن عساكر", "رحلة ابن جبير", "تحفة النظّار، لابن بطوطة", "أبحاث تاريخ الفلك عن ابن الشاطر"]'+t[j:]
-sub('تلاوة الشيخ محمد عبادة (CC BY)','تلاوة الشيخ محمد اللحيدان (CC BY)');sub('youtube.com/@mohoobada','youtube.com/@Alluhaydan')
-sub('<div class="cr-name">القدس عبر العصور</div>','<div class="cr-name">دمشق · حكاية الجامع الأموي</div>')
-sub('artifacts/quds.ar.srt','artifacts/umayyad.ar.srt')
+sub('_pin("s14", "@وتعال")','_pin("s14", "@ولا#1")')
+sub('<div class="cl-txt">دمشق</div><div class="ti-name">حكاية الجامع الأموي</div>','<div class="cl-txt">الحمراء</div><div class="ti-name">ولا غالب إلا الله</div>')
+i=t.index('["البداية والنهاية، لابن كثير"');j=t.index(']',i)+1
+t=t[:i]+'["الإحاطة في أخبار غرناطة، لابن الخطيب", "نفح الطيب، للمقّري", "البيان المغرب، لابن عذاري", "ديوان نقوش الحمراء (المجلس الأعلى للأبحاث، غرناطة)"]'+t[j:]
+sub('تلاوة الشيخ محمد اللحيدان (CC BY)','تلاوة الشيخ محمد عبادة (CC BY)');sub('youtube.com/@Alluhaydan','youtube.com/@mohoobada')
+sub('<div class="cr-name">دمشق · حكاية الجامع الأموي</div>','<div class="cr-name">غرناطة · قصر الحمراء</div>')
+sub('artifacts/umayyad.ar.srt','artifacts/alhambra.ar.srt')
 open('build.py','w').write(t)
-print([l[:140] for l in t.split('\n') if re.search('القدس|quds|عبادة|mohoobada',l)])
+print([l[:160] for l in t.split('\n') if re.search('دمشق|umayyad|الأموي|اللحيدان|Alluhaydan|SLPix|Umayyad',l)])

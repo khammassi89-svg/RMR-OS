@@ -20,7 +20,11 @@ def tile(z, x, y):
     p = os.path.join(CACHE, f"{z}_{x}_{y}.jpg")
     if not os.path.exists(p):
         req = urllib.request.Request(URL.format(z=z, x=x, y=y), headers={"User-Agent": "doc-map/1.0"})
-        open(p, "wb").write(urllib.request.urlopen(req, timeout=30).read())
+        for k in range(5):
+            try: b = urllib.request.urlopen(req, timeout=30).read(); break
+            except OSError:
+                if k == 4: raise
+        open(p, "wb").write(b)
     return Image.open(p).convert("RGB")
 
 def plate(clon, clat, zf, W=1920, H=1080, out=None):
