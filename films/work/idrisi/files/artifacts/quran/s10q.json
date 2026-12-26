@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s10q.wav",
+ "duration": 36.85,
+ "surah": 27,
+ "surah_name": "النمل",
+ "from": 61,
+ "to": 61,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 34.3,
+ "verses": [
+  {
+   "n": 61,
+   "text": "أَمَّن جَعَلَ ٱلۡأَرۡضَ قَرَارٗا وَجَعَلَ خِلَٰلَهَآ أَنۡهَٰرٗا وَجَعَلَ لَهَا رَوَٰسِيَ وَجَعَلَ بَيۡنَ ٱلۡبَحۡرَيۡنِ حَاجِزًاۗ أَءِلَٰهٞ مَّعَ ٱللَّهِۚ بَلۡ أَكۡثَرُهُمۡ لَا يَعۡلَمُونَ"
+  }
+ ],
+ "reference": "سورة النمل: ٦١",
+ "source_audio": "https://www.youtube.com/watch?v=GvUTl3dBVpM",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
