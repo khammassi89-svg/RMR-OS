@@ -24,6 +24,10 @@
   "qa": {
    "at": "2026-12-26T07:19+03:00",
    "note": "16:9 render ok (-15.6 LUFS, 8:59), 9:16 rendering"
+  },
+  "renders": {
+   "at": "2026-12-26T07:54+03:00",
+   "note": "both cuts ok; YouTube film and Facebook scheduled, TikTok and Short pending"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/alhambra-doc"
