@@ -32,6 +32,10 @@
   "ambience": {
    "at": "2026-12-26T19:52+03:00",
    "note": "done"
+  },
+  "build": {
+   "at": "2026-12-26T19:52+03:00",
+   "note": "done"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/biruni-doc"
