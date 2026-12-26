@@ -26,7 +26,7 @@ for q in quran:
 D += ["لقطات الفيديو الحقيقية (Pixabay Content License):", *[f"- {r[2]} — {r[4]}" for r in rows("pixabay.tsv")], ""]
 if rows("freepik.tsv"): D += ["لقطات من Freepik:", *[f"- {r[1]} — {r[3]}" for r in rows("freepik.tsv")], ""]
 if rows("pixabay_photos.tsv"): D += ["صور فوتوغرافية (Pixabay Content License):", "، ".join(f"{r[1]} #{r[0]}" for r in rows("pixabay_photos.tsv")), ""]
-D += [("صور أخرى للأماكن والأشياء" if rows("pixabay_photos.tsv") else "صور الأماكن والأشياء") + ": مولَّدة بالذكاء الاصطناعي.", "الخرائط: Esri, Maxar, Earthstar Geographics، مُحسَّنة بالذكاء الاصطناعي.",
+D += [("صور أخرى للأماكن والأشياء" if rows("pixabay_photos.tsv") else "صور الأماكن والأشياء") + ": مولَّدة بالذكاء الاصطناعي.", "الخرائط: Esri, Maxar, Earthstar Geographics (بمعالجةٍ لونية، وبحر آرال كما كان قديمًا).",
       "يحتوي الفيلم على صوت وصور مولَّدة بالذكاء الاصطناعي. لا يظهر فيه تصوير لأي نبي أو صحابي أو صحابية. الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط.",
       "", "سِيَر | Siyar — مكتبتك إلى عبق التاريخ", C["tags_line"]]
 desc = "\n".join(D)
