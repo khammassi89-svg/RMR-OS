@@ -1,0 +1,32 @@
+{
+ "out": "hf/assets/audio/s13q.wav",
+ "duration": 48.48,
+ "surah": 26,
+ "surah_name": "الشعراء",
+ "from": 80,
+ "to": 82,
+ "reciter": "obada",
+ "reciter_ar": "محمد عبادة",
+ "basmala": true,
+ "basmala_by": "obada",
+ "matched_words": "exact",
+ "sadaqa_start": 45.93,
+ "verses": [
+  {
+   "n": 80,
+   "text": "وَإِذَا مَرِضۡتُ فَهُوَ يَشۡفِينِ"
+  },
+  {
+   "n": 81,
+   "text": "وَٱلَّذِي يُمِيتُنِي ثُمَّ يُحۡيِينِ"
+  },
+  {
+   "n": 82,
+   "text": "وَٱلَّذِيٓ أَطۡمَعُ أَن يَغۡفِرَ لِي خَطِيٓـَٔتِي يَوۡمَ ٱلدِّينِ"
+  }
+ ],
+ "reference": "سورة الشعراء: ٨٠–٨٢",
+ "source_audio": "https://www.youtube.com/watch?v=z0mI6eq6Chs",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@mohoobada"
+}
