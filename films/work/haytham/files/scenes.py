@@ -27,7 +27,7 @@ e={};a=[]
 for r,(y,cue,tx) in enumerate(((-105,'@يخرج','شعاعٌ يخرج من العين'),(135,'@تأتي','صورةٌ تأتي إلى العين'))):
     e[f'ob{r}']=('zone',box(-430,y,42),'c');e[f'ey{r}']=('zone',circ(430,y,48),'n');e[f'pu{r}']=('zone',circ(412,y,18),'b')
     a+=[(round(.02+.02*r,2),'show',q) for q in (f'ob{r}',f'ey{r}',f'pu{r}')]
-    e[f'lt{r}']=lab(tx,0,y-45);a.append((cue,'show',f'lt{r}'))
+    e[f'lt{r}']=lab(tx,0,y-72);a.append((cue,'show',f'lt{r}'))
     for j,d in enumerate((-30,0,30)):
         p=((372,y,-380,y+d) if r==0 else (-380,y+d,372,y));seg(e,a,f'ry{r}{j}',*p,7,'b' if r==0 else 'a',.05,.16,cue)
 S['raayan']=dict(clay,title='كيف نرى؟ رأيان',year='قبل ابن الهيثم',legend=[('n','العين'),('c','الشيء المرئي')],els=e,acts=a)
