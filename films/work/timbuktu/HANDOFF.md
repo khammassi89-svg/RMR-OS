@@ -1,1 +1,0 @@
-Patch in progress 10:10 Mecca: scheme title fixed (few in each boat). YouTube, Facebook, TikTok jobs cancelled; re-schedule them with the patched cuts (same times). The Short (job 7b4da2a60ce946818ad9f6cfd49a15a6) stays.
