@@ -18,7 +18,7 @@ AUD = {s["id"]: dur(os.path.join(HF, "assets/audio", s["id"] + ".wav")) for s in
 
 # ---------- map points (region plate z5.4, centre 40.6E 28.3N) ----------
 PTS = json.load(open(os.path.join(ROOT, "artifacts/map_points.json")))
-LBL = {"qurtuba": ("قرطبة", ""), "baghdad": ("بغداد", ""), "misr": ("مصر", ""), "qayrawan": ("القيروان", ""), "malmsbury": ("مالمسبري", "إنجلترا")}
+LBL = {"qurtuba": ("قرطبة", ""), "baghdad": ("بغداد", ""), "misr": ("مصر", ""), "qayrawan": ("القيروان", ""), "malmsbury": ("إنجلترا", "")}
 RIGHT = set()
 LABEL_ABOVE = {"qurtuba"}
 
@@ -389,7 +389,7 @@ PP = [l.rstrip("\n").split("\t") for l in open(os.path.join(ROOT, "artifacts/pix
 PP and sec("صور فوتوغرافية", ['<span class="lat">Pixabay · Pixabay Content License</span>'] + [f'<span class="lat">{esc(u)} — Pixabay #{i}</span>' for i, u, *_ in PP])
 sec("صور أخرى للأماكن والأشياء", ["مولَّدة بالذكاء الاصطناعي"])
 sec("الخرائط", ['<span class="lat">Esri, Maxar, Earthstar Geographics </span>', "مُحسَّنة بالذكاء الاصطناعي"])
-sec("التلاوة", ["تلاوة الشيخ محمد اللحيدان (CC BY)", 'القناة الرسمية: <span class="lat">youtube.com/@Alluhaydan</span>'])
+sec("التلاوة", ["تلاوة الشيخ محمد عبادة (CC BY)", 'القناة الرسمية: <span class="lat">youtube.com/@mohoobada</span>'])
 sec("تنبيه", ["يحتوي هذا الفيلم على صوت وصور مولَّدة بالذكاء الاصطناعي.",
               "لا يظهر فيه تصوير لأي نبي أو صحابي، والمشاهد التوضيحية أشكال هندسية.",
               "الفيلم بلا موسيقى؛ الخلفية أصوات طبيعية فقط. الأقوال المنقولة من المصادر المذكورة بتصرف يسير."])

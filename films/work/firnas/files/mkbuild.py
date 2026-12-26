@@ -8,7 +8,7 @@ def block(start,end,new):
     global t
     i=t.index(start);j=t.index(end,i)+len(end);t=t[:i]+new+t[j:]
 t=t.replace("Al-Idrisi","Ibn Firnas").replace('"s14"','"s13"')
-t=re.sub(r'LBL = \{.*\}','LBL = {"qurtuba": ("قرطبة", ""), "baghdad": ("بغداد", ""), "misr": ("مصر", ""), "qayrawan": ("القيروان", ""), "malmsbury": ("مالمسبري", "إنجلترا")}',t,count=1)
+t=re.sub(r'LBL = \{.*\}','LBL = {"qurtuba": ("قرطبة", ""), "baghdad": ("بغداد", ""), "misr": ("مصر", ""), "qayrawan": ("القيروان", ""), "malmsbury": ("إنجلترا", "")}',t,count=1)
 t=re.sub(r'LABEL_ABOVE = \{.*\}','LABEL_ABOVE = {"qurtuba"}',t,count=1)
 block('PLAN = {','\n}\n',open('plan.txt').read())
 block('AMB_SEC = {','\n}\n',"""AMB_SEC = {
@@ -35,5 +35,6 @@ i=t.index('["نزهة المشتاق في اختراق');j=t.index(']',i)+1
 t=t[:i]+'["نفح الطيب من غصن الأندلس الرطيب، للمقّري", "الوافي بالوفيات، للصفدي"]'+t[j:]
 sub('الإدريسي · خريطة العالم','عباس بن فرناس · حلم الطيران')
 sub('artifacts/idrisi.ar.srt','artifacts/firnas.ar.srt')
+sub('محمد اللحيدان (CC BY)','محمد عبادة (CC BY)');sub('youtube.com/@Alluhaydan','youtube.com/@mohoobada')
 open('build.py','w').write(t)
 print([l[:160] for l in t.split('\n') if re.search('إدريسي|idrisi|رجار|صقلية',l) and 'PLAN' not in l])
