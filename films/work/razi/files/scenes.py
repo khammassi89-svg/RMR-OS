@@ -46,7 +46,7 @@ e['tg']=('zone',circ(370,0,58),'a');a.append(('@تكلّم','show','tg'))
 S['sufuf']=dict(clay,title='مجلس الرازي في الريّ',year='كما وصفه شيخٌ رآه',legend=[('b','المريض'),('c','التلاميذ'),('a','الرازي')],els=e,acts=a)
 # two groups of patients, one treated and one left
 e={};a=[]
-for g,(cx,s,c) in enumerate(((235,'a','@جماعةً'),(-235,'b','@جماعةً#2'))):
+for g,(cx,s,c) in enumerate(((235,'a','@جماعةً'),(-235,'b','@جماعةً#1'))):
     for i in range(12):
         x,y=cx-112+75*(i%4),-85+75*(i//4);q=f'gp{g}{i}';e[q]=('zone',circ(x,y,26),s);a.append((f'{c}+{round(.05*i,2)}','show',q))
     e[f'lgp{g}']=lab(('فصدهم','تركهم بلا فصد')[g],cx,-155);a.append((c,'show',f'lgp{g}'))
