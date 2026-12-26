@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-26T06:17+03:00",
    "note": "script and sources"
+  },
+  "tts": {
+   "at": "2026-12-26T06:25+03:00",
+   "note": "voice made, trimmed"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/alhambra-doc"
