@@ -1,0 +1,10 @@
+{
+ "slug": "khaldun",
+ "stages": {
+  "maps": {
+   "at": "2026-12-27T00:57+03:00",
+   "note": "script, sources, tts lite, align, recitation 2:156-157, map PASS"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/khaldun-doc"
+}
