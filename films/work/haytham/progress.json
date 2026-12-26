@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-26T14:51+03:00",
    "note": "both cuts and Short"
+  },
+  "scheduled": {
+   "at": "2026-12-26T14:51+03:00",
+   "note": "4 posts"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/haytham-doc"
