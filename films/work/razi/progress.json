@@ -40,6 +40,10 @@
   "qa": {
    "at": "2026-12-26T17:42+03:00",
    "note": "film 52: checks 0 errors, sheets read"
+  },
+  "renders": {
+   "at": "2026-12-26T18:23+03:00",
+   "note": "16:9 rendered, YouTube+Facebook scheduled; vertical rendering"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/razi-doc"
