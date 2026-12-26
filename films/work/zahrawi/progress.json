@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-26T15:54+03:00",
    "note": "476 s, both cuts 0 errors"
+  },
+  "renders": {
+   "at": "2026-12-26T16:50+03:00",
+   "note": "YouTube v5ZQbz07nH8 done (job 32ee48bf31614607bb3b70857c10c0cf), Facebook job a749e1c8878147aa9bbc96e4fe2ba532; TikTok and Short to schedule"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/zahrawi-doc"
