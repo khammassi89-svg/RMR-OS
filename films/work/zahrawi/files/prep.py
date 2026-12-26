@@ -3,8 +3,8 @@ import subprocess,os,sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageFilter
 import cv2,numpy as np
-C={i:(1,None) for i in "165771 191430 113748 46225 118878 197188 57647 106449 32775 127505 86402 197800".split()}
-C|={'156621':(8,(.1,.28,.72)),'182340':(1,(0,.05,.8)),'329349':(5,None),'143326':(1,(.1,.12,.62)),'246462':(1,(0,0,.9)),'88051':(1,None),'2149':(1,None),'306871':(0,None),
+C={i:(1,None) for i in "165771 191430 113748 46225 197188 57647 106449 32775 127505 86402 197800".split()}
+C|={'156621':(8,(.1,.28,.72)),'182340':(1,(0,.05,.8)),'329349':(5,None),'143326':(1,(.1,.12,.62)),'246462':(1,(0,0,.9)),'88051':(1,None),'2149':(1,None),'165255':(1,None),'118878':(0,None,12),
  '83375':(0,(0,.27,.73),24.5),'17894':(0,None,20),'144305':(0,None,12.4),'224821':(0,None,11.4)}
 G={'zahra':(1,0,0,(.03,.03,.94)),'zahra2':(1,0,0,(.38,.08,.58)),'bahw':(1,1,0,(.03,.03,.94)),'bahw2':(1,1,0,(.2,.36,.6)),'maktab':(1,0,1,(.03,.04,.94)),'maktab2':(1,0,1,(.2,.42,.56)),
  'adawat':(2,0,0,(.03,.04,.94)),'adawat2':(2,0,0,(.42,.38,.56)),'safha':(2,1,0,(.03,.04,.94)),'safha2':(2,1,0,(.18,.18,.44)),'jabira':(2,0,1,(.03,.04,.94)),'jabira2':(2,0,1,(.12,.34,.62)),'haddad':(2,1,1,(.03,.04,.94)),'haddad2':(2,1,1,(.44,.36,.54)),
@@ -49,10 +49,16 @@ PAT={}
 AFIX={}
 APAT={}
 COINS=[(.40,.50,.72,.80)]
+def rough(im):   # a pitted brown stone in place of the smooth egg shape
+    a=np.array(im).astype(np.float32);H,W=a.shape[:2];hsv=cv2.cvtColor(np.array(im),cv2.COLOR_RGB2HSV);m=np.zeros((H,W),np.float32);cv2.ellipse(m,(int(.53*W),int(.535*H)),(int(.128*W),int(.145*H)),4,0,360,1,-1)
+    m=cv2.GaussianBlur(m,(0,0),3)[...,None];r=np.random.default_rng(3);n=sum(k*(lambda g:g/g.std())(cv2.GaussianBlur(r.normal(0,1,(H,W)),(0,0),s)) for s,k in((22,.16),(8,.13),(3,.10),(1.2,.05)))
+    b=a*np.array((.74,.62,.46))*(1+n[...,None]).clip(.35,1.5);return Image.fromarray((a*(1-m)+b*m).clip(0,255).astype('uint8'))
 def stills():
     os.makedirs('assets/stills',exist_ok=True)
     for n,(g,qx,qy,(x,y,w)) in G.items():
         im=Image.open(f'raw/g{g}.png').convert('RGB');W,H=im.size[0]//2,im.size[1]//2;im=im.crop((qx*W+8,qy*H+8,qx*W+W-8,qy*H+H-8));W,H=im.size;im=inpaint(im,AFIX[n],6) if n in AFIX else im
+        if n[:8]=='mujallad':im=im.transpose(Image.FLIP_LEFT_RIGHT);x=1-x-w   # the page must not read as Latin
+        if n[:4]=='hasa':im=rough(im)
         for q in APAT.get(n,[]):im=patch(im,q[:4],*q[4:])
         W,H=im.size
         y=min(y*H,H-w*W*9/16);im.crop((int(x*W),int(y),int((x+w)*W),int(y+w*W*9/16))).resize((1920,1080),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,60,2)).save(f'assets/stills/ai_{n}.png')

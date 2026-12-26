@@ -41,8 +41,8 @@ S['qisman']=dict(clay,title='العمل باليد قسمان',year='مقدّم�
 e={};a=[]
 def tool(k,cx,cy,parts,name,cue):
     for i,p in enumerate(parts):
-        e[f'{k}{i}']=('zone',[ll(cx+x,cy+y) for x,y in p],'a' if i else 'n');a.append((cue,'show',f'{k}{i}'))
-    e[f'l{k}']=lab(name,cx,cy+88);a.append((cue,'show',f'l{k}'))
+        e[f'{k}{i}']=('zone',[ll(cx+x,cy+y) for x,y in ((1.2*u,1.2*v) for u,v in p)],'a' if i else 'n');a.append((cue,'show',f'{k}{i}'))
+    e[f'l{k}']=lab(name,cx,cy+100);a.append((cue,'show',f'l{k}'))
 B=lambda x0,y0,x1,y1:[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
 O=lambda x,y,r:[(x+r*math.cos(k/18*math.pi),y+r*math.sin(k/18*math.pi)) for k in range(36)]
 def bar(ps,w):
