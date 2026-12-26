@@ -4,15 +4,15 @@
   "request_id": "63fc88fe71ee4650a29f152d56851852",
   "upload": "2026-12-26T11:20:00+03:00",
   "public_at": "2027-01-26T18:00:00+03:00",
-  "video_id": null,
-  "captions_to_check": true
+  "video_id": "-ioZqFfozEM",
+  "captions_to_check": false
  },
  "facebook": {
   "job_id": "9fd19962592c4687af8c9a931faf92de",
   "request_id": "c84dd93bcdb5494ba6972c7082446c58",
   "scheduled": "2027-01-26T21:00:00+03:00"
  },
- "short_link_pending": true,
+ "short_link_pending": false,
  "drive": {
   "film": "13khPZkLzfjhqnY5hw_AAYpuHpLC5Cb6z",
   "tiktok": "1-Rm_tG_WrJye3LHJDE5DC7npP2knC3Py",

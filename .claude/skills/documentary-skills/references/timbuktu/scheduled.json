@@ -4,8 +4,8 @@
   "request_id": "675b5fe5e43a41c0b432231eab2324c0",
   "upload": "2026-12-26T11:35:00+03:00",
   "public_at": "2027-01-27T18:00:00+03:00",
-  "video_id": null,
-  "captions_to_check": true
+  "video_id": "ZRh7-EO2fJY",
+  "captions_to_check": false
  },
  "tiktok": {
   "job_id": "56483fec7a2e49d3af95fc97776cf632",
@@ -22,7 +22,7 @@
   "request_id": "1b79cc2b7c2143b5acbc215bcf1a50fc",
   "scheduled": "2027-01-28T13:00:00+03:00"
  },
- "short_link_pending": true,
+ "short_link_pending": false,
  "drive": {
   "film": "12DD3EaRgiVsHeOXYYWOlRTjBpf9MJSyZ",
   "tiktok": "1SMFBxetMiQ9h0xRVMnuznhDUc3s8skny",
