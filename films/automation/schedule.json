@@ -720,7 +720,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-02-02",
-   "status": "producing", "slug": "nafis"
+   "status": "scheduled", "slug": "nafis"
   },
   {
    "slot": 148,
@@ -732,7 +732,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-02-03",
-   "status": "planned"
+   "status": "producing", "slug": "idrisi"
   },
   {
    "slot": 149,
