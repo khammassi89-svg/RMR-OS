@@ -20,6 +20,10 @@
   "build": {
    "at": "2026-12-26T06:51+03:00",
    "note": "built, checks 0 errors, snapshots passed"
+  },
+  "qa": {
+   "at": "2026-12-26T07:19+03:00",
+   "note": "16:9 render ok (-15.6 LUFS, 8:59), 9:16 rendering"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/alhambra-doc"
