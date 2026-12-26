@@ -1,0 +1,10 @@
+{
+ "slug": "jazari",
+ "stages": {
+  "quran": {
+   "at": "2026-12-27T01:05+03:00",
+   "note": "script, sources, tts lite, align, map PASS, recitation 36:38-40"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/jazari-doc"
+}
