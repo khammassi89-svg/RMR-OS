@@ -26,22 +26,22 @@ LABEL_ABOVE = {"arjuna", "fas", "wadiash"}
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
 # a map stop: (point, from_point_or_None, scale)
 PLAN = {
- "s01": [("v", "ph_sabah", 5), ("v", "ph_rawd", 5, "@تقترب"), ("v", "ph_hawd", 5, "@وتنحني"), ("v", "ph_aqwas", 5, "@ستة"), ("v", "ph_satr", 5, "@لكنها"), ("v", "ph_qasr", 5, "@كان"), ("v", "ai_fanus", 5, "@ثم"), ("v", "ai_kitab", 5, "@والمصحف"), ("v", "p51749", 5, "@وماذا")],
+ "s01": [("v", "ph_sabah", 5), ("v", "ph_rawd", 5, "@تقترب"), ("v", "ph_hawd", 5, "@وتنحني"), ("v", "ph_aqwas", 5, "@ستة"), ("v", "ph_satr", 5, "@لكنها"), ("v", "ph_qasr", 5, "@كان"), ("v", "ai_fanus", 5, "@ثم"), ("v", "p51749", 5, "@وماذا")],
  "TITLE": [("v", "p8884", 5)],
  "s02": [("dive", 5), ("v", "ph_jabal", 5, "@كانت"), ("m", [("arjuna", None, 1.7), ("gharnata", "arjuna", 1.8)], 5, "@فجاءهم"), ("v", "p9783", 5, "@دخل"), ("v", "ai_thawb", 5, "@ورآه"), ("v", "ph_mihrab", 5, "@وأذّن"), ("v", "ai_musalla", 5, "@وصلّى")],
  "s03": [("v", "ai_naal", 5), ("v", "ph_sahl", 5, "@ولمّا"), ("v", "ph_tall", 5, "@ركب"), ("v", "p378038", 5, "@لكن"), ("tac", "saqiya", 5, "@فصعدوا"), ("v", "ai_saqiya", 5, "@وساقوه"), ("v", "ph_qanat", 5, "@حتى"), ("v", "ph_janna", 5, "@ومن")],
- "s04": [("v", "ph_zakhrafa", 5), ("v", "ph_shiar", 5, "@ولا"), ("v", "ph_jiss", 5, "@نقشوه"), ("v", "ph_nafidha", 5, "@وفي"), ("v", "ph_naqsh", 5, "@واحدةً"), ("v", "ph_shiar2", 5, "@وكان"), ("v", "ai_jiss", 5, "@كل#1"), ("v", "ph_naqsh2", 5, "@وعاد")],
+ "s04": [("v", "ph_zakhrafa", 5), ("v", "ph_shiar", 5, "@ولا"), ("v", "ph_jiss", 5, "@نقشوه"), ("v", "ph_nafidha", 5, "@وفي"), ("v", "ph_naqsh", 5, "@واحدةً"), ("v", "ph_shiar2", 5, "@الشعار"), ("v", "ai_jiss", 5, "@كل#1"), ("v", "ph_naqsh2", 5, "@وعاد")],
  "s05": [("v", "ph_burj", 5), ("v", "ph_khashab", 5, "@سقفها"), ("v", "ai_nujum", 5, "@رُكّبت"), ("v", "ph_qubba", 5, "@سبع"), ("v", "p176171", 5, "@فمن"), ("v", "ph_saqf", 5, "@ولم"), ("v", "ph_muqarnas", 5, "@سورة")],
  "s05q": [("v", "p216712", 11), ("v", "p223244", 11), ("v", "p230882", 11)],
  "s06": [("v", "ph_arsh", 5), ("v", "ai_musalla2", 5, "@في"), ("v", "ph_zill", 5, "@فهجم"), ("v", "ph_nawafidh", 5, "@وصار"), ("v", "ph_sahat", 5, "@هذا"), ("v", "ph_layl", 5, "@لكنه")],
  "s07": [("v", "ph_sur", 5), ("v", "ai_sullam", 5, "@وفي"), ("tac", "laylat", 5, "@صاحوا"), ("v", "ph_arif", 5, "@أما"), ("v", "ph_layl2", 5, "@سمع"), ("v", "ph_burj_b", 5, "@وكان"), ("m", [("gharnata", None, 2.0), ("wadiash", "gharnata", 2.1)], 5, "@وانطلق")],
- "s08": [("m", [("wadiash", None, 1.5), ("fas", "wadiash", 1.5)], 5), ("v", "ai_waraq", 5, "@ولحق"), ("v", "ph_bayazin", 5, "@وكان"), ("v", "ph_satr_b", 5, "@وتعلّم"), ("v", "p65900", 5, "@قال"), ("v", "p42481", 5, "@ثلاثة"), ("v", "ph_sabah_b", 5, "@وفي")],
+ "s08": [("m", [("wadiash", None, 1.5), ("fas", "wadiash", 1.5)], 5), ("v", "ai_waraq", 5, "@ولحق"), ("v", "ph_bayazin", 5, "@وكان"), ("v", "ph_satr_b", 5, "@وتعلّم"), ("v", "ph_layl2_b", 5, "@قال"), ("v", "p42481", 5, "@ثلاثة"), ("v", "ph_sabah_b", 5, "@وفي")],
  "s09": [("v", "ph_wajiha", 5), ("tac", "bahw", 5, "@ساحةٌ"), ("v", "ph_usud", 5, "@وفي"), ("v", "ph_asad", 5, "@والماء"), ("v", "ph_hawd2", 5, "@وحول"), ("v", "p128638", 5, "@رأى"), ("v", "ph_ma", 5, "@تشابه"), ("v", "ph_usud2", 5, "@ومن")],
  "s10": [("v", "ph_taj", 5), ("v", "ai_waraq2", 5, "@كتب"), ("v", "ph_bab2", 5, "@وأنشده"), ("v", "ph_rukn", 5, "@وقال"), ("v", "ph_dilal", 5, "@وعلى"), ("v", "ph_rawd2", 5, "@أنا"), ("v", "ph_arsh_b", 5, "@القاعة")],
  "s11": [("v", "ph_nesij", 5), ("v", "ph_zill_b", 5, "@خاف"), ("m", [("gharnata", None, 1.5), ("fas", "gharnata", 1.5)], 5, "@فترك"), ("v", "ph_aqwas_b", 5, "@وأخذ"), ("v", "ai_kitab2", 5, "@ثم"), ("v", "ai_sijn", 5, "@وسُجن"), ("v", "ph_bab2_b", 5, "@كان"), ("v", "ai_sijn_b", 5, "@وفي"), ("v", "p28417", 5, "@وكان"), ("v", "ph_fisqiya", 5, "@بعدنا")],
- "s12": [("v", "p137900", 5), ("v", "ph_kharif", 5, "@مات"), ("v", "ph_mihrab_b", 5, "@وكبر"), ("v", "ai_fanus_b", 5, "@وفي"), ("v", "ai_kitab_b", 5, "@وتقول"), ("v", "p36002", 5, "@فلم"), ("v", "ai_waraq_b", 5, "@وحين"), ("v", "ai_sijn2", 5, "@تذكّر"), ("v", "p176798", 5, "@فقال")],
+ "s12": [("v", "p137900", 5), ("v", "ph_kharif", 5, "@مات"), ("v", "ph_mihrab_b", 5, "@وكبر"), ("v", "ai_fanus_b", 5, "@وفي"), ("v", "ai_kitab", 5, "@وتقول"), ("v", "p36002", 5, "@فلم"), ("v", "ai_waraq_b", 5, "@وحين"), ("v", "ai_sijn2", 5, "@تذكّر"), ("v", "p176798", 5, "@فقال")],
  "s13": [("v", "ph_sahl_b", 5), ("v", "ph_karlos", 5, "@أُهمل"), ("v", "ai_barud", 5, "@وفي"), ("tac", "abraj", 5, "@انهار"), ("v", "ph_qila", 5, "@وهناك")],
- "s14": [("v", "p112021", 5), ("v", "ph_shuruq", 5, "@السلطان"), ("v", "ph_asad_b", 5, "@وما"), ("v", "ph_hawd_b", 5, "@والأبيات"), ("v", "ph_naqsh_b", 5, "@وفوقها"), ("v", "ai_thawb_b", 5, "@جواب"), ("v", "ph_shiar_b", 5, "@ولا#1")],
+ "s14": [("v", "p112021", 5), ("v", "ph_shuruq", 5, "@السلطان"), ("v", "ph_asad_b", 5, "@وما"), ("v", "ph_hawd_b", 5, "@والأبيات"), ("v", "ph_shiar_b", 5, "@وفوقها"), ("v", "ai_thawb_b", 5, "@جواب"), ("v", "ph_layl_b", 5, "@ولا#1")],
 }
 
 # natural sound bed per window (in place of music): name in assets/sfx, volume under narration
@@ -279,7 +279,6 @@ tw += [f'tl.fromTo("#title .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}
 # quote cards: (section, start offset in narration, end offset, text, source)
 # (section, cue word where the card starts (or seconds), end seconds or None, text, source)
 QUOTES = [
-    ('s03', 'يخصف', 'ولمّا', '«يخصف النعل، ويلبس الخشن»', 'ابن الخطيب · الإحاطة في أخبار غرناطة'),
     ('s08', 'نشأ', 'ثلاثة', '«نشأ ضئيلًا كالشهاب يتوقّد»', 'في وصف ابن زمرك · نفح الطيب للمقّري'),
     ('s09', 'تشابه', 'ومن', '«تشابه جارٍ للعيون بجامدٍ ۞ فلم ندرِ أيًّا منهما كان جاريا»', 'ابن زمرك · منقوش على حوض الأسود'),
     ('s10', 'أنا', 'القاعة', '«أنا الروض قد أصبحتُ بالحسن حاليا ۞ تأمّل جمالي تستفد شرح حاليا»', 'ابن زمرك · منقوش في قاعة الأختين'),
@@ -598,6 +597,7 @@ INDEX = f"""<!doctype html>
       .q-rule {{ width: 200px; height: 3px; background: #d4ad57; }}
       .q-src {{ font-family: "Amiri", serif; font-weight: 400; color: #e2b85c; font-size: 38px; }}
       .kin {{ position: absolute; left: 0; right: 0; top: 120px; z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 6px; direction: rtl; pointer-events: none; }}
+      .kin::before {{ content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 400px; margin: -200px 0 0 -450px; z-index: -1; background: radial-gradient(closest-side, rgba(10,6,2,.94), rgba(10,6,2,.8) 60%, rgba(10,6,2,0)); }}
       .kin.low {{ top: auto; bottom: 190px; }}
       .kin-big {{ font-family: "Amiri", serif; font-weight: 700; color: #f2c65e; font-size: 96px; line-height: 1.25; text-shadow: 0 4px 26px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }}
       .kin-rule {{ width: 220px; height: 3px; background: #d4ad57; box-shadow: 0 2px 10px rgba(0,0,0,.6); }}

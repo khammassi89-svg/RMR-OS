@@ -19,7 +19,6 @@ block('AMB_SEC = {','\n}\n','''AMB_SEC = {
 ''')
 sub('<div class="ti-name">دمشق</div><div class="ti-rule"></div><div class="ti-sub">حكاية الجامع الأموي</div>','<div class="ti-name">الحمراء</div><div class="ti-rule"></div><div class="ti-sub">جدرانٌ تتكلّم</div>')
 block('QUOTES = [\n','\n]\n','''QUOTES = [
-    ('s03', 'يخصف', 'ولمّا', '«يخصف النعل، ويلبس الخشن»', 'ابن الخطيب · الإحاطة في أخبار غرناطة'),
     ('s08', 'نشأ', 'ثلاثة', '«نشأ ضئيلًا كالشهاب يتوقّد»', 'في وصف ابن زمرك · نفح الطيب للمقّري'),
     ('s09', 'تشابه', 'ومن', '«تشابه جارٍ للعيون بجامدٍ ۞ فلم ندرِ أيًّا منهما كان جاريا»', 'ابن زمرك · منقوش على حوض الأسود'),
     ('s10', 'أنا', 'القاعة', '«أنا الروض قد أصبحتُ بالحسن حاليا ۞ تأمّل جمالي تستفد شرح حاليا»', 'ابن زمرك · منقوش في قاعة الأختين'),
@@ -43,5 +42,6 @@ t=t[:i]+'["الإحاطة في أخبار غرناطة، لابن الخطيب",
 sub('تلاوة الشيخ محمد اللحيدان (CC BY)','تلاوة الشيخ محمد عبادة (CC BY)');sub('youtube.com/@Alluhaydan','youtube.com/@mohoobada')
 sub('<div class="cr-name">دمشق · حكاية الجامع الأموي</div>','<div class="cr-name">غرناطة · قصر الحمراء</div>')
 sub('artifacts/umayyad.ar.srt','artifacts/alhambra.ar.srt')
+sub('gap: 6px; direction: rtl; pointer-events: none; }}','gap: 6px; direction: rtl; pointer-events: none; }}\n      .kin::before {{ content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 400px; margin: -200px 0 0 -450px; z-index: -1; background: radial-gradient(closest-side, rgba(10,6,2,.94), rgba(10,6,2,.8) 60%, rgba(10,6,2,0)); }}')
 open('build.py','w').write(t)
 print([l[:160] for l in t.split('\n') if re.search('دمشق|umayyad|الأموي|اللحيدان|Alluhaydan|SLPix|Umayyad',l)])

@@ -16,6 +16,10 @@
   "stills": {
    "at": "2026-12-26T06:29+03:00",
    "note": "stills, plan, scenes, map"
+  },
+  "build": {
+   "at": "2026-12-26T06:51+03:00",
+   "note": "built, checks 0 errors, snapshots passed"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/alhambra-doc"
