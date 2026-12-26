@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-26T18:23+03:00",
    "note": "16:9 rendered, YouTube+Facebook scheduled; vertical rendering"
+  },
+  "scheduled": {
+   "at": "2026-12-26T18:55+03:00",
+   "note": "all four scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/razi-doc"
