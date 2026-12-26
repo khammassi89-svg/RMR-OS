@@ -1,0 +1,10 @@
+{
+ "slug": "battuta",
+ "stages": {
+  "script": {
+   "at": "2026-12-27T00:17+03:00",
+   "note": "script and sources"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/battuta-doc"
+}
