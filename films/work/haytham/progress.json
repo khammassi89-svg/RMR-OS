@@ -1,0 +1,10 @@
+{
+ "slug": "haytham",
+ "stages": {
+  "script": {
+   "at": "2026-12-26T13:23+03:00",
+   "note": "script and sources"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/haytham-doc"
+}
