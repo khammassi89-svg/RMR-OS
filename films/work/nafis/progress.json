@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-26T21:25+03:00",
    "note": "script + sources; verse As-Sajdah 9 (Al-Luhaydan)"
+  },
+  "quran": {
+   "at": "2026-12-26T21:25+03:00",
+   "note": "s10q cut 96.36-112.40 of fguAT-ib48k"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/nafis-doc"
