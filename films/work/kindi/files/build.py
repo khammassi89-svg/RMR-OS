@@ -27,7 +27,7 @@ LABEL_ABOVE = {"baghdad", "istanbul"}
 # a map stop: (point, from_point_or_None, scale)
 PLAN = {
  "s01": [("v", "ai_risala", 5), ("v", "ai_ramz", 5, "@كلّ"), ("v", "ai_baghdad", 5, "@قبل"), ("v", "ai_layl", 5, "@جلس"), ("v", "ai_hasa", 5, "@بدأ"), ("v", "ai_ramz2", 5, "@وبهذا"), ("v", "ai_nafidha2_b", 5, "@كان")],
- "TITLE": [("v", "p180115", 5)],
+ "TITLE": [("v", "p240013", 5)],
  "s02": [("dive", 5), ("v", "p284566", 5, "@وجدّه"), ("m", [("kufa", None, 2.2), ("baghdad", "kufa", 2.3)], 5, "@نشأ"), ("v", "ai_nafidha", 5, "@وسمّاه")],
  "s03": [("v", "ai_hikma", 5), ("v", "ai_maktaba", 5, "@لم"), ("v", "ai_dawa", 5, "@وألّف"), ("v", "ai_sath", 5, "@والفلك"), ("v", "ai_kitab", 5, "@حتى"), ("v", "ai_qaa2", 5, "@وعلّم")],
  "s04": [("v", "ai_kitab2", 5), ("v", "p221693", 5, "@وينبغي"), ("v", "ai_nafidha2", 5, "@كان"), ("v", "ai_hikma2", 5, "@بل")],
@@ -35,7 +35,7 @@ PLAN = {
  "s06": [("v", "ai_hasa_b", 5), ("tac", "adad", 5, "@الألف"), ("v", "ai_layl_b", 5, "@قال"), ("tac", "tartib", 5, "@وعُدّ")],
  "s07": [("v", "ai_maktaba_b", 5), ("m", [("dimashq", None, 1.6), ("istanbul", "dimashq", 1.6)], 5, "@عثر"), ("v", "p271673", 5, "@فعرف"), ("v", "ai_baghdad2", 5, "@قبل")],
  "s08": [("v", "ai_nafidha_b", 5), ("v", "ai_sath2", 5, "@وقف"), ("v", "ai_zuqaq2", 5, "@رجلٌ"), ("v", "p137209", 5, "@وشرح"), ("v", "ai_sath_b", 5, "@لا")],
- "s08q": [("v", "p147196", 14), ("v", "p180110", 13), ("v", "p324624", 14)],
+ "s08q": [("v", "p147196", 14), ("v", "p151422", 13), ("v", "p324624", 14)],
  "s09": [("v", "ai_maktaba2", 5), ("v", "ai_hikma_b", 5, "@وكانا"), ("v", "ai_khali", 5, "@وأُخذت"), ("v", "ai_mahbas", 5, "@ووُضعت"), ("v", "ai_zuqaq_b", 5, "@رجلٌ"), ("v", "ai_khali2", 5, "@فلا")],
  "s10": [("v", "ai_jaff", 5), ("tac", "mizan", 5, "@فأخطأ"), ("v", "ai_jaff2", 5, "@وعلم"), ("v", "ai_fam", 5, "@وأرسل"), ("v", "ai_qaa_b", 5, "@وكان"), ("v", "ai_fam_b", 5, "@فقالا")],
  "s11": [("v", "ai_fam2", 5), ("v", "ai_nahr", 5, "@ولكنّ"), ("v", "ai_mahbas2", 5, "@حتى"), ("v", "ai_awda", 5, "@فحُملت"), ("v", "ai_nahr2", 5, "@وعندها"), ("v", "ai_maktaba2_b", 5, "@وأنصف")],
@@ -266,7 +266,7 @@ for sid, a, b, vo in windows:
 _, ta, tb, _ = win("TITLE")
 ov.append(f'<div id="title" class="clip" data-start="{round(ta,3)}" data-duration="{round(tb-ta,3)}" data-track-index="6">'
           f'<div class="ti-shade"></div><div class="ti-box"><div class="ti-eb">فيلم وثائقي</div>'
-          f'<div class="ti-name">الكندي</div><div class="ti-rule"></div><div class="ti-sub">أول من كسر الشيفرة</div></div></div>')
+          f'<div class="ti-name">الكندي</div><div class="ti-rule"></div><div class="ti-sub">الرجل الذي عدّ الحروف</div></div></div>')
 tw += [f'tl.fromTo("#title .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}}, {ta});',
        f'tl.fromTo("#title .ti-eb", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:0.8, ease:"power2.out"}}, {ta + 0.4});',
        f'tl.fromTo("#title .ti-name", {{opacity:0, scale:0.94}}, {{opacity:1, scale:1, duration:1.4, ease:"power2.out"}}, {ta + 0.7});',

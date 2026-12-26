@@ -17,7 +17,7 @@ block('AMB_SEC = {','\n}\n',"""AMB_SEC = {
  "TITLE": [("wind_light", 0.12)], "CREDITS": [("birds", 0.12)],
 }
 """)
-sub('<div class="ti-name">الإدريسي</div><div class="ti-rule"></div><div class="ti-sub">الذي رسم العالم على الفضة</div>','<div class="ti-name">الكندي</div><div class="ti-rule"></div><div class="ti-sub">أول من كسر الشيفرة</div>')
+sub('<div class="ti-name">الإدريسي</div><div class="ti-rule"></div><div class="ti-sub">الذي رسم العالم على الفضة</div>','<div class="ti-name">الكندي</div><div class="ti-rule"></div><div class="ti-sub">الرجل الذي عدّ الحروف</div>')
 block('QUOTES = [\n','\n]\n',"""QUOTES = [
     ('s04', 'وينبغي', 'كان', '«وينبغي لنا ألّا نستحيي من استحسان الحقّ، واقتناء الحقّ من أين أتى»', 'الكندي · كتاب الفلسفة الأولى'),
     ('s11', 'ولكنّ', 'حتى', '«ولكنّ الحقّ أولى ما اتُّبع»', 'سند بن علي · عيون الأنباء'),
