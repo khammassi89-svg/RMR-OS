@@ -8,6 +8,10 @@
   "tts": {
    "at": "2026-12-26T11:32+03:00",
    "note": "gemini-3.8-flash-tts; s12 dropped, cut for length"
+  },
+  "align": {
+   "at": "2026-12-26T11:54+03:00",
+   "note": ""
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/ibnsina-doc"

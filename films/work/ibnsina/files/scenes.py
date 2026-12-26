@@ -28,7 +28,7 @@ for k,(tx,x,y,cue) in enumerate((('العربية والشعر',300,-165,'@بي�
     e[f'lx{k}']=lab(tx,x,y);a.append((cue,'show',f'lx{k}'))
 S['khizana']=dict(clay,title='دار كتب السلطان',year='بخارى',legend=[('n','بيوت الدار'),('a','صناديق الكتب')],els=e,acts=a)
 # soldiers close on the vizier's house
-e={'dr':('walls',[ll(*p) for p in ((-110,-95),(110,-95),(110,95),(-110,95))],'a'),'ld':lab('دار الوزير',0,-150)};a=[(0.0,'show','dr'),(0.0,'show','ld')]
+e={'dr':('walls',[ll(*p) for p in ((-110,-95),(110,-95),(110,95),(-110,95))],'a'),'ld':lab('دار الوزير',0,0)};a=[(0.0,'show','dr'),(0.0,'show','ld')]
 for i in range(8):
     t0=i/8*2*math.pi+.39;q=f'so{i}';e[q]=('unit',*ll(440*math.cos(t0),215*math.sin(t0)+10),'b','ci',6)
     a+=[(0.0,'show',q),(round(.10+.02*i,2),'move',q,*ll(205*math.cos(t0),150*math.sin(t0)+10))]

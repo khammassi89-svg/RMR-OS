@@ -26,22 +26,22 @@ LABEL_ABOVE = {"kurkanj", "bukhara", "hamadhan", "isfahan", "nasa"}
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
 # a map stop: (point, from_point_or_None, scale)
 PLAN = {
- "s01": [("v", "ai_attar", 5), ("v", "ai_waraq", 5, "@طلب"), ("v", "ai_waraq2", 5, "@خمسين"), ("v", "p95608", 5, "@وليس"), ("v", "ph_layl", 5, "@كان"), ("v", "ai_hamadan", 5, "@وهذا"), ("v", "ai_haraq", 5, "@احترق"), ("v", "ai_abwab", 5, "@فكيف"), ("v", "ai_bab", 5, "@ولماذا")],
+ "s01": [("v", "ai_attar", 5), ("v", "ai_waraq", 5, "@طلب"), ("v", "ai_waraq2", 5, "@خمسين"), ("v", "p95608", 5, "@وليس"), ("v", "ph_layl", 5, "@كان"), ("v", "ai_abwab", 5, "@فكيف"), ("v", "ai_bab", 5, "@ولماذا")],
  "TITLE": [("v", "p134302", 5)],
  "s02": [("dive", 5), ("v", "ai_bukhara", 5, "@ثم"), ("v", "ph_mushaf", 5, "@وأحضر"), ("v", "ai_kursi", 5, "@فلمّا"), ("v", "ph_sahl", 5, "@حتى"), ("v", "p130226", 5, "@وأراد"), ("v", "ai_baqqal", 5, "@بل"), ("v", "ai_mizan", 5, "@ويُحسن")],
- "s03": [("v", "ai_majlis", 5), ("v", "ph_shamar", 5, "@ثم#0"), ("v", "p167457", 5, "@وتعهّد"), ("v", "ai_dawa", 5, "@ولمّا"), ("v", "ai_jami", 5, "@وكان"), ("v", "ai_jami2", 5, "@قال"), ("v", "p10339", 5, "@ثم#1"), ("v", "ai_waraq_b", 5, "@ويضع"), ("v", "ph_qamar", 5, "@فإذا")],
+ "s03": [("v", "ph_shamar", 5), ("v", "p167457", 5, "@وتعهّد"), ("v", "ai_dawa", 5, "@ولمّا"), ("v", "ai_jami", 5, "@وكان"), ("v", "ai_jami2", 5, "@قال"), ("v", "p10339", 5, "@يرجع"), ("v", "ai_waraq_b", 5, "@ويضع"), ("v", "ph_qamar", 5, "@فإذا")],
  "s04": [("v", "ai_sanduq2", 5), ("v", "ai_kursi_b", 5, "@قرأه"), ("v", "ph_qamar2", 5, "@فيئس"), ("v", "ai_warraqin", 5, "@ثم"), ("v", "ai_warraq2", 5, "@عرضه"), ("v", "ai_dirham", 5, "@أبيعكه"), ("v", "ai_sanduq", 5, "@فإذا"), ("v", "ai_warraqin_b", 5, "@أسرع"), ("v", "p348656", 5, "@فانفتح"), ("v", "p21299", 5, "@وفي#1")],
  "s05": [("v", "ai_marad", 5), ("v", "p201016", 5, "@فذكروا"), ("v", "ai_bukhara_b", 5, "@وسأله"), ("v", "ai_khizana", 5, "@فدخل"), ("tac", "khizana", 5, "@بيتٌ"), ("v", "ai_abwab_b", 5, "@ورأى"), ("v", "ai_sanduq_b", 5, "@قرأها"), ("v", "p3742", 5, "@ثم"), ("v", "ai_haraq2", 5, "@يقول")],
- "s06": [("v", "ph_shita", 5), ("m", [("bukhara", None, 1.5), ("kurkanj", "bukhara", 1.5), ("nasa", "kurkanj", 1.6), ("tus", "nasa", 1.7), ("jurjan", "tus", 1.6)], 5, "@خرج"), ("v", "ph_khan", 5, "@كان#0"), ("v", "ph_sur", 5, "@فلمّا"), ("v", "ph_nujum", 5, "@ومات#1"), ("v", "p90573", 5, "@ومرض"), ("v", "ph_raml", 5, "@لمّا"), ("v", "ph_jabal", 5, "@وفي"), ("v", "ph_tariq", 5, "@ومنه"), ("v", "ai_waraq2_b", 5, "@وهناك")],
- "s07": [("m", [("jurjan", None, 1.6), ("hamadhan", "jurjan", 1.6)], 5), ("v", "ai_marad_b", 5, "@يتلوّى"), ("v", "ph_uruq", 5, "@فعالجه"), ("v", "ai_majlis_b", 5, "@وصار"), ("tac", "kabs", 5, "@لكن"), ("v", "ai_bab_b", 5, "@وسألوا"), ("v", "ph_layl2", 5, "@فاختبأ"), ("v", "ph_qibab", 5, "@شيخٍ"), ("v", "ai_hawun", 5, "@ثم"), ("v", "ph_tilal", 5, "@فطلبه"), ("v", "ph_shuaa", 5, "@وأعاد")],
+ "s06": [("v", "ph_shita", 5), ("m", [("bukhara", None, 1.5), ("kurkanj", "bukhara", 1.5), ("nasa", "kurkanj", 1.6), ("tus", "nasa", 1.7), ("jurjan", "tus", 1.6)], 5, "@خرج"), ("v", "ph_khan", 5, "@كان#0"), ("v", "ph_nujum", 5, "@فلمّا"), ("v", "p90573", 5, "@ومرض"), ("v", "ph_raml", 5, "@لمّا"), ("v", "ph_jabal", 5, "@وفي"), ("v", "ph_tariq", 5, "@ومنه"), ("v", "ai_waraq2_b", 5, "@وهناك")],
+ "s07": [("m", [("jurjan", None, 1.6), ("hamadhan", "jurjan", 1.6)], 5), ("v", "ai_marad_b", 5, "@يتلوّى"), ("v", "ai_dawa_b", 5, "@فعالجه"), ("tac", "kabs", 5, "@لكن"), ("v", "ai_bab_b", 5, "@وسألوا"), ("v", "ph_layl2", 5, "@فاختبأ"), ("v", "ai_hawun", 5, "@ثم"), ("v", "ph_tilal", 5, "@فطلبه"), ("v", "ph_shuaa", 5, "@وأعاد")],
  "s08": [("v", "p132543", 5), ("v", "ai_sanduq2_b", 5, "@يجتمع"), ("v", "ph_bizr", 5, "@والقانون"), ("tac", "shurut", 5, "@وفيه"), ("v", "p172183", 5, "@فقد")],
- "s09": [("v", "p123895", 5), ("v", "ai_marad2", 5, "@ولا"), ("v", "p107130", 5, "@إنه"), ("tac", "nabd", 5, "@يضع"), ("v", "ai_baqqal_b", 5, "@ثم"), ("v", "ai_hawun_b", 5, "@قال"), ("v", "ph_uruq_b", 5, "@ودواؤه"), ("v", "p26637", 5, "@على#1")],
- "s10": [("v", "ph_damavand", 5), ("v", "p15138", 5, "@وكاتب"), ("v", "ai_attar_b", 5, "@واختبأ"), ("v", "ai_attar2", 5, "@هنا"), ("tac", "awraq", 5, "@يأخذ"), ("v", "ph_sur_b", 5, "@ثم#1"), ("v", "ai_qala", 5, "@فأخذوه"), ("v", "ai_zinzana", 5, "@وهناك")],
- "s11": [("v", "ai_zinzana_b", 5), ("v", "ph_khashkhash", 5, "@أحدها"), ("v", "ph_layl_b", 5, "@ثم"), ("m", [("hamadhan", None, 1.8), ("isfahan", "hamadhan", 1.8)], 5, "@فخرج"), ("v", "ph_raml2", 5, "@ولقوا"), ("v", "ai_isfahan", 5, "@بلغوا"), ("v", "ph_tilal_b", 5, "@وهناك")],
- "s13": [("v", "ai_marad2_b", 5), ("v", "ai_dawa_b", 5, "@عالج"), ("v", "p306", 5, "@ثم#1"), ("m", [("isfahan", None, 1.8), ("hamadhan", "isfahan", 1.8)], 5, "@وعاوده"), ("v", "ph_alvand", 5, "@فلمّا"), ("v", "p12659", 5, "@المدبّر"), ("v", "ph_qamar2_b", 5, "@والآن"), ("v", "ph_shuaa_b", 5, "@ويروي"), ("v", "ai_jami_b", 5, "@وتصدّق"), ("v", "ph_damavand_b", 5, "@يقول")],
+ "s09": [("v", "p123895", 5), ("v", "ai_marad2", 5, "@يذوب"), ("tac", "nabd", 5, "@يضع"), ("v", "ai_baqqal_b", 5, "@ثم"), ("v", "ai_hawun_b", 5, "@قال"), ("v", "ph_uruq_b", 5, "@ودواؤه"), ("v", "p26637", 5, "@على#1")],
+ "s10": [("v", "ai_hamadan", 5), ("v", "p15138", 5, "@وكاتب"), ("v", "ai_attar_b", 5, "@واختبأ"), ("v", "ai_attar2", 5, "@هنا"), ("tac", "awraq", 5, "@يأخذ"), ("v", "ph_sur_b", 5, "@ثم#1"), ("v", "ai_qala", 5, "@فأخذوه"), ("v", "ai_zinzana", 5, "@وهناك")],
+ "s11": [("v", "ai_zinzana_b", 5), ("v", "ph_khashkhash", 5, "@كتب"), ("m", [("hamadhan", None, 1.8), ("isfahan", "hamadhan", 1.8)], 5, "@فخرج"), ("v", "ph_raml2", 5, "@ولقوا"), ("v", "ai_isfahan", 5, "@بلغوا")],
+ "s13": [("v", "ai_marad2_b", 5), ("v", "p306", 5, "@المرض"), ("m", [("isfahan", None, 1.8), ("hamadhan", "isfahan", 1.8)], 5, "@وألّف"), ("v", "ph_alvand", 5, "@فلمّا"), ("v", "p12659", 5, "@المدبّر"), ("v", "ph_shuaa_b", 5, "@ويروي"), ("v", "ai_jami_b", 5, "@وتصدّق"), ("v", "ph_damavand", 5, "@يقول")],
  "s13q": [("v", "p223659", 17), ("v", "p208314", 13), ("v", "p139777", 18)],
- "s14": [("v", "ai_qabr", 5), ("v", "ai_warraq2_b", 5, "@ولم"), ("v", "p364783", 5, "@أمّا"), ("v", "ph_latin", 5, "@تُرجم"), ("v", "ai_dars", 5, "@ودُرّس"), ("v", "ai_matba", 5, "@وطُبع")],
- "s15": [("v", "ai_haraq_b", 5), ("v", "ai_khizana_b", 5, "@وبقي"), ("v", "ph_mushaf2", 5, "@أمّا"), ("v", "ph_alvand_b", 5, "@وحين"), ("v", "ph_mushaf_b", 5, "@رجع"), ("v", "ph_shita_b", 5, "@يقول")],
+ "s14": [("v", "ai_qabr", 5), ("v", "ai_warraq2_b", 5, "@ولم"), ("v", "p238448", 5, "@أمّا"), ("v", "ph_latin", 5, "@القانون"), ("v", "ai_dars", 5, "@ودُرّس"), ("v", "ai_matba", 5, "@وطُبع")],
+ "s15": [("v", "ai_haraq_b", 5), ("v", "ai_khizana_b", 5, "@وبقي"), ("v", "ph_mushaf2", 5, "@أمّا"), ("v", "ph_alvand_b", 5, "@وحين"), ("v", "ph_shita_b", 5, "@يقول")],
 }
 
 # natural sound bed per window (in place of music): name in assets/sfx, volume under narration
@@ -66,7 +66,7 @@ GAP = 0.4
 PRE = 1.0       # chapter card lead before narration
 XF = 0.5         # crossfade
 TITLE_LEN = 5.0
-CREDITS_LEN = 28.0
+CREDITS_LEN = 26.0
 
 windows = []     # (key, vis_start, vis_end, vo_start)
 t = 0.0
@@ -77,7 +77,7 @@ for i, sid in enumerate(order):
         pre = 1.2
     vo = t + pre
     end = vo + AUD[sid] + GAP
-    if sid == "s14":
+    if sid == "s15":
         end = vo + AUD[sid] + 3.0
     windows.append((sid, t, end, vo))
     t = end
@@ -304,7 +304,7 @@ for qi, (sid, so, eo, txt, src) in enumerate(QUOTES):
     t1 = round(vo + eo, 3) if eo else round(b - 0.2, 3)
     qid = f"q{qi}"
     ov.append(f'<div id="{qid}" class="clip quote" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="7">'
-              f'<div class="q-shade"></div><div class="q-box"><div class="q-txt">{esc(txt)}</div><div class="q-rule"></div>'
+              f'<div class="q-shade"></div><div class="q-box"><div class="q-txt">{esc(txt).replace("&lt;br&gt;", "<br>")}</div><div class="q-rule"></div>'
               f'<div class="q-src">{esc(src)}</div></div></div>')
     tw += [f'tl.fromTo("#{qid} .q-shade", {{opacity:0}}, {{opacity:1, duration:0.7}}, {t0});',
            f'tl.fromTo("#{qid} .q-txt", {{opacity:0, y:18}}, {{opacity:1, y:0, duration:1.0, ease:"power2.out"}}, {t0 + 0.3});',
@@ -318,7 +318,7 @@ for qi, (sid, so, eo, txt, src) in enumerate(QUOTES):
 BASMALA_TXT = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
 for qn, (sid, a, b, vo) in enumerate([w for w in windows if TEXT.get(w[0], {}).get("kind") == "quran"]):
     info = json.load(open(os.path.join(ROOT, TEXT[sid]["quran"])))
-    verses = " ".join(f'{v["text"]} \uFD3F{str(v["n"]).translate(AR_DIG)}\uFD3E' for v in info["verses"])
+    verses = " ".join(f'{v["text"]}\u00a0\uFD3F{str(v["n"]).translate(AR_DIG)}\uFD3E' for v in info["verses"])
     t0, t1 = round(vo - 0.4, 3), round(b - 0.2, 3)
     if info.get("sadaqa_start"):   # the card leaves before the narrator's «صدق الله العظيم»
         t1 = round(vo + info["sadaqa_start"] - 0.3, 3)
@@ -373,7 +373,7 @@ for fi, (sid, a, b, vo) in enumerate(windows):
     SFX_EV.append((max(0.0, t0 - 0.6), "gust"))
 
 # closing line (s17)
-_, ca, cb, cvo = win("s14")
+_, ca, cb, cvo = win("s15")
 cvo = round(cvo + _pin("s15", "@يقول") + 0.1, 3)   # closing card on the last line only
 ov.append(f'<div id="closing" class="clip" data-start="{round(cvo,3)}" data-duration="{round(cb-cvo,3)}" data-track-index="6">'
           f'<div class="ti-shade"></div><div class="ti-box"><div class="cl-txt">ابن سينا</div><div class="ti-name">ختمةٌ كل ثلاثة أيام</div></div></div>')
