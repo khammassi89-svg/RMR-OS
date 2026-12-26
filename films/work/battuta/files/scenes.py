@@ -28,7 +28,7 @@ D=['النبق','الشوك','القطن','المطر','الجرّة','الفج�
 e={'ln':('zone',ray(-430,20,430,20,8),'n')};a=[(0.0,'show','ln')]
 for k in range(8):
     x=430-k*123;e[f'dy{k}']=('zone',circ(x,20,44 if k<7 else 58),'b' if k<7 else 'a');e[f'dn{k}']=lab('١٢٣٤٥٦٧٨'[k],x,20)
-    q=f'@ثمانية+{.3*k:.1f}';a+=[(q,'show',f'dy{k}'),(q,'show',f'dn{k}')]
+    q=f'@ثمانية+{.18*k:.2f}';a+=[(q,'show',f'dy{k}'),(q,'show',f'dn{k}')]
 S['ayyam']=dict(clay,title='ثمانية أيام',year='تائهًا في أرض الهند',legend=[('b','أيام التيه'),('a','يوم النجاة')],els=e,acts=a)
 # 120 thousand km: three times round the Earth
 e={'er':('zone',circ(0,0,105),'c'),'le':lab('الأرض',0,0)};a=[(0.0,'show','er'),(0.0,'show','le')]

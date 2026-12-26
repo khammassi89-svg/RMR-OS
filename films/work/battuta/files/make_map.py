@@ -49,7 +49,7 @@ def plate(clon, clat, zf, W=1920, H=1080, out=None):
 
 PLACES = {  # lon, lat
     "tanja": (-5.81, 35.77), "tunis": (10.17, 36.8), "iskandariyya": (29.9, 31.2), "dimashq": (36.3, 33.5), "makka": (39.83, 21.42), "baghdad": (44.4, 33.3), "shiraz": (52.5, 29.6),
-    "adan": (45.0, 12.8), "kilwa": (39.5, -8.95), "saray": (47.0, 47.2), "dihli": (77.2, 28.6), "qaliqut": (75.8, 11.25), "mahal": (73.5, 4.2), "sarandib": (80.5, 7.3), "zaytun": (118.6, 24.9), "khanbaliq": (116.4, 39.9), "fas": (-5.0, 34.03), "mali": (-8.0, 13.5), "sijilmasa": (-4.3, 31.3), "gharnata": (-3.6, 37.2),
+    "adan": (45.0, 12.8), "kilwa": (39.5, -8.95), "saray": (47.0, 47.2), "dihli": (77.2, 28.6), "qaliqut": (75.8, 11.25), "mahal": (73.5, 4.2), "sarandib": (80.5, 7.3), "zaytun": (118.6, 24.9), "qanjanfu": (119.3, 26.07), "multan": (71.5, 30.2), "khanbaliq": (116.4, 39.9), "fas": (-5.0, 34.03), "mali": (-8.0, 13.5), "sijilmasa": (-4.3, 31.3), "gharnata": (-3.6, 37.2),
 }
 SQ = ()
 if __name__ == "__main__":
