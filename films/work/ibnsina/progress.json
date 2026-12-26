@@ -4,6 +4,10 @@
   "script": {
    "at": "2026-12-26T11:21+03:00",
    "note": "15 sections + recitation, sources verified"
+  },
+  "tts": {
+   "at": "2026-12-26T11:32+03:00",
+   "note": "gemini-3.8-flash-tts; s12 dropped, cut for length"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/ibnsina-doc"

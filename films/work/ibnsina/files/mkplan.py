@@ -1,23 +1,22 @@
-"""compact plan -> plan.txt. each shot: name[@cue]; m:... map; t:... scheme"""
-M={'ras':'[("qahira", None, 1.5), ("tinbuktu", "qahira", 1.5)]','milh':'[("taghaza", None, 1.9), ("tinbuktu", "taghaza", 2.0)]','jaysh':'[("marrakush", None, 1.7), ("tinbuktu", "marrakush", 1.8)]',
-'nafy':'[("tinbuktu", None, 1.7), ("marrakush", "tinbuktu", 1.8)]','awda':'[("marrakush", None, 1.7), ("tinbuktu", "marrakush", 1.9)]','bamako':'[("tinbuktu", None, 2.0), ("bamako", "tinbuktu", 2.0)]'}
+M={'rihla':'[("bukhara", None, 1.5), ("kurkanj", "bukhara", 1.5), ("nasa", "kurkanj", 1.6), ("tus", "nasa", 1.7), ("jurjan", "tus", 1.6)]','hama':'[("jurjan", None, 1.6), ("hamadhan", "jurjan", 1.6)]',
+'isf':'[("hamadhan", None, 1.8), ("isfahan", "hamadhan", 1.8)]','raj':'[("isfahan", None, 1.8), ("hamadhan", "isfahan", 1.8)]'}
 P={
-"s01":"p283737 ph_qarib3@خرج t:daw@وفجأةً ai_sanadiq@ظنّ ph_makhtut@كان ai_rufuf@فلماذا ai_madina@الجواب ph_raml@بدأت",
-"TITLE":"p209626",
-"s02":"dive ai_akwakh@ويرحلون ai_makhzan@يخزنون ph_kukh@وتركوا p110727@كانوا ph_khatt@هكذا p25780@ما",
-"s03":"ai_makhzan2 p26994@يأتي m:milh@من#1 p128114@فإذا ai_milh@حجارة ph_dhahab@ومن ph_qafila@وجاء ai_akwakh_b@كانت ai_zuqaq@ثم",
-"s04":"m:ras ph_tibr@وكان ai_mizan@ويقول ph_tibr_b@وبقي ph_raml2@وأنفق ph_qufl@فاستدان ph_rakib@ولحقه ph_raml4@فمات ai_midhana@وبقيت",
-"s05":"ph_kutub ph_kutub4@كتب ai_rufuf_b@وأن t:mujallad@وبقيت ai_maktab@وفي ai_mizan_b@مثقالٌ ph_nasikh@رجلٌ",
-"s06":"ai_jami p108222@يدرّس ai_jami_b@ويصبر p3065@أظنّ ai_tariq@وكان#1 ph_kutub2@فيعطيه p258056@فضاعت ai_rufuf2@وجاءه ai_maktab_b@كان",
-"s07":"m:jaysh p303369@وسقطت t:wadai@غدًا t:bab@ثم ai_bab@وقُبض ai_rufuf2_b@من p20288@وقُتل p87223@فقام",
-"s08":"ai_qayd m:nafy@أكثر ph_jamal@وكان ph_raml3@وقع ph_kutub3@وسألوه ph_khizana@أنا ph_kutub_b@هذه ai_madina_b@فكم",
-"s09":"ph_silsila ai_sitar2@فوجده ai_sitar2_b@وقال ai_sitar@فنزل ph_kutub2_b@فسأله ph_qasaba@قال ph_qasr@فردّ ai_sitar_b@سكت",
-"s10":"ph_sur ai_qalam@فجلس p126545@وكان ph_atlas@ومات ph_jabal@فخرج p7612@وقرأ p174523@وهي ph_raml4_b@قال",
-"s10q":"p130989/11 p56261/11 p285736/11",
-"s11":"ph_jamal_b ph_sur_b@خاف m:awda@ودخل ai_tariq_b@وجلس ph_khizana_b@وتعلّم ai_hufra@أو ai_qalam_b@والابن",
-"s12":"p154639 ph_misbah@وكان ai_sanadiq_b@فاشترى ph_masjid@وبين ai_sunduq@كان ai_araba@وفي#1 m:bamako@ثم ai_sunduq_b@وفي#2",
-"s13":"p69306 ph_qarib@البرّ t:tawzi@ووزّعوا p38378@وفي#1 ph_qarib2@النظر ph_masjid_b@وحين ai_ramad@أشعلوا ai_ramad2@ومئتان ph_qarib_b@وكان ph_makhtut2@واسم",
-"s14":"ph_nahr ai_sunduq2@رجعت ph_qafila_b@كما ph_kukh_b@تسعة ph_dhahab2@أخذ p208922@ولا ai_midhana_b@لكن ai_makhzan_b@تحفظ",
+"s01":"ai_attar ai_waraq@طلب ai_waraq2@خمسين p95608@وليس ph_layl@كان ai_hamadan@وهذا ai_haraq@احترق ai_abwab@فكيف ai_bab@ولماذا",
+"TITLE":"p134302",
+"s02":"dive ai_bukhara@ثم ph_mushaf@وأحضر ai_kursi@فلمّا ph_sahl@حتى p130226@وأراد ai_baqqal@بل ai_mizan@ويُحسن",
+"s03":"ai_majlis ph_shamar@ثم#0 p167457@وتعهّد ai_dawa@ولمّا ai_jami@وكان ai_jami2@قال p10339@ثم#1 ai_waraq_b@ويضع ph_qamar@فإذا",
+"s04":"ai_sanduq2 ai_kursi_b@قرأه ph_qamar2@فيئس ai_warraqin@ثم ai_warraq2@عرضه ai_dirham@أبيعكه ai_sanduq@فإذا ai_warraqin_b@أسرع p348656@فانفتح p21299@وفي#1",
+"s05":"ai_marad p201016@فذكروا ai_bukhara_b@وسأله ai_khizana@فدخل t:khizana@بيتٌ ai_abwab_b@ورأى ai_sanduq_b@قرأها p3742@ثم ai_haraq2@يقول",
+"s06":"ph_shita m:rihla@خرج ph_khan@كان#0 ph_sur@فلمّا ph_nujum@ومات#1 p90573@ومرض ph_raml@لمّا ph_jabal@وفي ph_tariq@ومنه ai_waraq2_b@وهناك",
+"s07":"m:hama ai_marad_b@يتلوّى ph_uruq@فعالجه ai_majlis_b@وصار t:kabs@لكن ai_bab_b@وسألوا ph_layl2@فاختبأ ph_qibab@شيخٍ ai_hawun@ثم ph_tilal@فطلبه ph_shuaa@وأعاد",
+"s08":"p132543 ai_sanduq2_b@يجتمع ph_bizr@والقانون t:shurut@وفيه p172183@فقد",
+"s09":"p123895 ai_marad2@ولا p107130@إنه t:nabd@يضع ai_baqqal_b@ثم ai_hawun_b@قال ph_uruq_b@ودواؤه p26637@على#1",
+"s10":"ph_damavand p15138@وكاتب ai_attar_b@واختبأ ai_attar2@هنا t:awraq@يأخذ ph_sur_b@ثم#1 ai_qala@فأخذوه ai_zinzana@وهناك",
+"s11":"ai_zinzana_b ph_khashkhash@أحدها ph_layl_b@ثم m:isf@فخرج ph_raml2@ولقوا ai_isfahan@بلغوا ph_tilal_b@وهناك",
+"s13":"ai_marad2_b ai_dawa_b@عالج p306@ثم#1 m:raj@وعاوده ph_alvand@فلمّا p12659@المدبّر ph_qamar2_b@والآن ph_shuaa_b@ويروي ai_jami_b@وتصدّق ph_damavand_b@يقول",
+"s13q":"p223659/17 p208314/13 p139777/18",
+"s14":"ai_qabr ai_warraq2_b@ولم p364783@أمّا ph_latin@تُرجم ai_dars@ودُرّس ai_matba@وطُبع",
+"s15":"ai_haraq_b ai_khizana_b@وبقي ph_mushaf2@أمّا ph_alvand_b@وحين ph_mushaf_b@رجع ph_shita_b@يقول",
 }
 o=['PLAN = {']
 for k,v in P.items():
