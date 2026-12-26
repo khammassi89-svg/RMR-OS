@@ -1,7 +1,7 @@
 film	slug	source	id	used_in_films	tags
 1	saladin	pixabay	1432	1	
 1	saladin	pixabay	26085	5	namibia, sundowner, sunset, africa, landscape, sahara, sand, national park, dese
-1	saladin	pixabay	26994	2	camel, dromedary, caravan, camel-herder, rider, silhouette, sunset, sun, backlig
+1	saladin	pixabay	26994	3	camel, dromedary, caravan, camel-herder, rider, silhouette, sunset, sun, backlig
 1	saladin	pixabay	38270	7	desert, sand dune, wind, blowing sand, dust, mountain, landscape, golden hour, s
 1	saladin	pixabay	70577	4	mountain, desert, rocky, arid, mountain-range, desert-valley, landscape, panoram
 1	saladin	pixabay	112040	7	camel, dromedary, camel caravan, desert, sand dune, walking, animal, pack animal
@@ -93,7 +93,7 @@ film	slug	source	id	used_in_films	tags
 23	omar-abdulaziz	pixabay	336427	5	date-palm, palm-tree, palm-grove, aerial-view, drone-footage, tropical, oasis, p
 48	khwarizmi	pixabay	1844	3	sunset, sun, sky, cloud, sea, horizon, timelapse, twilight, sunlight, sunray, re
 48	khwarizmi	pixabay	16163	4	cloud, sunset, sky, twilight, evening, sunlight, sun, cloudscape, storm, weather
-48	khwarizmi	pixabay	26994	2	camel, dromedary, caravan, camel-herder, rider, silhouette, sunset, sun, backlig
+48	khwarizmi	pixabay	26994	3	camel, dromedary, caravan, camel-herder, rider, silhouette, sunset, sun, backlig
 48	khwarizmi	pixabay	119213	3	starry sky, Milky Way, night sky, star, galaxy, space, timelapse, mountain silho
 48	khwarizmi	pixabay	131220	5	desert, sand, dune, landscape, sunrise, golden-hour, aerial, haze, wind, sand-ri
 48	khwarizmi	pixabay	149780	7	camel, dromedary, camel calf, caravan, walking, desert, sand dune, arid, landsca
@@ -298,7 +298,7 @@ film	slug	source	id	used_in_films	tags
 13	khadija	pixabay	88940	1	sunrise, mountain, mountain range, horizon, sun, dawn, mist, fog, landscape, nat
 13	khadija	pixabay	16139	1	dunes, desert, Gobi, Sahara, travel, adventure, Africa, Asia, China, sand, lands
 13	khadija	pixabay	7326	1	camel, dromedary, camel calf, animal, desert, Sahara, arid landscape, scrubland,
-13	khadija	pixabay	7612	2	dromedary, camel, herd, desert, Sahara, Tunisia, Tataouine, North Africa, arid-l
+13	khadija	pixabay	7612	3	dromedary, camel, herd, desert, Sahara, Tunisia, Tataouine, North Africa, arid-l
 13	khadija	pixabay	93527	2	sea, coastline, desert, mountain, Sinai, Red Sea, beach, shallow water, wave, ro
 13	khadija	pixabay	7446	2	date palm, palm tree, date, date cluster, ripe, palm frond, tree trunk, blue sky
 13	khadija	pixabay	1099	1	night, star, Milky Way, galaxy, astronomy, astrophotography, time-lapse, mountai
@@ -693,7 +693,7 @@ film	slug	source	id	used_in_films	tags
 32	zallaqa	pixabay	31925	1	rocky coast, ocean, wave, sea, rock, coastline, surf, sea foam, tide, seascape, 
 32	zallaqa	pixabay	178722	1	sunset, oak tree, tree silhouette, meadow, grassland, field, countryside, Nether
 32	zallaqa	pixabay	69307	2	sand, dune, ripple, desert, grain, wind, drift, texture, close-up, macro, wave, 
-32	zallaqa	pixabay	7612	2	dromedary, camel, herd, desert, Sahara, Tunisia, Tataouine, North Africa, arid-l
+32	zallaqa	pixabay	7612	3	dromedary, camel, herd, desert, Sahara, Tunisia, Tataouine, North Africa, arid-l
 32	zallaqa	pixabay	201779	1	mountain, mountain range, snow, snow-capped, cloud, overcast, landscape, Califor
 32	zallaqa	pixabay	16138	2	desert, sand, sand dune, landscape, wilderness, arid, horizon, sky, cloud, sunli
 32	zallaqa	pixabay	130877	1	oak, tree, autumn, fog, mist, field, grass, frost, landscape, countryside, solit
@@ -1349,3 +1349,25 @@ film	slug	source	id	used_in_films	tags
 46	alhambra	pixabay	36002	1	river, nature, forest, fresh, outdoor, landscape, stream, water, environment, gr
 46	alhambra	pixabay	176798	1	lake, water, sunlight, reflection, sparkle, ripple, wave, blue, water-surface, s
 46	alhambra	pixabay	112021	1	waterfall, river, stream, mountain, nature, cloudy, fall, winter, spring, cold, 
+47	timbuktu	pixabay	283737	1	weather, flashes, sheet lightning, heaven, night sky, clouds, storm
+47	timbuktu	pixabay	209626	1	river, sunrise, morning, landscape, tree, reflection, water, forest, wetland, ma
+47	timbuktu	pixabay	110727	1	Australian-outback, desert, arid-landscape, Australia, mountain, rock-formation,
+47	timbuktu	pixabay	25780	1	cloud, sky, sun, sunlight, sunbeam, cloudscape, cumulus, storm cloud, overcast, 
+47	timbuktu	pixabay	26994	3	camel, dromedary, caravan, camel-herder, rider, silhouette, sunset, sun, backlig
+47	timbuktu	pixabay	128114	1	salt flat, salt, Salar de Uyuni, Bolivia, Andes, mountain, cracked earth, polygo
+47	timbuktu	pixabay	108222	1	sunset, timelapse, sun, mountain, mountain-range, cloud, sky, horizon, silhouett
+47	timbuktu	pixabay	3065	1	reed, grass, wetland, lake, river, water, shoreline, wind, breeze, swaying, natu
+47	timbuktu	pixabay	258056	1	beach, sand, wind, blowing-sand, coastal-dune, coast, shoreline, North-Sea, Cast
+47	timbuktu	pixabay	303369	1	beach, sand, wind, windblown sand, Denmark, coast, shoreline, beach landscape, s
+47	timbuktu	pixabay	20288	1	cloud, storm-cloud, sunset, evening, twilight, sky, cloudscape, timelapse, silho
+47	timbuktu	pixabay	87223	1	storm cloud, dark cloud, cloud, mountain, mountain ridge, forest, tree, wind, we
+47	timbuktu	pixabay	126545	1	Sudan, Africa, South Kordofan, drone, aerial view, village, rural settlement, ri
+47	timbuktu	pixabay	7612	3	dromedary, camel, herd, desert, Sahara, Tunisia, Tataouine, North Africa, arid-l
+47	timbuktu	pixabay	174523	1	Jinsha River, river, mountain, mountain valley, aerial view, drone footage, mudd
+47	timbuktu	pixabay	130989	1	sunrise, dawn, aerial, drone, forest, fog, mist, lake, wetland, landscape, natur
+47	timbuktu	pixabay	56261	1	aerial, drone, landscape, forest, autumn, hill, valley, fog, mist, cloud, sky, s
+47	timbuktu	pixabay	285736	1	lake, water, sunrise, coot, water bird, dive, water surface, landscape, nature
+47	timbuktu	pixabay	154639	1	reeds, herb, river, pond, wind, green, botanical, season, agriculture, spring, s
+47	timbuktu	pixabay	69306	1	reed, river, water, riverbank, grass, nature, landscape, wetland, aquatic-plant,
+47	timbuktu	pixabay	38378	1	moon, full moon, moonrise, lunar, night sky, twilight, dusk, evening, blue sky, 
+47	timbuktu	pixabay	208922	1	river, Zambezi River, Mozambique, Africa, aerial view, drone, landscape, riverba
