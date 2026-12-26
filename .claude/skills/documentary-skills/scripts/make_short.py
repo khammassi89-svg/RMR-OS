@@ -40,7 +40,7 @@ parts = []
 for i, (a, b) in enumerate(C["segments"]):
     o = os.path.join(tmp, f"seg{i}.mp4"); d = b - a
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-i", C["src"], "-t", str(d),
-                    "-af", f"afade=in:d=0.2,afade=out:st={d-0.25}:d=0.25", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
+                    "-af", f"afade=in:d=0.2,afade=out:st={d-0.08}:d=0.08", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", o], check=True)
     parts.append(o)
 # 2) end card: an animated subscribe card (end_video, rendered from hf-end/) with tap clicks and quiet ambience,
