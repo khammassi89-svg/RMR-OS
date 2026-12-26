@@ -1,0 +1,10 @@
+{
+ "slug": "nafis",
+ "stages": {
+  "script": {
+   "at": "2026-12-26T21:25+03:00",
+   "note": "script + sources; verse As-Sajdah 9 (Al-Luhaydan)"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/nafis-doc"
+}
