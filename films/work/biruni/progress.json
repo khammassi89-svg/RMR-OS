@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-26T20:55+03:00",
    "note": "both cuts and the Short rendered, QA passed"
+  },
+  "scheduled": {
+   "at": "2026-12-26T20:56+03:00",
+   "note": "all four posts scheduled"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/biruni-doc"
