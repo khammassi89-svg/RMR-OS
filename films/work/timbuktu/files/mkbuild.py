@@ -7,41 +7,41 @@ def sub(a,b,n=1):
 def block(start,end,new):
     global t
     i=t.index(start);j=t.index(end,i)+len(end);t=t[:i]+new+t[j:]
-sub("'Damascus and the Umayyad Mosque'","'Granada and the Alhambra'")
-t=re.sub(r'LBL = \{.*\}','LBL = {"gharnata": ("غرناطة", ""), "arjuna": ("أرجونة", ""), "wadiash": ("وادي آش", ""), "fas": ("فاس", ""), "qurtuba": ("قرطبة", ""), "ishbiliya": ("إشبيلية", "")}',t,1)
-t=re.sub(r'LABEL_ABOVE = \{.*\}','LABEL_ABOVE = {"arjuna", "fas", "wadiash"}',t,1)
+sub("'Granada and the Alhambra'","'Timbuktu, city of manuscripts'")
+t=re.sub(r'LBL = \{.*\}','LBL = {"tinbuktu": ("تنبكتو", ""), "marrakush": ("مراكش", ""), "bamako": ("باماكو", ""), "taghaza": ("تغازى", "قرية الملح"), "qahira": ("القاهرة", ""), "fas": ("فاس", "")}',t,1)
+t=re.sub(r'LABEL_ABOVE = \{.*\}','LABEL_ABOVE = {"marrakush", "taghaza", "qahira"}',t,1)
 block('PLAN = {','\n}\n',open('plan.txt').read())
 block('AMB_SEC = {','\n}\n','''AMB_SEC = {
- "s01": [("fountain", 0.05)], "s02": [("wind_light", 0.05)], "s03": [("water", 0.06)], "s04": [("birds", 0.05)], "s05": [("crickets", 0.05)], "s06": [("wind_light", 0.05)], "s07": [("crickets", 0.06)],
- "s08": [("sea", 0.06)], "s09": [("fountain", 0.06)], "s10": [("birds", 0.05)], "s11": [("wind_light", 0.05)], "s12": [("crickets", 0.04)], "s13": [("wind_light", 0.06)], "s14": [("fountain", 0.06)],
- "TITLE": [("birds", 0.16)], "CREDITS": [("fountain", 0.13)],
+ "s01": [("water", 0.05), ("crickets", 0.04)], "s02": [("wind_light", 0.05)], "s03": [("wind_light", 0.05)], "s04": [("wind_light", 0.05)], "s05": [("birds", 0.05)], "s06": [("birds", 0.05)], "s07": [("wind_light", 0.06)],
+ "s08": [("wind_light", 0.06)], "s09": [("fountain", 0.05)], "s10": [("birds", 0.05)], "s11": [("wind_light", 0.05)], "s12": [("crickets", 0.05)], "s13": [("water", 0.06)], "s14": [("birds", 0.05), ("water", 0.04)],
+ "TITLE": [("water", 0.16)], "CREDITS": [("water", 0.13)],
 }
 ''')
-sub('<div class="ti-name">دمشق</div><div class="ti-rule"></div><div class="ti-sub">حكاية الجامع الأموي</div>','<div class="ti-name">الحمراء</div><div class="ti-rule"></div><div class="ti-sub">جدرانٌ تتكلّم</div>')
+sub('<div class="ti-name">الحمراء</div><div class="ti-rule"></div><div class="ti-sub">جدرانٌ تتكلّم</div>','<div class="ti-name">تمبكتو</div><div class="ti-rule"></div><div class="ti-sub">المدينة التي خبّأت كتبها</div>')
 block('QUOTES = [\n','\n]\n','''QUOTES = [
-    ('s08', 'نشأ', 'ثلاثة', '«نشأ ضئيلًا كالشهاب يتوقّد»', 'في وصف ابن زمرك · نفح الطيب للمقّري'),
-    ('s09', 'تشابه', 'ومن', '«تشابه جارٍ للعيون بجامدٍ ۞ فلم ندرِ أيًّا منهما كان جاريا»', 'ابن زمرك · منقوش على حوض الأسود'),
-    ('s10', 'أنا', 'القاعة', '«أنا الروض قد أصبحتُ بالحسن حاليا ۞ تأمّل جمالي تستفد شرح حاليا»', 'ابن زمرك · منقوش في قاعة الأختين'),
-    ('s11', 'بعدنا', None, '«بعدنا وإن جاورتنا البيوت ۞ وجئنا بوعظٍ ونحن صموت»', 'لسان الدين بن الخطيب يرثي نفسه'),
-    ('s12', 'وعند', None, '«وعند الله تجتمع الخصوم»', 'المقّري · نفح الطيب'),
+    ('s02', 'ما', None, '«ما دنّستها عبادة الأوثان، ولا سجد على أديمها قطّ لغير الرحمن»', 'عبد الرحمن السعدي · تاريخ السودان'),
+    ('s06', 'أظنّ', 'وكان#1', '«أظنّ هذا الفقيه شرب ماء زمزم لئلا يملّ في الإقراء»', 'عن الشيخ محمد بغيع · تاريخ السودان'),
+    ('s08', 'أنا', 'هذه', '«أنا أقلّ عشيرتي كتبًا، وقد نُهب لي ستّ عشرة مئة مجلد»', 'أحمد بابا التنبكتي · الاستقصا'),
+    ('s09', 'إن', 'فنزل', '«إن كانت لك حاجةٌ في الكلام، فانزل إلينا، وارفع عنّا الحجاب»', 'أحمد بابا للسلطان المنصور · الاستقصا'),
 ]
 ''')
 block('KINETIC = [\n','\n]\n','''KINETIC = [
-    ('s02', 'خمسٍ', 0, '٦٣٥هـ', 'ابن الأحمر في غرناطة'),
-    ('s04', 'عشرة', 0, '١٠٬٠٠٠ نقش', 'على جدران الحمراء'),
-    ('s05', 'ثمانية', 0, '٨٠١٧ قطعة', 'في سقفٍ واحد'),
-    ('s06', 'خمسٍ', 0, '٧٥٥هـ', 'عيد الفطر'),
-    ('s10', 'ستًّا', 0, '٦٦ قصيدة', 'في ٦٦ عيدًا'),
-    ('s11', 'ستٍّ', 0, '٧٧٦هـ', 'سجن فاس'),
+    ('s04', 'اثنتي', 0, '١٢ سنة', 'والذهب رخيصٌ بمصر'),
+    ('s05', 'وللمصحّح', 0, 'نصف مثقال', 'لمن يقرأ وراء الناسخ'),
+    ('s07', 'تسعٍ', 0, '٩٩٩هـ', 'سقوط سنغاي'),
+    ('s11', 'ستَّ', 0, '١٠١٦هـ', 'العودة'),
+    ('s12', 'ألفين', 0, '٢٠١٢م', 'المسلحون في تنبكتو'),
+    ('s13', 'أربعة', 0, '٤٢٠٣', 'مخطوطات ضاعت'),
+    ('s14', 'ألفين', 0, '٢٠٢٥م', 'عودة الصناديق'),
 ]
 ''')
-sub('_pin("s14", "@وتعال")','_pin("s14", "@ولا#1")')
-sub('<div class="cl-txt">دمشق</div><div class="ti-name">حكاية الجامع الأموي</div>','<div class="cl-txt">الحمراء</div><div class="ti-name">ولا غالب إلا الله</div>')
-i=t.index('["البداية والنهاية، لابن كثير"');j=t.index(']',i)+1
-t=t[:i]+'["الإحاطة في أخبار غرناطة، لابن الخطيب", "نفح الطيب، للمقّري", "البيان المغرب، لابن عذاري", "ديوان نقوش الحمراء (المجلس الأعلى للأبحاث، غرناطة)"]'+t[j:]
-sub('تلاوة الشيخ محمد اللحيدان (CC BY)','تلاوة الشيخ محمد عبادة (CC BY)');sub('youtube.com/@Alluhaydan','youtube.com/@mohoobada')
-sub('<div class="cr-name">دمشق · حكاية الجامع الأموي</div>','<div class="cr-name">غرناطة · قصر الحمراء</div>')
-sub('artifacts/umayyad.ar.srt','artifacts/alhambra.ar.srt')
-sub('gap: 6px; direction: rtl; pointer-events: none; }}','gap: 6px; direction: rtl; pointer-events: none; }}\n      .kin::before {{ content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 400px; margin: -200px 0 0 -450px; z-index: -1; background: radial-gradient(closest-side, rgba(10,6,2,.94), rgba(10,6,2,.8) 60%, rgba(10,6,2,0)); }}')
+sub('_pin("s14", "@ولا#1")','_pin("s14", "@تحفظ")')
+sub('<div class="cl-txt">الحمراء</div><div class="ti-name">ولا غالب إلا الله</div>','<div class="cl-txt">تمبكتو</div><div class="ti-name">حارسة المتاع</div>')
+i=t.index('["الإحاطة في أخبار غرناطة');j=t.index(']',i)+1
+t=t[:i]+'["تاريخ السودان، لعبد الرحمن السعدي", "نيل الابتهاج، لأحمد بابا التنبكتي", "مسالك الأبصار، للعمري", "رحلة ابن بطوطة", "وصف إفريقيا، للحسن الوزّان", "الاستقصا، للناصري", "صحيح البخاري", "تقرير تشارلي إنجلش عن إنقاذ المخطوطات (٢٠١٤)"]'+t[j:]
+sub('تلاوة الشيخ محمد عبادة (CC BY)','تلاوة الشيخ محمد اللحيدان (CC BY)');sub('youtube.com/@mohoobada','youtube.com/@Alluhaydan')
+sub('<div class="cr-name">غرناطة · قصر الحمراء</div>','<div class="cr-name">تمبكتو · مدينة المخطوطات</div>')
+sub('artifacts/alhambra.ar.srt','artifacts/timbuktu.ar.srt')
+sub('CREDITS_LEN = 33.0','CREDITS_LEN = 31.0')
 open('build.py','w').write(t)
-print([l[:160] for l in t.split('\n') if re.search('دمشق|umayyad|الأموي|اللحيدان|Alluhaydan|SLPix|Umayyad',l)])
+print([l[:160] for l in t.split('\n') if re.search('غرناطة|alhambra|الحمراء|عبادة \\(|mohoobada|Alhambra',l)])

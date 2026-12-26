@@ -20,7 +20,7 @@ def tile(z, x, y):
     p = os.path.join(CACHE, f"{z}_{x}_{y}.jpg")
     if not os.path.exists(p):
         req = urllib.request.Request(URL.format(z=z, x=x, y=y), headers={"User-Agent": "doc-map/1.0"})
-        for k in range(5):   # Esri resets a connection now and then
+        for k in range(5):
             try: b = urllib.request.urlopen(req, timeout=30).read(); break
             except OSError:
                 if k == 4: raise
@@ -48,17 +48,18 @@ def plate(clon, clat, zf, W=1920, H=1080, out=None):
     return px
 
 PLACES = {  # lon, lat
-    "tikrit": (43.68, 34.60), "mosul": (43.13, 36.34), "baalbek": (36.20, 34.01), "damascus": (36.31, 33.51),
-    "aleppo": (37.16, 36.20), "cairo": (31.26, 30.03), "alexandria": (29.92, 31.20), "hattin": (35.45, 32.80),
-    "tiberias": (35.53, 32.79), "quds": (35.235, 31.778), "acre": (35.07, 32.93), "arsuf": (34.81, 32.20),
-    "ramla": (34.87, 31.93), "karak": (35.70, 31.18), "aila": (35.00, 29.55),
+    "tinbuktu": (-3.0, 16.77), "marrakush": (-7.99, 31.63), "bamako": (-8.0, 12.64), "taghaza": (-5.0, 23.6), "qahira": (31.24, 30.04), "fas": (-5.0, 34.03),
 }
+SQ = ()
 if __name__ == "__main__":
-    C = (37.0, 33.0, 6.9)
+    C = (4.0, 23.5, 5.3)
     px = plate(*C, out=os.path.join(ROOT, "hf/assets/map/region.jpg"))
     pts = {k: px(*v) for k, v in PLACES.items()}
     json.dump(pts, open(os.path.join(ROOT, "artifacts/map_points.json"), "w"), indent=0)
     print(json.dumps(pts))
     # wide plates for the dive (same centre)
-    for z in (3.5, 5.2):
+    for z in ():
         plate(C[0], C[1], z, out=os.path.join(ROOT, f"raw/wide_{z}.jpg"))
+    # square tactical bases (1920x1920): the 16:9 and the 9:16 crops both come from one AI plate
+    for n, lo, la, z in SQ:
+        plate(lo, la, z, 1920, 1920, out=os.path.join(ROOT, f"raw/sq_{n}.jpg"))

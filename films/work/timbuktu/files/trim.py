@@ -1,7 +1,7 @@
 """Shorten every inner silence longer than MAX s in the narration WAVs (keeps <sid>.full.wav)."""
 import json,os,shutil,numpy as np,soundfile as sf
 from sil import sil
-MAX=.42;T=0
+MAX=.36;T=0
 for s in json.load(open('artifacts/script.json')):
     if s.get('kind'):continue
     p=f"hf/assets/audio/{s['id']}.wav";b=p.replace('.wav','.full.wav')

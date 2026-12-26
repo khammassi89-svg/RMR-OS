@@ -2,7 +2,7 @@
 import math,re,sys
 sys.path.insert(0,'.')
 from make_map import world_px
-C=(-3.59,37.18);Z=13;CX,CY=world_px(*C,Z);N=256*2**Z
+C=(-3.0,16.77);Z=13;CX,CY=world_px(*C,Z);N=256*2**Z
 def ll(x,y):
     X,Y=CX+x*1.15,CY+y*1.15-60;return (round(X/N*360-180,5),round(math.degrees(math.atan(math.sinh(math.pi*(1-2*Y/N)))),5))
 def rect(x0,y0,x1,y1): return [ll(x0,y0),ll(x1,y0),ll(x1,y1),ll(x0,y1)]
@@ -17,40 +17,49 @@ clay=dict(center=C,zoom=Z,vcenter=C,vzoom=Z-.436)
 circ=lambda x,y,r:[ll(x+r*math.cos(k/36*2*math.pi),y+r*math.sin(k/36*2*math.pi)) for k in range(36)]
 lab=lambda t,x,y:('label',*ll(x,y),t,'plain')
 S={}
-# the canal
-e={'rv':('zone',line([(440,-260),(300,-150),(170,-60),(40,60),(-140,150),(-420,210)],26),'b'),'lr':lab('نهر حدرّه',-300,275),
- 'hl':('zone',[ll(*p) for p in ((-330,-20),(-250,-150),(-90,-200),(40,-150),(20,-30),(-110,60),(-260,80))],'n'),'cs':('castle',*ll(-170,-70),'a'),'lh':lab('الحمراء',-170,-185)}
-c=[(420,-285),(330,-245),(240,-215),(150,-190),(60,-150),(-20,-110),(-90,-85)]
-a=[(0.0,'show',k) for k in ('rv','lr','hl','cs','lh')]
-for i in range(len(c)-1): e[f'c{i}']=('zone',line(c[i:i+2],13),'a');a.append((round(.34+.1*i,2),'show',f'c{i}'))
-e['lc']=lab('الساقية',240,-275);a.append((.5,'show','lc'))
-S['saqiya']=dict(clay,title='الماء يصعد إلى القلعة',year='نحو ٦ كم',legend=[('b','النهر في الوادي'),('a','الساقية')],els=e,acts=a)
-# the night of the ladder
-wl=[(-430,-60),(-300,-190),(60,-210),(200,-120),(190,60),(-60,130),(-360,110)]
-e={'wl':('walls',[ll(*p) for p in wl],'n'),'qs':('zone',rect(-120,-90,70,20),'a'),'lq':lab('القصر',-25,-120),'ga':('zone',box(370,-150,62),'c'),'lg':lab('جنة العريف',360,-245),
- 'su':('unit',*ll(370,-150),'a','sq',1),'u1':('unit',*ll(-330,260),'b','ci',9),'br':('zone',box(-215,122,24),'b')}
-a=[(0.0,'show',k) for k in e]+[(.06,'move','u1',*ll(-215,122)),(.34,'move','u1',*ll(-90,-20)),('@وأخرجوا','side','qs','b')]
-S['laylat']=dict(clay,title='ليلة السلّم',year='رمضان ٧٦٠هـ',legend=[('a','السلطان محمد'),('b','المهاجمون'),('c','البستان خارج السور')],els=e,acts=a)
-# the court: 124 columns (59 pairs or singles are not shown one by one), 12 lions, four channels
-e={'ct':('zone',rect(-400,-190,400,190),'n')};a=[(0.0,'show','ct')]
-P=[(-330+660*i/37,y) for y in (-140,140) for i in range(38)]+[(x,-140+280*(i+1)/13) for x in (-330,330) for i in range(12)]+[(x+sx,y) for x,sx in ((-330,45),(330,-45)) for y in (-60,-36,-12,12,36,60)]+[(x+sx,y) for x,sx in ((-330,90),(330,-90)) for y in (-60,-36,-12,12,36,60)]
-assert len(P)==124
-for k in range(8):
-    for i,(x,y) in enumerate(P[k::8]): e[f'p{k}_{i}']=('zone',box(x,y,5.5),'a');a.append((round(.06+.05*k,2),'show',f'p{k}_{i}'))
-for i,ps in enumerate(([(-215,0),(-62,0)],[(62,0),(215,0)],[(0,-110),(0,-62)],[(0,62),(0,110)])): e[f'w{i}']=('zone',line(ps,10),'b');a.append((.62,'show',f'w{i}'))
-e['hw']=('zone',circ(0,0,30),'b');a.append((.6,'show','hw'))
-for i in range(12): t=i*math.pi/6;e[f's{i}']=('zone',circ(48*math.cos(t),48*math.sin(t),8),'c');a.append((round(.62+.015*i,3),'show',f's{i}'))
-e['lb']=lab('١٢٤ عمودًا',0,250);a.append((.3,'show','lb'))
-S['bahw']=dict(clay,title='بهو السباع',year='من فوق',legend=[('a','الأعمدة'),('b','الماء'),('c','الأسود')],els=e,acts=a)
-# powder under the towers
-T=[(-400,120),(-300,-60),(-190,-170),(-50,-215),(100,-200),(230,-130),(330,-20),(400,110)]
-e={'wl':('zone',line(T,14),'n')};a=[(0.0,'show','wl')]
-for i,(x,y) in enumerate(T): e[f't{i}']=('zone',box(x,y,32),'a');a.append((0.0,'show',f't{i}'))
-F=[(x*.86,y*.8+70) for x,y in T]
-for i in range(7): e[f'f{i}']=('zone',line(F[i:i+2],8),'b');a.append((0.0,'show',f'f{i}'))
-for i in range(4): a+=[(round(.03+.055*i,3),'fade',f't{i}',.12),(round(.02+.055*i,3),'fade',f'f{i}',0)]
-e['lg']=lab('هنا انقطع الفتيل',60,190);a+=[('@قطع','fade','f4',0),('@قطع','show','lg')]
-S['abraj']=dict(clay,title='الأبراج والبارود',year='١٨١٢م',legend=[('a','أبراج الحمراء'),('b','الفتيل')],els=e,acts=a)
+# fifteen boats at night, the searchlight
+R=[(-470,150),(-300,110),(-120,130),(60,60),(240,40),(470,-60)]
+def ry(x):
+    for (x0,y0),(x1,y1) in zip(R,R[1:]):
+        if x0<=x<=x1: return y0+(y1-y0)*(x-x0)/(x1-x0)
+e={'rv':('zone',line(R,150),'b')};a=[(0.0,'show','rv')]
+for i in range(15):
+    x=-150+i*38;y=ry(x)+(-34,0,34)[i%3];e[f'b{i}']=('unit',*ll(x,y),'a','sq',2);a+=[(0.0,'show',f'b{i}'),(round(.04+.012*i,3),'move',f'b{i}',*ll(x-130,ry(x-130)+(-34,0,34)[i%3]))]
+e['li']=('zone',circ(60,60,150),'n');e['he']=('unit',*ll(60,-190),'c','tri',1);e['lh']=lab('المروحية',60,-240)
+a+=[(.02,'show','he'),(.02,'show','lh'),('@وسلّطت','show','li')]
+S['daw']=dict(clay,title='خمسة عشر قاربًا',year='يناير ٢٠١٣م',legend=[('a','قوارب الصناديق'),('b','نهر النيجر'),('c','المروحية')],els=e,acts=a)
+# twenty-eight volumes
+e={};a=[]
+for i in range(28):
+    x=-330+(i%7)*110;y=-165+(i//7)*105;e[f'v{i}']=('zone',rect(x-34,y-40,x+34,y+40),'a');a.append((round(.12+.018*i,3),'show',f'v{i}'))
+e['lv']=lab('٢٨ مجلدًا',0,245);a.append((.6,'show','lv'))
+S['mujallad']=dict(clay,title='معجمٌ نُسخ في تنبكتو',year='القرن العاشر الهجري',legend=[('a','مجلدات النسخة')],els=e,acts=a)
+# goods run to the jurists' houses
+e={};a=[];H=[(x,y) for x in (-400,-290,-180) for y in (-150,-40,70,180)]
+for i,(x,y) in enumerate(H): e[f'h{i}']=('zone',box(x,y,36),'n');a.append((0.0,'show',f'h{i}'))
+F=[(290,-130),(400,0),(290,130)]
+for i,(x,y) in enumerate(F): e[f'f{i}']=('zone',box(x,y,52),'a');a.append((.06,'show',f'f{i}'))
+for i,(x,y) in enumerate(H):
+    fx,fy=F[i%3];e[f'g{i}']=('unit',*ll(x,y),'a','sq',1);a+=[('@فأسرع','show',f'g{i}'),(f'@فأسرع+{.5+.12*i:.2f}','move',f'g{i}',*ll(fx-30+20*(i//3),fy))]
+e['l1']=lab('بيوت الناس',-290,-225);e['l2']=lab('بيوت الفقهاء',330,-215);a+=[(0.0,'show','l1'),(.06,'show','l2')]
+for i in range(3): a.append(('@وكان','side',f'f{i}','b'))
+S['wadai']=dict(clay,title='ودائع الناس',year='المحرّم ١٠٠٢هـ',legend=[('n','بيوت المدينة'),('a','بيوت الفقهاء')],els=e,acts=a)
+# the mosque door closes on the third day
+e={'ms':('walls',[ll(*p) for p in ((-230,-190),(230,-190),(230,170),(60,170),(60,110),(-60,110),(-60,170),(-230,170))],'n'),'lm':lab('جامع سنكري',0,-225)};a=[(0.0,'show','ms'),(0.0,'show','lm')]
+for i,(x,y) in enumerate(((-360,-80),(-360,60),(360,-80),(360,60))):
+    e[f'p{i}']=('unit',*ll(x,y),'n','dia',9);a+=[(0.0,'show',f'p{i}'),(round(.05+.03*i,2),'move',f'p{i}',*ll((-110,-110,110,110)[i],(-110,20,-110,20)[i])),(round(.30+.02*i,2),'move',f'p{i}',*ll(x,y))]
+e['al']=('unit',*ll(0,262),'a','sq',9);a+=[('@جاء','show','al'),('@فلما','move','al',*ll(0,-30))]
+e['dr']=('zone',rect(-62,118,62,166),'b');a.append(('@أُغلقت','show','dr'))
+S['bab']=dict(clay,title='اليوم الثالث',year='٢٤ محرّم ١٠٠٢هـ',legend=[('n','أهل المدينة'),('a','العلماء'),('b','الباب المغلق')],els=e,acts=a)
+# trunks spread over the boats
+R=[(-470,60),(470,60)];e={'rv':('zone',rect(-470,-10,470,230),'b')};a=[(0.0,'show','rv')]
+P=[(-380+i*190,60) for i in range(5)]+[(-285+i*190,170) for i in range(4)]
+for i,(x,y) in enumerate(P):
+    e[f'b{i}']=('zone',[ll(x-70,y-22),ll(x+70,y-22),ll(x+48,y+26),ll(x-48,y+26)],'n');a.append((0.0,'show',f'b{i}'))
+for i in range(18):
+    x,y=P[i%9];e[f't{i}']=('unit',*ll(-190+(i%9)*48,-190+(i//9)*50),'a','sq',1);a+=[(0.0,'show',f't{i}'),(round(.10+.02*i,2),'move',f't{i}',*ll(x-16+32*(i//9),y))]
+a+=[('@غرق','fade','b2',.12),('@غرق','fade','t2',.12),('@غرق','fade','t11',.12)]
+S['tawzi']=dict(clay,title='صندوقان في كل قارب',year='شتاء ٢٠١٣م',legend=[('a','الصناديق'),('n','القوارب'),('b','النهر')],els=e,acts=a)
 CL=list(S)
 t=open('ref/tactics.py').read();i=t.index('SCENES = {');j=t.index('\n}\n',i)+3
 t=t[:i]+'SCENES = {\n'+''.join(f'    "{k}": {v!r},\n' for k,v in S.items())+'}\n'+t[j:]
