@@ -28,6 +28,10 @@
   "maps": {
    "at": "2026-12-26T13:30+03:00",
    "note": "region AI plate passed, lake Nasser removed"
+  },
+  "ambience": {
+   "at": "2026-12-26T13:30+03:00",
+   "note": "5 sounds"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/haytham-doc"
