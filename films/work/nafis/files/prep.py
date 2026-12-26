@@ -47,7 +47,7 @@ FIX={}
 PAT={}
 AFIX={}
 APAT={}
-LAT={'makhtut2':[(.07,.23,.12,.36),(.10,.25,.165,.43),(.12,.27,.21,.50)],'makhtut':[(.27,.46,.31,.56),(.28,.47,.335,.6)],'attar':[(0,.26,.045,.39),(.055,.29,.105,.38),(.135,.28,.2,.37),(.225,.28,.29,.4),(.385,.27,.44,.39)],'rufuf2':[(.12,.68,.2,.86)],'rufuf':[(.3,.6,.42,.8)]}   # no Latin-looking marks
+LAT={'attar':[(0,.26,.045,.39),(.055,.29,.105,.38),(.135,.28,.2,.37),(.385,.27,.44,.39)]}   # no Latin-looking marks
 COINS=[(.40,.50,.72,.80)]
 def rough(im):   # a pitted brown stone in place of the smooth egg shape
     a=np.array(im).astype(np.float32);H,W=a.shape[:2];hsv=cv2.cvtColor(np.array(im),cv2.COLOR_RGB2HSV);m=np.zeros((H,W),np.float32);cv2.ellipse(m,(int(.53*W),int(.535*H)),(int(.128*W),int(.145*H)),4,0,360,1,-1)
@@ -57,12 +57,12 @@ def stills():
     os.makedirs('assets/stills',exist_ok=True)
     for n,(g,qx,qy,(x,y,w)) in G.items():
         im=Image.open(f'raw/g{g}.png').convert('RGB');W,H=im.size[0]//2,im.size[1]//2;im=im.crop((qx*W+8,qy*H+8,qx*W+W-8,qy*H+H-8));W,H=im.size;im=inpaint(im,AFIX[n],6) if n in AFIX else im
-        if 0:im=im.transpose(Image.FLIP_LEFT_RIGHT);x=1-x-w   # the page must not read as Latin
+        if n[:5] in('makht','rufuf'):im=im.transpose(Image.FLIP_LEFT_RIGHT);x=1-x-w   # the page must not read as Latin
         for q in APAT.get(n,[]):im=patch(im,q[:4],*q[4:])
         if n.startswith('attar'):im=soft(soft(im,(0,0,.24,.56),9),(.425,0,1,.57),9)
         W,H=im.size
         y=min(y*H,H-w*W*9/16);im.crop((int(x*W),int(y),int((x+w)*W),int(y+w*W*9/16))).resize((1920,1080),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,60,2)).save(f'assets/stills/ai_{n}.png')
-        for q in LAT.get(n,[]):soft(Image.open(f'assets/stills/ai_{n}.png'),q,14).save(f'assets/stills/ai_{n}.png')
+        for q in LAT.get(n,[]):soft(Image.open(f'assets/stills/ai_{n}.png'),q,5).save(f'assets/stills/ai_{n}.png')
     for n,(i,(x,y,w,h)) in PH.items():
         im=Image.open(f'assets/photos/{i}.jpg').convert('RGB');W,H=im.size;im=fixph(i,im)
         cw=w*W;ch=min(H,cw*9/16);cw=ch*16/9;y0=min(y*H,H-ch);im=im.crop((int(x*W),int(y0),int(x*W+cw),int(y0+ch))).resize((1920,1080),Image.LANCZOS)
