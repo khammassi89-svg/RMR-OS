@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s09q.wav",
+ "duration": 28.65,
+ "surah": 2,
+ "surah_name": "البقرة",
+ "from": 274,
+ "to": 274,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 26.1,
+ "verses": [
+  {
+   "n": 274,
+   "text": "ٱلَّذِينَ يُنفِقُونَ أَمۡوَٰلَهُم بِٱلَّيۡلِ وَٱلنَّهَارِ سِرّٗا وَعَلَانِيَةٗ فَلَهُمۡ أَجۡرُهُمۡ عِندَ رَبِّهِمۡ وَلَا خَوۡفٌ عَلَيۡهِمۡ وَلَا هُمۡ يَحۡزَنُونَ"
+  }
+ ],
+ "reference": "سورة البقرة: ٢٧٤",
+ "source_audio": "https://www.youtube.com/watch?v=jO8-F0LflJI",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
