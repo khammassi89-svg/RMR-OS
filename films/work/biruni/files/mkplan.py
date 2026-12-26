@@ -1,21 +1,21 @@
-M={'bgd':'[("rayy", None, 1.7), ("baghdad", "rayy", 1.7)]','bst':'[("rayy", None, 1.8), ("bistam", "rayy", 1.8)]','siq':'[("rayy", None, 1.15), ("siqilliya", "rayy", 1.15)]'}
+M={'kath':'[("kath", None, 1.8)]','rayy':'[("kath", None, 1.7), ("rayy", "kath", 1.7)]','two':'[("baghdad", None, 1.35), ("kath", "baghdad", 1.35)]','jurjan':'[("rayy", None, 1.9), ("jurjan", "rayy", 1.9)]','ghazna':'[("kath", None, 1.7), ("ghazna", "kath", 1.7)]','sinjar':'[("baghdad", None, 1.8), ("sinjar", "baghdad", 1.8)]','nandana':'[("ghazna", None, 1.9), ("nandana", "ghazna", 1.9)]'}
 P={
-"s01":"ai_rayy p65676@وهو ai_anbar@فحصه ph_khan@فقامت ai_ghurub@لكنّ ai_saydala@عاد ai_birka@ماءٍ ai_maktab@هذا#1",
-"TITLE":"p236236",
-"s02":"dive ai_rayy2@قرب p164215@أحبّ ai_mizan@وقيل ai_saydala2@وانشغل ai_anbar2@أما m:bgd@سافر ai_sahn@وهناك",
-"s03":"ai_sahn2 ai_saydala_b@وجد p120005@الأدوية p88644@رجلٍ p116633@النهر ai_anbar_b@أُعجب ai_saydala2_b@يسأل ai_majlis@حتى",
-"s04":"ph_khan_b t:lahm@فأمر ai_maktab2@لكنّ p103542@وقال ph_dam2@والمعروف ai_anbar2_b@عمل",
-"s05":"ai_majlis2 ai_rayy_b@وصفه t:sufuf@يجلس ai_majlis_b@كان#2",
-"s06":"ai_birka2 p164646@مستنقعاتٍ p43480@علقةً ai_tast@جاءه ai_tast2@وأمره p104572@فخرجت ai_birka_b@سؤالٌ",
-"s07":"ai_mahd ai_waraq@فكتب ai_mahd2@الحمّى ai_waraq2@وكتب ai_mahd_b@الدائمة p186812@أخصّ ai_mahd2_b@يعرف",
-"s08":"ai_maktab_b ai_tabaq@كان ai_tabaq_b@فلمّا t:jama@فصد p250709@الفصد ai_waraq_b@لكنّ ph_damavand_b@كيف",
-"s09":"ai_khizana ai_matbakh@فكتب p81833@وكتب ai_matbakh2@موجودةٍ ai_majlis2_b@ولم ai_taam@كريمًا ai_sahn2_b@يُجري p390548@قال",
-"s09q":"p207309/11 p40089/10 p95402/9",
-"s10":"ai_taam2 ai_ghurub_b@ينبغي p2527@ويرجّيه ai_taam_b@إن ai_matbakh_b@وإذا ai_taam2_b@فعلى",
-"s11":"m:bst ai_bistam@فرأى ai_bistam2@فصدق p176941@عاد ai_bistam_b@فأومأ p152699@هذا ai_bistam2_b@فتحيّر ph_dam2_b@أشهر",
-"s12":"ai_waraq2_b ai_qalam@وكتب ai_maktab2_b@بخطٍّ p139697@خمس ai_qalam_b@حتى ai_ghurub2@ولم",
-"s13":"ai_ghurub2_b p85600@قد ai_rayy2_b@وتوفّي p224670@وكانت ai_sunduq@ترك ai_sunduq2@فطلبها ai_mizan2_b@دنانير ai_sunduq_b@رتّبوا",
-"s14":"m:siq ai_bahr@ونقله ai_matbaa@وطُبعت ai_matbaa2@حتى p184840@وفي ai_bahr_b@الجدري#1 ai_mizan_b@وفي#1 ai_birka2_b@يسأل ai_matbakh2_b@ويكتب",
+"s01":"ai_qimma p226572@ينتظر ai_usturlab@آلةٌ p138917@نظر ai_qimma2@وقاس p203406@زاويةٌ ph_skardu@ارتفاع ai_kura@محيط p134738@اسمه",
+"TITLE":"p181014",
+"s02":"ph_khiva dive@سنة ai_kath@ضاحيةٍ m:kath@عاصمة ai_kath2@ومن ai_kutub@معناها ai_kutub2@تعلّم ai_usturlab_b@رصد ai_kura2@وحسب",
+"s03":"ai_kath_b m:rayy@وصل ai_zuqaq@بلا ph_qimam@وهناك ai_suds@آلةً ai_suds2@ليكون ai_layl@لكنّ ai_suds_b@ثقل ai_usturlab2@تعلّم ai_kura_b@مهما",
+"s04":"ai_layl_b p338880@القمر ai_kath2_b@كاث ai_kusuf@بغداد t:kusuf@الكسوف p285511@ومن m:two@تبعد",
+"s05":"m:jurjan ai_jurjan@لأميرها ai_kutub_b@كتاب ai_khizana@تقاويم ai_qasr@وعرض ai_qasr2@فأبى ph_khiva_b@خوارزم ai_zuqaq_b@مرّ ai_kusuf2@فهمّ ai_fajr@وأنشد",
+"s06":"m:ghazna ai_qasr_b@ويحكي ai_diwan@وهمّ ai_usturlab2_b@إمام ai_ghazna@وحمله p200449@وجد ph_afghan@ومع ai_kabul@حين ai_kabul2@صنع",
+"s07":"ai_ghazna2 p47615@حكى p146629@شمسًا p199958@حتى ai_diwan2@فغضب ai_ghazna_b@فقال p134822@شاهده ai_kura2_b@ثم ai_jurjan2@ونجا",
+"s08":"p302807 ai_nakhl@وتعلّم ai_fina@وكتب ai_nakhl2@ثم ai_fina2@وقال p395065@نقل ai_nakhl_b@ترك",
+"s09":"p206370 m:sinjar@أرسل ai_habl@فمشوا ai_habl2@حتى p140469@وجدوها ai_kabul_b@أراد ai_habl_b@أرضًا p236234@لكنه",
+"s10":"m:nandana ai_nandana@قرب t:irtifa@قاس ai_nandana2@ثم ai_qimma_b@فقستُ t:muthallath@ووجد",
+"s11":"p303014 ai_fajr2@والمعروف ai_layl2@لكنّ ai_habl2_b@قارن ai_fajr_b@وقال p139312@قال",
+"s11q":"p119242/12 p199956/11",
+"s12":"p225544 ai_biir@يحفرون ai_biir2@حجارةً ph_fossil@أصداف p122640@فكتب p259359@فهم p155558@والبرّ p201392@زمنٍ ai_mizan@ووزن ai_mizan2@إناءٍ ai_mizan_b@ليعرف",
+"s13":"ai_khizana_b ai_layl2_b@القانون ai_fidda@أجازه p219323@بحمل ai_fidda2@فردّ ai_fajr2_b@وقيل ai_ghurfa@إلا",
+"s14":"ai_ghurfa2 ai_nandana_b@فسأله ai_kutub2_b@قال ai_ghurfa_b@فأجابه ai_ghurfa2_b@فأعادها ai_zuqaq2@وخرج ai_ghazna2_b@توفّي ph_afghan_b@قاس ai_qimma2_b@وبقي",
 }
 o=['PLAN = {']
 for k,v in P.items():

@@ -48,11 +48,11 @@ def plate(clon, clat, zf, W=1920, H=1080, out=None):
     return px
 
 PLACES = {  # lon, lat
-    "rayy": (51.44, 35.59), "baghdad": (44.38, 33.34), "bistam": (55.0, 36.48), "siqilliya": (14.1, 37.6),
+    "kath": (60.75, 41.6), "rayy": (51.44, 35.59), "baghdad": (44.38, 33.34), "jurjan": (55.17, 37.25), "ghazna": (68.42, 33.55), "nandana": (73.23, 32.73), "sinjar": (41.87, 36.32),
 }
 SQ = ()
 if __name__ == "__main__":
-    C = (34.5, 35.6, 5.2)
+    C = (59.0, 37.6, 5.75)
     px = plate(*C, out=os.path.join(ROOT, "hf/assets/map/region.jpg"))
     pts = {k: px(*v) for k, v in PLACES.items()}
     json.dump(pts, open(os.path.join(ROOT, "artifacts/map_points.json"), "w"), indent=0)

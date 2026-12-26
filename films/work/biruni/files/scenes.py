@@ -22,36 +22,36 @@ def seg(e,a,k,x0,y0,x1,y1,n,side,t0,dt,cue=None):   # a ray drawn piece by piece
     for i in range(n):
         f,g=(i+.08)/n,(i+.92)/n;q=f'{k}{i}';e[q]=('zone',ray(x0+(x1-x0)*f,y0+(y1-y0)*f,x0+(x1-x0)*g,y0+(y1-y0)*g),side)
         a.append((f'{cue}+{round(t0+dt*i,2)}' if cue else round(t0+dt*i,3),'show',q))
-# six pieces of meat around the round city, one stays fresh
-e={'cw':('zone',line([(290*math.cos(k/48*2*math.pi),190*math.sin(k/48*2*math.pi)) for k in range(49)],12),'n')};a=[(0.0,'show','cw')]
-for i in range(6):
-    x,y=215*math.cos((i+.5)/6*2*math.pi),125*math.sin((i+.5)/6*2*math.pi);e[f'mt{i}']=('zone',circ(x,y,27),'c');a.append((f'@تُعلّق+{round(.22*i,2)}','show',f'mt{i}'))
-    if i!=1:e[f'md{i}']=('zone',circ(x,y,29),'b');a.append((f'@أيّها+{round(.15*i,2)}','show',f'md{i}'))
-x,y=215*math.cos(1.5/6*2*math.pi),125*math.sin(1.5/6*2*math.pi);e['mg']=('zone',circ(x,y,38),'a');a.append(('@وهناك','show','mg'))
-e['ml']=lab('موضع البيمارستان',x,y+62);a.append(('@أشار','show','ml'))
-S['lahm']=dict(clay,title='أيّ النواحي أنقى هواءً؟',year='قصةٌ مروية لا تثبت',legend=[('b','فسد سريعًا'),('a','أبطأ فسادًا')],els=e,acts=a)
-# three rows of students before the teacher, the question moves inward
-e={'tr':('zone',circ(370,0,52),'n'),'lt':lab('الرازي',370,-85)};a=[(0.0,'show','tr'),(0.0,'show','lt')]
-R=[(180,'@تلاميذه','الصفّ الأول'),(-10,'@تلاميذهم','الصفّ الثاني'),(-200,'@آخرون','الصفّ الثالث')]
-for r,(x,c,t) in enumerate(R):
-    for i in range(5):
-        q=f'st{r}{i}';e[q]=('zone',circ(x,-140+70*i,24),'n');a.append((f'{c}+{round(.08*i,2)}','show',q))
-e['pt']=('zone',circ(-390,0,40),'b');e['lp']=lab('المريض',-390,-72);a+=[('@المريض','show','pt'),('@المريض','show','lp')]
-for r,c in ((2,'@يلقاه'),(1,'@غيرهم')):
-    for i in range(5):
-        q=f'lg{r}{i}';e[q]=('zone',circ(R[r][0],-140+70*i,27),'c');a.append((f'{c}+{round(.08*i,2)}','show',q))
-for i in range(5):
-    q=f'lg0{i}';e[q]=('zone',circ(R[0][0],-140+70*i,27),'c');a.append((f'@غيرهم+{round(.7+.08*i,2)}','show',q))
-e['tg']=('zone',circ(370,0,58),'a');a.append(('@تكلّم','show','tg'))
-S['sufuf']=dict(clay,title='مجلس الرازي في الريّ',year='كما وصفه شيخٌ رآه',legend=[('b','المريض'),('c','التلاميذ'),('a','الرازي')],els=e,acts=a)
-# two groups of patients, one treated and one left
-e={};a=[]
-for g,(cx,s,c) in enumerate(((235,'a','@جماعةً'),(-235,'b','@جماعةً#1'))):
-    for i in range(12):
-        x,y=cx-112+75*(i%4),-85+75*(i//4);q=f'gp{g}{i}';e[q]=('zone',circ(x,y,26),s);a.append((f'{c}+{round(.05*i,2)}','show',q))
-    e[f'lgp{g}']=lab(('فصدهم','تركهم بلا فصد')[g],cx,-155);a.append((c,'show',f'lgp{g}'))
-e['mid']=('zone',rect(-5,-150,5,130),'n');a.append(('@ليصل','show','mid'))
-S['jama']=dict(clay,title='مقارنةٌ مقصودة',year='من كتاب الحاوي',legend=[('a','جماعة الفصد'),('b','جماعةٌ تُركت عمدًا')],els=e,acts=a)
+# one eclipse seen from two cities, an hour apart by the local night
+hand=lambda x,y,deg,r,w=9:line([(x,y),(x+r/2*math.sin(math.radians(deg)),y-r/2*math.cos(math.radians(deg))),(x+r*math.sin(math.radians(deg)),y-r*math.cos(math.radians(deg)))],w)
+e={'mn':('zone',circ(0,-150,58),'n'),'lm':lab('القمر',0,-68),'dk':('zone',circ(350,60,78),'n'),'db':('zone',circ(-350,60,78),'n'),'lk':lab('كاث',350,170),'lb':lab('بغداد',-350,170)}
+a=[(0.0,'show',q) for q in e]
+e['mr']=('zone',circ(0,-150,62),'b');a.append(('@واحد','show','mr'))
+seg(e,a,'ry',-55,-120,-285,10,6,'a',.1,.07,'@واحد');seg(e,a,'rz',55,-120,285,10,6,'a',.1,.07,'@واحد')
+e['hb']=('zone',hand(-350,60,-60,64),'a');e['hk']=('zone',hand(350,60,-30,64),'a');a+=[('@قارنا','show','hb'),('@قارنا+0.5','show','hk')]
+e['hg']=('zone',hand(350,60,-60,64,5),'b');a.append(('@ساعة#1','show','hg'))
+e['ls']=lab('الفرق نحو ساعة',0,75);a.append(('@ساعة#1','show','ls'))
+S['kusuf']=dict(clay,title='كسوفٌ واحد وليلان',year='رسمٌ توضيحي',legend=[('n','ساعة الليل في كل مدينة'),('a','لحظة الكسوف')],els=e,acts=a)
+# the height of the mountain from two places on the plain
+e={'gr':('zone',rect(-560,140,560,150),'n'),'mt':('zone',[ll(150,138),ll(240,20),ll(285,-40),ll(340,-150),ll(395,-50),ll(450,30),ll(540,138)],'c')};a=[(0.0,'show','gr'),(0.0,'show','mt')]
+for q,x,c in(('p1',-460,'@موضعين'),('p2',-130,'@موضعين+0.6')):
+    e[q]=('zone',circ(x,140,17),'a');a.append((c,'show',q))
+seg(e,a,'sa',-460,132,336,-146,9,'a',.2,.06,'@موضعين');seg(e,a,'sb',-130,132,336,-146,6,'a',.8,.06,'@موضعين')
+e['pl']=('zone',line([(340,-148),(340,0),(340,138)],10),'b');e['lh']=lab('٦٥٢ ذراعًا',340,-205);a+=[('@ستمئةٍ','show','pl'),('@ستمئةٍ','show','lh')]
+e['l1']=lab('الموضع الأول',-430,205);e['l2']=lab('الموضع الثاني',-130,205);a+=[('@موضعين+0.2','show','l1'),('@موضعين+0.8','show','l2')]
+S['irtifa']=dict(clay,title='ارتفاع الجبل من السهل',year='قرب قلعة نندنة',legend=[('a','خطّ النظر إلى القمة'),('b','ارتفاع الجبل')],els=e,acts=a)
+# the dip of the horizon and the one triangle: summit, horizon, centre of the Earth
+r,cy,py=185,75,-215;th=math.acos(r/(cy-py));tx,ty=r*math.sin(th),cy-r*math.cos(th)
+e={'er':('zone',circ(0,cy,r),'c'),'pk':('zone',[ll(-34,cy-r+4),ll(0,py),ll(34,cy-r+4)],'n')};a=[(0.0,'show','er'),(0.0,'show','pk')]
+seg(e,a,'hz',0,py,330,py,7,'n',.0,.05,'@منخفضًا')
+x2,y2=tx+(tx)*.55,ty+(ty-py)*.55
+seg(e,a,'sg',0,py,x2,y2,8,'a',.5,.05,'@منخفضًا')
+e['ld']=lab('٣٤ دقيقة',285,-160);a.append(('@أربعًا','show','ld'))
+e['lq']=lab('القمة',-85,py+5);a.append(('@القمة','show','lq'))
+e['ho']=('zone',circ(tx,ty,13),'a');e['lu']=lab('الأفق',tx+85,ty+22);a+=[('@الأفق#1','show','ho'),('@الأفق#1','show','lu')]
+e['ce']=('zone',circ(0,cy,13),'a');e['lc']=lab('مركز الأرض',0,cy+62);a+=[('@مركز','show','ce'),('@مركز','show','lc')]
+seg(e,a,'rd',tx,ty,0,cy,5,'b',.0,.05,'@ارتسم');seg(e,a,'rh',0,cy,0,py,7,'b',.3,.05,'@ارتسم')
+S['muthallath']=dict(clay,title='مثلثٌ واحد يكفي',year='الزاوية مكبَّرة للتوضيح',legend=[('c','الأرض'),('a','خطّ النظر إلى الأفق'),('b','نصف القطر')],els=e,acts=a)
 CL=list(S)
 t=open('ref/tactics.py').read();i=t.index('SCENES = {');j=t.index('\n}\n',i)+3
 t=t[:i]+'SCENES = {\n'+''.join(f'    "{k}": {v!r},\n' for k,v in S.items())+'}\n'+t[j:]

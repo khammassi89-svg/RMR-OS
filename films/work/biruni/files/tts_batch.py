@@ -21,7 +21,7 @@ def tts(text, out):
             "import sys;sys.path.insert(0,'/home/user/OpenMontage');import tools.google_credentials as gc;_g=gc.get_genai_client;"
             "gc.get_genai_client=lambda http_options=None,**k:_g(http_options=http_options or {'api_version':'v1beta'},**k);"
             "from tools.audio.gemini_tts import GeminiTTS;"
-            "r=GeminiTTS().execute({'text':sys.argv[1],'voice_id':'en-us-arlo','style':'Narration','output_path':sys.argv[2]});print(getattr(r,'success',r))",
+            "r=GeminiTTS().execute({'text':sys.argv[1],'voice_id':'en-us-arlo','style':'Narration','model_id':'"+os.getenv("TTS_MODEL","gemini-3.8-flash-tts")+"','output_path':sys.argv[2]});print(getattr(r,'success',r))",
             text, os.path.abspath(out)], cwd="/home/user/OpenMontage", capture_output=True, text=True)
         print(os.path.basename(out), attempt, r.returncode, (r.stdout + r.stderr)[-200:].replace("\n", " "), flush=True)
         if "429" in r.stdout + r.stderr or "RESOURCE_EXHAUSTED" in r.stdout + r.stderr:
