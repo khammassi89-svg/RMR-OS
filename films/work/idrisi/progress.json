@@ -44,6 +44,10 @@
   "renders": {
    "at": "2026-12-26T23:36+03:00",
    "note": "16:9 on Drive, YouTube+Facebook scheduled (artifacts/publish/scheduled.json); vertical rendering, then Short (short.json ready)"
+  },
+  "scheduled": {
+   "at": "2026-12-26T23:56+03:00",
+   "note": "YouTube retried automatically 2026-12-27 11:22 Mecca (AGENT.md open point)"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/idrisi-doc"
