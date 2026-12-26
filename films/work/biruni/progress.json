@@ -1,0 +1,10 @@
+{
+ "slug": "biruni",
+ "stages": {
+  "script": {
+   "at": "2026-12-26T19:17+03:00",
+   "note": "script and sources"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/biruni-doc"
+}
