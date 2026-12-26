@@ -36,6 +36,10 @@
   "build": {
    "at": "2026-12-26T08:42+03:00",
    "note": ""
+  },
+  "qa": {
+   "at": "2026-12-26T08:52+03:00",
+   "note": "checks 0 errors, sheets read; 16:9 render started"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/timbuktu-doc"

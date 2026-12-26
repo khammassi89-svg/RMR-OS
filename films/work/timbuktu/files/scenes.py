@@ -25,13 +25,13 @@ def ry(x):
 e={'rv':('zone',line(R,150),'b')};a=[(0.0,'show','rv')]
 for i in range(15):
     x=-150+i*38;y=ry(x)+(-34,0,34)[i%3];e[f'b{i}']=('unit',*ll(x,y),'a','sq',2);a+=[(0.0,'show',f'b{i}'),(round(.04+.012*i,3),'move',f'b{i}',*ll(x-130,ry(x-130)+(-34,0,34)[i%3]))]
-e['li']=('zone',circ(60,60,150),'n');e['he']=('unit',*ll(60,-190),'c','tri',1);e['lh']=lab('المروحية',60,-240)
+e['li']=('zone',circ(60,60,150),'n');e['he']=('unit',*ll(60,-190),'c','tri',3);e['lh']=lab('المروحية',60,-240)
 a+=[(.02,'show','he'),(.02,'show','lh'),('@وسلّطت','show','li')]
 S['daw']=dict(clay,title='خمسة عشر قاربًا',year='يناير ٢٠١٣م',legend=[('a','قوارب الصناديق'),('b','نهر النيجر'),('c','المروحية')],els=e,acts=a)
 # twenty-eight volumes
 e={};a=[]
 for i in range(28):
-    x=-330+(i%7)*110;y=-165+(i//7)*105;e[f'v{i}']=('zone',rect(x-34,y-40,x+34,y+40),'a');a.append((round(.12+.018*i,3),'show',f'v{i}'))
+    x=-330+(i%7)*110;y=-165+(i//7)*105;e[f'mj{i}']=('zone',rect(x-34,y-40,x+34,y+40),'a');a.append((round(.12+.018*i,3),'show',f'mj{i}'))
 e['lv']=lab('٢٨ مجلدًا',0,245);a.append((.6,'show','lv'))
 S['mujallad']=dict(clay,title='معجمٌ نُسخ في تنبكتو',year='القرن العاشر الهجري',legend=[('a','مجلدات النسخة')],els=e,acts=a)
 # goods run to the jurists' houses
