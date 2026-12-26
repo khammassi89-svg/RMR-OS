@@ -1,0 +1,17 @@
+{
+ "youtube_video": {
+  "job_id": "d0a6964416d240008c6542516d88d60a",
+  "request_id": "56bb0a6717994164bbc47d8925624561",
+  "upload": "2026-12-26T22:50:00+03:00",
+  "public_at": "2027-02-02T18:00:00+03:00"
+ },
+ "facebook": {
+  "job_id": "ede414788963410d8663bdca00233c8f",
+  "request_id": "66255f0aac924c0e8e62a465f830d8d0",
+  "scheduled": "2027-02-02T21:00:00+03:00"
+ },
+ "short_link_pending": true,
+ "drive": {
+  "film": "1z-eML8P_0Sm6oOCjNaKrNf2kDVD6Cmvf"
+ }
+}
