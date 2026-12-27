@@ -13,11 +13,17 @@
  "short_link_pending": true,
  "drive": {
   "film": "10E8AuPPXCIiB_k_Z919WNZsWYJ_4XU_B",
-  "tiktok": "1_8NEXJQ1ixovnWunlnEPF-LQNgMVW8bQ"
+  "tiktok": "1_8NEXJQ1ixovnWunlnEPF-LQNgMVW8bQ",
+  "short": "10rC_5uBUrggJTZbcQmUOyX50Pshb6dkH"
  },
  "tiktok": {
   "job_id": "6a4277bae35e484d9fba8810bc1828c8",
   "request_id": "1f60779e74044a3f901c479bc53b08e9",
   "scheduled": "2027-02-04T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "743f956e97734b469016376f173ccd71",
+  "request_id": "8b26edaeaa904b53ba1636f839c54ee9",
+  "scheduled": "2027-02-05T13:00:00+03:00"
  }
 }
