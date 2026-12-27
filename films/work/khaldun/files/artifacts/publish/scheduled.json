@@ -1,0 +1,18 @@
+{
+ "facebook": {
+  "job_id": "89390a6c28c84dc09dc54db93f2a8723",
+  "request_id": "fc119ad2a8e34f2dbd8b5a7edb1865aa",
+  "scheduled": "2027-02-05T21:00:00+03:00"
+ },
+ "short_link_pending": true,
+ "drive": {
+  "film": "1Emlp1Cods908PHNxWhu3kuo1Y6cFjnCm",
+  "tiktok": "1PIqM4gHUzEajrIsLja9JwtQEVuBRNoq0"
+ },
+ "tiktok": {
+  "job_id": "e6bd6d2405dd41d6aefd3339e5bacc3d",
+  "request_id": "0a6d2697cb68477bbf804a5b0eeda39d",
+  "scheduled": "2027-02-05T20:00:00+03:00"
+ },
+ "replace_pending": "facebook and tiktok hold the first render (a sawhorse that looks like a cross at 3:10 and 3:40): replace after the re-render"
+}
