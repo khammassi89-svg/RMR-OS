@@ -12,6 +12,10 @@
   "align": {
    "at": "2026-12-28T01:44+03:00",
    "note": "voice gemini-3.8-flash-lite-tts"
+  },
+  "quran": {
+   "at": "2026-12-28T01:44+03:00",
+   "note": "voice gemini-3.8-flash-lite-tts"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/jabir-doc"
