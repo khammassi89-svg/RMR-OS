@@ -1,20 +1,20 @@
-M={'kufa':'[("kufa", None, 2.2)]','rihla':'[("kufa", None, 2.2), ("baghdad", "kufa", 2.3)]','ist':'[("dimashq", None, 1.6), ("istanbul", "dimashq", 1.6)]'}
+M={'khur':'[("kufa", None, 2.0), ("khurasan", None, 1.9)]','tul':'[("baghdad", None, 1.6), ("tulaytula", "baghdad", 1.7)]'}
 P={
-"s01":"ai_risala ai_ramz@كلّ ai_baghdad@قبل ai_layl@جلس ai_hasa@بدأ ai_ramz2@وبهذا ai_nafidha2_b@كان",
-"TITLE":"p240013",
-"s02":"dive p284566@وجدّه m:rihla@نشأ ai_nafidha@وسمّاه",
-"s03":"ai_hikma ai_maktaba@لم ai_dawa@وألّف ai_sath@والفلك ai_kitab@حتى ai_qaa2@وعلّم",
-"s04":"ai_kitab2 p221693@وينبغي ai_nafidha2@كان ai_hikma2@بل",
-"s05":"ai_risala2 ai_layl2@كانت t:tabdil@فتبدّل ai_ramz_b@وظنّ ai_hasa2@ولاحظ p83546@كم",
-"s06":"ai_hasa_b t:adad@الألف ai_layl_b@قال t:tartib@وعُدّ",
-"s07":"ai_maktaba_b m:ist@عثر p271673@فعرف ai_baghdad2@قبل",
-"s08":"ai_nafidha_b ai_sath2@وقف ai_zuqaq2@رجلٌ p137209@وشرح ai_sath_b@لا",
-"s08q":"p147196/14 p151422/13 p324624/14",
-"s09":"ai_maktaba2 ai_hikma_b@وكانا ai_khali@وأُخذت ai_mahbas@ووُضعت ai_zuqaq_b@رجلٌ ai_khali2@فلا",
-"s10":"ai_jaff t:mizan@فأخطأ ai_jaff2@وعلم ai_fam@وأرسل ai_qaa_b@وكان ai_fam_b@فقالا",
-"s11":"ai_fam2 ai_nahr@ولكنّ ai_mahbas2@حتى ai_awda@فحُملت ai_nahr2@وعندها ai_maktaba2_b@وأنصف",
-"s12":"p218177 p203872@العاقل ai_layl2_b@والجاهل",
-"s13":"p20459 ai_hasa2_b@وصانعو ai_ramz2_b@ألّا ai_baghdad2_b@يفعلون ai_risala_b@أمام p320184@ولم",
+"s01":"ai_kufa ai_sirdab@سردابٍ ai_hawan@هاونًا ai_mamal@وقيل p133521@وسأل",
+"TITLE":"p198073",
+"s02":"dive ai_kufa2@كنيته m:khur@ونُسب ai_darb@ويُحكى p179791@خوفًا ai_darb_b@فلا",
+"s03":"ai_warraq ai_maktaba@سمع ai_kitab@الرجل ai_warraq2@فأجابهم ai_waraq@رجلًا ai_maktaba2@ثم",
+"s04":"ai_kitab2 ai_mamal2@وفي p18573@نذكر ai_waraq2@دون ai_qatra2@بعد ai_masahiq@فما",
+"s05":"ai_hajar t:maghnatis@كان ai_mizan@الحجر ai_hajar2@ضعفت ai_mizan2@لم",
+"s06":"ai_furn t:taqtir@وعلى ai_qatra@هذا p267@ووصفت ai_ballur@يعود",
+"s07":"ai_masahiq2 p152085@فالمعادن t:maqadir@الزئبق p150875@ونعرف ai_mizan_b@المادة",
+"s08":"ai_maadin p27803@مادّةٌ ai_sahr@المعدن ai_furn2@سعى ai_ramad@احترق ai_maadin2@لكنّهم ai_ballur2@تعلّموا p21536@وكيف#1",
+"s09":"p159688 p3959@يرى p208903@وصخرًا p207618@والقرآن",
+"s09q":"p132691/8 p204023/16 p125806/8 p221857/12.4",
+"s10":"ai_waraq_b ai_mamal_b@من ai_furn_b@فالنار ai_maksur@ولا ai_maksur2@أحرق",
+"s11":"ai_kitab_b m:tul@في ai_tulaytula@نُقل ai_maktaba_b@وبلغ ai_tulaytula2@ووضعوا ai_qatra_b@وبقيت",
+"s12":"ai_kitab2_b ai_waraq2_b@درس ai_masahiq_b@ورأى ai_warraq_b@ودافع ai_hawan2@وربما ai_mamal2_b@وآخرون",
+"s13":"ai_sirdab2 ai_hawan_b@وجدوا p216233@وكلّ ai_sirdab_b@يبدأ",
 }
 o=['PLAN = {']
 for k,v in P.items():

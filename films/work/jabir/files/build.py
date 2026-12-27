@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the HyperFrames documentary 'Al-Kindi' from a shot plan.
+"""Build the HyperFrames documentary 'Jabir' from a shot plan.
 
 Writes hf/index.html and hf/compositions/map.html, plus artifacts/credits.json
 and an SRT subtitle file.
@@ -18,35 +18,35 @@ AUD = {s["id"]: dur(os.path.join(HF, "assets/audio", s["id"] + ".wav")) for s in
 
 # ---------- map points (region plate z5.4, centre 40.6E 28.3N) ----------
 PTS = json.load(open(os.path.join(ROOT, "artifacts/map_points.json")))
-LBL = {"kufa": ("الكوفة", ""), "baghdad": ("بغداد", ""), "dimashq": ("دمشق", ""), "istanbul": ("إسطنبول", "")}
+LBL = {"kufa": ("الكوفة", ""), "baghdad": ("بغداد", ""), "khurasan": ("خراسان", ""), "tulaytula": ("طليطلة", "")}
 RIGHT = set()
-LABEL_ABOVE = {"baghdad", "istanbul"}
+LABEL_ABOVE = {"baghdad", "khurasan", "tulaytula"}
 
 # ---------- shot plan ----------
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
 # a map stop: (point, from_point_or_None, scale)
 PLAN = {
- "s01": [("v", "ai_risala", 5), ("v", "ai_ramz", 5, "@كلّ"), ("v", "ai_baghdad", 5, "@قبل"), ("v", "ai_layl", 5, "@جلس"), ("v", "ai_hasa", 5, "@بدأ"), ("v", "ai_ramz2", 5, "@وبهذا"), ("v", "ai_nafidha2_b", 5, "@كان")],
- "TITLE": [("v", "p240013", 5)],
- "s02": [("dive", 5), ("v", "p284566", 5, "@وجدّه"), ("m", [("kufa", None, 2.2), ("baghdad", "kufa", 2.3)], 5, "@نشأ"), ("v", "ai_nafidha", 5, "@وسمّاه")],
- "s03": [("v", "ai_hikma", 5), ("v", "ai_maktaba", 5, "@لم"), ("v", "ai_dawa", 5, "@وألّف"), ("v", "ai_sath", 5, "@والفلك"), ("v", "ai_kitab", 5, "@حتى"), ("v", "ai_qaa2", 5, "@وعلّم")],
- "s04": [("v", "ai_kitab2", 5), ("v", "p221693", 5, "@وينبغي"), ("v", "ai_nafidha2", 5, "@كان"), ("v", "ai_hikma2", 5, "@بل")],
- "s05": [("v", "ai_risala2", 5), ("v", "ai_layl2", 5, "@كانت"), ("tac", "tabdil", 5, "@فتبدّل"), ("v", "ai_ramz_b", 5, "@وظنّ"), ("v", "ai_hasa2", 5, "@ولاحظ"), ("v", "p83546", 5, "@كم")],
- "s06": [("v", "ai_hasa_b", 5), ("tac", "adad", 5, "@الألف"), ("v", "ai_layl_b", 5, "@قال"), ("tac", "tartib", 5, "@وعُدّ")],
- "s07": [("v", "ai_maktaba_b", 5), ("m", [("dimashq", None, 1.6), ("istanbul", "dimashq", 1.6)], 5, "@عثر"), ("v", "p271673", 5, "@فعرف"), ("v", "ai_baghdad2", 5, "@قبل")],
- "s08": [("v", "ai_nafidha_b", 5), ("v", "ai_sath2", 5, "@وقف"), ("v", "ai_zuqaq2", 5, "@رجلٌ"), ("v", "p137209", 5, "@وشرح"), ("v", "ai_sath_b", 5, "@لا")],
- "s08q": [("v", "p147196", 14), ("v", "p151422", 13), ("v", "p324624", 14)],
- "s09": [("v", "ai_maktaba2", 5), ("v", "ai_hikma_b", 5, "@وكانا"), ("v", "ai_khali", 5, "@وأُخذت"), ("v", "ai_mahbas", 5, "@ووُضعت"), ("v", "ai_zuqaq_b", 5, "@رجلٌ"), ("v", "ai_khali2", 5, "@فلا")],
- "s10": [("v", "ai_jaff", 5), ("tac", "mizan", 5, "@فأخطأ"), ("v", "ai_jaff2", 5, "@وعلم"), ("v", "ai_fam", 5, "@وأرسل"), ("v", "ai_qaa_b", 5, "@وكان"), ("v", "ai_fam_b", 5, "@فقالا")],
- "s11": [("v", "ai_fam2", 5), ("v", "ai_nahr", 5, "@ولكنّ"), ("v", "ai_mahbas2", 5, "@حتى"), ("v", "ai_awda", 5, "@فحُملت"), ("v", "ai_nahr2", 5, "@وعندها"), ("v", "ai_maktaba2_b", 5, "@وأنصف")],
- "s12": [("v", "p218177", 5), ("v", "p203872", 5, "@العاقل"), ("v", "ai_layl2_b", 5, "@والجاهل")],
- "s13": [("v", "p20459", 5), ("v", "ai_hasa2_b", 5, "@وصانعو"), ("v", "ai_ramz2_b", 5, "@ألّا"), ("v", "ai_baghdad2_b", 5, "@يفعلون"), ("v", "ai_risala_b", 5, "@أمام"), ("v", "p320184", 5, "@ولم")],
+ "s01": [("v", "ai_kufa", 5), ("v", "ai_sirdab", 5, "@سردابٍ"), ("v", "ai_hawan", 5, "@هاونًا"), ("v", "ai_mamal", 5, "@وقيل"), ("v", "p133521", 5, "@وسأل")],
+ "TITLE": [("v", "p198073", 5)],
+ "s02": [("dive", 5), ("v", "ai_kufa2", 5, "@كنيته"), ("m", [("kufa", None, 2.0), ("khurasan", None, 1.9)], 5, "@ونُسب"), ("v", "ai_darb", 5, "@ويُحكى"), ("v", "p179791", 5, "@خوفًا"), ("v", "ai_darb_b", 5, "@فلا")],
+ "s03": [("v", "ai_warraq", 5), ("v", "ai_maktaba", 5, "@سمع"), ("v", "ai_kitab", 5, "@الرجل"), ("v", "ai_warraq2", 5, "@فأجابهم"), ("v", "ai_waraq", 5, "@رجلًا"), ("v", "ai_maktaba2", 5, "@ثم")],
+ "s04": [("v", "ai_kitab2", 5), ("v", "ai_mamal2", 5, "@وفي"), ("v", "p18573", 5, "@نذكر"), ("v", "ai_waraq2", 5, "@دون"), ("v", "ai_qatra2", 5, "@بعد"), ("v", "ai_masahiq", 5, "@فما")],
+ "s05": [("v", "ai_hajar", 5), ("tac", "maghnatis", 5, "@كان"), ("v", "ai_mizan", 5, "@الحجر"), ("v", "ai_hajar2", 5, "@ضعفت"), ("v", "ai_mizan2", 5, "@لم")],
+ "s06": [("v", "ai_furn", 5), ("tac", "taqtir", 5, "@وعلى"), ("v", "ai_qatra", 5, "@هذا"), ("v", "p267", 5, "@ووصفت"), ("v", "ai_ballur", 5, "@يعود")],
+ "s07": [("v", "ai_masahiq2", 5), ("v", "p152085", 5, "@فالمعادن"), ("tac", "maqadir", 5, "@الزئبق"), ("v", "p150875", 5, "@ونعرف"), ("v", "ai_mizan_b", 5, "@المادة")],
+ "s08": [("v", "ai_maadin", 5), ("v", "p27803", 5, "@مادّةٌ"), ("v", "ai_sahr", 5, "@المعدن"), ("v", "ai_furn2", 5, "@سعى"), ("v", "ai_ramad", 5, "@احترق"), ("v", "ai_maadin2", 5, "@لكنّهم"), ("v", "ai_ballur2", 5, "@تعلّموا"), ("v", "p21536", 5, "@وكيف#1")],
+ "s09": [("v", "p159688", 5), ("v", "p3959", 5, "@يرى"), ("v", "p208903", 5, "@وصخرًا"), ("v", "p207618", 5, "@والقرآن")],
+ "s09q": [("v", "p132691", 8), ("v", "p204023", 16), ("v", "p125806", 8), ("v", "p221857", 12.4)],
+ "s10": [("v", "ai_waraq_b", 5), ("v", "ai_mamal_b", 5, "@من"), ("v", "ai_furn_b", 5, "@فالنار"), ("v", "ai_maksur", 5, "@ولا"), ("v", "ai_maksur2", 5, "@أحرق")],
+ "s11": [("v", "ai_kitab_b", 5), ("m", [("baghdad", None, 1.6), ("tulaytula", "baghdad", 1.7)], 5, "@في"), ("v", "ai_tulaytula", 5, "@نُقل"), ("v", "ai_maktaba_b", 5, "@وبلغ"), ("v", "ai_tulaytula2", 5, "@ووضعوا"), ("v", "ai_qatra_b", 5, "@وبقيت")],
+ "s12": [("v", "ai_kitab2_b", 5), ("v", "ai_waraq2_b", 5, "@درس"), ("v", "ai_masahiq_b", 5, "@ورأى"), ("v", "ai_warraq_b", 5, "@ودافع"), ("v", "ai_hawan2", 5, "@وربما"), ("v", "ai_mamal2_b", 5, "@وآخرون")],
+ "s13": [("v", "ai_sirdab2", 5), ("v", "ai_hawan_b", 5, "@وجدوا"), ("v", "p216233", 5, "@وكلّ"), ("v", "ai_sirdab_b", 5, "@يبدأ")],
 }
 
 # natural sound bed per window (in place of music): name in assets/sfx, volume under narration
 AMB_SEC = {
- "s01": [("crickets", 0.05)], "s02": [("birds", 0.05)], "s03": [("birds", 0.04)], "s04": [("wind_light", 0.04)], "s05": [("crickets", 0.04)], "s06": [("crickets", 0.04)], "s07": [("sea", 0.05)], "s08": [("birds", 0.04)],
- "s09": [("wind_light", 0.05)], "s10": [("wind_light", 0.05)], "s11": [("birds", 0.05)], "s12": [("crickets", 0.05)], "s13": [("birds", 0.04)],
+ "s01": [("wind_light", 0.05)], "s02": [("wind_light", 0.05)], "s03": [("birds", 0.04)], "s04": [("crickets", 0.04)], "s05": [("birds", 0.04)], "s06": [("wind_light", 0.04)], "s07": [("wind_light", 0.05)],
+ "s08": [("crickets", 0.05)], "s09": [("wind_light", 0.05)], "s10": [("birds", 0.04)], "s11": [("sea", 0.05)], "s12": [("crickets", 0.04)], "s13": [("wind_light", 0.05)],
  "TITLE": [("wind_light", 0.12)], "CREDITS": [("birds", 0.12)],
 }
 
@@ -266,7 +266,7 @@ for sid, a, b, vo in windows:
 _, ta, tb, _ = win("TITLE")
 ov.append(f'<div id="title" class="clip" data-start="{round(ta,3)}" data-duration="{round(tb-ta,3)}" data-track-index="6">'
           f'<div class="ti-shade"></div><div class="ti-box"><div class="ti-eb">فيلم وثائقي</div>'
-          f'<div class="ti-name">الكندي</div><div class="ti-rule"></div><div class="ti-sub">الرجل الذي عدّ الحروف</div></div></div>')
+          f'<div class="ti-name">جابر بن حيّان</div><div class="ti-rule"></div><div class="ti-sub">الكيميائيّ الذي اختلفوا في وجوده</div></div></div>')
 tw += [f'tl.fromTo("#title .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}}, {ta});',
        f'tl.fromTo("#title .ti-eb", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:0.8, ease:"power2.out"}}, {ta + 0.4});',
        f'tl.fromTo("#title .ti-name", {{opacity:0, scale:0.94}}, {{opacity:1, scale:1, duration:1.4, ease:"power2.out"}}, {ta + 0.7});',
@@ -278,9 +278,9 @@ tw += [f'tl.fromTo("#title .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}
 # quote cards: (section, start offset in narration, end offset, text, source)
 # (section, cue word where the card starts (or seconds), end seconds or None, text, source)
 QUOTES = [
-    ('s04', 'وينبغي', 'كان', '«وينبغي لنا ألّا نستحيي من استحسان الحقّ، واقتناء الحقّ من أين أتى»', 'الكندي · كتاب الفلسفة الأولى'),
-    ('s11', 'ولكنّ', 'حتى', '«ولكنّ الحقّ أولى ما اتُّبع»', 'سند بن علي · عيون الأنباء'),
-    ('s12', 'العاقل', 'والجاهل', '«العاقل يظنّ أن فوق علمه علمًا، فهو أبدًا يتواضع لتلك الزيادة»', 'الكندي · عيون الأنباء'),
+    ('s03', 'رجلًا', 29.6, '«إن رجلًا فاضلًا يجلس ويتعب، فيصنّف كتابًا يحتوي على ألفي ورقة… ضربٌ من الجهل»', 'ابن النديم · الفهرست'),
+    ('s04', 'نذكر', 'فما', '«ما رأيناه فقط، دون ما سمعناه أو قيل لنا أو قرأناه، بعد أن امتحنّاه وجرّبناه»', 'جابر بن حيّان · كتاب الخواصّ'),
+    ('s10', 'كان', 'والدَّرِب', '«من كان دَرِبًا كان عالمًا حقًّا، ومن لم يكن دَرِبًا لم يكن عالمًا»', 'من الكتب المنسوبة إلى جابر'),
 ]
 _WT = json.load(open(os.path.join(ROOT, "artifacts/word_times.json")))
 def cue_time(sid, cue):
@@ -330,8 +330,8 @@ for qn, (sid, a, b, vo) in enumerate([w for w in windows if TEXT.get(w[0], {}).g
 
 # kinetic callouts: a year or number stamps onto the screen on its cue word (section, cue, nth match, big, small)
 KINETIC = [
-    ('s03', 'مئتين', 0, '+٢٠٠', 'كتابٍ ورسالة'),
-    ('s12', 'ستٍّ', 0, '٢٥٦هـ', 'وفاته في بغداد'),
+    ('s03', 'مئتي', 0, '~ ٣٧٧هـ', 'ابن النديم يكتب الفهرست'),
+    ('s11', 'القرن', 0, 'القرن ١٢م', 'كتاب السبعين باللاتينية'),
 ]
 def cue_n(sid, cue, nth):
     k = 0
@@ -365,9 +365,9 @@ for fi, (sid, a, b, vo) in enumerate(windows):
 
 # closing line (s17)
 _, ca, cb, cvo = win("s13")
-cvo = round(cvo + _pin("s13", "@بل") + 0.1, 3)   # closing card on the last line only
+cvo = round(cvo + _pin("s13", "@امتحنّاه") + 0.1, 3)   # closing card on the last line only
 ov.append(f'<div id="closing" class="clip" data-start="{round(cvo,3)}" data-duration="{round(cb-cvo,3)}" data-track-index="6">'
-          f'<div class="ti-shade"></div><div class="ti-box"><div class="cl-txt">الكندي</div><div class="ti-name">لم ييأس، بل بدأ يعدّ</div></div></div>')
+          f'<div class="ti-shade"></div><div class="ti-box"><div class="cl-txt">جابر بن حيّان</div><div class="ti-name">امتحنّاه وجرّبناه</div></div></div>')
 tw += [f'tl.fromTo("#closing .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}}, {cvo});',
        f'tl.fromTo("#closing .cl-txt", {{opacity:0}}, {{opacity:1, duration:0.9}}, {cvo + 0.3});',
        f'tl.fromTo("#closing .ti-name", {{opacity:0, scale:0.95}}, {{opacity:1, scale:1, duration:1.4, ease:"power2.out"}}, {cvo + 1.0});',
@@ -378,7 +378,7 @@ cr = []
 def sec(title, lines):
     cr.append(f'<div class="cr-sec"><div class="cr-h">{esc(title)}</div>' + "".join(f'<div class="cr-l">{l}</div>' for l in lines) + "</div>")
 sec("التعليق الصوتي", ["صوت مولَّد بالذكاء الاصطناعي"])
-sec("المراجع التاريخية", ["عيون الأنباء في طبقات الأطباء، لابن أبي أصيبعة", "رسالة الكندي في استخراج المعمّى", "كتاب الكندي إلى المعتصم بالله في الفلسفة الأولى"])
+sec("المراجع التاريخية", ["الفهرست، لابن النديم", "كتاب الخواصّ الكبير، المنسوب إلى جابر بن حيّان", "كتاب السبعين، المنسوب إلى جابر بن حيّان"])
 px_lines = []
 for pid, user, ai in px_rows:
     px_lines.append(f'<span class="lat">{esc(user)} — Pixabay #{pid}{" (AI-generated by creator)" if ai else ""}</span>')
@@ -396,7 +396,7 @@ sec("تنبيه", ["يحتوي هذا الفيلم على صوت وصور مول
 CRED_HTML = "".join(cr)
 els.append(f'<div id="credits" class="clip" data-start="{round(CRED_START - 0.6,3)}" data-duration="{round(TOTAL - CRED_START + 0.6,3)}" data-track-index="8">'
            f'<img id="cr-bg" src="assets/map/region.jpg" alt="" /><div id="cr-dim"></div>'
-           f'<div id="cr-roll" data-layout-allow-overflow><div class="cr-title">المصادر والحقوق</div><div class="cr-name">الكندي · فيلسوف العرب</div>{CRED_HTML}'
+           f'<div id="cr-roll" data-layout-allow-overflow><div class="cr-title">المصادر والحقوق</div><div class="cr-name">جابر بن حيّان · الكيمياء</div>{CRED_HTML}'
            f'<div class="cr-end">والله أعلم</div></div></div>')
 els.append('<img id="wm" src="assets/brand/logo_round.png" alt="" />')
 tw += [f'const WM_OP = {WM_OPACITY};', f'tl.fromTo("#wm", {{opacity:0}}, {{opacity:WM_OP, duration:1.0}}, 1.5);',
@@ -469,7 +469,7 @@ els.append(f'<div id="subs" data-composition-id="subs" data-composition-src="com
 def ts(x):
     h = int(x // 3600); m = int(x % 3600 // 60); s_ = x % 60
     return f"{h:02d}:{m:02d}:{s_:06.3f}".replace(".", ",")
-open(os.path.join(ROOT, "artifacts/kindi.ar.srt"), "w").write(
+open(os.path.join(ROOT, "artifacts/jabir.ar.srt"), "w").write(
     "\n".join(f"{i+1}\n{ts(a)} --> {ts(b)}\n{t}\n" for i, (a, b, t) in enumerate(cues)))
 print("subtitle cues", len(cues))
 
