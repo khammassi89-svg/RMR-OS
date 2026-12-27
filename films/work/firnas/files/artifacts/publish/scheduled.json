@@ -19,5 +19,11 @@
   "job_id": "935966f3d2fd4b5398db569d99db49a9",
   "request_id": "2a6f22ffb4d847b5a7fe7d7b1d941ed2",
   "scheduled": "2027-02-08T13:00:00+03:00"
+ },
+ "youtube_video": {
+  "job_id": "7bcfebb7ee424a4ab9d7977ec6d20bc0",
+  "request_id": "46915bbf540847ac87bd57a39f42488e",
+  "upload": "2026-12-27T11:07:00+03:00",
+  "public_at": "2027-02-07T18:00:00+03:00"
  }
 }
