@@ -254,7 +254,7 @@ film	slug	source	id	used_in_films	tags
 10	musab	pixabay	37900	1	sun, cloud, sky, sunset, sunlight, timelapse, cloudscape, golden-hour, sunbeam, 
 10	musab	pixabay	140567	1	desert, sand, sand dune, dune ridge, hill, landscape, sunrise, sun, golden hour,
 10	musab	freepik	3384913	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
-10	musab	freepik	3384981	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384981
+10	musab	freepik	3384981	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384981
 11	bilal	pixabay	344326	2	desert, sand dune, dune, aerial, drone, landscape, sand, arid, wilderness, golde
 11	bilal	pixabay	65097	2	desert, sunrise, Dead Sea, Israel, aerial, drone, dawn, rocky ridge, cliff, vall
 11	bilal	pixabay	69320	1	desert, mountain, Iran, arid, rocky, landscape, wilderness, blue sky, dryness, b
@@ -302,7 +302,7 @@ film	slug	source	id	used_in_films	tags
 13	khadija	pixabay	93527	2	sea, coastline, desert, mountain, Sinai, Red Sea, beach, shallow water, wave, ro
 13	khadija	pixabay	7446	2	date palm, palm tree, date, date cluster, ripe, palm frond, tree trunk, blue sky
 13	khadija	pixabay	1099	1	night, star, Milky Way, galaxy, astronomy, astrophotography, time-lapse, mountai
-13	khadija	freepik	3384982	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
+13	khadija	freepik	3384982	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
 13	khadija	freepik	3544486	1	https://www.magnific.com/free-video/camel-wadi-rum-desert_3544486
 8	saad	pixabay	347325	1	mountain peaks, clouds, sunset, aerial, drone (recitation background, fix 2026-12-20)
 8	saad	pixabay	144966	1	snowy mountains, valley, river, aerial, drone (recitation background, fix 2026-12-20)
@@ -344,7 +344,7 @@ film	slug	source	id	used_in_films	tags
 15	ibn-awf	pixabay	303923	1	palm tree, desert, sand, dune, blue sky, fan palm, tree, arid, landscape, sunlig
 15	ibn-awf	freepik	30633	2	https://www.magnific.com/free-video/camels-row_30633
 15	ibn-awf	freepik	3384951	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384951
-15	ibn-awf	freepik	3384981	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384981
+15	ibn-awf	freepik	3384981	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384981
 16	hamza	pixabay	87275	1	gemsbok, oryx, antelope, mammal, wildlife, horn, herd, resting, lying, alert, Af
 16	hamza	pixabay	7018	1	bird of prey, raptor, hawk, flight, flying, soaring, gliding, wing, feather, wil
 16	hamza	pixabay	94831	1	lion, male-lion, mane, big-cat, feline, predator, carnivore, mammal, wildlife, w
@@ -460,7 +460,7 @@ film	slug	source	id	used_in_films	tags
 20	hudaybiyyah	pixabay	348904	1	wave, rock, horizon, ocean, sun, beach, sea, shore, coast, coastline, stone, sea
 20	hudaybiyyah	pixabay	353078	1	wave, rock, splash, sunset, sea, shore, seascape, coastline, splashing, coast, b
 20	hudaybiyyah	freepik	3384913	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384913
-20	hudaybiyyah	freepik	3384982	2	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
+20	hudaybiyyah	freepik	3384982	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
 21	fath-makkah	pixabay	1154	1	clouds, sky, cloudscape, atmosphere, weather, cumulus, aerial, blue, white, natu
 21	fath-makkah	pixabay	7262	1	beach, shore, aerial-view, reef, sea, palm-trees, vacation, water, travel, natur
 21	fath-makkah	pixabay	16138	2	dunes, desert, sand, sky, travel, adventure, landscape, sunset, morocco, nature,
@@ -1539,3 +1539,94 @@ film	slug	source	id	used_in_films	tags
 55	idrisi	pixabay	54081	1	ocean, waves, sunset, sun, water, nature, sea, splash, shore, beach, tranquil, c
 55	idrisi	pixabay	65560	1	ocean, waves, water, shore, florida, sea, beach, nature, travel, summer, seascap
 55	idrisi	pixabay	86456	1	sunset, ocean, waves, sea, coast, beach, horizon, coastline, shore, island, holi
+56	battuta	pixabay	190960	1	sea, ocean, wave, rock, coastline, island, sunrise, dawn, morning, sunlight, ref
+56	battuta	pixabay	87715	1	beach, sea, ocean, sunrise, dawn, Bargara Beach, aerial, drone, coastline, shore
+56	battuta	pixabay	144086	1	bird, flock, waterbird, flight, takeoff, wetland, lake, grassland, wildlife, nat
+56	battuta	pixabay	120440	1	beach, ocean, wave, shoreline, sand, wet sand, surf, tidal flat, coast, seascape
+56	battuta	pixabay	256168	1	beach, sea, summer, ocean, sand, coast, waves, sunrise, seashore, outdoors, aeri
+56	battuta	pixabay	74769	1	yak, herd, Himalaya, mountain, valley, snow, winter, wildlife, landscape, wilder
+56	battuta	pixabay	218677	1	Milky Way, star, night sky, starfield, galaxy, astronomy, astrophotography, cosm
+56	battuta	pixabay	70860	1	horses, herd, aerial, mammal, pasture, mountain, wild, dust, freedom, ranch, sta
+56	battuta	pixabay	258656	1	nepal, himalaya, trekking, mountain, snow, landscape, travel, peak, nature, hiki
+56	battuta	pixabay	76607	1	elephant, river, nature, wildlife, greenery, jungle, animals, outdoors, forest, 
+56	battuta	pixabay	205404	1	China, Guilin, Yangshuo, Li River, karst mountain, limestone peak, river bend, a
+56	battuta	pixabay	158230	1	coconut palm, palm tree, tropical, beach, ocean, sea, wave, shoreline, coastline
+56	battuta	pixabay	42092	1	rice-field, rice, paddy, bird, flock, flight, countryside, farmland, agriculture
+56	battuta	pixabay	154197	1	tropical island, beach, palm tree, ocean, coastline, aerial view, drone footage,
+56	battuta	pixabay	236261	1	ocean, sea, wave, surf, shoreline, beach, coast, sea-foam, sea-spray, storm, ove
+56	battuta	pixabay	207393	1	Xianggong Mountain, Guilin, Li River, China, karst, limestone, mountain, peak, r
+56	battuta	pixabay	186389	1	mountain, Himalaya, Ladakh, India, snow, peak, alpine, lake, meltwater, glacier,
+56	battuta	pixabay	135540	1	ocean, wave, beach, coastline, palm tree, tropical, aerial view, drone, turquois
+56	battuta	pixabay	335966	1	North Sea, sea view, dune, sand, dune grass, waves, water, saltwater, ocean, bea
+56	battuta	pixabay	258653	1	Himalaya, Nepal, mountain, mountain range, snow, snowcapped, peak, forest, hills
+56	battuta	pixabay	103393	1	forest, winter, Switzerland, drone, Engadin, nature, aerial, snow, snow-covered 
+56	battuta	freepik	3384982	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384982
+56	battuta	freepik	3384981	3	https://www.magnific.com/free-video/aerial-view-caravan-crossing-desert_3384981
+57	khaldun	pixabay	2147	1	clouds, timelapse, sky, weather, condensation, evaporation, atmosphere, air, bac
+57	khaldun	pixabay	264197	1	sea, ocean, sunset, water, sky, clouds, horizon, reflection, dusk, colors, seren
+57	khaldun	pixabay	226406	1	cloud, cumulus, cumulonimbus, sky, blue sky, cloudscape, weather, atmosphere, na
+57	khaldun	pixabay	2683	1	Cornwall, coast, beach, ocean, wave, cliff, rock, shoreline, sand, sea, storm, c
+57	khaldun	pixabay	280165	1	gull, black-headed gull, bird, waterbird, seabird, wildlife, flock, water, lake,
+57	khaldun	pixabay	38441	1	poppy, flower, wildflower, wheat, grass, meadow, field, nature, plant, red, gree
+57	khaldun	pixabay	225577	1	waterfall, cascade, river, stream, flowing-water, forest, woodland, vegetation, 
+57	khaldun	pixabay	41010	1	waterfall, forest, river, canyon, cliff, tropical forest, jungle, landscape, nat
+57	khaldun	pixabay	310833	1	wave, water, ocean, blue, sea, rock, beach, foam, splash, power, storm, spray, c
+57	khaldun	pixabay	156498	1	grain, field, green, summer, wind, crop, barley, wheat, agriculture, countryside
+57	khaldun	pixabay	216205	1	wheat, grain, agriculture, field, farmland, crop, harvest, golden, rural, countr
+57	khaldun	pixabay	3155	1	river, stream, rapid, whitewater, cascade, snow, winter, forest, conifer, water,
+57	khaldun	pixabay	40807	1	wheat, grain, field, crop, agriculture, countryside, rural, landscape, green, su
+57	khaldun	pixabay	338065	1	river, stream, nature, rocks, landscape, forest, flowing, waterfall, freshwater,
+57	khaldun	pixabay	202951	1	ocean, wave, rocky-shore, headland, rock, surf, sea-spray, coast, shoreline, sea
+57	khaldun	pixabay	397396	1	sunset, nature, landscape, horizon, orange, reflection, seascape, sea, water, su
+57	khaldun	pixabay	230899	1	mountain, forest, mountain range, cliff, limestone, tree, woodland, green, blue 
+57	khaldun	pixabay	69778	1	sunset, twilight, dusk, cloud, storm-cloud, sky, mountain, valley, forest, everg
+57	khaldun	pixabay	223912	1	sky, atmosphere, weather, clouds, air, blue, bird, flying, fly, wings, swallows,
+58	jazari	pixabay	189189	1	raindrop, rain, water, droplet, glass, window, wet, macro, close-up, beautiful w
+58	jazari	pixabay	98860	1	moon, full moon, moonrise, night sky, timelapse, tree, branch, silhouette, lunar
+58	jazari	pixabay	30155	1	moon, night, silhouette, trees, lunar, shadow, eclipse, timelapse, dark, nature,
+58	jazari	pixabay	126215	1	elephant, African elephant, herd, calf, wildlife, mammal, safari, walking, savan
+58	jazari	pixabay	118151	1	river, forest, island, aerial, drone, landscape, waterway, shoreline, tree, cano
+58	jazari	pixabay	19308	1	river, aerial-view, drone, wetland, island, sandbar, water, riverbank, leafless-
+58	jazari	pixabay	377406	1	bird, dunnock, prunella, singing, perched, nature, wildlife, brown, green, tree,
+58	jazari	pixabay	350962	1	bird, wren, singing, nature, wildlife, branch, perched, feathers, songbird, natu
+58	jazari	pixabay	205704	1	water, wave, ripple, sunlight, sparkle, reflection, blue, water-surface, shimmer
+58	jazari	pixabay	217710	1	rain, raindrop, puddle, water, ripple, reflection, pavement, wet-surface, rainfa
+58	jazari	pixabay	179950	1	mountain, mountain range, forest, valley, village, cloud, timelapse, aerial view
+58	jazari	pixabay	308073	1	bird, twig, natural, wildlife, perched, outdoor, sky, avian, branch, singing, wa
+58	jazari	pixabay	361057	1	elephant, baby elephant, wildlife, nature, africa, animal, sunset, etosha, namib
+58	jazari	pixabay	224253	1	river, stream, rapid, cascade, forest, conifer, tree, moss, boulder, rock, mount
+58	jazari	pixabay	105584	1	waterfall, river, stream, forest, gorge, rock, rapid, whitewater, turquoise-wate
+58	jazari	pixabay	219415	1	sky, cloud, sunlight, sunbeam, blue-sky, cumulus, cloudscape, weather, atmospher
+58	jazari	pixabay	197314	1	sky, cloud, cloudscape, blue sky, white cloud, landscape, countryside, horizon, 
+58	jazari	pixabay	29312	1	nature, waterfall, stream, cascade, whitewater, outdoors, scenic, forest, falls,
+58	jazari	pixabay	216570	1	sky, cloud, sunset, dusk, twilight, landscape, mountain, hill, horizon, countrys
+59	firnas	pixabay	107130	1	seagull, bird, fly, sky, clouds, freedom, air, flight, flying, blue, gull, natur
+59	firnas	pixabay	119556	1	cloud, cumulus, cloudscape, sky, aerial-view, above-cloud, river, landscape, sun
+59	firnas	pixabay	124579	1	coast, ocean, sea, cliff, shoreline, wave, aerial, drone, seascape, landscape, h
+59	firnas	pixabay	134102	1	griffon vulture, vulture, bird, raptor, scavenger, wildlife, feather, plumage, w
+59	firnas	pixabay	164099	1	meadow, grass, wind, field, forest, landscape, nature, trees, green, countryside
+59	firnas	pixabay	175487	1	sunrise, cloud, sun, sky, aerial, dawn, morning, cloudscape, horizon, fog, sunli
+59	firnas	pixabay	176409	1	bird, crow, flock, flight, flying, silhouette, sunset, dusk, evening, sky, tree,
+59	firnas	pixabay	202222	1	fireplace, flame, fire, firewood, log, burning, wood-burning, hearth, warmth, co
+59	firnas	pixabay	225581	1	mountain, hillside, forest, woodland, Cantabria, Spain, morning, fog, mist, clou
+59	firnas	pixabay	273308	1	eagle, bird-of-prey, bird, flight, soaring, gliding, wing, silhouette, sky, clou
+59	firnas	pixabay	276231	1	scenery, nature, moutains, clouds, birds, flights, winds, cold, armenia, colombi
+59	firnas	pixabay	303041	1	stork, nature, bird, feathers, beak, animal, nest, ornithology, flying, wings, m
+59	firnas	pixabay	39997	1	stork, bird, flight, flying, sky, cloud, blue-sky, wing, wingspan, soaring, glid
+59	firnas	pixabay	42088	1	bird, stork, flock, flight, rice-field, rice-paddy, Vietnam, aerial-view, countr
+59	firnas	pixabay	64753	1	cloud, cumulus, sky, blue-sky, white-cloud, fluffy, cloud-bank, cloudscape, atmo
+59	firnas	pixabay	71663	1	Moon, Lunar surface, Crater, Close-up, Zoom-in, Full moon, Gibbous moon, Space, 
+59	firnas	pixabay	80298	1	eagle, bird, wildlife, wild, animal, flight, avian, beak, fauna, ornithology, na
+60	kindi	pixabay	137209	1	river, stream, flowing-water, rock, boulder, tropical, rainforest, vegetation, p
+60	kindi	pixabay	147196	1	mung bean, sprout, germination, seedling, growth, time-lapse, seed, shoot, cotyl
+60	kindi	pixabay	151422	1	seedling, sprout, plant, rain, rainfall, raindrop, puddle, water, ripple, wet, s
+60	kindi	pixabay	203872	1	lake, mountain-lake, reflection, mountain, peak, moraine, Moraine-Lake, Banff, C
+60	kindi	pixabay	20459	1	door, padlock, wooden door, weathered wood, rustic, old, lock, latch, metal, han
+60	kindi	pixabay	218177	1	water, wave, sea, ocean, sunlight, reflection, sparkle, ripple, surface, current
+60	kindi	pixabay	221693	1	water, beautiful wallpaper, lake, ripple, wave, water-surface, movement, nature,
+60	kindi	pixabay	240013	1	rocky coast, sea, ocean, shoreline, rock, cloud, sky, sunlight, reflection, calm
+60	kindi	pixabay	271673	1	istanbul, maiden tower, throat, sunset, galata, architectural, tower
+60	kindi	pixabay	284566	1	namibia, nature, africa, drone, desert, sand, dunes, landscape, adventure, explo
+60	kindi	pixabay	320184	1	sea, seagull, moon, twilight, sunset, dusk, horizon, coast, island, mountain, wa
+60	kindi	pixabay	324624	1	nature, aerial, travel, drone, landscape, outdoors, water, trees, above, park, f
+60	kindi	pixabay	83546	1	sand, hand, beach, pouring, falling, grain, palm, finger, close-up, texture, sho
