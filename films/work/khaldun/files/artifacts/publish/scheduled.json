@@ -1,18 +1,29 @@
 {
  "facebook": {
-  "job_id": "89390a6c28c84dc09dc54db93f2a8723",
-  "request_id": "fc119ad2a8e34f2dbd8b5a7edb1865aa",
+  "job_id": "448d6821aff2448283c3f4a90df60095",
+  "request_id": "1caf28567da947e1b8fcc578406e9cd4",
   "scheduled": "2027-02-05T21:00:00+03:00"
  },
  "short_link_pending": true,
  "drive": {
-  "film": "1Emlp1Cods908PHNxWhu3kuo1Y6cFjnCm",
-  "tiktok": "1PIqM4gHUzEajrIsLja9JwtQEVuBRNoq0"
+  "film": "1qH9SRtg5L2UQq0fgEClM6goeHSMDgrgo",
+  "tiktok": "16A9Mv1Zq5aHybWTIwK3CUGScrzhxOIqr",
+  "short": "11-pWBh55_EaSXNl8ify9z730FV5KgT4G"
  },
  "tiktok": {
-  "job_id": "e6bd6d2405dd41d6aefd3339e5bacc3d",
-  "request_id": "0a6d2697cb68477bbf804a5b0eeda39d",
+  "job_id": "3faece0829ec45afa15bcc6e0144456d",
+  "request_id": "35c1008d201e4ae088474108f044fa4c",
   "scheduled": "2027-02-05T20:00:00+03:00"
  },
- "replace_pending": "facebook and tiktok hold the first render (a sawhorse that looks like a cross at 3:10 and 3:40): replace after the re-render"
+ "youtube_short": {
+  "job_id": "63f89b728e894dd3b387f63a92937e09",
+  "request_id": "52da5a1a8051499a89821d7c304351bb",
+  "scheduled": "2027-02-06T13:00:00+03:00"
+ },
+ "youtube_video": {
+  "job_id": "725225650424431bb4decc19908d2c70",
+  "request_id": "84023dc42aeb4d14ac5669a51e71705f",
+  "upload": "2026-12-27T11:03:00+03:00",
+  "public_at": "2027-02-05T18:00:00+03:00"
+ }
 }
