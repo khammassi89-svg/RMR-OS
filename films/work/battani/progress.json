@@ -1,0 +1,10 @@
+{
+ "slug": "battani",
+ "stages": {
+  "build": {
+   "at": "2026-12-28T02:50+03:00",
+   "note": "through build"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/battani-doc"
+}
