@@ -1,0 +1,93 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const VOICES = ['Aoede', 'Charon', 'Fenrir', 'Kore', 'Leda', 'Orus', 'Puck', 'Zephyr'];
+
+export const DEFAULTS = {
+  rev: 1,
+  host: {
+    name: 'Maya',
+    voice: 'Kore',
+    avatarUrl: '/avatars/host.glb',
+    greeting: 'Welcome the guest to our stand and ask what they would like to know.',
+    languages: 'English, Arabic, French',
+  },
+  company: '',
+  knowledge: '',
+  media: [],
+  display: {
+    background: '#ffffff',
+    rotation: 0,
+    captions: true,
+    allowInterrupt: false,
+    startDistance: 1.8,
+    cameraRotation: 0,
+    leaveSeconds: 8,
+    silentSeconds: 60,
+    maxMinutes: 10,
+    attractMediaId: '',
+  },
+};
+
+const str = (v, max, fallback = '') => (typeof v === 'string' ? v.trim().slice(0, max) : fallback);
+const num = (v, min, max, fallback) =>
+  Number.isFinite(Number(v)) && v !== '' && v !== null ? Math.min(max, Math.max(min, Number(v))) : fallback;
+const rot = (v) => ([0, 90, 180, 270].includes(Number(v)) ? Number(v) : 0);
+
+/** Turn anything the admin page (or a hand-edited file) sends into a valid config. */
+export function cleanConfig(input = {}) {
+  const h = input.host ?? {}, d = input.display ?? {}, D = DEFAULTS;
+  const media = (Array.isArray(input.media) ? input.media : [])
+    .filter((m) => m && /^[a-z0-9-]{1,40}$/.test(m.id) && /^[a-z0-9-]+\.[a-z0-9]+$/.test(m.file))
+    .slice(0, 100)
+    .map((m) => ({
+      id: m.id,
+      file: m.file,
+      kind: m.kind === 'image' ? 'image' : 'video',
+      title: str(m.title, 120) || m.id,
+      when: str(m.when, 500),
+    }));
+  return {
+    rev: num(input.rev, 1, 1e9, 1),
+    host: {
+      name: str(h.name, 40) || D.host.name,
+      voice: str(h.voice, 60) || D.host.voice,
+      avatarUrl: /^\/(avatars|media)\/[\w.-]+\.glb$/.test(h.avatarUrl) ? h.avatarUrl : D.host.avatarUrl,
+      greeting: str(h.greeting, 600) || D.host.greeting,
+      languages: str(h.languages, 200) || D.host.languages,
+    },
+    company: str(input.company, 120),
+    knowledge: str(input.knowledge, 200_000),
+    media,
+    display: {
+      background: /^#[0-9a-f]{6}$/i.test(d.background) ? d.background : D.display.background,
+      rotation: rot(d.rotation),
+      captions: d.captions ?? D.display.captions ? true : false,
+      allowInterrupt: Boolean(d.allowInterrupt),
+      startDistance: num(d.startDistance, 0.5, 5, D.display.startDistance),
+      cameraRotation: rot(d.cameraRotation),
+      leaveSeconds: num(d.leaveSeconds, 3, 60, D.display.leaveSeconds),
+      silentSeconds: num(d.silentSeconds, 20, 600, D.display.silentSeconds),
+      maxMinutes: num(d.maxMinutes, 1, 60, D.display.maxMinutes),
+      attractMediaId: media.some((m) => m.id === d.attractMediaId && m.kind === 'video') ? d.attractMediaId : '',
+    },
+  };
+}
+
+export function openStore(dir) {
+  const file = path.join(dir, 'config.json');
+  const mediaDir = path.join(dir, 'media');
+  fs.mkdirSync(mediaDir, { recursive: true });
+  let config = cleanConfig(fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : DEFAULTS);
+  return {
+    mediaDir,
+    get: () => config,
+    save(next) {
+      config = { ...cleanConfig(next), rev: config.rev + 1 };
+      // Write then rename, so a power cut cannot leave half a file.
+      fs.writeFileSync(file + '.tmp', JSON.stringify(config, null, 2));
+      fs.renameSync(file + '.tmp', file);
+      return config;
+    },
+  };
+}

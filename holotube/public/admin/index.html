@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hologram host admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <h1>Hologram host</h1>
+  <a id="open-display" target="_blank" rel="noopener">Open the display</a>
+  <button id="save" class="main" disabled>Saved</button>
+</header>
+<p id="message" role="status"></p>
+<main>
+  <form id="form">
+    <section>
+      <h2>Your host</h2>
+      <div class="row">
+        <label>Name<input id="host.name" maxlength="40"></label>
+        <label>Voice<input id="host.voice" list="voices" maxlength="60"><datalist id="voices"></datalist></label>
+      </div>
+      <label>Languages guests speak, most common first<input id="host.languages" maxlength="200"></label>
+      <label>How to greet a guest<textarea id="host.greeting" rows="2" maxlength="600"></textarea></label>
+      <div class="file">
+        <label class="button">Upload another avatar (GLB)<input id="avatar-file" type="file" accept=".glb"></label>
+        <button type="button" id="avatar-reset">Use the standard avatar</button>
+        <span id="avatar-name"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>What the host knows</h2>
+      <p>The host answers only from this text. Anything missing, it sends the guest to a colleague.</p>
+      <label>Company or stand name<input id="company" maxlength="120"></label>
+      <label>Companies, products, prices, common questions<textarea id="knowledge" rows="16" maxlength="200000"
+        placeholder="Who we are&#10;…&#10;&#10;Product A&#10;What it does, key specifications, price if you want it shared&#10;&#10;Common questions&#10;Where can I buy it? …"></textarea></label>
+      <div class="file">
+        <label class="button">Add text from a brochure (PDF or picture)<input id="brochure" type="file" accept="application/pdf,image/*"></label>
+        <span id="brochure-state"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Videos and pictures</h2>
+      <p>The host shows these while talking. Say when each one fits.</p>
+      <ul id="media"></ul>
+      <div class="file">
+        <label class="button">Add video or picture<input id="media-file" type="file" accept="video/mp4,video/webm,image/jpeg,image/png,image/webp"></label>
+        <span id="media-state"></span>
+      </div>
+      <label>Play this video silently while nobody is there<select id="display.attractMediaId"></select></label>
+    </section>
+
+    <section>
+      <h2>The tube</h2>
+      <div class="row">
+        <label>Start talking when a guest is within (metres)<input id="display.startDistance" type="number" min="0.5" max="5" step="0.1"></label>
+        <label>End after the guest has left for (seconds)<input id="display.leaveSeconds" type="number" min="3" max="60"></label>
+        <label>End when nobody speaks for (seconds)<input id="display.silentSeconds" type="number" min="20" max="600"></label>
+        <label>Longest conversation (minutes)<input id="display.maxMinutes" type="number" min="1" max="60"></label>
+        <label>Turn the picture<select id="display.rotation"><option value="0">No</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+        <label>Turn the camera<select id="display.cameraRotation"><option value="0">No</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+        <label>Background<input id="display.background" type="color"></label>
+      </div>
+      <p>On a see-through LCD, white looks like clear glass and black looks solid.</p>
+      <label class="check"><input id="display.captions" type="checkbox">Show captions</label>
+      <label class="check"><input id="display.allowInterrupt" type="checkbox">Let guests interrupt the host (quiet rooms only)</label>
+    </section>
+  </form>
+
+  <aside>
+    <h2>Rehearse</h2>
+    <p>Type what a guest might ask. This uses the saved information.</p>
+    <div id="chat" aria-live="polite"></div>
+    <form id="ask"><input id="question" aria-label="Guest question" placeholder="What do you make?" autocomplete="off" dir="auto"><button class="main">Ask</button></form>
+  </aside>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

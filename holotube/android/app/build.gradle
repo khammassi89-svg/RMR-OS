@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.holotube.host'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.holotube.host'
+        minSdk 26
+        targetSdk 33
+        versionCode 1
+        versionName '1.0'
+        // Optional: gradle assembleDebug -PdisplayUrl="https://.../display/?key=..."
+        buildConfigField 'String', 'DISPLAY_URL', "\"${project.findProperty('displayUrl') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

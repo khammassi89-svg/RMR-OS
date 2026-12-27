@@ -1,0 +1,148 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { pipeline } from 'node:stream/promises';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import { WebSocketServer } from 'ws';
+import { openStore, VOICES } from './lib/config.js';
+import { bridge } from './lib/live.js';
+import { rehearse, readBrochure } from './lib/gemini.js';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const TYPES = { mp4: 'video', webm: 'video', jpg: 'image', jpeg: 'image', png: 'image', webp: 'image', glb: 'avatar' };
+const MAX_UPLOAD = 1024 ** 3; // 1 GB
+
+const same = (a, b) => {
+  const h = (s) => crypto.createHash('sha256').update(String(s)).digest();
+  return crypto.timingSafeEqual(h(a), h(b));
+};
+
+export function createServer(env = process.env) {
+  for (const k of ['GEMINI_API_KEY', 'ADMIN_PASSWORD', 'DISPLAY_KEY']) {
+    if (!env[k]) throw new Error(`${k} is not set. Copy .env.example to .env and fill it in.`);
+  }
+  const store = openStore(path.resolve(root, env.DATA_DIR || 'data'));
+  const apiKey = env.GEMINI_API_KEY;
+  const textModel = env.TEXT_MODEL || 'gemini-3.8-flash';
+  const liveModel = env.LIVE_MODEL || 'gemini-4-live';
+  const app = express();
+  app.disable('x-powered-by');
+
+  const lib = (p) => express.static(path.join(root, 'node_modules', p), { maxAge: '1d' });
+  app.use('/lib/three', lib('three'));
+  app.use('/lib/talkinghead', lib('@met4citizen/talkinghead/modules'));
+  app.use('/lib/headaudio', lib('@met4citizen/headaudio/dist'));
+  app.use('/lib/face', lib('@mediapipe/face_detection'));
+  app.use('/avatars', express.static(path.join(root, 'public/avatars'), { maxAge: '1d' }));
+  app.use('/media', express.static(store.mediaDir, { maxAge: '7d' }));
+  app.use('/display', express.static(path.join(root, 'public/display')));
+  app.get('/', (_q, r) => r.redirect('/admin/'));
+  app.get('/healthz', (_q, r) => r.send('ok'));
+
+  app.get('/api/display', (req, res) => {
+    if (!same(req.query.key ?? '', env.DISPLAY_KEY)) return res.status(401).json({ error: 'Wrong display key' });
+    const { knowledge, ...rest } = store.get(); // the tube does not need the knowledge text
+    res.set('cache-control', 'no-store').json(rest);
+  });
+
+  const admin = express.Router();
+  admin.use((req, res, next) => {
+    const [, b64 = ''] = (req.headers.authorization ?? '').split(' ');
+    const pass = Buffer.from(b64, 'base64').toString().split(':').slice(1).join(':');
+    if (same(pass, env.ADMIN_PASSWORD)) return next();
+    res.set('www-authenticate', 'Basic realm="Holotube admin", charset="UTF-8"').status(401).send('Password needed');
+  });
+  // Browsers resend the admin password by themselves, so refuse requests started by other sites.
+  admin.use((req, res, next) => {
+    const from = req.headers['sec-fetch-site'];
+    if (req.method !== 'GET' && from && from !== 'same-origin') return res.status(403).json({ error: 'Cross-site request refused' });
+    next();
+  });
+  admin.use('/admin', express.static(path.join(root, 'public/admin')));
+
+  admin.get('/api/admin/config', (_q, res) =>
+    res.json({ config: store.get(), voices: VOICES, displayPath: `/display/?key=${encodeURIComponent(env.DISPLAY_KEY)}` }));
+
+  admin.put('/api/admin/config', express.json({ limit: '2mb' }), (req, res) => res.json({ config: store.save(req.body) }));
+
+  admin.put('/api/admin/media/:name', async (req, res) => {
+    const ext = path.extname(req.params.name).slice(1).toLowerCase();
+    if (!TYPES[ext]) return res.status(400).json({ error: 'Use MP4 or WebM video, JPG, PNG or WebP pictures, or a GLB avatar' });
+    const base = path.basename(req.params.name, path.extname(req.params.name)).toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || TYPES[ext];
+    const id = `${base}-${crypto.randomBytes(3).toString('hex')}`;
+    const file = path.join(store.mediaDir, `${id}.${ext}`);
+    let size = 0;
+    try {
+      await pipeline(req, async function* (src) {
+        for await (const chunk of src) {
+          if ((size += chunk.length) > MAX_UPLOAD) throw new Error('File is larger than 1 GB');
+          yield chunk;
+        }
+      }, fs.createWriteStream(file));
+      res.json({ id, file: `${id}.${ext}`, kind: TYPES[ext] });
+    } catch (e) {
+      fs.rmSync(file, { force: true });
+      if (!res.destroyed) res.status(400).json({ error: e.message });
+    }
+  });
+
+  const wrap = (fn) => (req, res) => fn(req, res).catch((e) => res.status(502).json({ error: e.message }));
+
+  admin.post('/api/admin/rehearse', express.json({ limit: '1mb' }), wrap(async (req, res) => {
+    const history = (Array.isArray(req.body?.history) ? req.body.history : []).slice(-20)
+      .map((h) => ({ role: h.role, text: String(h.text ?? '').slice(0, 2000) })).filter((h) => h.text);
+    if (!history.length) return res.status(400).json({ error: 'Type a question first' });
+    res.json(await rehearse({ apiKey, model: textModel, config: store.get(), history }));
+  }));
+
+  admin.post('/api/admin/brochure', express.raw({ type: ['application/pdf', 'image/*'], limit: '18mb' }), wrap(async (req, res) => {
+    if (!Buffer.isBuffer(req.body)) return res.status(400).json({ error: 'Choose a PDF or a picture' });
+    res.json({ text: await readBrochure({ apiKey, model: textModel, mimeType: req.headers['content-type'], data: req.body }) });
+  }));
+
+  app.use(admin);
+  app.use((err, _q, res, _n) => res.status(err.status || 500).json({ error: err.type === 'entity.too.large' ? 'File is too large (18 MB maximum)' : 'Something went wrong' }));
+
+  const server = http.createServer(app);
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 });
+  const maxSessions = Number(env.MAX_TUBES || 3);
+
+  server.on('upgrade', (req, socket, head) => {
+    const url = new URL(req.url, 'http://x');
+    const refuse = (line) => socket.end(`HTTP/1.1 ${line}\r\nConnection: close\r\n\r\n`);
+    if (url.pathname !== '/live') return refuse('404 Not Found');
+    if (!same(url.searchParams.get('key') ?? '', env.DISPLAY_KEY)) return refuse('401 Unauthorized');
+    if (wss.clients.size >= maxSessions) return refuse('503 Busy');
+    const rate = Number(url.searchParams.get('rate'));
+    wss.handleUpgrade(req, socket, head, (tube) => {
+      tube.alive = true;
+      tube.on('pong', () => (tube.alive = true));
+      bridge(tube, {
+        config: store.get(), apiKey, model: liveModel, url: env.GEMINI_LIVE_URL || undefined,
+        sampleRate: rate >= 8000 && rate <= 48000 ? rate : 24000,
+      });
+    });
+  });
+  // Drop tubes that lost Wi-Fi, so an abandoned conversation does not keep costing money.
+  const beat = setInterval(() => wss.clients.forEach((t) => {
+    if (!t.alive) return t.terminate();
+    t.alive = false;
+    t.ping();
+  }), 15_000);
+  server.on('close', () => clearInterval(beat));
+  return server;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try { process.loadEnvFile(path.join(root, '.env')); } catch { /* settings come from the environment */ }
+  try {
+    const port = Number(process.env.PORT || 8080);
+    createServer().listen(port, () => console.log(`Admin page: http://localhost:${port}/admin/`));
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
+}
