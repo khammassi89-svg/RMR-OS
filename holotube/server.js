@@ -23,7 +23,7 @@ export function createServer(env = process.env) {
   if (!env.DISPLAY_KEY) throw new Error('DISPLAY_KEY is not set. Copy .env.example to .env and fill it in.');
   // The two secrets only the owner knows may follow later: until then the admin page stays shut and the host cannot talk.
   for (const k of ['GEMINI_API_KEY', 'ADMIN_PASSWORD']) if (!env[k]) console.warn(`${k} is not set yet.`);
-  const store = openStore(path.resolve(root, env.DATA_DIR || 'data'), env.CONTENT_DIR || path.join(root, 'content'));
+  const store = openStore(path.resolve(root, env.DATA_DIR || 'data'), env.CONTENT_DIR || path.join(root, 'content'), env.CONTENT_KEY);
   const apiKey = env.GEMINI_API_KEY || '';
   const textModel = env.TEXT_MODEL || 'gemini-3.8-flash';
   const liveModel = env.LIVE_MODEL || 'gemini-4-live';

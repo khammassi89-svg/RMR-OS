@@ -21,5 +21,7 @@ services:
         sync: false # choose one; it opens the admin page
       - key: DISPLAY_KEY
         generateValue: true
+      - key: CONTENT_KEY
+        sync: false # opens holotube/content/content.pack; leave empty to start without content
       - key: TEMPORARY_STORAGE
         value: "1"

@@ -41,7 +41,7 @@ Google key: a key from an AI Studio project **without billing** is free, with li
 stops working when its credit is used up. On the free tier Google may use the conversations to improve its products; on the paid tier it does not.
 
 Any other service that runs a Docker container with
-a permanent disk at `/data` works too: build `Dockerfile` and set the same three values.
+a permanent disk at `/data` works too: build `Dockerfile` and set the same values.
 
 ## 3. Install on the tube
 

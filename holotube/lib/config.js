@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { unpack } from './pack.js';
 
 export const VOICES = ['Aoede', 'Charon', 'Fenrir', 'Kore', 'Leda', 'Orus', 'Puck', 'Zephyr'];
 
@@ -85,12 +86,19 @@ export function cleanConfig(input = {}) {
   };
 }
 
-/** `seed` is a folder with a config.json and media, copied in while the data folder is still empty. */
-export function openStore(dir, seed) {
+/** `seed` is a folder with a config.json and media, or an encrypted content.pack, copied in while the data folder is still empty. */
+export function openStore(dir, seed, key) {
   const file = path.join(dir, 'config.json');
   const mediaDir = path.join(dir, 'media');
   fs.mkdirSync(mediaDir, { recursive: true });
-  if (seed && !fs.existsSync(file) && fs.existsSync(path.join(seed, 'config.json'))) fs.cpSync(seed, dir, { recursive: true });
+  if (seed && !fs.existsSync(file)) {
+    const packed = path.join(seed, 'content.pack');
+    if (fs.existsSync(path.join(seed, 'config.json'))) fs.cpSync(seed, dir, { recursive: true });
+    else if (fs.existsSync(packed) && key) {
+      // A wrong key must not keep the server, and with it the admin page, from starting.
+      try { unpack(packed, key, dir); } catch (e) { console.error('[content] content.pack could not be opened:', e.message); }
+    } else if (fs.existsSync(packed)) console.error('[content] CONTENT_KEY is not set, so content.pack stays closed');
+  }
   let config = cleanConfig(fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : DEFAULTS);
   return {
     mediaDir,
