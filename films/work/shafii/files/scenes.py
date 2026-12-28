@@ -11,6 +11,6 @@ def sec(d0,d1,r=170,x=0,y=10):
     return [ll(x,y)]+[ll(x+r*math.cos(math.radians(d0+(d1-d0)*k/18)),y-r*math.sin(math.radians(d0+(d1-d0)*k/18))) for k in range(19)]
 e={'o':('zone',circ(0,10,184),'n')};a=[(0.0,'show','o')]
 for k,(d,c,cue,t,x,y) in enumerate(((92,'b','@يكتب','يكتب',-215,-60),(-28,'a','@يصلّي','يصلّي',215,-60),(-148,'c','@ينام','ينام',0,232))):
-    e[f'p{k}z']=('zone',sec(d,d+116),c);e[f'q{k}']=lab(t,x,y);a+=[(cue,'show',f'p{k}z'),(cue,'show',f'q{k}')]
+    e[f'p{k}z']=('zone',sec(d,d+116),c);e[f'nm{k}']=lab(t,x,y);a+=[(cue,'show',f'p{k}z'),(cue,'show',f'nm{k}')]
 S['layl']=dict(clay,title='ليلة الشافعي',year='ثلاثة أثلاث',legend=[('b','كتابة'),('a','صلاة'),('c','نوم')],els=e,acts=a)
 finish(S)

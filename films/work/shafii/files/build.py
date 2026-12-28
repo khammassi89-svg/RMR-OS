@@ -20,7 +20,7 @@ AUD = {s["id"]: dur(os.path.join(HF, "assets/audio", s["id"] + ".wav")) for s in
 PTS = json.load(open(os.path.join(ROOT, "artifacts/map_points.json")))
 LBL = {'ghazza': ('غزّة', ''), 'makkah': ('مكة', ''), 'madinah': ('المدينة', ''), 'baghdad': ('بغداد', ''), 'misr': ('مصر', '')}
 RIGHT = set()
-LABEL_ABOVE = {'baghdad', 'makkah', 'madinah'}
+LABEL_ABOVE = {'baghdad', 'madinah', 'makkah'}
 
 # ---------- shot plan ----------
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
@@ -275,8 +275,8 @@ tw += [f'tl.fromTo("#title .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}
 # quote cards: (section, start offset in narration, end offset, text, source)
 # (section, cue word where the card starts (or seconds), end seconds or None, text, source)
 QUOTES = [
-    ('s03', 'أنت', 27, '«أنت والله في العلم أكبر منك في الرمي»', 'عمرو بن سوّاد للشافعي · سير أعلام النبلاء'),
-    ('s09', 'ألا', 23.5, '«ألا يستقيم أن نكون إخوانًا، وإن لم نتّفق في مسألة؟»', 'الشافعي ليونس الصدفي · سير أعلام النبلاء'),
+    ('s03', 'أنت', 27.4, '«أنت والله في العلم أكبر منك في الرمي»', 'عمرو بن سوّاد للشافعي · سير أعلام النبلاء'),
+    ('s09', 'ألا', 23.0, '«ألا يستقيم أن نكون إخوانًا، وإن لم نتّفق في مسألة؟»', 'الشافعي ليونس الصدفي · سير أعلام النبلاء'),
     ('s13', 'وددت', 'ولم', '«وددت أن الناس تعلّموا هذا العلم، على أن لا يُنسب إليّ منه شيء»', 'الشافعي · سير أعلام النبلاء'),
 ]
 _WT = json.load(open(os.path.join(ROOT, "artifacts/word_times.json")))
