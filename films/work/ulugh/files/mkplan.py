@@ -14,7 +14,7 @@ P={
 "s10":"ai_arsh2 ai_mukhayyam_b@حين p90580@وخسر ai_bab@ثم ai_arsh_b@فترك m:mak@أن",
 "s11":"ai_tariq ai_bab2@سنة ai_tariq2@ولم ai_marsad_b@وتفرّق ai_tall@ومع",
 "s12":"ai_sunduq2 m:ist@ووصل ai_istanbul@فاستقبله ai_ghurfa@ودرّس ai_sunduq_b@ومن m:ox@أكسفورد،",
-"s13":"ai_wathiqa p40372@قرب ai_hafr@فذهب ai_aamaq_b@الجزء ai_tall2@ضاع ai_hafr2@وبقي",
+"s13":"ai_wathiqa p40372@فذهب ai_hafr@القوس ai_aamaq_b@نزل ai_tall2@ضاع ai_hafr2@وبقي",
 }
 o=['PLAN = {']
 for k,v in P.items():

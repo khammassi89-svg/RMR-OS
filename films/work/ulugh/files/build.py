@@ -40,7 +40,7 @@ PLAN = {
  "s10": [("v", "ai_arsh2", 5), ("v", "ai_mukhayyam_b", 5, "@حين"), ("v", "p90580", 5, "@وخسر"), ("v", "ai_bab", 5, "@ثم"), ("v", "ai_arsh_b", 5, "@فترك"), ("m", [("samarqand", None, 1.6), ("makka", "samarqand", 1.6)], 5, "@أن")],
  "s11": [("v", "ai_tariq", 5), ("v", "ai_bab2", 5, "@سنة"), ("v", "ai_tariq2", 5, "@ولم"), ("v", "ai_marsad_b", 5, "@وتفرّق"), ("v", "ai_tall", 5, "@ومع")],
  "s12": [("v", "ai_sunduq2", 5), ("m", [("samarqand", None, 1.9), ("istanbul", "samarqand", 1.9)], 5, "@ووصل"), ("v", "ai_istanbul", 5, "@فاستقبله"), ("v", "ai_ghurfa", 5, "@ودرّس"), ("v", "ai_sunduq_b", 5, "@ومن"), ("m", [("oxford", None, 1.7)], 5, "@أكسفورد،")],
- "s13": [("v", "ai_wathiqa", 5), ("v", "p40372", 5, "@قرب"), ("v", "ai_hafr", 5, "@فذهب"), ("v", "ai_aamaq_b", 5, "@الجزء"), ("v", "ai_tall2", 5, "@ضاع"), ("v", "ai_hafr2", 5, "@وبقي")],
+ "s13": [("v", "ai_wathiqa", 5), ("v", "p40372", 5, "@فذهب"), ("v", "ai_hafr", 5, "@القوس"), ("v", "ai_aamaq_b", 5, "@نزل"), ("v", "ai_tall2", 5, "@ضاع"), ("v", "ai_hafr2", 5, "@وبقي")],
 }
 
 # natural sound bed per window (in place of music): name in assets/sfx, volume under narration
