@@ -10,7 +10,9 @@
   "short": "1g-Gb_dGMZeOfGbLE_Re31xJ8bHr021j2"
  },
  "youtube_video": {
-  "status": "NOT uploaded: youtube_project_daily_upload_limit at 04:40 Mecca on 2026-12-28; send again for after 11:00 Mecca with a fresh SRT link",
+  "job_id": "c5712032f1b24172b8676a82847856e5",
+  "request_id": "0cba0600aa6743c08b7c49609b24b546",
+  "upload": "2026-12-28T11:06:00+03:00",
   "public_at": "2027-02-09T18:00:00+03:00"
  },
  "tiktok": {
