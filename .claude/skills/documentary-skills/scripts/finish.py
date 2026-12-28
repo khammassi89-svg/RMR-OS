@@ -4,8 +4,8 @@ slug,no,title,rel,sh,vid,rec,units,pl=sys.argv[1:];R='/home/user/RMR-OS/';P=f'/h
 L=open(R+'films/LIBRARY.md').read().split('\n')
 k=max(i for i,l in enumerate(L) if re.match(rf'\| {int(no)-1} \|.*مجدول',l))
 L.insert(k+1,f'| {no} | {title} | {datetime.date.today()} | `{slug}-doc/renders/` (يوتيوب + تيك توك + شورت، إنتاج الوكيل الآلي، الدفعة الأسبوعية؛ التلاوة: {rec}) · **مجدول (تلقائيًا)، بتوقيت مكة:** [يوتيوب](https://www.youtube.com/watch?v={vid}) يُعلن {rel} 18:00 · تيك توك {rel} 20:00 · فيسبوك {rel} 21:00 · الشورت {sh} 13:00 (تُضاف بقية الروابط بعد النشر) |')
-j=[i for i,l in enumerate(L) if re.match(rf'\| {no} \|.*💡 \|$',l)];assert len(j)==1,j
-L[j[0]]=L[j[0]].replace('💡 |','✅ |')
+j=[i for i,l in enumerate(L) if re.match(rf'\| {no} \|.*💡( ⚠️)? \|$',l)];assert len(j)==1,j
+L[j[0]]=re.sub('💡( ⚠️)? \\|$','✅ |',L[j[0]])
 s=next(i for i,l in enumerate(L) if l.startswith('**ملخص:**'));L[s]=re.sub(r'(\d+) منتهية(.*?)(\d+) فكرة',lambda m:f'{int(m[1])+1} منتهية{m[2]}{int(m[3])-1} فكرة',L[s])
 open(R+'films/LIBRARY.md','w').write('\n'.join(L));print(L[s])
 t=open(R+'films/automation/schedule.json').read();i=t.index(f'"film": {no},');j=t.index('"status": "producing"',i);assert j-i<400;t=t[:j]+'"status": "scheduled"'+t[j+21:];json.loads(t);open(R+'films/automation/schedule.json','w').write(t)
