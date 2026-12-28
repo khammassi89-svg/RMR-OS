@@ -43,7 +43,7 @@ export function createServer(env = process.env) {
   app.get('/api/display', (req, res) => {
     if (!same(req.query.key ?? '', env.DISPLAY_KEY)) return res.status(401).json({ error: 'Wrong display key' });
     const { knowledge, ...rest } = store.get(); // the tube does not need the knowledge text
-    res.set('cache-control', 'no-store').json(rest);
+    res.set('cache-control', 'no-store').json({ ...rest, version: env.RENDER_GIT_COMMIT ?? '' }); // a new version makes the tube load the page again
   });
 
   app.post('/api/display/restore', express.json({ limit: '32kb' }), (req, res) => {

@@ -39,12 +39,26 @@ async function getConfig() {
   // Free hosting forgets the switches when it restarts. The tube remembers them and gives them back.
   const kept = JSON.parse(localStorage.getItem('settings') ?? 'null');
   if (kept?.rev > fresh.rev) {
-    const back = await fetch(`/api/display/restore?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(kept) });
+    const back = await fetch(`/api/display/restore?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(kept) }).catch(() => null);
+    if (!back) return fresh; // no internet
     localStorage.removeItem('settings');
     if (back.ok) return getConfig();
   }
   localStorage.setItem('settings', JSON.stringify({ rev: fresh.rev, display: fresh.display, categories: fresh.answers.categories.map(({ id, on }) => ({ id, on })) }));
   return fresh;
+}
+
+// With a copy of the page on the device the tube also starts without internet.
+async function keepPage() {
+  const sw = navigator.serviceWorker;
+  if (!sw) return;
+  const first = !sw.controller;
+  await sw.register('sw.js');
+  if (!first) return;
+  await Promise.race([new Promise((r) => { sw.oncontrollerchange = r; if (sw.controller) r(); }), new Promise((r) => setTimeout(r, 5000))]);
+  // What was loaded before the copy existed is asked for once more.
+  const loaded = performance.getEntriesByType('resource').map((x) => x.name).filter((u) => u.startsWith(location.origin) && !u.includes('/api/'));
+  await Promise.all([location.href, ...new Set(loaded)].map((u) => fetch(u)));
 }
 
 function layout() {
@@ -338,7 +352,9 @@ function toggleDebug() {
 }
 
 async function main() {
+  await keepPage().catch((e) => console.warn('[files]', e.message));
   config = await getConfig();
+  const shown = JSON.stringify(config);
   layout();
   addEventListener('resize', layout);
   audio = new AudioContext({ sampleRate: VOICE_RATE, latencyHint: 'interactive' });
@@ -385,11 +401,11 @@ async function main() {
   navigator.wakeLock?.request('screen').catch(() => {});
   setInterval(tick, 100);
 
-  // Pick up changes from the admin page while nobody is there.
+  // Pick up changes from the admin page, and new versions, while nobody is there.
   setInterval(async () => {
     if (state !== 'idle') return;
     const fresh = await getConfig().catch(() => null);
-    if (fresh && fresh.rev !== config.rev && state === 'idle') location.reload();
+    if (fresh && JSON.stringify(fresh) !== shown && state === 'idle') location.reload();
   }, 20_000);
   window.holotube = { get state() { return { state, ready, speaking, micOpen, media: currentMedia?.id, distance, problem: deviceProblem || problem }; }, get host() { return host; }, get recorded() { return recorded?.last; } };
 }

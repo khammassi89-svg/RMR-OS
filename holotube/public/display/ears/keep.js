@@ -2,14 +2,15 @@
 const BOX = 'holotube-files';
 
 export async function keep(url) {
-  const box = await caches.open(BOX);
-  const had = await box.match(url);
+  // A device whose storage is full or broken still works, only with a download at every start.
+  const box = await caches.open(BOX).catch(() => null);
+  const had = await box?.match(url).catch(() => null);
   if (had) return had;
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url.split('/').pop()}: ${r.status}`);
   const body = await r.blob(); // complete, or it throws: half a file is never kept
   const headers = { 'content-type': r.headers.get('content-type') ?? '' };
-  await box.put(url, new Response(body, { headers })).catch((e) => console.warn('[files] not kept:', e.message));
+  await box?.put(url, new Response(body, { headers })).catch((e) => console.warn('[files] not kept:', e.message));
   return new Response(body, { headers });
 }
 
