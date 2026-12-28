@@ -8,6 +8,10 @@
   "qa": {
    "at": "2026-12-28T05:13+03:00",
    "note": "0 errors, sheets viewed, approved; render queued"
+  },
+  "renders": {
+   "at": "2026-12-28T09:54+03:00",
+   "note": "Facebook scheduled, YouTube upload 11:36 Mecca; vertical rendering"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/musa-doc"
