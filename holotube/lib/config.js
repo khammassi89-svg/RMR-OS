@@ -25,6 +25,8 @@ export const DEFAULTS = {
   company: '',
   knowledge: '',
   media: [],
+  // Recorded answers: with `on`, the host understands and answers on the device and never calls an AI service.
+  answers: { on: false, items: [], offTopic: [], welcome: [], sorry: [] },
   display: {
     background: '#ffffff',
     rotation: 0,
@@ -58,6 +60,7 @@ export function cleanConfig(input = {}) {
       title: str(m.title, 120) || m.id,
       when: str(m.when, 500),
     }));
+  const answers = cleanAnswers(input.answers, media);
   return {
     rev: num(input.rev, 1, 1e9, 1),
     host: {
@@ -71,6 +74,7 @@ export function cleanConfig(input = {}) {
     company: str(input.company, 120),
     knowledge: str(input.knowledge, 200_000),
     media,
+    answers,
     display: {
       background: /^#[0-9a-f]{6}$/i.test(d.background) ? d.background : D.display.background,
       rotation: rot(d.rotation),
@@ -84,6 +88,23 @@ export function cleanConfig(input = {}) {
       attractMediaId: media.some((m) => m.id === d.attractMediaId && m.kind === 'video') ? d.attractMediaId : '',
     },
   };
+}
+
+function cleanAnswers(input, media) {
+  const a = input ?? {}, list = (v) => (Array.isArray(v) ? v : []);
+  const items = list(a.items)
+    .filter((i) => i && /^[a-z0-9-]{1,40}$/.test(i.id) && /^[a-z0-9-]+\.(mp3|m4a|wav)$/.test(i.file) && str(i.say, 1000))
+    .slice(0, 500)
+    .map((i) => ({
+      id: i.id,
+      file: i.file,
+      say: str(i.say, 1000),
+      media: media.some((m) => m.id === i.media) ? i.media : '',
+      q: list(i.q).map((q) => str(q, 200)).filter(Boolean).slice(0, 60),
+    }));
+  const known = (v) => list(v).filter((id) => items.some((i) => i.id === id));
+  const welcome = known(a.welcome), sorry = known(a.sorry);
+  return { on: Boolean(a.on && welcome.length && sorry.length), items, offTopic: list(a.offTopic).map((q) => str(q, 200)).filter(Boolean).slice(0, 500), welcome, sorry };
 }
 
 /** `seed` is a folder with a config.json and media, or an encrypted content.pack, copied in while the data folder is still empty. */

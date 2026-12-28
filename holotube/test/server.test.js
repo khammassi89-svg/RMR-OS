@@ -10,6 +10,8 @@ import { createServer } from '../server.js';
 import { AVATARS, cleanConfig, openStore } from '../lib/config.js';
 import { pack } from '../lib/pack.js';
 import { mockLive } from './mock-live.js';
+import { buildMatcher, choose } from '../public/display/match.js';
+import { features, resampler } from '../public/display/ears/sound.js';
 
 const auth = { authorization: 'Basic ' + Buffer.from('admin:pw').toString('base64') };
 
@@ -201,4 +203,50 @@ test('encrypted content opens with its key only, and a wrong key does not stop t
   assert.equal(fs.readFileSync(path.join(store.mediaDir, 'demo-1.mp4'), 'utf8'), 'x');
   assert.equal(openStore(b, seed, 'cd'.repeat(32)).get().company, '');
   assert.equal(openStore(c, seed).get().company, '');
+});
+
+const recorded = {
+  on: true, welcome: ['hi'], sorry: ['sorry', 'gone'], offTopic: ['شنو أخبار الطقس'],
+  items: [
+    { id: 'hi', file: 'voice-hi.mp3', say: 'حياك الله', q: [] },
+    { id: 'sorry', file: 'voice-sorry.mp3', say: 'اعذرني', q: [] },
+    { id: 'price', file: 'voice-price.mp3', say: 'السعر', media: 'demo-1', q: ['كم سعر الزهرة'] },
+    { id: 'bad', file: '../x.mp3', say: 'x', q: [] },
+  ],
+};
+
+test('with recorded answers on, nothing can reach the paid service', async (t) => {
+  const { base, put, seen } = await start(t);
+  await put({ media, answers: recorded });
+  const ws = new WebSocket(`${base.replace('http', 'ws')}/live?key=dk`);
+  const [err] = await once(ws, 'error');
+  assert.match(err.message, /403/);
+  const r = await fetch(`${base}/api/admin/rehearse`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: '{"history":[{"role":"user","text":"hi"}]}' });
+  assert.equal(r.status, 409);
+  assert.equal(seen.length, 0);
+  const { answers } = await (await fetch(`${base}/api/display?key=dk`)).json();
+  assert.deepEqual([answers.items.map((i) => i.id), answers.sorry], [['hi', 'sorry', 'price'], ['sorry']]);
+  assert.equal(cleanConfig({ answers: { ...recorded, sorry: [] } }).answers.on, false, 'without an apology it cannot be switched on');
+});
+
+test('finds the prepared question behind other words and small hearing mistakes', () => {
+  const match = buildMatcher([
+    { id: 'price', q: ['كم سعر الزهرة'] }, { id: 'colours', q: ['شنو ألوان الزهرة'] }, { id: 'farm', q: ['وين مكان المزرعة'] }, { id: '', q: ['شنو أخبار الطقس'] },
+  ]);
+  const answer = (heard) => choose(match(heard), heard).id;
+  assert.equal(answer('لو سمحت بكم الوردة'), 'price');
+  assert.equal(answer('شنو الوانها'), 'colours');
+  assert.equal(answer('وين المزرعه مالكم'), 'farm');
+  assert.equal(answer('شنو اخبار الطقس اليوم'), '', 'off the list: apologize');
+  assert.equal(answer('اه'), undefined, 'a noise: stay quiet');
+});
+
+test('microphone sound is brought to 16 kHz without changing its pitch', () => {
+  const change = resampler(24000), out = [];
+  for (let b = 0; b < 25; b++) out.push(...change(Int16Array.from({ length: 960 }, (_, i) => 16000 * Math.sin((2 * Math.PI * 1000 * (b * 960 + i)) / 24000))));
+  assert.ok(Math.abs(out.length - 16000) < 40);
+  const { data, frames } = features(Float32Array.from(out)), at = Math.floor(frames / 2);
+  let top = 0;
+  for (let b = 0; b < 128; b++) if (data[b * frames + at] > data[top * frames + at]) top = b;
+  assert.ok(top >= 42 && top <= 47, `1000 Hz landed in band ${top}`);
 });

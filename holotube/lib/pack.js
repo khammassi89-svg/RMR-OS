@@ -11,7 +11,8 @@ const keyOf = (hex) => {
 };
 
 export function pack(dir, hex) {
-  const names = ['config.json', ...JSON.parse(fs.readFileSync(path.join(dir, 'config.json'), 'utf8')).media.map((m) => `media/${m.file}`)];
+  const config = JSON.parse(fs.readFileSync(path.join(dir, 'config.json'), 'utf8'));
+  const names = ['config.json', ...[...config.media, ...(config.answers?.items ?? [])].map((m) => `media/${m.file}`)];
   const files = Object.fromEntries(names.map((n) => [n, fs.readFileSync(path.join(dir, n), 'base64')]));
   const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', keyOf(hex), iv);
   const body = Buffer.concat([c.update(zlib.gzipSync(JSON.stringify(files))), c.final()]);

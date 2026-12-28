@@ -1,5 +1,7 @@
 import { openHost } from './host.js';
 import { watchGuests } from './presence.js';
+import { keep, tidy } from './ears/keep.js';
+import { openRecorded } from './recorded.js';
 
 window.hostLoaded = true;
 const VOICE_RATE = 24000;
@@ -9,6 +11,7 @@ const key = params.get('key') ?? '';
 const stage = $('stage'), video = $('video'), image = $('image');
 
 let config, host, audio, socket;
+let recorded = null;         // set when he answers from recordings only
 let state = 'idle';          // idle -> talking -> waiting (for this guest to leave) -> idle
 let ready = false;           // the AI connection can hear us
 let speaking = false;        // the avatar's voice is playing
@@ -83,7 +86,8 @@ function startTalking() {
   lastActive = now();
   hideMedia();
   host.greet();
-  const ws = (socket = new WebSocket(`${location.origin.replace('http', 'ws')}/live?key=${encodeURIComponent(key)}&rate=${audio.sampleRate}`));
+  const ws = (socket = recorded ? recorded.open()
+    : new WebSocket(`${location.origin.replace('http', 'ws')}/live?key=${encodeURIComponent(key)}&rate=${audio.sampleRate}`));
   ws.binaryType = 'arraybuffer';
   ws.onmessage = ({ data }) => {
     if (ws !== socket) return;
@@ -206,11 +210,23 @@ function showMedia(item, { attract = false } = {}) {
   if (isVideo) {
     video.onloadedmetadata = () => fit(video.videoWidth, video.videoHeight);
     video.loop = video.muted = attract;
-    video.src = `/media/${item.file}`;
+    video.src = mediaUrl(item);
     video.play().catch((e) => { console.error('[video]', e.message); mediaDone(); });
   } else {
     image.onload = () => fit(image.naturalWidth, image.naturalHeight);
-    image.src = `/media/${item.file}`;
+    image.src = mediaUrl(item);
+  }
+}
+
+// With recorded answers, videos and pictures are kept on the device and play from there.
+const onDevice = new Map();
+const mediaUrl = (item) => onDevice.get(item.file) ?? `/media/${item.file}`;
+
+async function keepMedia() {
+  navigator.storage?.persist?.().catch(() => {});
+  await tidy([...config.media, ...config.answers.items].map((m) => `/media/${m.file}`));
+  for (const m of config.media) {
+    try { onDevice.set(m.file, URL.createObjectURL(await (await keep(`/media/${m.file}`)).blob())); } catch (e) { console.warn('[files]', e.message); }
   }
 }
 
@@ -266,6 +282,7 @@ function tick() {
       `guest      ${distance === Infinity ? 'nobody' : distance.toFixed(1) + ' m'}  (starts at ${d.startDistance} m)`,
       `microphone ${micOpen ? 'open' : 'closed'}`,
       `voice      ${speaking ? 'speaking' : 'silent'}`,
+      ...(recorded ? [`heard      ${recorded.last.text ?? ''}`, `answer     ${recorded.last.answer ?? ''}  (${(recorded.last.score ?? 0).toFixed(2)}, ${recorded.last.ms ?? 0} ms)`] : []),
       `problem    ${deviceProblem || problem || 'none'}`,
       'keys       space = start/stop, D = hide this',
     ].join('\n');
@@ -301,6 +318,10 @@ async function main() {
   }
   $('notice').textContent = 'Loading…';
   host = await openHost({ canvas: $('avatar'), audio, url: `/avatars/${config.host.avatar}`, sampleRate: VOICE_RATE, onVoiceEnd });
+  if (config.answers.on) {
+    recorded = await openRecorded({ answers: config.answers, audio, onLoading: (n, of) => { $('notice').textContent = n < of ? `Loading… ${n}/${of}` : 'Preparing… The first time this takes a few minutes.'; } });
+    keepMedia().catch((e) => console.warn('[files]', e.message));
+  }
   $('notice').textContent = '';
 
   await openMic().catch((e) => deviceFailed(`Microphone: ${e.message}`));
@@ -331,7 +352,7 @@ async function main() {
     const fresh = await getConfig().catch(() => null);
     if (fresh && fresh.rev !== config.rev && state === 'idle') location.reload();
   }, 20_000);
-  window.holotube = { get state() { return { state, ready, speaking, micOpen, media: currentMedia?.id, distance, problem: deviceProblem || problem }; }, get host() { return host; } };
+  window.holotube = { get state() { return { state, ready, speaking, micOpen, media: currentMedia?.id, distance, problem: deviceProblem || problem }; }, get host() { return host; }, get recorded() { return recorded?.last; } };
 }
 
 main().catch((e) => {

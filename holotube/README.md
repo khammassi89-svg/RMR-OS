@@ -62,6 +62,14 @@ Pressing Back five times quickly opens the staff settings.
 6. The LCD is see-through: white shows as clear glass. The thobe is graded a little darker than white so it stays solid. Check it
    on the tube itself.
 
+## Recorded answers
+
+With `answers.on` in `config.json` (or the switch in the admin page) the host answers only from recordings, and nothing is sent to Google.
+Each entry in `answers.items` has the recording (`file`, in `media/`), its text (`say`), a picture or video to show (`media`) and ways to ask for it (`q`).
+The tube finds the speech (Silero VAD), writes it down (Nawah-ASR-60M-Max-Arabic) and picks the nearest question, all on the device.
+Add `&debug=1` to the display link to see what he heard. The speech model comes from its author's page on Hugging Face at the first start and then stays on the tube, as do voices, videos and pictures.
+**That model states no licence: get the author's permission before using it in public.** It understands Arabic only.
+
 ## The host
 
 A life-like Qatari man in thobe and ghutra. He is not a real person: picture and movements were made with Google's image and video models.
@@ -93,6 +101,8 @@ saying that guests talk to an AI, and with a free Google key also that Google ma
     npm test
 
 ## Credits
+
+Speech detection: Silero VAD (MIT). Speech recognition: Nawah-ASR-60M-Max-Arabic by oddadmix. ONNX Runtime Web (MIT).
 
 HeadAudio (MIT) hears the mouth shapes, MediaPipe (Apache-2.0) detects guests. The host's footage was generated with Google Gemini models
 and cut out with RobustVideoMatting (GPL-3.0, used only while making the clips, not part of the app).

@@ -32,6 +32,7 @@ export function createServer(env = process.env) {
 
   const lib = (p) => express.static(path.join(root, 'node_modules', p), { maxAge: '1d' });
   app.use('/lib/headaudio', lib('@met4citizen/headaudio/dist'));
+  app.use('/lib/ort', lib('onnxruntime-web/dist'));
   app.use('/lib/face', lib('@mediapipe/face_detection'));
   app.use('/avatars', express.static(path.join(root, 'public/avatars'), { maxAge: '1d' }));
   app.use('/media', express.static(store.mediaDir, { maxAge: '7d' }));
@@ -98,6 +99,7 @@ export function createServer(env = process.env) {
   const wrap = (fn) => (req, res) => fn(req, res).catch((e) => res.status(502).json({ error: e.message }));
 
   admin.post('/api/admin/rehearse', express.json({ limit: '1mb' }), wrap(async (req, res) => {
+    if (store.get().answers.on) return res.status(409).json({ error: 'Rehearsing uses Google. It is off while the host answers from recordings only.' });
     const history = (Array.isArray(req.body?.history) ? req.body.history : []).slice(-20)
       .map((h) => ({ role: h.role, text: String(h.text ?? '').slice(0, 2000) })).filter((h) => h.text);
     if (!history.length) return res.status(400).json({ error: 'Type a question first' });
@@ -123,6 +125,7 @@ export function createServer(env = process.env) {
     const url = new URL(req.url, 'http://x');
     if (url.pathname !== '/live') return refuse('404 Not Found');
     if (!same(url.searchParams.get('key') ?? '', env.DISPLAY_KEY)) return refuse('401 Unauthorized');
+    if (store.get().answers.on) return refuse('403 Forbidden'); // recorded answers must never cost anything
     if (wss.clients.size >= maxSessions) return refuse('503 Busy');
     const rate = Number(url.searchParams.get('rate'));
     wss.handleUpgrade(req, socket, head, (tube) => {
