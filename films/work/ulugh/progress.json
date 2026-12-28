@@ -8,6 +8,10 @@
   "build": {
    "at": "2026-12-28T03:57+03:00",
    "note": "built, 0 errors in both cuts, sheets viewed, approved; render queued"
+  },
+  "renders": {
+   "at": "2026-12-28T06:39+03:00",
+   "note": "Facebook scheduled; vertical rendering"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/ulugh-doc"
