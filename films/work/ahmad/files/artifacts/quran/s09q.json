@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s09q.wav",
+ "duration": 21.55,
+ "surah": 30,
+ "surah_name": "الروم",
+ "from": 60,
+ "to": 60,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 19.0,
+ "verses": [
+  {
+   "n": 60,
+   "text": "فَٱصۡبِرۡ إِنَّ وَعۡدَ ٱللَّهِ حَقّٞۖ وَلَا يَسۡتَخِفَّنَّكَ ٱلَّذِينَ لَا يُوقِنُونَ"
+  }
+ ],
+ "reference": "سورة الروم: ٦٠",
+ "source_audio": "https://www.youtube.com/watch?v=_YRtygXw48s",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
