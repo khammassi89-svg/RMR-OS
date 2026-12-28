@@ -6,14 +6,16 @@ body { font-family: system-ui, "Noto Sans", "Noto Sans Arabic", sans-serif; colo
 /* 1% of the stage width, so sizes hold on every tube and in both screen directions. */
 #stage { position: absolute; top: 50%; left: 50%; overflow: hidden; background: var(--bg); --u: calc(var(--w) / 100); }
 
-/* The footage has a white backdrop; multiply lets another background colour show through. */
-#avatar { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; mix-blend-mode: multiply;
+/* The footage has a white backdrop; multiply lets another background colour show through. The filter lifts its last trace of grey to pure white, which is clear glass on the tube. */
+#avatar { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; mix-blend-mode: multiply; filter: brightness(1.04);
   transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
 .with-media #avatar { transform: scale(.66); }
 .tall-media #avatar { visibility: hidden; }
 
 #media { position: absolute; left: 4%; right: 4%; top: 4%; aspect-ratio: 16 / 9; background: #000;
   border-radius: calc(2 * var(--u)); overflow: hidden; animation: arrive .5s ease-out; }
+/* A film fills the space above the host. Its white is clear glass on the tube, so it needs no frame. */
+.film #media { left: 0; right: 0; top: 0; aspect-ratio: 5 / 3; background: none; border-radius: 0; mix-blend-mode: multiply; }
 .tall-media #media { inset: 0; aspect-ratio: auto; border-radius: 0; }
 #media[hidden] { display: none; }
 #media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

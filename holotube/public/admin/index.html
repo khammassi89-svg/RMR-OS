@@ -33,6 +33,11 @@
       <h2>What the host knows</h2>
       <p>The host answers only from this text and refuses other topics. Anything missing, it sends the guest to a colleague.</p>
       <label class="check"><input id="answers.on" type="checkbox"> Answer from the recorded answers only. Nothing goes to Google and questions cost nothing. The text below is not used then.</label>
+      <div id="categories-box" hidden>
+        <h3>Categories of answers</h3>
+        <p>Switch off what does not fit this exhibition. Questions about it then get a polite apology.</p>
+        <ul id="categories"></ul>
+      </div>
       <label>Company or stand name<input id="company" maxlength="120"></label>
       <label>Companies, products, prices, common questions<textarea id="knowledge" rows="16" maxlength="200000"
         placeholder="Who we are&#10;…&#10;&#10;Product A&#10;What it does, key specifications, price if you want it shared&#10;&#10;Common questions&#10;Where can I buy it? …"></textarea></label>
@@ -57,6 +62,8 @@
       <h2>The tube</h2>
       <div class="row">
         <label>Start talking when a guest is within (metres)<input id="display.startDistance" type="number" min="0.5" max="5" step="0.1"></label>
+        <label>Listen only to a guest within (metres)<input id="display.listenDistance" type="number" min="0.5" max="5" step="0.1"></label>
+        <label>Noise around the tube<select id="display.noise"><option value="quiet">Quiet room</option><option value="hall">Exhibition</option><option value="loud">Very loud exhibition</option></select></label>
         <label>End after the guest has left for (seconds)<input id="display.leaveSeconds" type="number" min="3" max="60"></label>
         <label>End when nobody speaks for (seconds)<input id="display.silentSeconds" type="number" min="20" max="600"></label>
         <label>Longest conversation (minutes)<input id="display.maxMinutes" type="number" min="1" max="60"></label>
@@ -64,6 +71,7 @@
         <label>Turn the camera<select id="display.cameraRotation"><option value="0">No</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
         <label>Background<input id="display.background" type="color"></label>
       </div>
+      <p>With recorded answers, the host hears a question only while a guest stands this close, faces the tube, and speaks louder than the hall. If he misses guests, choose a quieter setting or a longer distance.</p>
       <p>On a see-through LCD, white looks like clear glass and black looks solid.</p>
       <label class="check"><input id="display.captions" type="checkbox">Show captions</label>
       <label class="check"><input id="display.allowInterrupt" type="checkbox">Let guests interrupt the host (quiet rooms only)</label>

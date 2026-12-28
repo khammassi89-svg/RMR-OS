@@ -26,13 +26,16 @@ export const DEFAULTS = {
   knowledge: '',
   media: [],
   // Recorded answers: with `on`, the host understands and answers on the device and never calls an AI service.
-  answers: { on: false, items: [], offTopic: [], welcome: [], sorry: [] },
+  // Categories can be switched off; their questions then get the polite apology.
+  answers: { on: false, categories: [], items: [], offTopic: [], welcome: [], sorry: [] },
   display: {
     background: '#ffffff',
     rotation: 0,
     captions: true,
     allowInterrupt: false,
-    startDistance: 1.8,
+    startDistance: 1.5,
+    listenDistance: 1.3,
+    noise: 'hall',
     cameraRotation: 0,
     leaveSeconds: 8,
     silentSeconds: 60,
@@ -44,6 +47,7 @@ export const DEFAULTS = {
 const str = (v, max, fallback = '') => (typeof v === 'string' ? v.trim().slice(0, max) : fallback);
 const num = (v, min, max, fallback) =>
   Number.isFinite(Number(v)) && v !== '' && v !== null ? Math.min(max, Math.max(min, Number(v))) : fallback;
+const NOISE = ['quiet', 'hall', 'loud'];
 const rot = (v) => ([0, 90, 180, 270].includes(Number(v)) ? Number(v) : 0);
 
 /** Turn anything the admin page (or a hand-edited file) sends into a valid config. */
@@ -81,6 +85,8 @@ export function cleanConfig(input = {}) {
       captions: d.captions ?? D.display.captions ? true : false,
       allowInterrupt: Boolean(d.allowInterrupt),
       startDistance: num(d.startDistance, 0.5, 5, D.display.startDistance),
+      listenDistance: num(d.listenDistance, 0.5, 5, D.display.listenDistance),
+      noise: NOISE.includes(d.noise) ? d.noise : D.display.noise,
       cameraRotation: rot(d.cameraRotation),
       leaveSeconds: num(d.leaveSeconds, 3, 60, D.display.leaveSeconds),
       silentSeconds: num(d.silentSeconds, 20, 600, D.display.silentSeconds),
@@ -92,6 +98,8 @@ export function cleanConfig(input = {}) {
 
 function cleanAnswers(input, media) {
   const a = input ?? {}, list = (v) => (Array.isArray(v) ? v : []);
+  const categories = list(a.categories).filter((c) => c && /^[a-z0-9-]{1,40}$/.test(c.id)).slice(0, 50)
+    .map((c) => ({ id: c.id, title: str(c.title, 80) || c.id, on: c.on !== false }));
   const items = list(a.items)
     .filter((i) => i && /^[a-z0-9-]{1,40}$/.test(i.id) && /^[a-z0-9-]+\.(mp3|m4a|wav)$/.test(i.file) && str(i.say, 1000))
     .slice(0, 500)
@@ -99,12 +107,13 @@ function cleanAnswers(input, media) {
       id: i.id,
       file: i.file,
       say: str(i.say, 1000),
+      category: categories.some((c) => c.id === i.category) ? i.category : '',
       media: media.some((m) => m.id === i.media) ? i.media : '',
       q: list(i.q).map((q) => str(q, 200)).filter(Boolean).slice(0, 60),
     }));
   const known = (v) => list(v).filter((id) => items.some((i) => i.id === id));
   const welcome = known(a.welcome), sorry = known(a.sorry);
-  return { on: Boolean(a.on && welcome.length && sorry.length), items, offTopic: list(a.offTopic).map((q) => str(q, 200)).filter(Boolean).slice(0, 500), welcome, sorry };
+  return { on: Boolean(a.on && welcome.length && sorry.length), categories, items, offTopic: list(a.offTopic).map((q) => str(q, 200)).filter(Boolean).slice(0, 500), welcome, sorry };
 }
 
 /** `seed` is a folder with a config.json and media, or an encrypted content.pack, copied in while the data folder is still empty. */
@@ -124,6 +133,14 @@ export function openStore(dir, seed, key) {
   return {
     mediaDir,
     get: () => config,
+    /** Free hosting forgets changes when it restarts. The tube remembers the switches and gives them back here. */
+    restore({ rev, display, categories }) {
+      if (!(Number(rev) > config.rev)) return config;
+      const on = new Map((Array.isArray(categories) ? categories : []).map((c) => [c?.id, c?.on !== false]));
+      const answers = { ...config.answers, categories: config.answers.categories.map((c) => ({ ...c, on: on.get(c.id) ?? c.on })) };
+      config = { ...config, rev: Number(rev) - 1 };
+      return this.save({ ...config, answers, display: { ...config.display, ...display } });
+    },
     save(next) {
       config = { ...cleanConfig(next), rev: config.rev + 1 };
       // Write then rename, so a power cut cannot leave half a file.

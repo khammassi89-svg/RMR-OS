@@ -46,6 +46,11 @@ export function createServer(env = process.env) {
     res.set('cache-control', 'no-store').json(rest);
   });
 
+  app.post('/api/display/restore', express.json({ limit: '32kb' }), (req, res) => {
+    if (!same(req.query.key ?? '', env.DISPLAY_KEY)) return res.status(401).json({ error: 'Wrong display key' });
+    res.json({ rev: store.restore(req.body ?? {}).rev });
+  });
+
   const admin = express.Router();
   admin.use((req, res, next) => {
     if (!env.ADMIN_PASSWORD) return res.status(503).send('Set ADMIN_PASSWORD in the settings of your hosting service first.');

@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const FIELDS = ['host.name', 'host.voice', 'host.languages', 'host.greeting', 'host.manner', 'company', 'knowledge', 'answers.on',
-  'display.startDistance', 'display.leaveSeconds', 'display.silentSeconds', 'display.maxMinutes',
+  'display.startDistance', 'display.listenDistance', 'display.noise', 'display.leaveSeconds', 'display.silentSeconds', 'display.maxMinutes',
   'display.rotation', 'display.cameraRotation', 'display.background', 'display.captions', 'display.allowInterrupt', 'display.attractMediaId'];
 let config, avatars = [], dirty = false;
 const history = [];
@@ -28,6 +28,7 @@ function setDirty(v) {
 
 function show() {
   drawMedia();
+  drawCategories();
   for (const f of FIELDS) {
     const el = $(f);
     if (el.type === 'checkbox') el.checked = at(f); else el.value = at(f);
@@ -52,6 +53,28 @@ function drawAvatars() {
     };
     label.append(pick, Object.assign(document.createElement('img'), { src: a.picture, alt: '' }), a.label);
     return label;
+  }));
+}
+
+// Every category of recorded answers has a switch, and opens to show its questions and answers.
+function drawCategories() {
+  const { categories, items } = config.answers;
+  $('categories-box').hidden = !categories.length;
+  $('categories').replaceChildren(...categories.map((c) => {
+    const li = document.createElement('li'), label = document.createElement('label'), list = document.createElement('details');
+    const mine = items.filter((i) => i.category === c.id);
+    label.className = 'check';
+    label.dir = 'auto';
+    const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: c.on });
+    box.onchange = () => { c.on = box.checked; setDirty(true); };
+    label.append(box, c.title);
+    list.append(Object.assign(document.createElement('summary'), { textContent: `${mine.length} ${mine.length === 1 ? 'answer' : 'answers'}` }), ...mine.map((i) => {
+      const p = Object.assign(document.createElement('p'), { dir: 'auto' });
+      p.append(Object.assign(document.createElement('b'), { textContent: i.q[0] ?? i.id }), document.createElement('br'), i.say);
+      return p;
+    }));
+    li.append(label, list);
+    return li;
   }));
 }
 

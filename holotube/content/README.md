@@ -8,3 +8,6 @@ a setting of the server on Render. To change it:
 2. Edit, then `CONTENT_KEY=... node tools/content.mjs pack my-content`, commit, deploy.
 
 In a private repository a plain `config.json` and `media/` here work too, and win over the pack.
+
+`sources.pack` holds what the content is made from (texts, scripts and pictures of the films). The server does not read it. With the key in a file:
+`openssl enc -d -aes-256-cbc -pbkdf2 -pass file:content.key -in sources.pack | tar xJ -C my-sources`

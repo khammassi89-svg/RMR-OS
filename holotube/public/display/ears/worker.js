@@ -13,6 +13,8 @@ const LONGEST = 12 * RATE, BEFORE = 10;
 ort.env.wasm.numThreads = 1;
 ort.env.logLevel = 'error';
 
+let loud = 0; // a voice must be at least this strong to count as the guest's; quieter voices are the hall
+let peak = 0, levels = [];
 let toRate, detector, recognize, state, context, rest, before, said, speech, silence, turn = 0;
 let queue = Promise.resolve();
 
@@ -23,16 +25,27 @@ function reset() {
   before = [];
   said = null;
   speech = silence = 0;
+  levels = [];
 }
 
+const strength = (block) => { let sum = 0; for (const v of block) sum += v * v; return Math.sqrt(sum / block.length); };
+
 async function hear(block) {
+  const level = strength(block);
+  // A quiet microphone is made louder for the detector only; `loud` is compared with the real strength.
+  peak = Math.max(level, peak * 0.998);
+  const gain = Math.min(8, Math.max(1, 0.1 / (peak || 1)));
   const input = new Float32Array(64 + BLOCK);
   input.set(context);
-  input.set(block, 64);
-  context = block.slice(-64);
+  const louder = block.map((v) => v * gain);
+  input.set(louder, 64);
+  context = louder.slice(-64);
   const out = await detector.run({ input: new ort.Tensor('float32', input, [1, input.length]), state, sr: new ort.Tensor('int64', BigInt64Array.of(BigInt(RATE)), []) });
   state = out.stateN;
-  const sure = out.output.data[0];
+  levels.push(level);
+  if (levels.length > 6) levels.shift();
+  // Speech dips between syllables, so the strongest of the last blocks decides whether this voice is near.
+  const near = Math.max(...levels) >= loud, sure = near ? out.output.data[0] : 0;
   if (!said) {
     before.push(block);
     if (before.length > BEFORE) before.shift();
@@ -49,9 +62,10 @@ async function hear(block) {
   if (!enough) return;
   const sound = new Float32Array(blocks.length * BLOCK);
   blocks.forEach((b, i) => sound.set(b, i * BLOCK));
+  const level95 = blocks.map(strength).sort((a, b) => a - b)[Math.floor(blocks.length * 0.95)];
   const t = performance.now(), mine = turn;
   const text = await recognize(sound);
-  if (mine === turn) postMessage({ type: 'heard', text, seconds: sound.length / RATE, ms: Math.round(performance.now() - t) });
+  if (mine === turn) postMessage({ type: 'heard', text, level: level95, seconds: sound.length / RATE, ms: Math.round(performance.now() - t) });
 }
 
 async function start(rate) {
@@ -68,6 +82,7 @@ async function start(rate) {
 
 onmessage = ({ data }) => {
   if (data.rate) return start(data.rate).catch((e) => postMessage({ type: 'failed', text: e.message }));
+  if (data.loud !== undefined) { loud = data.loud; return; }
   if (data.reset) turn++;
   const mine = turn;
   queue = queue.then(async () => {

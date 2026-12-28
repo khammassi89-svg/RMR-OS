@@ -18,9 +18,14 @@ let speaking = false;        // the avatar's voice is playing
 let turnClosed = false;
 let queuedMedia = null, currentMedia = null;
 let lastActive = 0, lastSeen = 0, firstSeen = 0, distance = Infinity;
+let stayed = false;          // the same guests are still there: no second welcome
 let hostBusy = 0, waitingSince = 0, cameraWorks = false, deviceProblem = '';
 let micOpen = false, micMutedUntil = 0, problem = '';
 let voiceStart = 0, voiceSeconds = 0;
+let lastAsking = 0, facing = Infinity;  // when somebody last stood close enough, face to the tube
+let hall = 0, hallLevels = [];          // how loud the hall is without the host's own voice
+// How much stronger than the hall a voice must be (times), and the weakest voice that counts at all.
+const NOISE = { quiet: [1.3, 0], hall: [2, 0.002], loud: [3, 0.004] };
 
 const now = () => performance.now();
 
@@ -30,7 +35,16 @@ async function getConfig() {
   const r = await fetch(`/api/display?key=${encodeURIComponent(key)}`);
   if (r.status === 401) throw new Error('This display link is not valid. Copy it again from the admin page.');
   if (!r.ok) throw new Error('The server is not answering.');
-  return r.json();
+  const fresh = await r.json();
+  // Free hosting forgets the switches when it restarts. The tube remembers them and gives them back.
+  const kept = JSON.parse(localStorage.getItem('settings') ?? 'null');
+  if (kept?.rev > fresh.rev) {
+    const back = await fetch(`/api/display/restore?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(kept) });
+    localStorage.removeItem('settings');
+    if (back.ok) return getConfig();
+  }
+  localStorage.setItem('settings', JSON.stringify({ rev: fresh.rev, display: fresh.display, categories: fresh.answers.categories.map(({ id, on }) => ({ id, on })) }));
+  return fresh;
 }
 
 function layout() {
@@ -44,7 +58,8 @@ function layout() {
 
 async function openMic() {
   const stream = await navigator.mediaDevices.getUserMedia({
-    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
+    // Automatic gain would make far voices as strong as near ones.
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: !recorded, channelCount: 1 },
   });
   await audio.audioWorklet.addModule('mic-worklet.js');
   stream.getAudioTracks()[0].onended = () => deviceFailed('Microphone: stopped');
@@ -52,12 +67,27 @@ async function openMic() {
   audio.createMediaStreamSource(stream).connect(mic);
   mic.port.onmessage = ({ data }) => {
     const open = guestMaySpeak();
+    if (recorded) measureHall(data.level);
     if (micOpen && !open) sendJson({ type: 'micOff' });
     micOpen = open;
     if (open) socket.send(data.pcm);
     $('status').style.setProperty('--level', open ? Math.min(1, data.level * 12) : 0);
   };
 }
+
+// The hall is what the microphone hears most of the time. A guest who stands at the tube is clearly stronger than that.
+function measureHall(level) {
+  if (speaking || now() < micMutedUntil) return;
+  hallLevels.push(level);
+  if (hallLevels.length % 25) return; // once a second
+  if (hallLevels.length > 500) hallLevels = hallLevels.slice(-500); // the last 20 seconds
+  hall = [...hallLevels].sort((a, b) => a - b)[Math.floor(hallLevels.length / 2)];
+  const [times, least] = NOISE[config.display.noise];
+  recorded.loud = Math.max(least, hall * times);
+}
+
+// With recorded answers, a question counts only while somebody stands close with the face to the tube.
+const someoneAsks = () => !recorded || !cameraWorks || now() - lastAsking < 2500;
 
 // A camera or microphone that is not ready at power-on, or is lost later, is tried again by reloading.
 function deviceFailed(text) {
@@ -71,22 +101,22 @@ function deviceFailed(text) {
 function guestMaySpeak() {
   if (state !== 'talking' || !ready || socket?.readyState !== WebSocket.OPEN) return false;
   if (config.display.allowInterrupt) return true;
-  return !speaking && !currentMedia?.playing && now() > micMutedUntil;
+  return !speaking && !currentMedia?.playing && now() > micMutedUntil && someoneAsks();
 }
 
 // ---------- conversation ----------
 
 const sendJson = (msg) => socket?.readyState === WebSocket.OPEN && socket.send(JSON.stringify(msg));
 
-function startTalking() {
+function startTalking({ welcome = true } = {}) {
   if (state !== 'idle') return;
   state = 'talking';
   ready = false;
   problem = '';
   lastActive = now();
   hideMedia();
-  host.greet();
-  const ws = (socket = recorded ? recorded.open()
+  if (welcome) host.greet();
+  const ws = (socket = recorded ? recorded.open({ welcome, canHear: someoneAsks })
     : new WebSocket(`${location.origin.replace('http', 'ws')}/live?key=${encodeURIComponent(key)}&rate=${audio.sampleRate}`));
   ws.binaryType = 'arraybuffer';
   ws.onmessage = ({ data }) => {
@@ -120,7 +150,7 @@ function onEvent(m) {
     case 'interrupted': silence(); break;
     case 'showMedia':
       queuedMedia = config.media.find((x) => x.id === m.id);
-      if (!speaking) playQueued();
+      if (m.now || !speaking) playQueued({ silent: Boolean(m.now) });
       break;
     case 'hideMedia': queuedMedia = null; hideMedia(); break;
     case 'end': stopTalking(m.reason === 'unavailable' ? 'The AI service is not answering' : ''); break;
@@ -188,16 +218,17 @@ function showCaptions(t) {
 
 // ---------- videos and pictures ----------
 
-function playQueued() {
+function playQueued(how) {
   if (!queuedMedia) return;
-  showMedia(queuedMedia);
+  showMedia(queuedMedia, how);
   queuedMedia = null;
 }
 
-function showMedia(item, { attract = false } = {}) {
+// `silent`: a film that plays while the host speaks. It stays on its last picture until the next answer.
+function showMedia(item, { attract = false, silent = false } = {}) {
   hideMedia();
   const isVideo = item.kind === 'video';
-  currentMedia = { ...item, attract, playing: isVideo && !attract };
+  currentMedia = { ...item, attract, silent, playing: isVideo && !attract && !silent };
   video.hidden = !isVideo;
   image.hidden = isVideo;
   const shown = currentMedia;
@@ -206,10 +237,12 @@ function showMedia(item, { attract = false } = {}) {
     $('media').hidden = false;
     stage.classList.toggle('tall-media', h > w);
     stage.classList.toggle('with-media', h <= w);
+    stage.classList.toggle('film', isVideo && silent);
   };
   if (isVideo) {
     video.onloadedmetadata = () => fit(video.videoWidth, video.videoHeight);
-    video.loop = video.muted = attract;
+    video.loop = attract;
+    video.muted = attract || silent;
     video.src = mediaUrl(item);
     video.play().catch((e) => { console.error('[video]', e.message); mediaDone(); });
   } else {
@@ -233,14 +266,14 @@ async function keepMedia() {
 function hideMedia() {
   currentMedia = null;
   $('media').hidden = true;
-  stage.classList.remove('with-media', 'tall-media');
+  stage.classList.remove('with-media', 'tall-media', 'film');
   video.pause();
   video.removeAttribute('src');
   video.load();
 }
 
 function mediaDone() {
-  if (!currentMedia || currentMedia.attract) return;
+  if (!currentMedia || currentMedia.attract || (currentMedia.silent && !video.error)) return;
   hideMedia();
   lastActive = now();
   sendJson({ type: 'mediaEnded' });
@@ -257,7 +290,7 @@ function tick() {
 
   showCaptions(t);
   if (state === 'idle') {
-    if (firstSeen && lastSeen - firstSeen > 700) startTalking();
+    if (firstSeen && lastSeen - firstSeen > (recorded ? 1200 : 700)) startTalking({ welcome: !(recorded && stayed) });
     else if (d.attractMediaId && !currentMedia) {
       showMedia(config.media.find((m) => m.id === d.attractMediaId), { attract: true });
     }
@@ -272,14 +305,17 @@ function tick() {
   } else if (t - lastSeen > 3000 || t - waitingSince > (problem ? 15_000 : 60_000)) {
     // Normally wait until this guest has gone. In a crowd, or after a fault, start again anyway.
     state = 'idle';
+    stayed = t - lastSeen <= 3000 && !problem;
     firstSeen = 0;
   }
+  if (!present && t - lastSeen > 3000) stayed = false;
 
   $('status').dataset.state = state !== 'talking' || speaking || currentMedia?.playing ? 'idle' : guestMaySpeak() ? 'listening' : 'connecting';
   if (!$('debug').hidden) {
     $('debug').textContent = [
       `state      ${state}${ready ? ' (connected)' : ''}`,
       `guest      ${distance === Infinity ? 'nobody' : distance.toFixed(1) + ' m'}  (starts at ${d.startDistance} m)`,
+      ...(recorded ? [`asking     ${someoneAsks() ? 'yes' : 'no'}  (face to the tube ${facing === Infinity ? '-' : facing.toFixed(1) + ' m'}, listens up to ${d.listenDistance} m)`, `hall       ${(hall * 1000).toFixed(1)}  (a guest must reach ${(Math.max(NOISE[d.noise][1], hall * NOISE[d.noise][0]) * 1000).toFixed(1)}, last ${((recorded.last.level ?? 0) * 1000).toFixed(1)})`] : []),
       `microphone ${micOpen ? 'open' : 'closed'}`,
       `voice      ${speaking ? 'speaking' : 'silent'}`,
       ...(recorded ? [`heard      ${recorded.last.text ?? ''}`, `answer     ${recorded.last.answer ?? ''}  (${(recorded.last.score ?? 0).toFixed(2)}, ${recorded.last.ms ?? 0} ms)`] : []),
@@ -292,7 +328,7 @@ function tick() {
 function toggle() {
   if (state === 'talking') return stopTalking();
   state = 'idle';
-  lastSeen = now();
+  lastSeen = lastAsking = now();
   startTalking();
 }
 
@@ -329,8 +365,11 @@ async function main() {
     cameraRotation: config.display.cameraRotation,
     canvas: $('camview'),
     onLost: () => deviceFailed('Camera: stopped'),
-    onSeen(metres) {
-      distance = metres;
+    onSeen(nearest, nearestFacing) {
+      distance = nearest;
+      facing = nearestFacing;
+      if (facing <= config.display.listenDistance * 1.15) lastAsking = now();
+      const metres = recorded && state === 'idle' ? nearestFacing : nearest; // who walks past is not greeted
       // Once a conversation runs, let the guest step back a little without ending it.
       const reach = config.display.startDistance * (state === 'idle' ? 1 : 1.4);
       if (metres <= reach) { lastSeen = now(); firstSeen ||= lastSeen; }

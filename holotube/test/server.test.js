@@ -10,6 +10,7 @@ import { createServer } from '../server.js';
 import { AVATARS, cleanConfig, openStore } from '../lib/config.js';
 import { pack } from '../lib/pack.js';
 import { mockLive } from './mock-live.js';
+import { facesUs } from '../public/display/presence.js';
 import { buildMatcher, choose } from '../public/display/match.js';
 import { features, resampler } from '../public/display/ears/sound.js';
 
@@ -122,7 +123,7 @@ test('bad settings fall back to working ones', () => {
   const c = cleanConfig({ host: { avatar: '../x' }, display: { startDistance: 'abc', rotation: 45, attractMediaId: 'gone' }, media: [{ id: '../x', file: '../x' }] });
   assert.equal(c.host.avatar, 'qatari');
   assert.equal(c.host.name, 'Hamad');
-  assert.equal(c.display.startDistance, 1.8);
+  assert.equal(c.display.startDistance, 1.5);
   assert.equal(c.display.rotation, 0);
   assert.equal(c.display.attractMediaId, '');
   assert.deepEqual(c.media, []);
@@ -249,4 +250,29 @@ test('microphone sound is brought to 16 kHz without changing its pitch', () => {
   let top = 0;
   for (let b = 0; b < 128; b++) if (data[b * frames + at] > data[top * frames + at]) top = b;
   assert.ok(top >= 42 && top <= 47, `1000 Hz landed in band ${top}`);
+});
+
+test('categories switch off, and the tube gives the switches back after free hosting forgot them', async (t) => {
+  const { base, put } = await start(t);
+  const answers = { ...recorded, categories: [{ id: 'flower', title: 'زهرة لوسيل', on: true }, { id: 'Bad id' }], items: recorded.items.map((i) => (i.id === 'price' ? { ...i, category: 'flower' } : { ...i, category: 'none' })) };
+  await put({ media, answers });
+  const read = async () => (await fetch(`${base}/api/display?key=dk`)).json();
+  const first = await read();
+  assert.deepEqual(first.answers.categories, [{ id: 'flower', title: 'زهرة لوسيل', on: true }]);
+  assert.deepEqual(first.answers.items.map((i) => i.category), ['', '', 'flower']);
+  const give = (body, k = 'dk') => fetch(`${base}/api/display/restore?key=${k}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const kept = { rev: 40, display: { ...first.display, listenDistance: 0.9, noise: 'loud' }, categories: [{ id: 'flower', on: false }, { id: 'gone', on: true }], company: 'Not allowed' };
+  assert.equal((await give(kept, 'wrong')).status, 401);
+  assert.equal((await give({ ...kept, rev: 1 })).status, 200);
+  assert.equal((await read()).answers.categories[0].on, true, 'older settings change nothing');
+  assert.equal((await (await give(kept)).json()).rev, 40);
+  const back = await read();
+  assert.deepEqual([back.answers.categories[0].on, back.display.listenDistance, back.display.noise, back.company], [false, 0.9, 'loud', first.company]);
+});
+
+test('a face from the side is somebody walking past', () => {
+  const face = (nose) => [{ x: 0.4, y: 0 }, { x: 0.6, y: 0 }, { x: nose, y: 0 }];
+  assert.ok(facesUs(face(0.52)));
+  assert.ok(!facesUs(face(0.63)));
+  assert.ok(facesUs(undefined));
 });

@@ -4,6 +4,7 @@ import { HeadAudio } from 'headaudio';
 // While a clip plays, the mouth is drawn live on top: the shape that fits the sound, moved with the head.
 // Files in /avatars/<id>/: host.json (head position per frame, mouth shapes), mouths.webp, and the clips.
 
+const FOOTAGE = 2; // raise it when the clips change, or a tube shows the old ones for a day
 const REST = [0.004, 0.64]; // lips closed: [how open, how wide]
 const VISEMES = {
   aa: [0.21, 0.67], E: [0.15, 0.71], I: [0.09, 0.73], O: [0.16, 0.54], U: [0.07, 0.5],
@@ -16,7 +17,7 @@ const ease = (from, to, ms, tau) => from + (to - from) * (1 - Math.exp(-ms / tau
 
 export async function openHost({ canvas, audio, url, sampleRate, onVoiceEnd }) {
   const file = async (name, as) => {
-    const r = await fetch(`${url}/${name}`);
+    const r = await fetch(`${url}/${name}?v=${FOOTAGE}`);
     if (!r.ok) throw new Error('The host could not be loaded.');
     return r[as]();
   };

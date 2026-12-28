@@ -3,6 +3,14 @@
 const FACE_WIDTH_M = 0.15;
 const LENS_FACTOR = 2 * Math.tan((78 / 2) * Math.PI / 180); // the tube's 78 degree lens
 
+// Somebody who walks past shows a side of the face: the nose is then no longer between the eyes.
+export function facesUs(landmarks) {
+  const [right, left, nose] = landmarks ?? [];
+  if (!nose) return true;
+  const eyes = Math.abs(left.x - right.x);
+  return Math.abs(nose.x - (left.x + right.x) / 2) < eyes * 0.55;
+}
+
 export async function watchGuests({ cameraRotation, onSeen, onLost, canvas }) {
   const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } } });
   stream.getVideoTracks()[0].onended = onLost;
@@ -19,13 +27,13 @@ export async function watchGuests({ cameraRotation, onSeen, onLost, canvas }) {
   detector.onResults(({ detections }) => {
     // A face covers fewer pixels the farther away it is; the long side of the picture is the lens width.
     const longSide = Math.max(canvas.width, canvas.height);
-    const distances = detections.map(({ boundingBox: b }) => {
+    const faces = detections.map(({ boundingBox: b, landmarks }) => {
       g.strokeStyle = '#35d07f';
       g.lineWidth = 4;
       g.strokeRect((b.xCenter - b.width / 2) * canvas.width, (b.yCenter - b.height / 2) * canvas.height, b.width * canvas.width, b.height * canvas.height);
-      return FACE_WIDTH_M / (((b.width * canvas.width) / longSide) * LENS_FACTOR);
-    });
-    onSeen(distances.length ? Math.min(...distances) : Infinity);
+      return { metres: FACE_WIDTH_M / (((b.width * canvas.width) / longSide) * LENS_FACTOR), facing: facesUs(landmarks) };
+    }).sort((a, b) => a.metres - b.metres);
+    onSeen(faces[0]?.metres ?? Infinity, faces.find((f) => f.facing)?.metres ?? Infinity);
   });
 
   (async function look() {
