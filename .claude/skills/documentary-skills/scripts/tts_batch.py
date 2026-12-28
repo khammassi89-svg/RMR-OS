@@ -17,7 +17,7 @@ def tts(text, out):
     for attempt in range(3):
         if os.path.exists(out) and os.path.getsize(out) > 10000:
             return True
-        r = subprocess.run(["timeout", "240", sys.executable, "-c",
+        r = subprocess.run(["timeout", "100", sys.executable, "-c",
             "import sys;sys.path.insert(0,'/home/user/OpenMontage');import tools.google_credentials as gc;_g=gc.get_genai_client;"
             "gc.get_genai_client=lambda http_options=None,**k:_g(http_options=http_options or {'api_version':'v1beta'},**k);"
             "from tools.audio.gemini_tts import GeminiTTS;"
@@ -67,6 +67,10 @@ if worst < AUTO_LIMIT:
 elif "--approved" not in sys.argv:
     sys.exit(f"worst case ${worst:.3f} >= ${AUTO_LIMIT:.2f}: show the estimate to the user, run again with --approved once they agree")
 os.environ.setdefault("GEMINI_API_KEY", key())
+
+from concurrent.futures import ThreadPoolExecutor   # after the cost gate: the requests run together, the cutting below stays in order
+with ThreadPoolExecutor(5) as ex:
+    list(ex.map(lambda gi: tts("\n\n".join(s["text"] for s in GROUPS[gi]), f"raw/tts/group{gi}.wav"), PENDING))
 
 model = None
 for gi, g in enumerate(GROUPS):

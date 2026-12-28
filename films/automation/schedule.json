@@ -816,7 +816,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-02-10",
-   "status": "planned"
+   "status": "producing"
   },
   {
    "slot": 156,
@@ -828,7 +828,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-02-11",
-   "status": "planned"
+   "status": "producing"
   },
   {
    "slot": 157,
@@ -840,7 +840,7 @@
    "anchor": false,
    "warn": true,
    "produce_by": "2027-02-12",
-   "status": "planned"
+   "status": "producing"
   },
   {
    "slot": 158,
@@ -852,7 +852,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-02-13",
-   "status": "planned"
+   "status": "producing"
   },
   {
    "slot": 159,
@@ -864,7 +864,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-02-14",
-   "status": "planned"
+   "status": "producing"
   },
   {
    "slot": 160,
