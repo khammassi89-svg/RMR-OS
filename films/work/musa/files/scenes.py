@@ -1,13 +1,13 @@
 import sys;sys.path[:0]=['..','.']
 from scn import *
 # one degree of the circle, then the whole circle
-R=170;e={'o':('zone',circ(0,20,R),'n'),'i':('zone',circ(0,20,R-12),'c'),'l1':lab('درجةٌ واحدة = ٦٦⅔ ميلًا',0,-212),'l2':lab('٣٦٠ درجة',0,250)};a=[(0.0,'show','o'),(0.0,'show','i')]
+R=170;e={'o':('zone',circ(0,20,R),'n'),'i':('zone',circ(0,20,R-12),'c'),'l1':lab('درجةٌ واحدة: ٦٦ ميلًا وثلثان',0,-212)};a=[(0.0,'show','o'),(0.0,'show','i')]
 for j,d in enumerate((90,82)):
     t=math.radians(d);e[f'r{j}']=('zone',ray(0,20,(R+26)*math.cos(t),20-(R+26)*math.sin(t),6),'a');a.append((.3+.5*j,'show',f'r{j}'))
 a.append((1.0,'show','l1'))
+e['l2']=lab('المحيط: ٢٤ ألف ميل',0,254);a.append(('@أربعةٌ','show','l2'))
 for k in range(36):
     t=math.radians(90-k*10);e[f'k{k}']=('zone',ray((R-26)*math.cos(t),20-(R-26)*math.sin(t),(R+6)*math.cos(t),20-(R+6)*math.sin(t),6),'a');a.append((f'@الدائرة+{.05*k:.2f}','show',f'k{k}'))
-a.append(('@ثلاثمئةٍ','show','l2'))
 S['daraja']=dict(clay,title='قياس الأرض',year='طول درجةٍ × ٣٦٠',legend=[('a','ما قيس'),('c','الأرض')],els=e,acts=a)
 # a float lifts a conical valve
 e={'w1':('zone',rect(-190,-150,-178,190),'n'),'w2':('zone',rect(178,-150,190,190),'n'),'b1':('zone',rect(-190,178,-22,190),'n'),'b2':('zone',rect(22,178,190,190),'n'),'wt':('zone',rect(-177,16,177,177),'b'),

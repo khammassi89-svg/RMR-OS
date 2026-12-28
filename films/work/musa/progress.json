@@ -4,6 +4,10 @@
   "maps": {
    "at": "2026-12-28T03:21+03:00",
    "note": "script, voice (clean), recitation, stills, clips, plan; prep queued"
+  },
+  "qa": {
+   "at": "2026-12-28T05:13+03:00",
+   "note": "0 errors, sheets viewed, approved; render queued"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/musa-doc"

@@ -20,7 +20,7 @@ AUD = {s["id"]: dur(os.path.join(HF, "assets/audio", s["id"] + ".wav")) for s in
 PTS = json.load(open(os.path.join(ROOT, "artifacts/map_points.json")))
 LBL = {'sinjar': ('سنجار', ''), 'baghdad': ('بغداد', ''), 'kufa': ('الكوفة', ''), 'harran': ('حرّان', ''), 'marw': ('مرو', '')}
 RIGHT = set()
-LABEL_ABOVE = {'marw', 'sinjar', 'harran'}
+LABEL_ABOVE = {'sinjar', 'marw', 'harran'}
 
 # ---------- shot plan ----------
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
@@ -30,7 +30,7 @@ PLAN = {
  "TITLE": [("v", "p370446", 5)],
  "s02": [("dive", 5), ("v", "ai_tariq", 5, "@يُروى"), ("v", "ai_wataddayl2", 5, "@وتعلّم"), ("m", [("marw", None, 2.2)], 5, "@خراسان"), ("v", "ai_wisada", 5, "@صغار"), ("v", "ai_baghdad", 5, "@رجلًا"), ("v", "ai_maktaba", 5, "@أدخلهم"), ("v", "ai_sunduq", 5, "@الأمم")],
  "s03": [("v", "ai_wisada2", 5), ("v", "ai_wataddayl_b", 5, "@فتح"), ("v", "ai_dar", 5, "@أكبرهم"), ("v", "ai_rafoof", 5, "@وأحبّ"), ("v", "ai_sammam", 5, "@صنع"), ("v", "ai_maktaba2", 5, "@الحسن"), ("v", "ai_sunduq2", 5, "@وقّعوا")],
- "s04": [("v", "ai_dinar", 5), ("v", "p158405", 5, "@أرسلوا"), ("v", "ai_dinar2", 5, "@ودفعوا"), ("m", [("harran", None, 2.4)], 5, "@عودته"), ("v", "ai_tariq2", 5, "@رجلًا"), ("m", [("harran", None, 2.0), ("baghdad", "harran", 2.1)], 5, "@فأخذه"), ("v", "ai_dar2", 5, "@وعلّمه"), ("v", "ai_wisada_b", 5, "@علماء")],
+ "s04": [("v", "ai_dinar", 5), ("v", "p158405", 5, "@أرسلوا"), ("v", "ai_dinar2", 5, "@ودفعوا"), ("m", [("harran", None, 2.4)], 5, "@عودته"), ("v", "ai_tariq2", 5, "@رجلًا"), ("m", [("harran", None, 2.0), ("baghdad", "harran", 2.1)], 5, "@فأخذه"), ("v", "ai_wisada_b", 5, "@فصار")],
  "s05": [("v", "ai_maktaba_b", 5), ("v", "ai_awtad2", 5, "@وفي"), ("v", "p218991", 5, "@الدابّة"), ("v", "p126788", 5, "@ترفع"), ("v", "p370442", 5, "@إلى#2"), ("v", "p3167", 5, "@الأرض#1")],
  "s05q": [("v", "p77075", 11), ("v", "p37661", 12)],
  "s06": [("v", "ai_maktaba2_b", 5), ("v", "ai_baghdad2", 5, "@أربعةٌ"), ("v", "ai_habl2", 5, "@وأمر"), ("m", [("baghdad", None, 2.0), ("sinjar", "baghdad", 2.3)], 5, "@مستوية"), ("v", "ai_watad2", 5, "@ومدّوا"), ("v", "ai_wataddayl2_b", 5, "@ارتفع")],
@@ -325,8 +325,7 @@ for qn, (sid, a, b, vo) in enumerate([w for w in windows if TEXT.get(w[0], {}).g
 # kinetic callouts: a year or number stamps onto the screen on its cue word (section, cue, nth match, big, small)
 KINETIC = [
     ('s04', 'خمسمئة', 0, '٥٠٠ دينار', 'في الشهر للمترجمين'),
-    ('s07', 'ستةً', 0, '٦٦⅔ ميلًا', 'طول الدرجة الواحدة'),
-    ('s07', 'أربعةٌ', 0, '٢٤٬٠٠٠ ميل', 'محيط الأرض'),
+    ('s07', 'ستةً', 0, '٦٦ ميلًا وثلثان', 'طول الدرجة الواحدة'),
     ('s11', 'تسعٍ', 0, '٢٥٩هـ', 'وفاة محمد بن موسى'),
 ]
 def cue_n(sid, cue, nth):
