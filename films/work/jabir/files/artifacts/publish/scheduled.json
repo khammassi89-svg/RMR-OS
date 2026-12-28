@@ -1,0 +1,16 @@
+{
+ "facebook": {
+  "job_id": "09a9649207ec4c21bb14ca764328cec1",
+  "request_id": "60b1beaca3d441c09545b384e0f280b1",
+  "scheduled": "2027-02-09T21:00:00+03:00"
+ },
+ "drive": {
+  "film": "1XJKWzK_Ge35l56jW9Mdh1RgoAhurmUse"
+ },
+ "youtube_video": {
+  "job_id": "88811259df2c47848b4f42a500b6c6f7",
+  "request_id": "4fc0d3eb1f29473e848005ee92fba459",
+  "upload": "2026-12-28T04:40:00+03:00",
+  "public_at": "2027-02-09T18:00:00+03:00"
+ }
+}
