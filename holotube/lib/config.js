@@ -3,14 +3,32 @@ import path from 'node:path';
 
 export const VOICES = ['Aoede', 'Charon', 'Fenrir', 'Kore', 'Leda', 'Orus', 'Puck', 'Zephyr'];
 
+// The avatars that come with the app. Choosing one in the admin page also sets its name, voice and manner.
+export const AVATARS = [
+  { id: 'qatari', label: 'Qatari man, white thobe', body: 'M', name: 'Hamad', voice: 'Charon' },
+  { id: 'qatari-sand', label: 'Qatari man, sand thobe', body: 'M', name: 'Hamad', voice: 'Charon' },
+  { id: 'businessman', label: 'Businessman', body: 'M', name: 'Adam', voice: 'Orus' },
+  { id: 'businesswoman', label: 'Businesswoman, navy suit', body: 'F', name: 'Maya', voice: 'Kore' },
+  { id: 'businesswoman-white', label: 'Businesswoman, white suit', body: 'F', name: 'Maya', voice: 'Kore' },
+].map((a) => ({
+  ...a,
+  url: `/avatars/${a.id}.glb`,
+  picture: `/avatars/${a.id}.webp`,
+  manner: a.id.startsWith('qatari')
+    ? 'You are a gracious Qatari host. Greet guests with "As-salamu alaykum" and a short welcome. When you speak Arabic, use polite Gulf Arabic as spoken in Qatar, clear enough for any Arabic speaker.'
+    : '',
+}));
+
 export const DEFAULTS = {
   rev: 1,
   host: {
-    name: 'Maya',
-    voice: 'Kore',
-    avatarUrl: '/avatars/host.glb',
+    name: AVATARS[0].name,
+    voice: AVATARS[0].voice,
+    avatarUrl: AVATARS[0].url,
+    avatarBody: AVATARS[0].body,
+    manner: AVATARS[0].manner,
     greeting: 'Welcome the guest to our stand and ask what they would like to know.',
-    languages: 'English, Arabic, French',
+    languages: 'Arabic, English',
   },
   company: '',
   knowledge: '',
@@ -36,7 +54,11 @@ const rot = (v) => ([0, 90, 180, 270].includes(Number(v)) ? Number(v) : 0);
 
 /** Turn anything the admin page (or a hand-edited file) sends into a valid config. */
 export function cleanConfig(input = {}) {
-  const h = input.host ?? {}, d = input.display ?? {}, D = DEFAULTS;
+  let h = input.host ?? {};
+  const d = input.display ?? {}, D = DEFAULTS;
+  if (h.avatarUrl === '/avatars/host.glb') h = { ...h, avatarUrl: '/avatars/businesswoman.glb' }; // its name in the first version
+  const avatarUrl = /^\/media\/[\w.-]+\.glb$/.test(h.avatarUrl) || AVATARS.some((a) => a.url === h.avatarUrl) ? h.avatarUrl : D.host.avatarUrl;
+  const preset = AVATARS.find((a) => a.url === avatarUrl);
   const media = (Array.isArray(input.media) ? input.media : [])
     .filter((m) => m && /^[a-z0-9-]{1,40}$/.test(m.id) && /^[a-z0-9-]+\.[a-z0-9]+$/.test(m.file))
     .slice(0, 100)
@@ -50,9 +72,11 @@ export function cleanConfig(input = {}) {
   return {
     rev: num(input.rev, 1, 1e9, 1),
     host: {
-      name: str(h.name, 40) || D.host.name,
-      voice: str(h.voice, 60) || D.host.voice,
-      avatarUrl: /^\/(avatars|media)\/[\w.-]+\.glb$/.test(h.avatarUrl) ? h.avatarUrl : D.host.avatarUrl,
+      name: str(h.name, 40) || (preset ?? D.host).name,
+      voice: str(h.voice, 60) || (preset ?? D.host).voice,
+      avatarUrl,
+      avatarBody: preset?.body ?? (h.avatarBody === 'M' ? 'M' : 'F'),
+      manner: typeof h.manner === 'string' ? str(h.manner, 1000) : preset?.manner ?? '',
       greeting: str(h.greeting, 600) || D.host.greeting,
       languages: str(h.languages, 200) || D.host.languages,
     },

@@ -1,8 +1,8 @@
 const $ = (id) => document.getElementById(id);
-const FIELDS = ['host.name', 'host.voice', 'host.languages', 'host.greeting', 'company', 'knowledge',
+const FIELDS = ['host.name', 'host.voice', 'host.languages', 'host.greeting', 'host.manner', 'host.avatarBody', 'company', 'knowledge',
   'display.startDistance', 'display.leaveSeconds', 'display.silentSeconds', 'display.maxMinutes',
   'display.rotation', 'display.cameraRotation', 'display.background', 'display.captions', 'display.allowInterrupt', 'display.attractMediaId'];
-let config, dirty = false;
+let config, avatars = [], dirty = false;
 const history = [];
 
 const say = (text) => { $('message').textContent = text; if (text) scrollTo({ top: 0 }); };
@@ -32,7 +32,35 @@ function show() {
     const el = $(f);
     if (el.type === 'checkbox') el.checked = at(f); else el.value = at(f);
   }
-  $('avatar-name').textContent = config.host.avatarUrl === '/avatars/host.glb' ? 'Standard avatar' : config.host.avatarUrl.split('/').pop();
+  drawAvatars();
+}
+
+function drawAvatars() {
+  const own = !avatars.some((a) => a.url === config.host.avatarUrl);
+  $('avatars').replaceChildren(...avatars.map((a) => {
+    const label = Object.assign(document.createElement('label'), { className: 'avatar' });
+    const pick = Object.assign(document.createElement('input'), { type: 'radio', name: 'avatar', checked: a.url === config.host.avatarUrl });
+    pick.onchange = () => {
+      // Keep whatever staff changed themselves; replace only what still belongs to the previous avatar.
+      const before = avatars.find((b) => b.url === config.host.avatarUrl);
+      for (const f of ['name', 'voice', 'manner']) {
+        const v = config.host[f];
+        if (!v && f !== 'manner' || (before ? v === before[f] : avatars.some((b) => v === b[f]))) config.host[f] = a[f];
+      }
+      Object.assign(config.host, { avatarUrl: a.url, avatarBody: a.body });
+      setDirty(true);
+      for (const f of ['host.name', 'host.voice', 'host.manner', 'host.avatarBody']) $(f).value = at(f);
+      markOwn(false);
+    };
+    label.append(pick, Object.assign(document.createElement('img'), { src: a.picture, alt: '' }), a.label);
+    return label;
+  }));
+  markOwn(own);
+}
+
+function markOwn(own) {
+  $('avatar-name').textContent = own ? `In use: ${config.host.avatarUrl.split('/').pop()}` : '';
+  $('own-body').hidden = !own;
 }
 
 function drawMedia() {
@@ -109,9 +137,9 @@ onFile('media-file', 'media-state', async (file, state) => {
 onFile('avatar-file', 'avatar-name', async (file, state) => {
   const m = await upload(file, state);
   config.host.avatarUrl = `/media/${m.file}`;
-  return m.file;
+  drawAvatars();
+  return $('avatar-name').textContent;
 });
-$('avatar-reset').onclick = () => { config.host.avatarUrl = '/avatars/host.glb'; $('avatar-name').textContent = 'Standard avatar'; setDirty(true); };
 onFile('brochure', 'brochure-state', async (file, state) => {
   state('Reading the brochure…');
   const { text } = await api('brochure', { method: 'POST', headers: { 'content-type': file.type }, body: file });
@@ -147,7 +175,7 @@ $('ask').onsubmit = async (e) => {
 
 addEventListener('beforeunload', (e) => dirty && e.preventDefault());
 api('config').then((r) => {
-  config = r.config;
+  ({ config, avatars } = r);
   $('voices').replaceChildren(...r.voices.map((v) => new Option(v)));
   $('open-display').href = r.displayPath;
   show();

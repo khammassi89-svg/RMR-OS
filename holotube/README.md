@@ -48,6 +48,25 @@ Pressing Back five times quickly opens the staff settings.
 4. Keep **Let guests interrupt** off in a noisy hall. The microphone then closes while the host speaks.
 5. Bring your own internet, wired or 5G. Without internet the host cannot talk.
 
+6. The LCD is see-through: white shows as clear glass. If the white thobe fades into the background, choose
+   the sand thobe in the admin page.
+
+## Avatars
+
+Choose one in the admin page. Each brings its own name, voice and manner, which you can change.
+
+- Qatari man in a white thobe (standard) or a sand thobe
+- Businessman
+- Businesswoman in a navy or a white suit
+
+You can also upload your own GLB. It needs a Mixamo-style skeleton with Oculus viseme and ARKit face shapes.
+
+## The tube's computer
+
+Huidu HD-3588V board, from the supplier's specification: Rockchip RK3588, Mali-G610 graphics, Android 13,
+4 GB + 64 GB or 8 GB + 128 GB, Gigabit network socket, Wi-Fi 6, USB, optional 4G card. Use the network socket at an
+exhibition where you can. The specification warns against plugging parts into the board while it has power.
+
 ## Privacy
 
 Camera pictures are checked on the tube and never leave it. During a conversation the guest's voice goes
@@ -65,7 +84,7 @@ saying that guests talk to an AI.
 
 ## Credits
 
-The avatar combines the MPFB sample avatar from TalkingHead with the MakeHuman suit and shoes, all CC0,
-recoloured and refitted for this project. TalkingHead and HeadAudio (MIT) animate it, MediaPipe (Apache-2.0) detects
-guests, three.js (MIT) draws it. Another avatar must be a GLB with a Mixamo-style skeleton and Oculus viseme and
-ARKit shapes; check that its licence allows commercial use.
+The avatars are built from the MPFB sample avatar from TalkingHead and MakeHuman bodies, suit and shoes, all CC0.
+The thobe, ghutra, agal and beard were made for this project. TalkingHead and HeadAudio (MIT) animate it, MediaPipe (Apache-2.0) detects
+guests, three.js (MIT) draws it. If you upload another avatar, check that its
+licence allows commercial use.

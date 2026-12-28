@@ -6,7 +6,7 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { WebSocketServer } from 'ws';
-import { openStore, VOICES } from './lib/config.js';
+import { openStore, AVATARS, VOICES } from './lib/config.js';
 import { bridge } from './lib/live.js';
 import { rehearse, readBrochure } from './lib/gemini.js';
 
@@ -63,9 +63,14 @@ export function createServer(env = process.env) {
   admin.use('/admin', express.static(path.join(root, 'public/admin')));
 
   admin.get('/api/admin/config', (_q, res) =>
-    res.json({ config: store.get(), voices: VOICES, displayPath: `/display/?key=${encodeURIComponent(env.DISPLAY_KEY)}` }));
+    res.json({ config: store.get(), voices: VOICES, avatars: AVATARS, displayPath: `/display/?key=${encodeURIComponent(env.DISPLAY_KEY)}` }));
 
-  admin.put('/api/admin/config', express.json({ limit: '2mb' }), (req, res) => res.json({ config: store.save(req.body) }));
+  admin.put('/api/admin/config', express.json({ limit: '2mb' }), (req, res) => {
+    if (req.body?.rev && req.body.rev !== store.get().rev) {
+      return res.status(409).json({ error: 'Someone saved changes on another screen. Copy what you just typed, then reload this page.' });
+    }
+    res.json({ config: store.save(req.body) });
+  });
 
   admin.put('/api/admin/media/:name', async (req, res) => {
     const ext = path.extname(req.params.name).slice(1).toLowerCase();
@@ -106,13 +111,15 @@ export function createServer(env = process.env) {
   app.use(admin);
   app.use((err, _q, res, _n) => res.status(err.status || 500).json({ error: err.type === 'entity.too.large' ? 'File is too large (18 MB maximum)' : 'Something went wrong' }));
 
-  const server = http.createServer(app);
+  const server = http.createServer({ requestTimeout: 3_600_000 }, app); // a large video may take a while to upload
   const wss = new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 });
   const maxSessions = Number(env.MAX_TUBES || 3);
 
   server.on('upgrade', (req, socket, head) => {
-    const url = new URL(req.url, 'http://x');
+    socket.on('error', () => socket.destroy()); // a dropped connection must not stop the server
     const refuse = (line) => socket.end(`HTTP/1.1 ${line}\r\nConnection: close\r\n\r\n`);
+    if (!URL.canParse(req.url, 'http://x')) return refuse('400 Bad Request');
+    const url = new URL(req.url, 'http://x');
     if (url.pathname !== '/live') return refuse('404 Not Found');
     if (!same(url.searchParams.get('key') ?? '', env.DISPLAY_KEY)) return refuse('401 Unauthorized');
     if (wss.clients.size >= maxSessions) return refuse('503 Busy');

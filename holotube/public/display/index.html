@@ -25,6 +25,7 @@
 </div>
 <pre id="debug" hidden></pre>
 <canvas id="camview" hidden></canvas>
+<script>setTimeout(() => window.hostLoaded || location.reload(), 60000); // a file failed to load: try again</script>
 <script src="/lib/face/face_detection.js"></script>
 <script type="module" src="app.js"></script>
 </body>

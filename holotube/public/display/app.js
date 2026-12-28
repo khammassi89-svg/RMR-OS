@@ -2,6 +2,7 @@ import { TalkingHead } from 'talkinghead';
 import { HeadAudio } from 'headaudio';
 import { watchGuests } from './presence.js';
 
+window.hostLoaded = true;
 const VOICE_RATE = 24000;
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -15,6 +16,7 @@ let speaking = false;        // the avatar's voice is playing
 let turnClosed = false;
 let queuedMedia = null, currentMedia = null;
 let lastActive = 0, lastSeen = 0, firstSeen = 0, distance = Infinity;
+let hostBusy = 0, waitingSince = 0, cameraWorks = false, deviceProblem = '';
 let micOpen = false, micMutedUntil = 0, problem = '';
 let voiceStart = 0, voiceSeconds = 0;
 
@@ -45,19 +47,22 @@ async function loadAvatar(stageHeight) {
     lipsyncModules: ['en'],
     lipsyncLang: 'en',
     cameraView: 'full',
-    cameraDistance: -1.3, // fill the height of the tube
+    cameraDistance: -1.0, // fill the height of the tube
+    cameraY: 0.045,
     cameraRotateEnable: false,
     // 1920 lines is sharp at life size and keeps the tube's graphics chip smooth.
     modelPixelRatio: Math.min(1, 1920 / (stageHeight * devicePixelRatio)),
-    lightAmbientIntensity: 1.1,
+    lightAmbientIntensity: 0.6,
     lightDirectColor: 0xffffff,
-    lightDirectIntensity: 9,
+    lightDirectIntensity: 11,
+    lightDirectPhi: 0.9,
+    lightDirectTheta: 1.1,
     avatarIdleEyeContact: 0.5,
     avatarSpeakingEyeContact: 0.8,
   });
   await head.showAvatar({
     url: config.host.avatarUrl,
-    body: 'F',
+    body: config.host.avatarBody,
     avatarMood: 'happy',
     baseline: { headRotateX: -0.01, eyeBlinkLeft: 0.05, eyeBlinkRight: 0.05 },
   });
@@ -83,6 +88,7 @@ async function openMic() {
     audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
   });
   await audio.audioWorklet.addModule('mic-worklet.js');
+  stream.getAudioTracks()[0].onended = () => deviceFailed('Microphone: stopped');
   const mic = new AudioWorkletNode(audio, 'mic', { numberOfOutputs: 0 });
   audio.createMediaStreamSource(stream).connect(mic);
   mic.port.onmessage = ({ data }) => {
@@ -92,6 +98,13 @@ async function openMic() {
     if (open) socket.send(data.pcm);
     $('status').style.setProperty('--level', open ? Math.min(1, data.level * 12) : 0);
   };
+}
+
+// A camera or microphone that is not ready at power-on, or is lost later, is tried again by reloading.
+function deviceFailed(text) {
+  if (deviceProblem) return;
+  deviceProblem = text;
+  setInterval(() => state !== 'talking' && location.reload(), 30_000);
 }
 
 // Unless interruptions are allowed, the microphone closes while the avatar or a video is
@@ -114,7 +127,7 @@ function startTalking() {
   lastActive = now();
   hideMedia();
   head.makeEyeContact(8000);
-  head.playGesture('handup', 2);
+  head.playGesture('handup', 2, true);
   const ws = (socket = new WebSocket(`${location.origin.replace('http', 'ws')}/live?key=${encodeURIComponent(key)}&rate=${audio.sampleRate}`));
   ws.binaryType = 'arraybuffer';
   ws.onmessage = ({ data }) => {
@@ -128,6 +141,7 @@ function startTalking() {
 function stopTalking(reason = '') {
   if (state !== 'talking') return;
   state = 'waiting';
+  waitingSince = now();
   problem = reason;
   ready = micOpen = false;
   const ws = socket;
@@ -273,16 +287,22 @@ function tick() {
 
   showCaptions(t);
   if (state === 'idle') {
-    if (firstSeen && t - firstSeen > 700) startTalking();
+    if (firstSeen && lastSeen - firstSeen > 700) startTalking();
     else if (d.attractMediaId && !currentMedia) {
       showMedia(config.media.find((m) => m.id === d.attractMediaId), { attract: true });
     }
   } else if (state === 'talking') {
-    if (speaking || currentMedia?.playing) lastActive = t;
-    const quiet = (t - lastActive) / 1000, away = (t - Math.max(lastSeen, lastActive)) / 1000;
-    if (away > d.leaveSeconds || quiet > d.silentSeconds) stopTalking();
-  } else if (t - lastSeen > 3000) {
+    const busy = speaking || currentMedia?.playing;
+    if (busy) lastActive = t;
+    // Voices in the hall must not keep a conversation open: only the camera and the host's own answers count,
+    // and answers stop counting when nobody has been seen for half a minute.
+    if (currentMedia?.playing || (speaking && t - lastSeen < 30_000)) hostBusy = t;
+    const quiet = (t - lastActive) / 1000, away = cameraWorks ? (t - Math.max(lastSeen, hostBusy)) / 1000 : 0;
+    if (!busy && (away > d.leaveSeconds || quiet > d.silentSeconds)) stopTalking();
+  } else if (t - lastSeen > 3000 || t - waitingSince > (problem ? 15_000 : 60_000)) {
+    // Normally wait until this guest has gone. In a crowd, or after a fault, start again anyway.
     state = 'idle';
+    firstSeen = 0;
   }
 
   $('status').dataset.state = state !== 'talking' || speaking || currentMedia?.playing ? 'idle' : guestMaySpeak() ? 'listening' : 'connecting';
@@ -292,7 +312,7 @@ function tick() {
       `guest      ${distance === Infinity ? 'nobody' : distance.toFixed(1) + ' m'}  (starts at ${d.startDistance} m)`,
       `microphone ${micOpen ? 'open' : 'closed'}`,
       `voice      ${speaking ? 'speaking' : 'silent'}`,
-      `problem    ${problem || 'none'}`,
+      `problem    ${deviceProblem || problem || 'none'}`,
       'keys       space = start/stop, D = hide this',
     ].join('\n');
   }
@@ -329,17 +349,18 @@ async function main() {
   await loadAvatar(height);
   $('notice').textContent = '';
 
-  await openMic().catch((e) => { problem = `Microphone: ${e.message}`; });
+  await openMic().catch((e) => deviceFailed(`Microphone: ${e.message}`));
   watchGuests({
     cameraRotation: config.display.cameraRotation,
     canvas: $('camview'),
+    onLost: () => deviceFailed('Camera: stopped'),
     onSeen(metres) {
       distance = metres;
       // Once a conversation runs, let the guest step back a little without ending it.
       const reach = config.display.startDistance * (state === 'idle' ? 1 : 1.4);
       if (metres <= reach) { lastSeen = now(); firstSeen ||= lastSeen; }
     },
-  }).catch((e) => { problem = `Camera: ${e.message}`; });
+  }).then(() => { cameraWorks = true; }, (e) => deviceFailed(`Camera: ${e.message}`));
 
   addEventListener('keydown', (e) => {
     if (e.code === 'Space') toggle();
@@ -356,7 +377,7 @@ async function main() {
     const fresh = await getConfig().catch(() => null);
     if (fresh && fresh.rev !== config.rev && state === 'idle') location.reload();
   }, 20_000);
-  window.holotube = { get state() { return { state, ready, speaking, micOpen, media: currentMedia?.id, distance, problem }; }, get head() { return head; } };
+  window.holotube = { get state() { return { state, ready, speaking, micOpen, media: currentMedia?.id, distance, problem: deviceProblem || problem }; }, get head() { return head; } };
 }
 
 main().catch((e) => {

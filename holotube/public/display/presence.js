@@ -3,8 +3,9 @@
 const FACE_WIDTH_M = 0.15;
 const LENS_FACTOR = 2 * Math.tan((78 / 2) * Math.PI / 180); // the tube's 78 degree lens
 
-export async function watchGuests({ cameraRotation, onSeen, canvas }) {
+export async function watchGuests({ cameraRotation, onSeen, onLost, canvas }) {
   const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } } });
+  stream.getVideoTracks()[0].onended = onLost;
   const video = Object.assign(document.createElement('video'), { srcObject: stream, muted: true, playsInline: true });
   await video.play();
 
