@@ -145,6 +145,8 @@ def pending():
         if left:
             print("continue batch, films left:", *left); return
         print("batch done: close it (checkpoint.py batch close), then report"); return
+    if os.path.exists(os.path.join(ROOT, "films/automation/PAUSED")):
+        print("paused by the user (films/automation/PAUSED): no new batch"); sys.exit(1)
     t = dt.datetime.now(ZoneInfo("Asia/Riyadh"))
     due_window = (t.weekday() == 4 and t.hour >= 21) or t.weekday() == 5
     old = not b or t - dt.datetime.fromisoformat(b["opened"]) >= dt.timedelta(days=5)
