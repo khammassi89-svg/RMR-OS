@@ -5,6 +5,19 @@
   "scheduled": "2027-02-10T21:00:00+03:00"
  },
  "drive": {
-  "film": "1MmvW4q-BjP9krffgq1NG8vdVmX3P2Ovj"
+  "film": "1MmvW4q-BjP9krffgq1NG8vdVmX3P2Ovj",
+  "tiktok": "1YqQpSiu7koAHy1SeozN3b_JbGxvU2NWw",
+  "short": "1TjtjExthUqsRL6oKDlRj30TSS5YGGnCM"
+ },
+ "tiktok": {
+  "job_id": "56d138c2dee046c0a283b769b359682e",
+  "request_id": "4dd7ea80aaea4aeeac051cc93c29f3a9",
+  "scheduled": "2027-02-10T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "6dddf1d4d39c4f7685c3b4ac0411d9ea",
+  "request_id": "9f969aa0c7cd438ea50f87f14f2f3957",
+  "scheduled": "2027-02-11T13:00:00+03:00",
+  "link_pending": true
  }
 }
