@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s06q.wav",
+ "duration": 22.6,
+ "surah": 29,
+ "surah_name": "العنكبوت",
+ "from": 49,
+ "to": 49,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 20.05,
+ "verses": [
+  {
+   "n": 49,
+   "text": "بَلۡ هُوَ ءَايَٰتُۢ بَيِّنَٰتٞ فِي صُدُورِ ٱلَّذِينَ أُوتُواْ ٱلۡعِلۡمَۚ وَمَا يَجۡحَدُ بِـَٔايَٰتِنَآ إِلَّا ٱلظَّـٰلِمُونَ"
+  }
+ ],
+ "reference": "سورة العنكبوت: ٤٩",
+ "source_audio": "https://www.youtube.com/watch?v=nTxYrJHALU8",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
