@@ -4,6 +4,10 @@
   "build": {
    "at": "2026-12-28T02:50+03:00",
    "note": "through build"
+  },
+  "qa": {
+   "at": "2026-12-28T03:57+03:00",
+   "note": "sheets viewed, end card rendered; render queued"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/battani-doc"
