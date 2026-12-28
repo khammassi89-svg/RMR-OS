@@ -4,8 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageFilter
 import cv2,numpy as np
 C={i:(1,None) for i in open('artifacts/clips.txt').read().split()}
-C|={'132691':(0,None),'208903':(0,None),'125806':(.5,None),'198073':(20,None),'204023':(10,None,18),'221857':(1,None,14),'267':(1,(.0,.0,.62)),'21536':(15,None),'216233':(2.5,None),'150875':(.2,None),'2154':(0,None)}
-G={'kufa':('kufa',(.36,.1,.64)),'kufa2':('kufa',(.45,.2,.5)),'sirdab':('sirdab',(.02,.02,.96)),'sirdab2':('sirdab',(.3,.42,.55)),'hawan':('hawan',(.02,.02,.96)),'hawan2':('hawan',(.42,.05,.55)),'sahr':('sahr',(.03,.03,.94)),'sahr2':('sahr',(.35,.3,.55)),'mamal':('mamal',(.03,.03,.94)),'mamal2':('mamal',(.42,.2,.55)),'darb':('darb',(.02,.02,.96)),'warraq':('warraq',(.02,.02,.96)),'warraq2':('warraq',(.0,.42,.55)),'maktaba':('maktaba',(.02,.02,.96)),'maktaba2':('maktaba',(.3,.42,.55)),'kitab':('kitab',(.02,.02,.96)),'kitab2':('kitab',(.15,.4,.6)),'waraq':('waraq',(.02,.02,.96)),'waraq2':('waraq',(.0,.05,.6)),'qatra':('qatra',(.02,.02,.96)),'qatra2':('qatra',(.15,.4,.55)),'masahiq':('masahiq',(.2,.35,.65)),'masahiq2':('masahiq',(.44,.42,.5)),'hajar':('hajar',(.02,.02,.96)),'hajar2':('hajar',(.42,.18,.55)),'mizan':('mizan',(.18,.22,.75)),'mizan2':('mizan',(.24,.45,.5)),'furn':('furn',(.02,.02,.96)),'furn2':('furn',(.15,.3,.55)),'ballur':('ballur',(.02,.02,.96)),'ballur2':('ballur',(.08,.1,.55)),'maadin':('maadin',(.08,.1,.8)),'maadin2':('maadin',(.4,.15,.5)),'ramad':('ramad',(.03,.1,.9)),'maksur':('maksur',(.08,.12,.88)),'maksur2':('maksur',(.42,.4,.52)),'tulaytula':('tulaytula',(.02,.02,.96)),'tulaytula2':('tulaytula',(.3,.2,.6))}
+C|={'111802': (1, (0.0, 0.0, 0.5)), '7326': (0.3, None), '230783': (0.3, None), '24176': (1, None), '85522': (2, None, 14), '133548': (6, None, 14), '212502': (1, None), '105940': (1, (0.2, 0.2, 0.75))}
+G={'zuqaq': ('zuqaq', (0.0, 0.0, 1)), 'quyud': ('quyud', (0.0, 0.0, 1)), 'bab': ('bab', (0.0, 0.0, 1)), 'zulma': ('zulma', (0.0, 0.0, 1)), 'qasr': ('qasr', (0.0, 0.0, 1)), 'baghdad': ('baghdad', (0.0, 0.0, 1)), 'dafatir': ('dafatir', (0.0, 0.0, 1)), 'mahbara': ('mahbara', (0.0, 0.0, 1)), 'sura': ('sura', (0.0, 0.0, 1)), 'nial': ('nial', (0.0, 0.0, 1)), 'darb': ('darb', (0.0, 0.0, 1)), 'masjid': ('masjid', (0.0, 0.0, 1)), 'himl': ('himl', (0.0, 0.0, 1)), 'sanaa': ('sanaa', (0.0, 0.0, 1)), 'musnad': ('musnad', (0.0, 0.0, 1)), 'furat': ('furat', (0.0, 0.0, 1)), 'sijn': ('sijn', (0.0, 0.0, 1)), 'siyat': ('siyat', (0.0, 0.0, 1)), 'dawa': ('dawa', (0.0, 0.0, 1)), 'maqbara': ('maqbara', (0.0, 0.0, 1)), 'quyud2': ('quyud', (0.2, 0.25, 0.6)), 'quyud3': ('quyud', (0.05, 0.1, 0.65)), 'bab2': ('bab', (0.2, 0.2, 0.6)), 'baghdad2': ('baghdad', (0.0, 0.3, 0.65)), 'baghdad3': ('baghdad', (0.35, 0.1, 0.62)), 'sura2': ('sura', (0.2, 0.3, 0.6)), 'nial2': ('nial', (0.2, 0.3, 0.6)), 'dafatir2': ('dafatir', (0.2, 0.25, 0.6)), 'musnad2': ('musnad', (0.2, 0.2, 0.6)), 'musnad3': ('musnad', (0.0, 0.1, 0.65)), 'mahbara2': ('mahbara', (0.2, 0.25, 0.6)), 'masjid2': ('masjid', (0.2, 0.1, 0.62)), 'masjid3': ('masjid', (0.0, 0.3, 0.65)), 'qasr2': ('qasr', (0.2, 0.2, 0.6)), 'qasr3': ('qasr', (0.0, 0.1, 0.62)), 'qasr4': ('qasr', (0.35, 0.2, 0.62)), 'darb2': ('darb', (0.2, 0.1, 0.62)), 'furat2': ('furat', (0.0, 0.3, 0.65)), 'sijn2': ('sijn', (0.2, 0.2, 0.62)), 'zuqaq2': ('zuqaq', (0.2, 0.2, 0.6)), 'siyat2': ('siyat', (0.2, 0.25, 0.6)), 'zulma2': ('zulma', (0.2, 0.2, 0.6)), 'dawa2': ('dawa', (0.2, 0.25, 0.6)), 'maqbara2': ('maqbara', (0.0, 0.05, 0.65))}
 Q={n:(None,[]) for n in G}
 PH={}
 D=['in','right','out','left']
@@ -43,7 +43,7 @@ FIX={}
 PAT={}
 AFIX={}
 APAT={}
-LAT={}   # no Latin-looking marks
+LAT={}
 COINS=[(.40,.50,.72,.80)]
 def rough(im):   # a pitted brown stone in place of the smooth egg shape
     a=np.array(im).astype(np.float32);H,W=a.shape[:2];hsv=cv2.cvtColor(np.array(im),cv2.COLOR_RGB2HSV);m=np.zeros((H,W),np.float32);cv2.ellipse(m,(int(.53*W),int(.535*H)),(int(.128*W),int(.145*H)),4,0,360,1,-1)
