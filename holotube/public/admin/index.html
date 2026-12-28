@@ -13,6 +13,8 @@
   <button id="save" class="main" disabled>Saved</button>
 </header>
 <p id="message" role="status"></p>
+<p id="no-key" class="notice" hidden>The Google key is missing, so the host cannot talk yet. Add <b>GEMINI_API_KEY</b> in the settings of your hosting service.</p>
+<p id="temporary" class="notice" hidden>Free hosting forgets changes when it restarts. After saving, <a href="/api/admin/config.json">download a copy</a> so it can be built into the app.</p>
 <main>
   <form id="form">
     <section>

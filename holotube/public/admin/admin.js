@@ -164,5 +164,7 @@ api('config').then((r) => {
   ({ config, avatars } = r);
   $('voices').replaceChildren(...r.voices.map((v) => new Option(v)));
   $('open-display').href = r.displayPath;
+  $('no-key').hidden = !r.noKey;
+  $('temporary').hidden = !r.temporary;
   show();
 }).catch((e) => say(e.message));

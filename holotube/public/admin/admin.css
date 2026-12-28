@@ -24,6 +24,9 @@ header .main:disabled { background: transparent; border-color: #ffffff55; color:
 :focus-visible, .button:focus-within { outline: 3px solid #f2a33a; outline-offset: 2px; }
 #message:empty { display: none; }
 #message { margin: 0; max-width: none; padding: 10px max(4vw, 16px); background: #ffdfd6; color: #7a1d06; }
+[hidden] { display: none !important; }
+.notice { margin: 0; max-width: none; padding: 10px max(4vw, 16px); background: #fff1cc; color: #533a00; border-bottom: 1px solid #e6cf8f; }
+.notice a { color: inherit; font-weight: 600; }
 #media { list-style: none; margin: 0 0 14px; padding: 0; }
 #media li { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
 #media video, #media img { width: 130px; height: 80px; object-fit: contain; background: #000; border-radius: 4px; }

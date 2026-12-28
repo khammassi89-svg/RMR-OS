@@ -33,7 +33,14 @@ on [Render](https://render.com):
 4. Choose **Apply**. After a few minutes the service has an address such as `https://hologram-host.onrender.com`.
    The admin page is at `/admin/`; Render shows the `DISPLAY_KEY` it made under **Environment**.
 
-The Google project needs credit (AI Studio > Billing), otherwise the host cannot speak. Any other service that runs a Docker container with
+This is the **free** plan. It has no permanent storage, so changes made in the admin page last until the next restart: download a copy there
+and put it in `content/` (see `content/README.md`). `render.yaml` says what to change for permanent storage. The free server sleeps
+after 15 minutes without a visitor and needs about a minute to wake; the tube keeps it awake while it is on.
+
+Google key: a key from an AI Studio project **without billing** is free, with limits that suit one tube. A project with prepaid billing
+stops working when its credit is used up. On the free tier Google may use the conversations to improve its products; on the paid tier it does not.
+
+Any other service that runs a Docker container with
 a permanent disk at `/data` works too: build `Dockerfile` and set the same three values.
 
 ## 3. Install on the tube
@@ -74,7 +81,7 @@ exhibition where you can. The specification warns against plugging parts into th
 
 Camera pictures are checked on the tube and never leave it. During a conversation the guest's voice goes
 through your server to Google Gemini. This app stores no audio, pictures or transcripts. Put a small notice on the stand
-saying that guests talk to an AI.
+saying that guests talk to an AI, and with a free Google key also that Google may use what they say to improve its products.
 
 ## Settings
 

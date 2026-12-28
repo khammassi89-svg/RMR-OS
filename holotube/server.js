@@ -20,11 +20,11 @@ const same = (a, b) => {
 };
 
 export function createServer(env = process.env) {
-  for (const k of ['GEMINI_API_KEY', 'ADMIN_PASSWORD', 'DISPLAY_KEY']) {
-    if (!env[k]) throw new Error(`${k} is not set. Copy .env.example to .env and fill it in.`);
-  }
-  const store = openStore(path.resolve(root, env.DATA_DIR || 'data'));
-  const apiKey = env.GEMINI_API_KEY;
+  if (!env.DISPLAY_KEY) throw new Error('DISPLAY_KEY is not set. Copy .env.example to .env and fill it in.');
+  // The two secrets only the owner knows may follow later: until then the admin page stays shut and the host cannot talk.
+  for (const k of ['GEMINI_API_KEY', 'ADMIN_PASSWORD']) if (!env[k]) console.warn(`${k} is not set yet.`);
+  const store = openStore(path.resolve(root, env.DATA_DIR || 'data'), env.CONTENT_DIR || path.join(root, 'content'));
+  const apiKey = env.GEMINI_API_KEY || '';
   const textModel = env.TEXT_MODEL || 'gemini-3.8-flash';
   const liveModel = env.LIVE_MODEL || 'gemini-4-live';
   const app = express();
@@ -47,6 +47,7 @@ export function createServer(env = process.env) {
 
   const admin = express.Router();
   admin.use((req, res, next) => {
+    if (!env.ADMIN_PASSWORD) return res.status(503).send('Set ADMIN_PASSWORD in the settings of your hosting service first.');
     const [, b64 = ''] = (req.headers.authorization ?? '').split(' ');
     const pass = Buffer.from(b64, 'base64').toString().split(':').slice(1).join(':');
     if (same(pass, env.ADMIN_PASSWORD)) return next();
@@ -61,7 +62,9 @@ export function createServer(env = process.env) {
   admin.use('/admin', express.static(path.join(root, 'public/admin')));
 
   admin.get('/api/admin/config', (_q, res) =>
-    res.json({ config: store.get(), voices: VOICES, avatars: AVATARS, displayPath: `/display/?key=${encodeURIComponent(env.DISPLAY_KEY)}` }));
+    res.json({ config: store.get(), voices: VOICES, avatars: AVATARS, temporary: env.TEMPORARY_STORAGE === '1', noKey: !apiKey, displayPath: `/display/?key=${encodeURIComponent(env.DISPLAY_KEY)}` }));
+
+  admin.get('/api/admin/config.json', (_q, res) => res.attachment('config.json').send(JSON.stringify(store.get(), null, 2)));
 
   admin.put('/api/admin/config', express.json({ limit: '2mb' }), (req, res) => {
     if (req.body?.rev && req.body.rev !== store.get().rev) {

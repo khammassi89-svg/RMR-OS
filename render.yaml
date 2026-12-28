@@ -1,9 +1,11 @@
-# One-click setup on render.com: https://render.com/docs/infrastructure-as-code
+# Free setup on render.com: https://render.com/docs/blueprint-spec
+# The free plan has no permanent disk. Content comes from holotube/content; changes made in the admin page last until the next restart.
+# For permanent storage: plan starter, remove TEMPORARY_STORAGE, and add  disk: { name: data, mountPath: /data, sizeGB: 5 }
 services:
   - type: web
     name: hologram-host
     runtime: docker
-    plan: starter
+    plan: free
     region: frankfurt # nearest Render region to the Gulf
     branch: claude/blissful-heisenberg-whjvb5
     dockerfilePath: ./holotube/Dockerfile
@@ -12,10 +14,6 @@ services:
     buildFilter:
       paths:
         - holotube/**
-    disk:
-      name: data # your text, videos and settings
-      mountPath: /data
-      sizeGB: 5
     envVars:
       - key: GEMINI_API_KEY
         sync: false # Render asks for it
@@ -23,3 +21,5 @@ services:
         sync: false # choose one; it opens the admin page
       - key: DISPLAY_KEY
         generateValue: true
+      - key: TEMPORARY_STORAGE
+        value: "1"

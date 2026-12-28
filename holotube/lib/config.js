@@ -85,10 +85,12 @@ export function cleanConfig(input = {}) {
   };
 }
 
-export function openStore(dir) {
+/** `seed` is a folder with a config.json and media, copied in while the data folder is still empty. */
+export function openStore(dir, seed) {
   const file = path.join(dir, 'config.json');
   const mediaDir = path.join(dir, 'media');
   fs.mkdirSync(mediaDir, { recursive: true });
+  if (seed && !fs.existsSync(file) && fs.existsSync(path.join(seed, 'config.json'))) fs.cpSync(seed, dir, { recursive: true });
   let config = cleanConfig(fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : DEFAULTS);
   return {
     mediaDir,

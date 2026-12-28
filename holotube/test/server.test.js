@@ -7,7 +7,7 @@ import path from 'node:path';
 import { once } from 'node:events';
 import WebSocket from 'ws';
 import { createServer } from '../server.js';
-import { AVATARS, cleanConfig } from '../lib/config.js';
+import { AVATARS, cleanConfig, openStore } from '../lib/config.js';
 import { mockLive } from './mock-live.js';
 
 const auth = { authorization: 'Basic ' + Buffer.from('admin:pw').toString('base64') };
@@ -158,4 +158,29 @@ test('an old admin tab cannot overwrite newer changes', async (t) => {
   assert.equal((await put({ ...config, knowledge: 'new' })).status, 200);
   assert.equal((await put({ ...config, company: 'Acme' })).status, 409);
   assert.equal((await (await fetch(`${base}/api/admin/config`, { headers: auth })).json()).config.knowledge, 'new');
+});
+
+test('starts without the owner\'s secrets, and stays shut until they are set', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holo-'));
+  const server = createServer({ DISPLAY_KEY: 'dk', DATA_DIR: dir });
+  server.listen(0);
+  await once(server, 'listening');
+  t.after(() => { server.close(); fs.rmSync(dir, { recursive: true }); });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  assert.equal((await fetch(`${base}/healthz`)).status, 200);
+  const empty = { headers: { authorization: 'Basic ' + Buffer.from('admin:').toString('base64') } };
+  for (const p of ['/admin/', '/api/admin/config', '/api/admin/config.json']) assert.equal((await fetch(base + p, empty)).status, 503, p);
+});
+
+test('content shipped with the app fills an empty data folder, and never replaces saved settings', (t) => {
+  const seed = fs.mkdtempSync(path.join(os.tmpdir(), 'seed-')), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holo-'));
+  t.after(() => [seed, dir].forEach((d) => fs.rmSync(d, { recursive: true })));
+  fs.mkdirSync(path.join(seed, 'media'));
+  fs.writeFileSync(path.join(seed, 'media', 'demo-1.mp4'), 'x');
+  fs.writeFileSync(path.join(seed, 'config.json'), JSON.stringify({ company: 'Shipped', media }));
+  const store = openStore(dir, seed);
+  assert.equal(store.get().company, 'Shipped');
+  assert.ok(fs.existsSync(path.join(store.mediaDir, 'demo-1.mp4')));
+  store.save({ ...store.get(), company: 'Edited' });
+  assert.equal(openStore(dir, seed).get().company, 'Edited');
 });
