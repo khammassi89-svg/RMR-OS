@@ -12,6 +12,10 @@
   "qa": {
    "at": "2026-12-28T05:12+03:00",
    "note": "0 errors, sheets viewed, approved; render queued"
+  },
+  "renders": {
+   "at": "2026-12-28T08:49+03:00",
+   "note": "Facebook scheduled, YouTube upload 11:30 Mecca; vertical rendering"
   }
  },
  "project_dir": "/home/user/OpenMontage/projects/majid-doc"
