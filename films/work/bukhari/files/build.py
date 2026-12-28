@@ -20,7 +20,7 @@ AUD = {s["id"]: dur(os.path.join(HF, "assets/audio", s["id"] + ".wav")) for s in
 PTS = json.load(open(os.path.join(ROOT, "artifacts/map_points.json")))
 LBL = {'bukhara': ('بخارى', ''), 'samarkand': ('سمرقند', ''), 'baghdad': ('بغداد', ''), 'basra': ('البصرة', ''), 'makkah': ('مكة', ''), 'dimashq': ('دمشق', ''), 'misr': ('مصر', ''), 'kufa': ('الكوفة', '')}
 RIGHT = set()
-LABEL_ABOVE = {'misr', 'samarkand', 'makkah', 'basra'}
+LABEL_ABOVE = {'basra', 'samarkand', 'makkah', 'misr'}
 
 # ---------- shot plan ----------
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
@@ -33,13 +33,13 @@ PLAN = {
  "s03q": [("v", "p78883", 14), ("v", "p157137", 14), ("v", "p5747", 14)],
  "s04": [("v", "ai_kuttab", 5), ("v", "ai_bukhara2", 5, "@وكان"), ("v", "ai_dafatir2", 5, "@فأخطأ"), ("v", "ai_sunduq2", 5, "@دخل"), ("v", "ai_fina_b", 5, "@خرج"), ("v", "ai_kuttab2", 5, "@القلم")],
  "s05": [("v", "p57", 5), ("m", [("bukhara", None, 1.7), ("makkah", "bukhara", 1.9)], 5, "@إلى"), ("v", "ai_rihal", 5, "@وبقي"), ("v", "ai_madina", 5, "@المدينة"), ("v", "ai_katib", 5, "@يصنّف"), ("v", "p29238", 5, "@الليالي"), ("v", "ai_katib2", 5, "@يحفظ")],
- "s06": [("v", "p81700", 5), ("m", [("makkah", None, 1.9), ("basra", "makkah", 1.9)], 5, "@بالحجاز"), ("m", [("dimashq", "basra", 1.9), ("misr", "dimashq", 1.9)], 5, "@والشام"), ("m", [("kufa", None, 2.4), ("baghdad", "kufa", 2.4)], 5, "@يحصي"), ("v", "ai_rihal2", 5, "@ولقي"), ("v", "p329281", 5, "@نفد"), ("v", "p110253", 5, "@نبات"), ("v", "ai_tariq", 5, "@اليوم"), ("v", "ai_surra", 5, "@فناوله")],
+ "s06": [("v", "p81700", 5), ("m", [("makkah", None, 1.9), ("basra", "makkah", 1.9)], 5, "@بالحجاز"), ("m", [("dimashq", "basra", 1.9), ("misr", "dimashq", 1.9)], 5, "@والشام"), ("m", [("kufa", None, 2.4), ("baghdad", "kufa", 2.4)], 5, "@يحصي"), ("v", "ai_majlis3_b", 5, "@ولقي"), ("v", "p329281", 5, "@نفد"), ("v", "p110253", 5, "@نبات"), ("v", "ai_tariq", 5, "@اليوم"), ("v", "ai_surra", 5, "@فناوله")],
  "s07": [("v", "ai_basra", 5), ("v", "ai_masjid2", 5, "@وأصحابه"), ("v", "ai_basra2", 5, "@فلمّا"), ("v", "ai_dafatir_b", 5, "@فأخرجوا"), ("v", "ai_majlis_b", 5, "@فقرأها"), ("v", "ai_katib_b", 5, "@يصحّحون"), ("v", "p135447", 5, "@سألهم")],
- "s08": [("v", "ai_masjid_b", 5), ("v", "ai_majlis2_b", 5, "@فرغ"), ("tac", "isnad", 5, "@التفت"), ("v", "ai_raff2", 5, "@وحكى"), ("v", "ai_kitab_b", 5, "@فأقرّ")],
+ "s08": [("v", "ai_masjid_b", 5), ("v", "ai_majlis2_b", 5, "@فرغ"), ("tac", "isnad", 5, "@وهو"), ("v", "ai_raff2", 5, "@وحكى"), ("v", "ai_kitab_b", 5, "@فأقرّ")],
  "s09": [("v", "ai_rihal_b", 5), ("v", "ai_ghurfa2_b", 5, "@ويبيتان"), ("v", "ai_siraj", 5, "@فيراه"), ("v", "p105828", 5, "@يقدح"), ("v", "ai_katib2_b", 5, "@ويراجع"), ("v", "ai_fina2_b", 5, "@وسأله"), ("v", "ai_sunduq_b", 5, "@لا")],
  "s10": [("v", "ai_masjid2_b", 5), ("v", "ai_majlis3", 5, "@لو"), ("v", "ai_dafatir2_b", 5, "@واختار"), ("v", "p228960", 5, "@وقال"), ("v", "ai_raff_b", 5, "@وترك")],
- "s11": [("v", "p116406", 5), ("v", "ai_surra2", 5, "@يستقبلونه"), ("v", "ai_qala", 5, "@وأرسل"), ("v", "ai_qala2", 5, "@فقال"), ("v", "ai_masjid3", 5, "@فليحضر"), ("v", "ai_tariq2", 5, "@وأُخرج"), ("v", "ai_tariq_b", 5, "@كيف")],
- "s12": [("v", "ai_qarya", 5), ("m", [("bukhara", None, 2.0), ("samarkand", "bukhara", 2.4)], 5, "@قرب"), ("v", "ai_ghurfa_b", 5, "@وسمعه"), ("v", "ai_siraj2", 5, "@اللهم"), ("v", "ai_qarya2", 5, "@فما"), ("v", "ai_qabr", 5, "@ليلة")],
+ "s11": [("v", "ai_bukhara_b", 5), ("v", "ai_surra2", 5, "@يستقبلونه"), ("v", "ai_qala", 5, "@وأرسل"), ("v", "ai_qala2", 5, "@فقال"), ("v", "ai_masjid3", 5, "@فليحضر"), ("v", "ai_tariq2", 5, "@وأُخرج"), ("v", "ai_tariq_b", 5, "@كيف")],
+ "s12": [("v", "ai_qarya", 5), ("m", [("samarkand", None, 2.4)], 5, "@قرب"), ("v", "ai_ghurfa_b", 5, "@وسمعه"), ("v", "ai_siraj2", 5, "@اللهم"), ("v", "ai_qarya2", 5, "@فما"), ("v", "ai_qabr", 5, "@ليلة")],
  "s13": [("v", "ai_raff2_b", 5), ("v", "ai_kitab2_b", 5, "@واليوم"), ("v", "ai_tariq2_b", 5, "@أخرجوه"), ("v", "ai_bukhara3", 5, "@اسم"), ("v", "ai_kuttab_b", 5, "@وكان"), ("v", "ai_kuttab2_b", 5, "@لشيخه")],
 }
 
@@ -275,7 +275,7 @@ tw += [f'tl.fromTo("#title .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}
 # quote cards: (section, start offset in narration, end offset, text, source)
 # (section, cue word where the card starts (or seconds), end seconds or None, text, source)
 QUOTES = [
-    ('s09', 'أعلم', 24, '«لا أعلم شيئًا أنفع للحفظ من نهمة الرجل، ومداومة النظر»', 'البخاري · سير أعلام النبلاء'),
+    ('s09', 'أعلم', 29.9, '«لا أعلم شيئًا أنفع للحفظ من نهمة الرجل، ومداومة النظر»', 'البخاري · سير أعلام النبلاء'),
     ('s10', 'وضعت', 'وترك', '«ما وضعت في كتابي الصحيح حديثًا إلا اغتسلت قبل ذلك، وصلّيت ركعتين»', 'البخاري · سير أعلام النبلاء'),
     ('s11', 'أذلّ', 'أراده', '«أنا لا أذلّ العلم، ولا أحمله إلى أبواب الناس»', 'البخاري · سير أعلام النبلاء'),
 ]
