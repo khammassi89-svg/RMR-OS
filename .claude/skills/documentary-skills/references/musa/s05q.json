@@ -1,0 +1,36 @@
+{
+ "out": "hf/assets/audio/s05q.wav",
+ "duration": 23.0,
+ "surah": 88,
+ "surah_name": "الغاشية",
+ "from": 17,
+ "to": 20,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 20.45,
+ "verses": [
+  {
+   "n": 17,
+   "text": "أَفَلَا يَنظُرُونَ إِلَى ٱلۡإِبِلِ كَيۡفَ خُلِقَتۡ"
+  },
+  {
+   "n": 18,
+   "text": "وَإِلَى ٱلسَّمَآءِ كَيۡفَ رُفِعَتۡ"
+  },
+  {
+   "n": 19,
+   "text": "وَإِلَى ٱلۡجِبَالِ كَيۡفَ نُصِبَتۡ"
+  },
+  {
+   "n": 20,
+   "text": "وَإِلَى ٱلۡأَرۡضِ كَيۡفَ سُطِحَتۡ"
+  }
+ ],
+ "reference": "سورة الغاشية: ١٧–٢٠",
+ "source_audio": "https://www.youtube.com/watch?v=lqx5BY_wiY0",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
