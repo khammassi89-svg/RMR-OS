@@ -228,8 +228,10 @@ function showMedia(item, { attract = false } = {}) {
   currentMedia = { ...item, attract, playing: isVideo && !attract };
   video.hidden = !isVideo;
   image.hidden = isVideo;
-  $('media').hidden = false;
-  const fit = (w, h) => {
+  const shown = currentMedia;
+  const fit = (w, h) => { // called once the file is ready, so no empty box covers the host
+    if (shown !== currentMedia) return;
+    $('media').hidden = false;
     stage.classList.toggle('tall-media', h > w);
     stage.classList.toggle('with-media', h <= w);
   };
