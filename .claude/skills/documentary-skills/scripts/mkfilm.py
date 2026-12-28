@@ -20,6 +20,8 @@ clips=[v[1:] for v in V if v[0]=='p' and v[1].isdigit()];open('artifacts/clips.t
 json.dump({**{n:.5 for n in V if n[:2]=='ai'},**F.FOCUS},open('artifacts/focus.json','w'))
 keep=[l for l in open('artifacts/pixabay.tsv') if l.split('\t')[1] in clips+['id']];open('artifacts/pixabay.tsv','w').writelines(keep)
 assert len(keep)==len(clips)+1,(len(keep),clips)
+for m in re.finditer(r'p(\d+)/(\d+)',' '.join(F.P.values())):   # long shots (verse cards) need more than the default 10 s
+    if int(m[2])>=10:c=F.CLIPS.get(m[1],(1,None));F.CLIPS[m[1]]=(*c[:2],18 if len(c)<3 else c[2])
 t=open('/home/user/OpenMontage/projects/jabir-doc/prep.py').read()
 t=re.sub(r'^C\|=.*$',lambda m:f'C|={F.CLIPS!r}',t,count=1,flags=re.M);t=re.sub(r'^G=.*$',lambda m:f'G={F.G!r}',t,count=1,flags=re.M)
 for k in('LAT','APAT'):t=re.sub(rf'^{k}=.*$',f'{k}={{}}',t,flags=re.M)
