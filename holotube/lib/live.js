@@ -77,7 +77,7 @@ export function bridge(tube, { config, apiKey, model, sampleRate, url = LIVE_URL
         tell({ type: 'ready' });
         if (!greeted) {
           greeted = true;
-          direct(`A guest has just walked up to you. ${config.host.greeting} Keep it to two short sentences.`);
+          direct(`A guest has just walked up to you. ${config.host.greeting} Speak ${config.host.languages.split(',')[0].trim()}, unless told otherwise here. Keep it to two short sentences.`);
         }
       }
       if (m.sessionResumptionUpdate?.resumable) handle = m.sessionResumptionUpdate.newHandle;
