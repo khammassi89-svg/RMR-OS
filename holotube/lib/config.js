@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { unpack } from './pack.js';
+import { partsIn, unpack } from './pack.js';
 
 export const VOICES = ['Aoede', 'Charon', 'Fenrir', 'Kore', 'Leda', 'Orus', 'Puck', 'Zephyr'];
 
@@ -56,7 +56,7 @@ export function cleanConfig(input = {}) {
   const preset = AVATARS.find((a) => a.id === h.avatar) ?? AVATARS[0];
   const media = (Array.isArray(input.media) ? input.media : [])
     .filter((m) => m && /^[a-z0-9-]{1,40}$/.test(m.id) && /^[a-z0-9-]+\.[a-z0-9]+$/.test(m.file))
-    .slice(0, 100)
+    .slice(0, 300)
     .map((m) => ({
       id: m.id,
       file: m.file,
@@ -116,7 +116,7 @@ function cleanAnswers(input, media) {
   return { on: Boolean(a.on && welcome.length && sorry.length), categories, items, offTopic: list(a.offTopic).map((q) => str(q, 200)).filter(Boolean).slice(0, 500), welcome, sorry };
 }
 
-/** `seed` is a folder with a config.json and media, or an encrypted content.pack, copied in while the data folder is still empty. */
+/** `seed` is a folder with a config.json and media, or encrypted content*.pack files, copied in while the data folder is still empty. */
 export function openStore(dir, seed, key) {
   const file = path.join(dir, 'config.json');
   const mediaDir = path.join(dir, 'media');
@@ -126,7 +126,7 @@ export function openStore(dir, seed, key) {
     if (fs.existsSync(path.join(seed, 'config.json'))) fs.cpSync(seed, dir, { recursive: true });
     else if (fs.existsSync(packed) && key) {
       // A wrong key must not keep the server, and with it the admin page, from starting.
-      try { unpack(packed, key, dir); } catch (e) { console.error('[content] content.pack could not be opened:', e.message); }
+      try { for (const part of partsIn(seed)) unpack(part, key, dir); } catch (e) { console.error('[content] content.pack could not be opened:', e.message); }
     } else if (fs.existsSync(packed)) console.error('[content] CONTENT_KEY is not set, so content.pack stays closed');
   }
   let config = cleanConfig(fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : DEFAULTS);

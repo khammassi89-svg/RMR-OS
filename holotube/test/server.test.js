@@ -195,13 +195,18 @@ test('encrypted content opens with its key only, and a wrong key does not stop t
   t.after(() => [seed, src, a, b, c].forEach((d) => fs.rmSync(d, { recursive: true })));
   fs.mkdirSync(path.join(src, 'media'));
   fs.writeFileSync(path.join(src, 'media', 'demo-1.mp4'), 'x');
-  fs.writeFileSync(path.join(src, 'config.json'), JSON.stringify({ company: 'Secret Co', media }));
-  const key = 'ab'.repeat(32), packed = pack(src, key);
-  assert.ok(!packed.includes('Secret Co'));
-  fs.writeFileSync(path.join(seed, 'content.pack'), packed);
+  fs.writeFileSync(path.join(src, 'media', 'demo-2.mp4'), 'y');
+  fs.writeFileSync(path.join(src, 'config.json'), JSON.stringify({ company: 'Secret Co', media: [...media, { ...media[0], id: 'demo-2', file: 'demo-2.mp4' }] }));
+  const key = 'ab'.repeat(32), parts = [...pack(src, key, 1)];
+  assert.deepEqual(parts.map(([name]) => name), ['content.pack', 'content-2.pack']);
+  for (const [name, body] of parts) {
+    assert.ok(!body.includes('Secret Co'));
+    fs.writeFileSync(path.join(seed, name), body);
+  }
   const store = openStore(a, seed, key);
   assert.equal(store.get().company, 'Secret Co');
   assert.equal(fs.readFileSync(path.join(store.mediaDir, 'demo-1.mp4'), 'utf8'), 'x');
+  assert.equal(fs.readFileSync(path.join(store.mediaDir, 'demo-2.mp4'), 'utf8'), 'y');
   assert.equal(openStore(b, seed, 'cd'.repeat(32)).get().company, '');
   assert.equal(openStore(c, seed).get().company, '');
 });
