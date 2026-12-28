@@ -1,0 +1,25 @@
+# One-click setup on render.com: https://render.com/docs/infrastructure-as-code
+services:
+  - type: web
+    name: hologram-host
+    runtime: docker
+    plan: starter
+    region: frankfurt # nearest Render region to the Gulf
+    branch: claude/blissful-heisenberg-whjvb5
+    dockerfilePath: ./holotube/Dockerfile
+    dockerContext: ./holotube
+    healthCheckPath: /healthz
+    buildFilter:
+      paths:
+        - holotube/**
+    disk:
+      name: data # your text, videos and settings
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # Render asks for it
+      - key: ADMIN_PASSWORD
+        sync: false # choose one; it opens the admin page
+      - key: DISPLAY_KEY
+        generateValue: true

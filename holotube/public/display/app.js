@@ -1,5 +1,4 @@
-import { TalkingHead } from 'talkinghead';
-import { HeadAudio } from 'headaudio';
+import { openHost } from './host.js';
 import { watchGuests } from './presence.js';
 
 window.hostLoaded = true;
@@ -9,7 +8,7 @@ const params = new URLSearchParams(location.search);
 const key = params.get('key') ?? '';
 const stage = $('stage'), video = $('video'), image = $('image');
 
-let config, head, audio, socket;
+let config, host, audio, socket;
 let state = 'idle';          // idle -> talking -> waiting (for this guest to leave) -> idle
 let ready = false;           // the AI connection can hear us
 let speaking = false;        // the avatar's voice is playing
@@ -38,49 +37,6 @@ function layout() {
   if (w > h) w = Math.round((h * 9) / 16); // a normal computer screen: show a tube-shaped preview
   stage.style.cssText = `width:${w}px;height:${h}px;transform:translate(-50%,-50%) rotate(${rotation}deg);--w:${w}px`;
   document.documentElement.style.setProperty('--bg', background);
-  return h;
-}
-
-async function loadAvatar(stageHeight) {
-  head = new TalkingHead($('avatar'), {
-    audioCtx: audio,
-    lipsyncModules: ['en'],
-    lipsyncLang: 'en',
-    cameraView: 'full',
-    cameraDistance: -1.0, // fill the height of the tube
-    cameraY: 0.045,
-    cameraRotateEnable: false,
-    // 1920 lines is sharp at life size and keeps the tube's graphics chip smooth.
-    modelPixelRatio: Math.min(1, 1920 / (stageHeight * devicePixelRatio)),
-    lightAmbientIntensity: 0.6,
-    lightDirectColor: 0xffffff,
-    lightDirectIntensity: 11,
-    lightDirectPhi: 0.9,
-    lightDirectTheta: 1.1,
-    avatarIdleEyeContact: 0.5,
-    avatarSpeakingEyeContact: 0.8,
-  });
-  await head.showAvatar({
-    url: config.host.avatarUrl,
-    body: config.host.avatarBody,
-    avatarMood: 'happy',
-    baseline: { headRotateX: -0.01, eyeBlinkLeft: 0.05, eyeBlinkRight: 0.05 },
-  });
-
-  await head.streamStart({ sampleRate: VOICE_RATE }, null, onVoiceEnd);
-
-  // Lips follow the sound itself, so every language works.
-  await audio.audioWorklet.addModule('/lib/headaudio/headworklet.min.mjs');
-  const lips = new HeadAudio(audio, { parameterData: { vadGateActiveDb: -40, vadGateInactiveDb: -60 } });
-  await lips.loadModel('/lib/headaudio/model-en-mixed.bin');
-  head.audioStreamGainNode.connect(lips);
-  const delay = new DelayNode(audio, { delayTime: 0.1 }); // time the lip detection needs
-  head.audioStreamGainNode.disconnect(head.audioReverbNode);
-  head.audioStreamGainNode.connect(delay).connect(head.audioReverbNode);
-  lips.onvalue = (name, value) => {
-    if (head.mtAvatar[name]) Object.assign(head.mtAvatar[name], { newvalue: value, needsUpdate: true });
-  };
-  head.opt.update = lips.update.bind(lips);
 }
 
 async function openMic() {
@@ -126,8 +82,7 @@ function startTalking() {
   problem = '';
   lastActive = now();
   hideMedia();
-  head.makeEyeContact(8000);
-  head.playGesture('handup', 2, true);
+  host.greet();
   const ws = (socket = new WebSocket(`${location.origin.replace('http', 'ws')}/live?key=${encodeURIComponent(key)}&rate=${audio.sampleRate}`));
   ws.binaryType = 'arraybuffer';
   ws.onmessage = ({ data }) => {
@@ -174,16 +129,15 @@ function onVoice(buffer) {
     turnClosed = false;
     voiceStart = now();
     voiceSeconds = 0;
-    head.makeEyeContact(6000);
   }
   voiceSeconds += buffer.byteLength / 2 / VOICE_RATE;
-  head.streamAudio({ audio: buffer });
+  host.say(buffer);
 }
 
 function closeTurn() {
   if (!speaking || turnClosed) return;
   turnClosed = true;
-  head.streamNotifyEnd();
+  host.endOfTurn();
 }
 
 function onVoiceEnd() {
@@ -196,7 +150,7 @@ function onVoiceEnd() {
 }
 
 function silence() {
-  if (speaking) head.streamInterrupt();
+  host.stop();
   speaking = false;
   clearCaption();
 }
@@ -332,7 +286,7 @@ function toggleDebug() {
 
 async function main() {
   config = await getConfig();
-  const height = layout();
+  layout();
   addEventListener('resize', layout);
   audio = new AudioContext({ sampleRate: VOICE_RATE, latencyHint: 'interactive' });
   if (audio.state !== 'running') {
@@ -346,7 +300,7 @@ async function main() {
     }
   }
   $('notice').textContent = 'Loading…';
-  await loadAvatar(height);
+  host = await openHost({ canvas: $('avatar'), audio, url: `/avatars/${config.host.avatar}`, sampleRate: VOICE_RATE, onVoiceEnd });
   $('notice').textContent = '';
 
   await openMic().catch((e) => deviceFailed(`Microphone: ${e.message}`));
@@ -377,7 +331,7 @@ async function main() {
     const fresh = await getConfig().catch(() => null);
     if (fresh && fresh.rev !== config.rev && state === 'idle') location.reload();
   }, 20_000);
-  window.holotube = { get state() { return { state, ready, speaking, micOpen, media: currentMedia?.id, distance, problem: deviceProblem || problem }; }, get head() { return head; } };
+  window.holotube = { get state() { return { state, ready, speaking, micOpen, media: currentMedia?.id, distance, problem: deviceProblem || problem }; }, get host() { return host; } };
 }
 
 main().catch((e) => {

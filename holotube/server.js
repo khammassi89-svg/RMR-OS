@@ -11,7 +11,7 @@ import { bridge } from './lib/live.js';
 import { rehearse, readBrochure } from './lib/gemini.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const TYPES = { mp4: 'video', webm: 'video', jpg: 'image', jpeg: 'image', png: 'image', webp: 'image', glb: 'avatar' };
+const TYPES = { mp4: 'video', webm: 'video', jpg: 'image', jpeg: 'image', png: 'image', webp: 'image' };
 const MAX_UPLOAD = 1024 ** 3; // 1 GB
 
 const same = (a, b) => {
@@ -31,8 +31,6 @@ export function createServer(env = process.env) {
   app.disable('x-powered-by');
 
   const lib = (p) => express.static(path.join(root, 'node_modules', p), { maxAge: '1d' });
-  app.use('/lib/three', lib('three'));
-  app.use('/lib/talkinghead', lib('@met4citizen/talkinghead/modules'));
   app.use('/lib/headaudio', lib('@met4citizen/headaudio/dist'));
   app.use('/lib/face', lib('@mediapipe/face_detection'));
   app.use('/avatars', express.static(path.join(root, 'public/avatars'), { maxAge: '1d' }));
@@ -74,7 +72,7 @@ export function createServer(env = process.env) {
 
   admin.put('/api/admin/media/:name', async (req, res) => {
     const ext = path.extname(req.params.name).slice(1).toLowerCase();
-    if (!TYPES[ext]) return res.status(400).json({ error: 'Use MP4 or WebM video, JPG, PNG or WebP pictures, or a GLB avatar' });
+    if (!TYPES[ext]) return res.status(400).json({ error: 'Use MP4 or WebM video, or JPG, PNG or WebP pictures' });
     const base = path.basename(req.params.name, path.extname(req.params.name)).toLowerCase()
       .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || TYPES[ext];
     const id = `${base}-${crypto.randomBytes(3).toString('hex')}`;

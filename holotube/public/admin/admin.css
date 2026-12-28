@@ -44,4 +44,3 @@ aside { position: sticky; top: 90px; align-self: start; }
 .avatar input { position: absolute; left: 8px; top: 8px; width: 20px; height: 20px; min-height: 0; margin: 0; }
 .avatar:has(:checked) { border-color: var(--go); box-shadow: 0 0 0 2px var(--go); }
 .avatar:focus-within { outline: 3px solid #f2a33a; outline-offset: 2px; }
-#own-body { margin: 0; } #own-body[hidden] { display: none; }

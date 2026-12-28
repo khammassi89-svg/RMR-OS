@@ -7,17 +7,13 @@
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
 { "imports": {
-  "three": "/lib/three/build/three.module.js",
-  "three/addons/": "/lib/three/examples/jsm/",
-  "talkinghead": "/lib/talkinghead/talkinghead.mjs",
   "headaudio": "/lib/headaudio/headaudio.min.mjs"
 } }
 </script>
 </head>
 <body>
 <div id="stage">
-  <div id="floor"></div>
-  <div id="avatar"></div>
+  <canvas id="avatar"></canvas>
   <div id="media" hidden><video id="video" playsinline></video><img id="image" alt=""></div>
   <div id="caption" dir="auto"></div>
   <div id="status" data-state="idle"><i></i><i></i><i></i></div>

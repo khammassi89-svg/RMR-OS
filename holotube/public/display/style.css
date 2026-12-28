@@ -6,11 +6,11 @@ body { font-family: system-ui, "Noto Sans", "Noto Sans Arabic", sans-serif; colo
 /* 1% of the stage width, so sizes hold on every tube and in both screen directions. */
 #stage { position: absolute; top: 50%; left: 50%; overflow: hidden; background: var(--bg); --u: calc(var(--w) / 100); }
 
-#avatar { position: absolute; inset: 0; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+/* The footage has a white backdrop; multiply lets another background colour show through. */
+#avatar { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; mix-blend-mode: multiply;
+  transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
 .with-media #avatar { transform: scale(.66); }
 .tall-media #avatar { visibility: hidden; }
-#floor { position: absolute; left: 20%; right: 20%; bottom: 1.2%; height: 5%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, .28), transparent); }
 
 #media { position: absolute; left: 4%; right: 4%; top: 4%; aspect-ratio: 16 / 9; background: #000;
   border-radius: calc(2 * var(--u)); overflow: hidden; animation: arrive .5s ease-out; }

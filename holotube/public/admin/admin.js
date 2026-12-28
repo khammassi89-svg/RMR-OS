@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const FIELDS = ['host.name', 'host.voice', 'host.languages', 'host.greeting', 'host.manner', 'host.avatarBody', 'company', 'knowledge',
+const FIELDS = ['host.name', 'host.voice', 'host.languages', 'host.greeting', 'host.manner', 'company', 'knowledge',
   'display.startDistance', 'display.leaveSeconds', 'display.silentSeconds', 'display.maxMinutes',
   'display.rotation', 'display.cameraRotation', 'display.background', 'display.captions', 'display.allowInterrupt', 'display.attractMediaId'];
 let config, avatars = [], dirty = false;
@@ -36,31 +36,23 @@ function show() {
 }
 
 function drawAvatars() {
-  const own = !avatars.some((a) => a.url === config.host.avatarUrl);
   $('avatars').replaceChildren(...avatars.map((a) => {
     const label = Object.assign(document.createElement('label'), { className: 'avatar' });
-    const pick = Object.assign(document.createElement('input'), { type: 'radio', name: 'avatar', checked: a.url === config.host.avatarUrl });
+    const pick = Object.assign(document.createElement('input'), { type: 'radio', name: 'avatar', checked: a.id === config.host.avatar });
     pick.onchange = () => {
       // Keep whatever staff changed themselves; replace only what still belongs to the previous avatar.
-      const before = avatars.find((b) => b.url === config.host.avatarUrl);
+      const before = avatars.find((b) => b.id === config.host.avatar);
       for (const f of ['name', 'voice', 'manner']) {
         const v = config.host[f];
-        if (!v && f !== 'manner' || (before ? v === before[f] : avatars.some((b) => v === b[f]))) config.host[f] = a[f];
+        if (!v && f !== 'manner' || v === before[f]) config.host[f] = a[f];
       }
-      Object.assign(config.host, { avatarUrl: a.url, avatarBody: a.body });
+      config.host.avatar = a.id;
       setDirty(true);
-      for (const f of ['host.name', 'host.voice', 'host.manner', 'host.avatarBody']) $(f).value = at(f);
-      markOwn(false);
+      for (const f of ['host.name', 'host.voice', 'host.manner']) $(f).value = at(f);
     };
     label.append(pick, Object.assign(document.createElement('img'), { src: a.picture, alt: '' }), a.label);
     return label;
   }));
-  markOwn(own);
-}
-
-function markOwn(own) {
-  $('avatar-name').textContent = own ? `In use: ${config.host.avatarUrl.split('/').pop()}` : '';
-  $('own-body').hidden = !own;
 }
 
 function drawMedia() {
@@ -133,12 +125,6 @@ onFile('media-file', 'media-state', async (file, state) => {
   const m = await upload(file, state);
   config.media.push({ ...m, title: file.name.replace(/\.[^.]+$/, ''), when: '' });
   drawMedia();
-});
-onFile('avatar-file', 'avatar-name', async (file, state) => {
-  const m = await upload(file, state);
-  config.host.avatarUrl = `/media/${m.file}`;
-  drawAvatars();
-  return $('avatar-name').textContent;
 });
 onFile('brochure', 'brochure-state', async (file, state) => {
   state('Reading the brochure…');

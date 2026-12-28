@@ -24,12 +24,17 @@ save, then choose **Open the display**. Space starts or stops a conversation; D 
 
 ## 2. Put the server online
 
-The tube only allows camera and microphone on an **https** address. Use any service that runs a Docker
-container with a permanent disk (Render, Railway, Fly.io, or your own server behind HTTPS):
+The tube only allows camera and microphone on an **https** address. `render.yaml` in the top folder sets everything up
+on [Render](https://render.com):
 
-- build from the `Dockerfile`
-- set `GEMINI_API_KEY`, `ADMIN_PASSWORD`, `DISPLAY_KEY`
-- attach a disk at `/data`, otherwise your text and videos disappear at each restart
+1. Make a Render account and sign in with GitHub.
+2. Open https://render.com/deploy?repo=https://github.com/khammassi89-svg/RMR-OS/tree/claude/blissful-heisenberg-whjvb5 (or **New > Blueprint** and pick the repository and that branch).
+3. Paste your Google key ([AI Studio](https://aistudio.google.com/apikey)) in `GEMINI_API_KEY` and invent an `ADMIN_PASSWORD`.
+4. Choose **Apply**. After a few minutes the service has an address such as `https://hologram-host.onrender.com`.
+   The admin page is at `/admin/`; Render shows the `DISPLAY_KEY` it made under **Environment**.
+
+The Google project needs credit (AI Studio > Billing), otherwise the host cannot speak. Any other service that runs a Docker container with
+a permanent disk at `/data` works too: build `Dockerfile` and set the same three values.
 
 ## 3. Install on the tube
 
@@ -47,19 +52,17 @@ Pressing Back five times quickly opens the staff settings.
 3. Stand where guests will stand and set **Start talking when a guest is within**.
 4. Keep **Let guests interrupt** off in a noisy hall. The microphone then closes while the host speaks.
 5. Bring your own internet, wired or 5G. Without internet the host cannot talk.
+6. The LCD is see-through: white shows as clear glass. The thobe is graded a little darker than white so it stays solid. Check it
+   on the tube itself.
 
-6. The LCD is see-through: white shows as clear glass. If the white thobe fades into the background, choose
-   the sand thobe in the admin page.
+## The host
 
-## Avatars
+A life-like Qatari man in thobe and ghutra. He is not a real person: picture and movements were made with Google's image and video models.
+Short clips (waiting, greeting, three ways of talking) begin and end in the same pose, so they join without a visible cut. While he
+speaks, the page draws the matching mouth from a sheet of his own mouth shapes.
 
-Choose one in the admin page. Each brings its own name, voice and manner, which you can change.
-
-- Qatari man in a white thobe (standard) or a sand thobe
-- Businessman
-- Businesswoman in a navy or a white suit
-
-You can also upload your own GLB. It needs a Mixamo-style skeleton with Oculus viseme and ARKit face shapes.
+A host is a folder in `public/avatars` with `host.json`, `mouths.webp`, `picture.webp` and the clips, plus one entry in `AVATARS`
+(`lib/config.js`). `tools/host` holds the scripts that made this one.
 
 ## The tube's computer
 
@@ -84,7 +87,5 @@ saying that guests talk to an AI.
 
 ## Credits
 
-The avatars are built from the MPFB sample avatar from TalkingHead and MakeHuman bodies, suit and shoes, all CC0.
-The thobe, ghutra, agal and beard were made for this project. TalkingHead and HeadAudio (MIT) animate it, MediaPipe (Apache-2.0) detects
-guests, three.js (MIT) draws it. If you upload another avatar, check that its
-licence allows commercial use.
+HeadAudio (MIT) hears the mouth shapes, MediaPipe (Apache-2.0) detects guests. The host's footage was generated with Google Gemini models
+and cut out with RobustVideoMatting (GPL-3.0, used only while making the clips, not part of the app).

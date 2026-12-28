@@ -115,23 +115,24 @@ test('stores uploads under safe names and refuses other files', async (t) => {
 });
 
 test('bad settings fall back to working ones', () => {
-  const c = cleanConfig({ host: { avatarUrl: 'https://evil/x.glb' }, display: { startDistance: 'abc', rotation: 45, attractMediaId: 'gone' }, media: [{ id: '../x', file: '../x' }] });
-  assert.equal(c.host.avatarUrl, '/avatars/qatari.glb');
+  const c = cleanConfig({ host: { avatar: '../x' }, display: { startDistance: 'abc', rotation: 45, attractMediaId: 'gone' }, media: [{ id: '../x', file: '../x' }] });
+  assert.equal(c.host.avatar, 'qatari');
+  assert.equal(c.host.name, 'Hamad');
   assert.equal(c.display.startDistance, 1.8);
   assert.equal(c.display.rotation, 0);
   assert.equal(c.display.attractMediaId, '');
   assert.deepEqual(c.media, []);
 });
 
-test('every avatar on offer has its files, and choosing one sets the right body', async (t) => {
-  const { base, put } = await start(t);
+test('every avatar on offer has its files, and every clip starts at rest', async (t) => {
+  const { base } = await start(t);
   for (const a of AVATARS) {
-    for (const url of [a.url, a.picture]) assert.equal((await fetch(base + url, { method: 'HEAD' })).status, 200, url);
-    const { config } = await (await put({ host: { avatarUrl: a.url, avatarBody: 'nonsense' } })).json();
-    assert.deepEqual([config.host.avatarUrl, config.host.avatarBody], [a.url, a.body]);
+    const data = await (await fetch(`${base}/avatars/${a.id}/host.json`)).json();
+    assert.ok(data.clips.idle && data.clips.greet && Object.keys(data.clips).some((n) => n.startsWith('talk')));
+    for (const f of ['picture.webp', 'mouths.webp', ...Object.keys(data.clips).map((n) => `${n}.mp4`)]) {
+      assert.equal((await fetch(`${base}/avatars/${a.id}/${f}`, { method: 'HEAD' })).status, 200, f);
+    }
   }
-  const { config } = await (await put({ host: { avatarUrl: '/media/own-1.glb', avatarBody: 'F', manner: '' } })).json();
-  assert.deepEqual([config.host.avatarUrl, config.host.avatarBody, config.host.manner], ['/media/own-1.glb', 'F', '']);
 });
 
 test('strange or broken connections cannot stop the server', async (t) => {
@@ -149,16 +150,6 @@ test('strange or broken connections cannot stop the server', async (t) => {
   assert.match(String((await once(s, 'data'))[0]), /^HTTP\/1.1 400/);
   s.destroy();
   assert.equal((await fetch(`${base}/healthz`)).status, 200);
-});
-
-test('settings from the first version keep their host', () => {
-  const old = cleanConfig({ host: { name: 'Maya', voice: 'Kore', avatarUrl: '/avatars/host.glb' } }).host;
-  assert.deepEqual([old.name, old.avatarUrl, old.avatarBody, old.manner], ['Maya', '/avatars/businesswoman.glb', 'F', '']);
-  const own = cleanConfig({ host: { avatarUrl: '/media/own-1.glb' } }).host;
-  assert.deepEqual([own.avatarBody, own.manner], ['F', '']);
-  assert.equal(cleanConfig({ host: { name: '', avatarUrl: '/avatars/businesswoman.glb' } }).host.name, 'Maya');
-  assert.equal(cleanConfig().host.name, 'Hamad');
-  assert.match(cleanConfig().host.manner, /Qatari/);
 });
 
 test('an old admin tab cannot overwrite newer changes', async (t) => {
