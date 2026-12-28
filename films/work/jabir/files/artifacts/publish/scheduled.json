@@ -5,12 +5,23 @@
   "scheduled": "2027-02-09T21:00:00+03:00"
  },
  "drive": {
-  "film": "1XJKWzK_Ge35l56jW9Mdh1RgoAhurmUse"
+  "film": "1XJKWzK_Ge35l56jW9Mdh1RgoAhurmUse",
+  "tiktok": "1fw7jtdrJ_RBePyXfIrtIRL5uHWZoJsgg",
+  "short": "1g-Gb_dGMZeOfGbLE_Re31xJ8bHr021j2"
  },
  "youtube_video": {
-  "job_id": "88811259df2c47848b4f42a500b6c6f7",
-  "request_id": "4fc0d3eb1f29473e848005ee92fba459",
-  "upload": "2026-12-28T04:40:00+03:00",
+  "status": "NOT uploaded: youtube_project_daily_upload_limit at 04:40 Mecca on 2026-12-28; send again for after 11:00 Mecca with a fresh SRT link",
   "public_at": "2027-02-09T18:00:00+03:00"
+ },
+ "tiktok": {
+  "job_id": "e3242661effb42048d058930e257edcb",
+  "request_id": "b2c894453d914adea96a100373855c67",
+  "scheduled": "2027-02-09T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "4bd7caf32d504e01bb7f528ea1bb2e46",
+  "request_id": "d74a1f4d3f814e6c81e03509e97d4355",
+  "scheduled": "2027-02-10T13:00:00+03:00",
+  "link_pending": true
  }
 }
