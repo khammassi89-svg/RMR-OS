@@ -113,7 +113,7 @@ function cleanAnswers(input, media) {
     }));
   const known = (v) => list(v).filter((id) => items.some((i) => i.id === id));
   const welcome = known(a.welcome), sorry = known(a.sorry);
-  return { on: Boolean(a.on && welcome.length && sorry.length), categories, items, offTopic: list(a.offTopic).map((q) => str(q, 200)).filter(Boolean).slice(0, 500), welcome, sorry };
+  return { on: Boolean(a.on && welcome.length && sorry.length), categories, items, offTopic: list(a.offTopic).map((q) => str(q, 200)).filter(Boolean).slice(0, 800), welcome, sorry };
 }
 
 /** `seed` is a folder with a config.json and media, or encrypted content*.pack files, copied in while the data folder is still empty. */
