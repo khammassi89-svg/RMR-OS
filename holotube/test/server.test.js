@@ -60,6 +60,7 @@ test('greets the guest, passes voice through, and sends what the admin wrote', a
   const { setup } = seen[0].m;
   assert.equal(seen[0].req.headers['x-goog-api-key'], 'secret-key');
   assert.match(setup.systemInstruction.parts[0].text, /Acme[\s\S]*The X1 weighs 4 kg/);
+  assert.match(setup.systemInstruction.parts[0].text, /only source[\s\S]*not for open conversation/);
   assert.deepEqual(setup.tools[0].functionDeclarations[0].parameters.properties.id.enum, ['demo-1']);
   assert.match(seen[1].m.realtimeInput.text, /Say hi/);
   assert.equal(Buffer.concat(got.filter(Buffer.isBuffer)).length, 48000);
