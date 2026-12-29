@@ -80,3 +80,5 @@ body { font-family: system-ui, "Noto Sans", "Noto Sans Arabic", sans-serif; colo
 #activate :focus-visible { outline: 3px solid #0a5cff; outline-offset: 2px; }
 .asking { cursor: auto; }
 .asking #stage { display: none; }
+#contact { font-size: 16px; line-height: 1.7; }
+#contact a { color: #0a4fd6; user-select: text; overflow-wrap: anywhere; }

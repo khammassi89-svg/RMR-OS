@@ -51,15 +51,15 @@ export function openDevices(dir, secret, now = Date.now) {
     const [id, key, until, first = 0] = JSON.parse(Buffer.from(body, 'base64url'));
     return { id, key, until, first };
   }
-  const using = (key, except) => Object.entries(state.devices).filter(([id, d]) => d.key === key && id !== except).map(([, d]) => d);
+  const using = (key, except) => Object.entries(state.devices).filter(([id, d]) => d.key === key && id !== except).map(([id, d]) => ({ id, ...d }));
   const nameOf = (v) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 60);
 
-  function check(d) {
+  function check(d, me) {
     if (d.on === false) throw new Refused(403, 'stopped');
     if (d.key && state.keys[d.key]?.on === false) throw new Refused(403, 'stopped');
     if (d.until && d.until <= now()) throw new Refused(403, 'expired');
     // One key, one device. If free hosting forgot the first device and a second one used the key meanwhile, the first keeps it.
-    if (d.key && using(d.key).some((o) => o.on !== false && o.first < d.first)) throw new Refused(403, 'full');
+    if (d.key && using(d.key, me).some((o) => o.on !== false && (o.first < d.first || (o.first === d.first && o.id < me)))) throw new Refused(403, 'full');
     return d;
   }
 
@@ -93,7 +93,7 @@ export function openDevices(dir, secret, now = Date.now) {
       if (state.removed[p.id] >= 1) throw new Refused(401, 'removed');
       let d = state.devices[p.id];
       if (!d) { d = state.devices[p.id] = { name: '', key: p.key, until: p.until, on: !stopped, first: p.first, seen: now() }; save(); }
-      return { id: p.id, pass: d.until !== p.until || d.key !== p.key ? pass({ id: p.id, ...d }) : undefined, until: d.until, device: check(d) };
+      return { id: p.id, pass: d.until !== p.until || d.key !== p.key ? pass({ id: p.id, ...d }) : undefined, until: d.until, device: check(d, p.id) };
     },
     /** A device that opens the owner's own display link: no end date, but it can be stopped and deleted like the others. */
     byOwnerLink(id, { stopped } = {}) {

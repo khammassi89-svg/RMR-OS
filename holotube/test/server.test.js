@@ -414,6 +414,15 @@ test('one key is for one device, also when free hosting forgot the first one', (
   assert.throws(() => d.byPass(second), { code: 'full' });
 });
 
+test('two devices with passes from before the one-device rule: only one runs', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holo-')); t.after(() => fs.rmSync(dir, { recursive: true }));
+  const until = Math.ceil(Date.now() / 86_400_000 + 9) * 86_400_000, old = (id) => { const body = Buffer.from(JSON.stringify([id, '0a0b0c0d', until])).toString('base64url'); return `t.${body}.${crypto.createHmac('sha256', 's').update('pass:').update(body).digest('base64url')}`; };
+  const d = openDevices(dir, 's'), runs = (p) => { try { d.byPass(p); return true; } catch (e) { return e.code; } };
+  const a = old('phone-0001'), b = old('phone-0002');
+  runs(b);
+  assert.deepEqual([runs(a), runs(b), runs(a)], [true, 'full', true]);
+});
+
 test('voices and films are only for the admin and for devices that may run', async (t) => {
   const { base, dir } = await start(t);
   fs.mkdirSync(path.join(dir, 'media'), { recursive: true }); fs.writeFileSync(path.join(dir, 'media/a.mp3'), 'sound');

@@ -460,8 +460,8 @@ const WHY = {
   none: ['أدخل مفتاح التفعيل', 'Enter your activation key'],
   wrong: ['المفتاح غير صحيح', 'This key is not valid'],
   expired: ['انتهت مدة المفتاح', 'This key has expired'],
-  full: ['المفتاح مستخدم على جهاز آخر', 'This key is already used on another device'],
-  stopped: ['هذا الجهاز موقوف من الإدارة', 'This device was stopped by its owner'],
+  full: ['المفتاح مستخدم على جهاز آخر، تحتاج مفتاحًا جديدًا', 'This key is already used on another device. You need a new key'],
+  stopped: ['هذا الجهاز موقوف من الإدارة', 'This device was stopped by the administrator'],
   removed: ['تم حذف هذا الجهاز، أدخل مفتاحًا جديدًا', 'This device was removed. Enter a new key'],
   wait: ['محاولات كثيرة، انتظر 15 دقيقة', 'Too many attempts. Wait 15 minutes'],
   net: ['لا يوجد اتصال بالإنترنت', 'No internet connection'],
@@ -473,6 +473,12 @@ function askForKey(code) {
   $('activate').hidden = false;
   document.body.classList.add('asking');
   if (location.hash) $('licence').value = decodeURIComponent(location.hash.slice(1)); // from a shared link
+  fetch('/api/contact').then((r) => r.json()).then(({ email }) => {
+    if (!email) return;
+    const a = $('contact').querySelector('a');
+    a.textContent = email; a.href = `mailto:${email}`;
+    $('contact').hidden = false;
+  }).catch(() => {});
   $('activate').onsubmit = async (e) => {
     e.preventDefault();
     $('go').disabled = true;

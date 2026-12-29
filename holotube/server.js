@@ -133,6 +133,9 @@ export function createServer(env = process.env) {
     res.json({ ok: true });
   });
 
+  // Whom to ask for a key. It is shown on the key screen, so it is public.
+  app.get('/api/contact', (_q, res) => res.json({ email: env.CONTACT_EMAIL ?? '' }));
+
   const activating = limiter(10);
   app.post('/api/activate', express.json({ limit: '4kb' }), (req, res) => {
     const who = visitor(req);
