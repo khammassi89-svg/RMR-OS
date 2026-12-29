@@ -20,7 +20,7 @@ AUD = {s["id"]: dur(os.path.join(HF, "assets/audio", s["id"] + ".wav")) for s in
 PTS = json.load(open(os.path.join(ROOT, "artifacts/map_points.json")))
 LBL = {'baghdad': ('بغداد', ''), 'kufa': ('الكوفة', ''), 'basra': ('البصرة', ''), 'makkah': ('مكة', ''), 'sanaa': ('صنعاء', ''), 'adana': ('ثغور الروم', ''), 'ana': ('عانة', '')}
 RIGHT = set()
-LABEL_ABOVE = {'sanaa', 'baghdad', 'makkah'}
+LABEL_ABOVE = {'baghdad', 'makkah', 'sanaa'}
 
 # ---------- shot plan ----------
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
@@ -32,7 +32,7 @@ PLAN = {
  "s03": [("v", "ai_nial", 5), ("m", [("kufa", None, 2.0), ("basra", "kufa", 2.0), ("makkah", "basra", 1.8)], 5, "@الكوفة"), ("v", "ai_darb", 5, "@وحجّ"), ("v", "ai_nial2", 5, "@ماشيًا"), ("v", "p126910", 5, "@إحداها"), ("v", "ai_masjid", 5, "@لزم"), ("v", "p230783", 5, "@يدعو")],
  "s04": [("v", "p111802", 5), ("m", [("makkah", None, 1.8), ("sanaa", "makkah", 1.9)], 5, "@فسافر"), ("v", "ai_sura2", 5, "@الطريق"), ("v", "p7326", 5, "@وعرض"), ("v", "ai_himl", 5, "@وأجّر"), ("v", "p176666", 5, "@يعمل"), ("v", "ai_sanaa", 5, "@صنعاء"), ("v", "ai_dafatir2", 5, "@سنة")],
  "s05": [("v", "ai_musnad", 5), ("v", "ai_dafatir_b", 5, "@رتّبها"), ("v", "ai_musnad2", 5, "@رووها"), ("v", "ai_mahbara2", 5, "@محبرته"), ("v", "ai_masjid2", 5, "@أنت"), ("v", "ai_mahbara_b", 5, "@مع")],
- "s06": [("v", "p24176", 5), ("v", "ai_qasr2", 5, "@الخليفة"), ("v", "ai_masjid_b", 5, "@وكان"), ("tac", "arbaa", 5, "@فجُمع"), ("v", "ai_quyud_b", 5, "@القيد")],
+ "s06": [("v", "p24176", 5), ("v", "ai_qasr2", 5, "@الخليفة"), ("v", "ai_masjid_b", 5, "@وكان"), ("tac", "arbaa", 5, "@فجُمع"), ("v", "ai_quyud_b", 5, "@وشابٌّ")],
  "s07": [("v", "ai_darb2", 5), ("m", [("baghdad", None, 1.8), ("adana", "baghdad", 1.8)], 5, "@المأمون"), ("v", "ai_furat", 5, "@الفرات"), ("v", "p212502", 5, "@وقال"), ("v", "ai_darb2_b", 5, "@يقتلك"), ("v", "p14567", 5, "@سمعت"), ("v", "p136479", 5, "@وقبل"), ("m", [("adana", None, 1.8), ("ana", "adana", 2.0)], 5, "@فرُدّا"), ("v", "ai_furat2", 5, "@ومات")],
  "s08": [("v", "ai_sijn", 5), ("v", "ai_sijn2", 5, "@يصلّي"), ("v", "ai_quyud2_b", 5, "@ويخرج"), ("v", "ai_bab_b", 5, "@وكانوا"), ("v", "ai_quyud3", 5, "@زادوا"), ("v", "ai_zuqaq2", 5, "@الليلة")],
  "s09": [("v", "ai_qasr_b", 5), ("v", "ai_qasr2_b", 5, "@وناظروه"), ("v", "p35536", 5, "@يتكلّم"), ("v", "ai_qasr3", 5, "@والخليفة"), ("v", "ai_musnad2_b", 5, "@أعطوني"), ("v", "p105940", 5, "@الصبر")],
