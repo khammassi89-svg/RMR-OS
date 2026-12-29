@@ -20,7 +20,7 @@ AUD = {s["id"]: dur(os.path.join(HF, "assets/audio", s["id"] + ".wav")) for s in
 PTS = json.load(open(os.path.join(ROOT, "artifacts/map_points.json")))
 LBL = {'baghdad': ('بغداد', ''), 'kufa': ('الكوفة', ''), 'basra': ('البصرة', ''), 'makkah': ('مكة', ''), 'sanaa': ('صنعاء', ''), 'adana': ('ثغور الروم', ''), 'ana': ('عانة', '')}
 RIGHT = set()
-LABEL_ABOVE = {'baghdad', 'sanaa', 'makkah'}
+LABEL_ABOVE = {'sanaa', 'baghdad', 'makkah'}
 
 # ---------- shot plan ----------
 # ("v", file, weight[, media_start]) footage ; ("m", [stops], weight) map moment ; ("dive", w)
@@ -275,7 +275,7 @@ tw += [f'tl.fromTo("#title .ti-shade", {{opacity:0}}, {{opacity:1, duration:0.8}
 # quote cards: (section, start offset in narration, end offset, text, source)
 # (section, cue word where the card starts (or seconds), end seconds or None, text, source)
 QUOTES = [
-    ('s05', 'مع', 23.4, '«مع المحبرة إلى المقبرة»', 'أحمد بن حنبل · مناقب الإمام أحمد لابن الجوزي'),
+    ('s05', 'مع', 23.7, '«مع المحبرة إلى المقبرة»', 'أحمد بن حنبل · مناقب الإمام أحمد لابن الجوزي'),
     ('s07', 'يقتلك', 'سمعت', '«إن يقتلك الحقّ متّ شهيدًا، وإن عشت عشت حميدًا»', 'أعرابيٌّ لأحمد في رحبة طوق · سير أعلام النبلاء'),
     ('s09', 'أعطوني', 'الصبر', '«أعطوني شيئًا من كتاب الله، أو سنّة رسول الله، حتى أقول به»', 'أحمد بن حنبل · سير أعلام النبلاء'),
     ('s11', 'ينفعك', 'وبعد', '«وما ينفعك أن يعذّب الله أخاك المسلم في سببك؟»', 'أحمد بن حنبل · سير أعلام النبلاء'),
