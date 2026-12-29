@@ -1,0 +1,19 @@
+{
+  "slug": "",
+  "title": "",
+  "minutes": 0,
+  "version": "",
+  "version_chosen_by_user": false,
+  "script_approved": false,
+  "music": false,
+  "people": [
+    {"name": "", "kind": "prophet | companion | non_muslim_opponent | anonymous", "drawn": false, "status_source": ""}
+  ],
+  "claims": [
+    {"text": "", "grade": "quran | sahih | hasan | history", "sources": [{"ref": "", "url": ""}], "checked": false}
+  ],
+  "quotes": [
+    {"speaker": "", "speaker_kind": "prophet | companion | other", "text": "", "shown_as": "text", "voiced": false, "source": ""}
+  ],
+  "sounds": []
+}
