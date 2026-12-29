@@ -4,6 +4,7 @@
 
 - [قائمة الأفلام](LIBRARY.md)
 - [القواعد](RULES.md)
+- [مشاهد الصحابة والمعارك](BATTLES.md)
 - [الإعدادات والسؤال قبل كل فيلم](SETTINGS.md)
 - [أوامر الأسلوب](style/PROMPTS.md)
 - `films/`: ملف لكل فيلم، يبدأ من `TEMPLATE.json`

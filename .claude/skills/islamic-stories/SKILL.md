@@ -22,7 +22,7 @@ Load `ultracave` first and keep chat replies short. Search and read only what th
    - B: half the shots are Mini video, half are painted images animated here for free.
    Never choose for the user or reuse the choice from the last film.
 2. **Sources.** Write the claims list in `stories/films/<slug>/film.json` and check each one against the source page. Look up every person: a Prophet or a Companion gets no figure at all.
-3. **Script.** Arabic, plain and suspenseful. Run `humanizer:humanizer`. Get the user's approval.
+3. **Script.** Once the user picks a film, write the full narration and the shot-by-shot screenplay together. Arabic, plain and suspenseful. Any scene with a Companion follows `stories/BATTLES.md`. Run `humanizer:humanizer`. Get the user's approval.
 4. **Check:** `python3 stories/tools/check_film.py stories/films/<slug>/film.json` must print OK.
 5. **Images.** Give the user the prompts; they generate them by hand on higgsfield.ai with Seedream 4.5, where they are free. Find the images with `show_generations`, confirm 0 credits with `transactions`, and look at each one at full size.
 6. **Quote the exact credits** and wait for approval before each paid batch. Start with one 15 second test shot.
