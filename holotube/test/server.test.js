@@ -13,6 +13,8 @@ import { mockLive } from './mock-live.js';
 import { facesUs } from '../public/display/presence.js';
 import { buildMatcher, choose } from '../public/display/match.js';
 import { features, resampler } from '../public/display/ears/sound.js';
+import { pieces } from '../public/display/ears/english.js';
+import { languages } from '../public/display/ears/language.js';
 
 const auth = { authorization: 'Basic ' + Buffer.from('admin:pw').toString('base64') };
 
@@ -278,11 +280,12 @@ test('categories switch off, and the tube gives the switches back after free hos
 test('the admin chooses the kind of Arabic, and the tube remembers it', async (t) => {
   const { base, put } = await start(t);
   const [hi, sorry, price] = recorded.items;
-  const answers = { ...recorded, items: [hi, { ...sorry, standard: { file: '../x.mp3', say: 'x' } }, { ...price, standard: { file: 'voice-price-msa.mp3', say: 'السعر لدى زملائي', q: 'x' } }] };
+  const answers = { ...recorded, items: [hi, { ...sorry, standard: { file: '../x.mp3', say: 'x' }, english: { file: 'voice-sorry-en.mp3', say: 'Sorry', q: 'x' } }, { ...price, standard: { file: 'voice-price-msa.mp3', say: 'السعر لدى زملائي', q: 'x' } }] };
   await put({ media, answers });
   const read = async () => (await fetch(`${base}/api/display?key=dk`)).json();
   const first = await read();
   assert.equal(first.display.arabic, 'qatari');
+  assert.deepEqual(first.answers.items.map((i) => i.english), [undefined, { file: 'voice-sorry-en.mp3', say: 'Sorry', q: [] }, undefined]);
   assert.deepEqual(first.answers.items.map((i) => i.standard), [undefined, undefined, { file: 'voice-price-msa.mp3', say: 'السعر لدى زملائي' }]);
   await put({ media, answers, display: { arabic: 'klingon' } });
   assert.equal((await read()).display.arabic, 'qatari');
@@ -296,4 +299,23 @@ test('a face from the side is somebody walking past', () => {
   assert.ok(facesUs(face(0.52)));
   assert.ok(!facesUs(face(0.63)));
   assert.ok(facesUs(undefined));
+});
+
+test('the host answers in the language the guest speaks', async () => {
+  const { questions, tell } = languages([{ id: 'price', q: ['كم سعر الزهرة'] }, { id: '', q: ['كم سعر السيارة'] }], [{ id: 'price', q: ['what is the price', 'how much is it'] }, { id: '', q: ['how much is a car'] }]);
+  assert.deepEqual(questions, ['what is the price', 'how much is it', 'how much is a car']);
+  let asked = 0;
+  const hears = (text, ...best) => async () => { asked++; return { text, sure: -0.1, best: async () => best }; };
+  const arabic = await tell({ text: 'كم سعر الزهره', seconds: 1.2, listen: hears('Can see her Zara.') });
+  assert.deepEqual([arabic.language, arabic.best.id, asked], ['ar', 'price', 0], 'clear Arabic does not wait for the English recognizer');
+  const english = await tell({ text: 'وتيست', seconds: 1.2, listen: hears('What is the price?', { i: 0, s: -0.01 }) });
+  assert.deepEqual([english.language, english.best.id], ['en', 'price']);
+  assert.equal((await tell({ text: '', seconds: 2, listen: hears('How much is a car?', { i: 2, s: 0 }) })).best.id, '', 'a known question that is not ours');
+  assert.equal((await tell({ text: '', seconds: 2, listen: hears('Let us go and eat.', { i: 0, s: -3 }) })).best.id, undefined);
+  assert.equal((await tell({ text: 'وتيست', seconds: 1.2, listen: null })).language, 'ar', 'until English is loaded everything is Arabic');
+});
+
+test('English questions are split into the pieces the recognizer knows', () => {
+  const model = { vocab: { '▁': 1, a: 2, b: 3, ab: 4, '▁ab': 5 }, merges: ['a b', '▁ ab'] };
+  assert.deepEqual(pieces(model)('ab a'), [5, 1, 2]);
 });

@@ -70,6 +70,11 @@ The tube finds the speech (Silero VAD), writes it down (Nawah-ASR-60M-Max-Arabic
 Add `&debug=1` to the display link to see what he heard. The speech model comes from its author's page on Hugging Face at the first start and then stays on the tube, as do voices, videos and pictures.
 **That model states no licence: get the author's permission before using it in public.** It understands Arabic only.
 
+English is written down by a second recognizer, Moonshine Base (MIT), which also compares the sound with every prepared English question.
+What sounds like Arabic never waits for it. `ears/language.js` decides which language it was, and the answer comes in that language: an answer
+needs `english: { file, say, q }` for this. Its files (about 65 MB) are downloaded after the Arabic ones, so on the first day English starts a little later;
+the `D` key shows whether it is ready.
+
 ## The host
 
 A life-like Qatari man in thobe and ghutra. He is not a real person: picture and movements were made with Google's image and video models.
@@ -102,7 +107,7 @@ saying that guests talk to an AI, and with a free Google key also that Google ma
 
 ## Credits
 
-Speech detection: Silero VAD (MIT). Speech recognition: Nawah-ASR-60M-Max-Arabic by oddadmix. ONNX Runtime Web (MIT).
+Speech detection: Silero VAD (MIT). Speech recognition: Nawah-ASR-60M-Max-Arabic by oddadmix; Moonshine Base by Useful Sensors (MIT). ONNX Runtime Web (MIT).
 
 HeadAudio (MIT) hears the mouth shapes, MediaPipe (Apache-2.0) detects guests. The host's footage was generated with Google Gemini models
 and cut out with RobustVideoMatting (GPL-3.0, used only while making the clips, not part of the app).

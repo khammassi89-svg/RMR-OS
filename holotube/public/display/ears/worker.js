@@ -3,8 +3,11 @@ import * as ort from '/lib/ort/ort.wasm.min.mjs';
 import { keep } from './keep.js';
 import { RATE, resampler } from './sound.js';
 import { openRecognizer } from './recognize.js';
+import { openEnglish } from './english.js';
+import { languages } from './language.js';
 
 const MODEL = 'https://huggingface.co/oddadmix/Nawah-ASR-60M-Max-Arabic-ONNX/resolve/1fefe017350e857c7d2449f9c9b4547a0e49f72c/';
+const ENGLISH = 'https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad/';
 const BLOCK = 512;                 // 32 ms
 const START = 0.5, STOP = 0.35;    // how sure the detector must be that someone speaks
 const QUIET = 20, SHORTEST = 9;    // blocks: 0.64 s of silence ends a question; less than 0.3 s of speech is a noise
@@ -16,6 +19,7 @@ ort.env.logLevel = 'error';
 let loud = 0; // a voice must be at least this strong to count as the guest's; quieter voices are the hall
 let peak = 0, levels = [];
 let toRate, detector, recognize, state, context, rest, before, said, speech, silence, turn = 0;
+let inEnglish = null, guide, last; // English is ready later than Arabic; the guest's language, once known
 let queue = Promise.resolve();
 
 function reset() {
@@ -64,25 +68,42 @@ async function hear(block) {
   blocks.forEach((b, i) => sound.set(b, i * BLOCK));
   const level95 = blocks.map(strength).sort((a, b) => a - b)[Math.floor(blocks.length * 0.95)];
   const t = performance.now(), mine = turn;
-  const text = await recognize(sound);
-  if (mine === turn) postMessage({ type: 'heard', text, level: level95, seconds: sound.length / RATE, ms: Math.round(performance.now() - t) });
+  // The silence around the words says nothing about how fast somebody speaks.
+  const seconds = Math.max(0.3, ((blocks.length - BEFORE - QUIET) * BLOCK) / RATE);
+  const { language, text, best } = await guide.tell({ text: await recognize(sound), seconds, last, listen: inEnglish && (() => inEnglish(sound)) });
+  if (mine !== turn) return;
+  if (best?.id) last = language;
+  postMessage({ type: 'heard', language, text, best, level: level95, seconds: sound.length / RATE, ms: Math.round(performance.now() - t) });
 }
 
-async function start(rate) {
+const model = (from) => async (name) => new Uint8Array(await (await keep(from + name)).arrayBuffer());
+
+async function start({ rate, arabic, english }) {
+  guide = languages(arabic, english);
   toRate = resampler(rate);
   const wasm = await keep('/lib/ort/ort-wasm-simd-threaded.wasm');
   ort.env.wasm.wasmBinary = await wasm.arrayBuffer();
   ort.env.wasm.wasmPaths = '/lib/ort/';
   detector = await ort.InferenceSession.create(new Uint8Array(await (await keep('/display/ears/silero_vad.onnx')).arrayBuffer()));
-  recognize = await openRecognizer(ort, async (name) => new Uint8Array(await (await keep(MODEL + name)).arrayBuffer()));
+  recognize = await openRecognizer(ort, model(MODEL));
   await recognize(new Float32Array(RATE)); // the first run is slow
   reset();
   postMessage({ type: 'ready' });
 }
 
+// English comes after everything else, so a slow or missing download never keeps the host from speaking Arabic.
+async function addEnglish() {
+  const listen = await openEnglish(ort, model(ENGLISH), guide.questions);
+  await (await listen(new Float32Array(RATE))).best();
+  inEnglish = listen;
+  postMessage({ type: 'english' });
+}
+
 onmessage = ({ data }) => {
-  if (data.rate) return start(data.rate).catch((e) => postMessage({ type: 'failed', text: e.message }));
+  if (data.rate) return start(data).catch((e) => postMessage({ type: 'failed', text: e.message }));
   if (data.loud !== undefined) { loud = data.loud; return; }
+  if (data.english) return addEnglish().catch((e) => console.warn('[ears] no English:', e.message));
+  if (data.newGuest) last = undefined;
   if (data.reset) turn++;
   const mine = turn;
   queue = queue.then(async () => {

@@ -27,7 +27,7 @@ export const DEFAULTS = {
   media: [],
   // Recorded answers: with `on`, the host understands and answers on the device and never calls an AI service.
   // Categories can be switched off; their questions then get the polite apology.
-  answers: { on: false, categories: [], items: [], offTopic: [], welcome: [], sorry: [] },
+  answers: { on: false, categories: [], items: [], offTopic: [], offTopicEnglish: [], welcome: [], sorry: [] },
   display: {
     background: '#ffffff',
     rotation: 0,
@@ -105,6 +105,7 @@ function cleanAnswers(input, media) {
   const a = input ?? {}, list = (v) => (Array.isArray(v) ? v : []);
   const categories = list(a.categories).filter((c) => c && /^[a-z0-9-]{1,40}$/.test(c.id)).slice(0, 50)
     .map((c) => ({ id: c.id, title: str(c.title, 80) || c.id, on: c.on !== false }));
+  const texts = (v, most) => list(v).map((q) => str(q, 200)).filter(Boolean).slice(0, most);
   const items = list(a.items)
     .filter((i) => i && /^[a-z0-9-]{1,40}$/.test(i.id) && spoken(i))
     .slice(0, 500)
@@ -113,13 +114,14 @@ function cleanAnswers(input, media) {
       file: i.file,
       say: str(i.say, 1000),
       ...(spoken(i.standard) && { standard: { file: i.standard.file, say: str(i.standard.say, 1000) } }), // the same answer in standard Arabic
+      ...(spoken(i.english) && { english: { file: i.english.file, say: str(i.english.say, 1000), q: texts(i.english.q, 60) } }), // for guests who ask in English
       category: categories.some((c) => c.id === i.category) ? i.category : '',
       media: media.some((m) => m.id === i.media) ? i.media : '',
-      q: list(i.q).map((q) => str(q, 200)).filter(Boolean).slice(0, 60),
+      q: texts(i.q, 60),
     }));
   const known = (v) => list(v).filter((id) => items.some((i) => i.id === id));
   const welcome = known(a.welcome), sorry = known(a.sorry);
-  return { on: Boolean(a.on && welcome.length && sorry.length), categories, items, offTopic: list(a.offTopic).map((q) => str(q, 200)).filter(Boolean).slice(0, 800), welcome, sorry };
+  return { on: Boolean(a.on && welcome.length && sorry.length), categories, items, offTopic: texts(a.offTopic, 800), offTopicEnglish: texts(a.offTopicEnglish, 800), welcome, sorry };
 }
 
 /** `seed` is a folder with a config.json and media, or encrypted content*.pack files, copied in while the data folder is still empty. */

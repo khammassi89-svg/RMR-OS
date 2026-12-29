@@ -72,6 +72,7 @@ function drawCategories() {
     list.append(Object.assign(document.createElement('summary'), { textContent: `${mine.length} ${mine.length === 1 ? 'answer' : 'answers'}` }), ...mine.map((i) => {
       const p = Object.assign(document.createElement('p'), { dir: 'auto' });
       p.append(Object.assign(document.createElement('b'), { textContent: i.q[0] ?? i.id }), document.createElement('br'), (config.display.arabic === 'standard' && i.standard?.say) || i.say);
+      if (i.english) p.append(document.createElement('br'), Object.assign(document.createElement('span'), { textContent: i.english.say, dir: 'ltr' }));
       return p;
     }));
     li.append(label, list);

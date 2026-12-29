@@ -275,7 +275,7 @@ const mediaUrl = (item) => onDevice.get(item.file) ?? `/media/${item.file}`;
 
 async function keepMedia() {
   navigator.storage?.persist?.().catch(() => {});
-  await tidy([...config.media, ...config.answers.items, ...config.answers.items.flatMap((i) => i.standard ?? [])].map((m) => `/media/${m.file}`));
+  await tidy([...config.media, ...config.answers.items, ...config.answers.items.flatMap((i) => [i.standard ?? [], i.english ?? []].flat())].map((m) => `/media/${m.file}`));
   for (const m of config.media) {
     try { onDevice.set(m.file, URL.createObjectURL(await (await keep(`/media/${m.file}`)).blob())); } catch (e) { console.warn('[files]', e.message); }
   }
@@ -336,7 +336,7 @@ function tick() {
       ...(recorded ? [`asking     ${someoneAsks() ? 'yes' : 'no'}  (face to the tube ${facing === Infinity ? '-' : facing.toFixed(1) + ' m'}, listens up to ${d.listenDistance} m)`, `hall       ${(hall * 1000).toFixed(1)}  (a guest must reach ${(Math.max(NOISE[d.noise][1], hall * NOISE[d.noise][0]) * 1000).toFixed(1)}, last ${((recorded.last.level ?? 0) * 1000).toFixed(1)})`] : []),
       `microphone ${micOpen ? 'open' : 'closed'}`,
       `voice      ${speaking ? 'speaking' : 'silent'}`,
-      ...(recorded ? [`heard      ${recorded.last.text ?? ''}`, `answer     ${recorded.last.answer ?? ''}  (${(recorded.last.score ?? 0).toFixed(2)}, ${recorded.last.ms ?? 0} ms)`] : []),
+      ...(recorded ? [`heard      ${recorded.last.text ?? ''}  (${recorded.last.language ?? '-'}${recorded.last.english ? '' : ', English is still loading'})`, `answer     ${recorded.last.answer ?? ''}  (${(recorded.last.score ?? 0).toFixed(2)}, ${recorded.last.ms ?? 0} ms)`] : []),
       `problem    ${deviceProblem || problem || 'none'}`,
       'keys       space = start/stop, D = hide this',
     ].join('\n');
