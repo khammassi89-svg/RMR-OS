@@ -1,0 +1,231 @@
+{
+ "slug": "hamza-feather",
+ "title": "صاحب الريشة",
+ "minutes": 5,
+ "version": "",
+ "version_chosen_by_user": false,
+ "script_approved": false,
+ "music": false,
+ "people": [
+  {
+   "name": "حمزة بن عبد المطلب",
+   "kind": "companion",
+   "drawn": false,
+   "status_source": ""
+  },
+  {
+   "name": "سعد بن معاذ",
+   "kind": "companion",
+   "drawn": false,
+   "status_source": ""
+  },
+  {
+   "name": "بلال بن رباح",
+   "kind": "companion",
+   "drawn": false,
+   "status_source": ""
+  },
+  {
+   "name": "عبد الرحمن بن عوف",
+   "kind": "companion",
+   "drawn": false,
+   "status_source": ""
+  },
+  {
+   "name": "علي بن أبي طالب",
+   "kind": "companion",
+   "drawn": false,
+   "status_source": ""
+  },
+  {
+   "name": "عبيدة بن الحارث",
+   "kind": "companion",
+   "drawn": false,
+   "status_source": ""
+  },
+  {
+   "name": "أمية بن خلف",
+   "kind": "non_muslim_opponent",
+   "drawn": true,
+   "status_source": "https://islamweb.net/ar/library/content/58/747/"
+  },
+  {
+   "name": "علي بن أمية",
+   "kind": "non_muslim_opponent",
+   "drawn": true,
+   "status_source": "https://islamweb.net/ar/library/content/58/747/"
+  },
+  {
+   "name": "أبو جهل",
+   "kind": "non_muslim_opponent",
+   "drawn": true,
+   "status_source": "https://surahquran.com/Alhadith-Sahih-3262.html"
+  },
+  {
+   "name": "الأسود بن عبد الأسد",
+   "kind": "non_muslim_opponent",
+   "drawn": true,
+   "status_source": "https://islamweb.net/ar/library/content/59/260/"
+  },
+  {
+   "name": "عتبة بن ربيعة",
+   "kind": "non_muslim_opponent",
+   "drawn": true,
+   "status_source": "https://islamweb.net/ar/library/content/59/260/"
+  },
+  {
+   "name": "شيبة بن ربيعة",
+   "kind": "non_muslim_opponent",
+   "drawn": true,
+   "status_source": "https://islamweb.net/ar/library/content/59/260/"
+  },
+  {
+   "name": "الوليد بن عتبة",
+   "kind": "non_muslim_opponent",
+   "drawn": true,
+   "status_source": "https://islamweb.net/ar/library/content/59/260/"
+  }
+ ],
+ "claims": [
+  {
+   "text": "خبر سعد لأمية وفزعه وخروجه مكرهًا وعقله البعير",
+   "grade": "sahih",
+   "sources": [
+    {
+     "ref": "البخاري 3950",
+     "url": "https://hadithunlocked.com/bukhari:3950"
+    }
+   ],
+   "checked": true
+  },
+  {
+   "text": "المسلمون ثلاثمائة وبضعة عشر",
+   "grade": "sahih",
+   "sources": [
+    {
+     "ref": "البخاري عن البراء، في البداية والنهاية",
+     "url": "https://islamweb.net/ar/library/content/59/260/"
+    }
+   ],
+   "checked": true
+  },
+  {
+   "text": "المشركون ألف",
+   "grade": "sahih",
+   "sources": [
+    {
+     "ref": "صحيح مسلم 1763",
+     "url": "https://assabile.com/hadith/muslim/1763"
+    }
+   ],
+   "checked": true
+  },
+  {
+   "text": "الأسود المخزومي عند الحوض",
+   "grade": "history",
+   "sources": [
+    {
+     "ref": "البداية والنهاية",
+     "url": "https://islamweb.net/ar/library/content/59/260/"
+    },
+    {
+     "ref": "تاريخ الطبري",
+     "url": "https://islamicbook.ws/tarekh/tarikh-alrsl-007.html"
+    }
+   ],
+   "checked": true
+  },
+  {
+   "text": "حمزة لم يمهل شيبة",
+   "grade": "history",
+   "sources": [
+    {
+     "ref": "البداية والنهاية",
+     "url": "https://islamweb.net/ar/library/content/59/260/"
+    },
+    {
+     "ref": "تاريخ الطبري",
+     "url": "https://islamicbook.ws/tarekh/tarikh-alrsl-007.html"
+    }
+   ],
+   "checked": true
+  },
+  {
+   "text": "سؤال أمية عن صاحب الريشة",
+   "grade": "history",
+   "sources": [
+    {
+     "ref": "سيرة ابن هشام",
+     "url": "https://islamweb.net/ar/library/content/58/747/"
+    },
+    {
+     "ref": "البداية والنهاية",
+     "url": "https://islamweb.net/ar/library/content/59/262/"
+    }
+   ],
+   "checked": true
+  },
+  {
+   "text": "بلال رأى أمية فلم ينج",
+   "grade": "sahih",
+   "sources": [
+    {
+     "ref": "البخاري، في البداية والنهاية",
+     "url": "https://islamweb.net/ar/library/content/59/262/"
+    }
+   ],
+   "checked": true
+  }
+ ],
+ "quotes": [
+  {
+   "speaker": "النبي ﷺ",
+   "speaker_kind": "prophet",
+   "text": "إنهم قاتلوك",
+   "shown_as": "text",
+   "voiced": false,
+   "source": "https://hadithunlocked.com/bukhari:3950"
+  },
+  {
+   "speaker": "أمية",
+   "speaker_kind": "other",
+   "text": "من الرجل منكم المعلم بريشة نعامة في صدره؟",
+   "shown_as": "text",
+   "voiced": true,
+   "source": "https://islamweb.net/ar/library/content/58/747/"
+  },
+  {
+   "speaker": "أمية",
+   "speaker_kind": "other",
+   "text": "ذاك الذي فعل بنا الأفاعيل",
+   "shown_as": "text",
+   "voiced": true,
+   "source": "https://islamweb.net/ar/library/content/58/747/"
+  },
+  {
+   "speaker": "أبو جهل",
+   "speaker_kind": "other",
+   "text": "إنك متى ما يراك الناس قد تخلفت وأنت سيد أهل الوادي تخلفوا معك",
+   "shown_as": "text",
+   "voiced": true,
+   "source": "https://hadithunlocked.com/bukhari:3950"
+  },
+  {
+   "speaker": "الأسود",
+   "speaker_kind": "other",
+   "text": "أعاهد الله لأشربن من حوضهم أو لأهدمنه أو لأموتن دونه",
+   "shown_as": "text",
+   "voiced": true,
+   "source": "https://islamweb.net/ar/library/content/59/260/"
+  }
+ ],
+ "sounds": [
+  "ريح",
+  "خيل",
+  "سيوف",
+  "ماء",
+  "خطوات",
+  "نار مخيم",
+  "رغاء بعير"
+ ]
+}
