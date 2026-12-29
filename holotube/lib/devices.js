@@ -34,51 +34,57 @@ export function openDevices(dir, secret, now = Date.now) {
     if (clean.length !== 24 || [...clean].some((c) => !ABC.includes(c))) return null;
     const b = decode(clean), body = b.subarray(0, 7);
     if (!equal(b.subarray(7), mac('key', body).subarray(0, 8))) return null;
-    return { id: body.subarray(0, 4).toString('hex'), until: body.readUInt16BE(4) * DAY, seats: body[6] };
+    return { id: body.subarray(0, 4).toString('hex'), until: body.readUInt16BE(4) * DAY };
   }
 
-  const pass = ({ id, key, until }) => { const body = Buffer.from(JSON.stringify([id, key, until])).toString('base64url'); return `t.${body}.${mac('pass', body).toString('base64url')}`; };
+  // The key's text follows from its number and end date, so the admin can share it again at any time.
+  const keyText = (id, until) => {
+    const body = Buffer.alloc(7, 1); // the last byte is a count of devices that is always one
+    body.write(id, 'hex'); body.writeUInt16BE(until / DAY, 4);
+    return encode(Buffer.concat([body, mac('key', body).subarray(0, 8)])).match(/.{4}/g).join('-');
+  };
+
+  const pass = ({ id, key, until, first }) => { const body = Buffer.from(JSON.stringify([id, key, until, first])).toString('base64url'); return `t.${body}.${mac('pass', body).toString('base64url')}`; };
   function readPass(text) {
     const [t, body = '', sign = ''] = String(text ?? '').split('.');
     if (t !== 't' || !equal(Buffer.from(sign, 'base64url'), mac('pass', body))) return null;
-    const [id, key, until] = JSON.parse(Buffer.from(body, 'base64url'));
-    return { id, key, until };
+    const [id, key, until, first = 0] = JSON.parse(Buffer.from(body, 'base64url'));
+    return { id, key, until, first };
   }
-  const used = (key) => Object.values(state.devices).filter((d) => d.key === key).length;
+  const using = (key, except) => Object.entries(state.devices).filter(([id, d]) => d.key === key && id !== except).map(([, d]) => d);
   const nameOf = (v) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 60);
 
   function check(d) {
     if (d.on === false) throw new Refused(403, 'stopped');
     if (d.key && state.keys[d.key]?.on === false) throw new Refused(403, 'stopped');
     if (d.until && d.until <= now()) throw new Refused(403, 'expired');
+    // One key, one device. If free hosting forgot the first device and a second one used the key meanwhile, the first keeps it.
+    if (d.key && using(d.key).some((o) => o.on !== false && o.first < d.first)) throw new Refused(403, 'full');
     return d;
   }
 
   return {
-    createKey({ name, days, seats }) {
-      const until = Math.floor(now() / DAY) + 1 + Math.min(3650, Math.max(1, Math.round(Number(days)) || 30)), n = Math.min(200, Math.max(1, Math.round(Number(seats)) || 1));
-      const body = Buffer.alloc(7);
-      crypto.randomFillSync(body, 0, 4); body.writeUInt16BE(until, 4); body[6] = n;
-      const key = encode(Buffer.concat([body, mac('key', body).subarray(0, 8)])).match(/.{4}/g).join('-'), { id } = readKey(key);
-      state.keys[id] = { name: nameOf(name), until: until * DAY, seats: n, on: true, made: now() };
+    createKey({ name, days }) {
+      const until = Math.floor(now() / DAY) + 1 + Math.min(3650, Math.max(1, Math.round(Number(days)) || 30)), id = crypto.randomBytes(4).toString('hex');
+      state.keys[id] = { name: nameOf(name), until: until * DAY, on: true, made: now() };
       save();
-      return { id, key, ...state.keys[id] };
+      return { id, key: keyText(id, until * DAY), ...state.keys[id] };
     },
     /** A guest device types its key once and gets its own pass. */
     activate({ key, device, name }) {
       const k = readKey(key);
       if (!k || !DEVICE.test(device ?? '')) throw new Refused(403, 'wrong');
-      state.keys[k.id] ??= { name: '', until: k.until, seats: k.seats, on: true, made: now() };
+      state.keys[k.id] ??= { name: '', until: k.until, on: true, made: now() };
       const known = state.keys[k.id], before = state.devices[device];
       if (known.on === false) throw new Refused(403, 'stopped');
       if (k.until <= now()) throw new Refused(403, 'expired');
       if (before?.on === false) throw new Refused(403, 'stopped');
-      if (before?.key !== k.id && used(k.id) >= known.seats) throw new Refused(403, 'full');
+      if (using(k.id, device).length) throw new Refused(403, 'full');
       const until = before?.key === k.id ? Math.max(before.until, k.until) : k.until;
       delete state.removed[device];
-      state.devices[device] = { name: nameOf(name) || before?.name || '', key: k.id, until, on: true, first: before?.first ?? now(), seen: now() };
+      state.devices[device] = { name: nameOf(name) || before?.name || '', key: k.id, until, on: true, first: before?.key === k.id ? before.first : now(), seen: now() };
       save();
-      return pass({ id: device, key: k.id, until });
+      return pass({ id: device, ...state.devices[device] });
     },
     /** Who shows this pass? Throws Refused when it may not run. */
     byPass(text, { stopped } = {}) {
@@ -86,8 +92,8 @@ export function openDevices(dir, secret, now = Date.now) {
       if (!p) throw new Refused(401, 'wrong');
       if (state.removed[p.id] >= 1) throw new Refused(401, 'removed');
       let d = state.devices[p.id];
-      if (!d) { d = state.devices[p.id] = { name: '', key: p.key, until: p.until, on: !stopped, first: now(), seen: now() }; save(); }
-      return { id: p.id, pass: d.until !== p.until || d.key !== p.key ? pass({ id: p.id, key: d.key, until: d.until }) : undefined, until: d.until, device: check(d) };
+      if (!d) { d = state.devices[p.id] = { name: '', key: p.key, until: p.until, on: !stopped, first: p.first, seen: now() }; save(); }
+      return { id: p.id, pass: d.until !== p.until || d.key !== p.key ? pass({ id: p.id, ...d }) : undefined, until: d.until, device: check(d) };
     },
     /** A device that opens the owner's own display link: no end date, but it can be stopped and deleted like the others. */
     byOwnerLink(id, { stopped } = {}) {
@@ -100,7 +106,7 @@ export function openDevices(dir, secret, now = Date.now) {
     list: () => ({
       now: now(),
       devices: Object.entries(state.devices).map(([id, d]) => ({ id, ...d, on: d.on !== false, keyName: state.keys[d.key]?.name ?? '' })).sort((a, b) => b.seen - a.seen),
-      keys: Object.entries(state.keys).map(([id, k]) => ({ id, ...k, used: used(id) })).sort((a, b) => b.made - a.made),
+      keys: Object.entries(state.keys).map(([id, k]) => ({ id, ...k, text: keyText(id, k.until), device: using(id).map((d) => d.name || 'a device without a name')[0] ?? '' })).sort((a, b) => b.made - a.made),
     }),
     changeDevices(ids, { action, days, name }) {
       for (const id of ids) {

@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 const make = (tag, props, ...inside) => { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; };
 const say = (t) => { $('message').textContent = t; };
 const chosen = new Set();
-let list = { devices: [], keys: [] };
+let list = { devices: [], keys: [] }, fresh = ''; // the key made just now
 
 async function api(path, body) {
   const r = await fetch(`/api/admin/${path}`, body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -23,6 +23,14 @@ function stateOf(d) {
   return list.now - d.seen < 120_000 ? ['good', 'Working now (يعمل الآن)'] : ['away', 'Not connected (غير متصل)'];
 }
 
+const message = (k) => `تطبيق حمد: افتح الرابط في كروم، ثم اضغط تفعيل. المفتاح لجهاز واحد وصالح حتى ${day(k.until)}.
+Hamad app: open this link in Chrome and press Activate. The key works on one device until ${day(k.until)}.
+
+${location.origin}/display/#${k.text}
+
+${k.text}`;
+const copy = (t) => navigator.clipboard.writeText(t).then(() => say('Copied (تم النسخ)'), () => prompt('Copy (انسخ)', t));
+
 function draw() {
   for (const id of chosen) if (!list.devices.some((d) => d.id === id)) chosen.delete(id);
   $('devices').replaceChildren(...list.devices.map((d) => {
@@ -38,10 +46,15 @@ function draw() {
   }));
   if (!list.devices.length) $('devices').append(make('li', { textContent: 'No device has connected yet. (لا توجد أجهزة بعد)' }));
   $('keys').replaceChildren(...list.keys.map((k) => {
-    const over = k.until <= list.now, b = make('button', { type: 'button', textContent: k.on ? 'Stop (إيقاف)' : 'Start (تشغيل)' });
-    b.onclick = () => run(async () => { list = { ...list, ...await api(`keys/${k.id}`, { action: k.on ? 'stop' : 'start' }) }; });
-    return make('li', {}, make('span', { dir: 'auto', textContent: k.name || k.id }), make('b', { className: over || !k.on ? 'off' : 'good', textContent: over ? 'Expired (منتهي)' : k.on ? 'Valid (صالح)' : 'Stopped (موقوف)' }),
-      make('span', { className: 'about', textContent: `${k.used} of ${k.seats} devices. Until ${left(k.until)}` }), b);
+    const over = k.until <= list.now, off = over || !k.on, button = (textContent, onclick) => make('button', { type: 'button', textContent, onclick });
+    const actions = make('span', { className: 'actions' });
+    if (!off && !k.device) actions.append(
+      make('a', { className: 'button', target: '_blank', rel: 'noopener', textContent: 'WhatsApp (واتساب)', href: `https://wa.me/?text=${encodeURIComponent(message(k))}` }),
+      button('Copy message (نسخ الرسالة)', () => copy(message(k))));
+    actions.append(button('Copy key (نسخ المفتاح)', () => copy(k.text)), button(k.on ? 'Stop (إيقاف)' : 'Start (تشغيل)', () => run(async () => { list = { ...list, ...await api(`keys/${k.id}`, { action: k.on ? 'stop' : 'start' }) }; })));
+    return make('li', { className: k.id === fresh ? 'fresh' : '' }, make('span', { dir: 'auto', textContent: k.name || 'No name' }),
+      make('b', { className: off ? 'off' : k.device ? 'away' : 'good', textContent: over ? 'Expired (منتهي)' : !k.on ? 'Stopped (موقوف)' : k.device ? 'In use (مستخدم)' : 'Ready to share (جاهز للمشاركة)' }),
+      make('span', { className: 'about' }, make('code', { textContent: k.text }), `${k.device ? `Used by: ${k.device}. ` : ''}Until ${left(k.until)}`), actions);
   }));
   buttons();
 }
@@ -60,13 +73,11 @@ for (const b of document.querySelectorAll('[data-do]')) b.onclick = () => {
 $('new-key').onsubmit = (e) => {
   e.preventDefault();
   run(async () => {
-    const k = await api('keys', { name: $('key-name').value, days: $('key-days').value, seats: $('key-seats').value });
-    $('made').hidden = false;
-    $('made').querySelector('b').textContent = k.key;
+    fresh = (await api('keys', { name: $('key-name').value, days: $('key-days').value })).id;
+    $('key-name').value = '';
     list = await api('devices');
   });
 };
-$('made').querySelector('button').onclick = () => navigator.clipboard.writeText($('made').querySelector('b').textContent);
 $('try').onsubmit = (e) => { e.preventDefault(); run(async () => { $('try-result').textContent = (await api('try-code', { code: $('try-code').value })).fits ? 'It fits (صحيح)' : 'Wrong code (غير صحيح)'; }); };
 
 const load = () => run(async () => {

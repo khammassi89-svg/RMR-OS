@@ -70,7 +70,7 @@ Pressing Back five times quickly opens the staff settings.
 
 ## Devices and keys
 
-**Devices and keys** in the admin page makes activation keys (days, number of devices) and lists every device that runs the app: start, stop,
+**Devices and keys** in the admin page makes activation keys (one key for one device, with a number of days), shares them by WhatsApp or as a message, and lists every device that runs the app: start, stop,
 add 30 days, rename, delete. A device follows within half a minute, or at its next connection. The owner's display link has no end date, but its devices are in the list too.
 Keys are signed with `LICENCE_SECRET` (or `CONTENT_KEY` when that is not set): changing it ends every key. On free hosting the list is forgotten at each restart
 and fills itself again; a stopped key is then valid again, so selling keys needs hosting with a disk.

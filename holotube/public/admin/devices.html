@@ -12,7 +12,7 @@
   <a href="./">Host settings (الإعدادات)</a>
 </header>
 <p id="message" role="status"></p>
-<p id="temporary" class="notice" hidden>Free hosting forgets this list when it restarts. Devices come back by themselves when they connect. A stopped key, and a new end date a device has not picked up yet, are lost.<br><span dir="rtl">الاستضافة المجانية تنسى القائمة عند إعادة التشغيل. الأجهزة ترجع وحدها، لكن إيقاف المفتاح يضيع.</span></p>
+<p id="temporary" class="notice" hidden>Free hosting forgets this list when it restarts. Devices come back by themselves when they connect. Keys that no device uses yet disappear from the list but still work. A stopped key becomes valid again.<br><span dir="rtl">الاستضافة المجانية تنسى القائمة عند إعادة التشغيل. الأجهزة ترجع وحدها، والمفاتيح غير المستخدمة تختفي من القائمة لكنها تبقى صالحة، والمفتاح الموقوف يرجع صالحًا.</span></p>
 <main class="narrow">
   <section>
     <h2>Devices that run the app (الأجهزة المشغّلة)</h2>
@@ -28,15 +28,15 @@
   </section>
   <section>
     <h2>New key (مفتاح جديد)</h2>
+    <p>One key opens the app on one device. Make a new key for each person. (كل مفتاح لجهاز واحد فقط)</p>
     <form id="new-key">
       <div class="row">
         <label>For whom (لمن)<input id="key-name" maxlength="60" dir="auto" required></label>
         <label>Days (عدد الأيام)<input id="key-days" type="number" min="1" max="3650" value="30" required></label>
-        <label>Devices (عدد الأجهزة)<input id="key-seats" type="number" min="1" max="200" value="1" required></label>
       </div>
       <button class="main">Create key (إنشاء مفتاح)</button>
     </form>
-    <p id="made" class="key" hidden><b></b><button type="button">Copy (نسخ)</button><span>Copy it now. It is shown only once. (انسخه الآن، يظهر مرة واحدة)</span></p>
+    <h3>Your keys (المفاتيح)</h3>
     <ul id="keys" class="list"></ul>
   </section>
   <section>

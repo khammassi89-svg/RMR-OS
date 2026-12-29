@@ -460,7 +460,7 @@ const WHY = {
   none: ['أدخل مفتاح التفعيل', 'Enter your activation key'],
   wrong: ['المفتاح غير صحيح', 'This key is not valid'],
   expired: ['انتهت مدة المفتاح', 'This key has expired'],
-  full: ['المفتاح مستخدم على كل الأجهزة المسموحة', 'This key is already used on all its devices'],
+  full: ['المفتاح مستخدم على جهاز آخر', 'This key is already used on another device'],
   stopped: ['هذا الجهاز موقوف من الإدارة', 'This device was stopped by its owner'],
   removed: ['تم حذف هذا الجهاز، أدخل مفتاحًا جديدًا', 'This device was removed. Enter a new key'],
   wait: ['محاولات كثيرة، انتظر 15 دقيقة', 'Too many attempts. Wait 15 minutes'],
@@ -472,13 +472,14 @@ function askForKey(code) {
   $('notice').textContent = '';
   $('activate').hidden = false;
   document.body.classList.add('asking');
+  if (location.hash) $('licence').value = decodeURIComponent(location.hash.slice(1)); // from a shared link
   $('activate').onsubmit = async (e) => {
     e.preventDefault();
     $('go').disabled = true;
     try {
       const r = await fetch('/api/activate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: $('licence').value, name: $('device-name').value, device: kept.getItem('device') }) });
       const b = await r.json().catch(() => ({}));
-      if (r.ok) { kept.setItem('pass', b.pass); kept.removeItem('stopped'); return location.reload(); }
+      if (r.ok) { kept.setItem('pass', b.pass); kept.removeItem('stopped'); history.replaceState(null, '', location.pathname + location.search); return location.reload(); }
       why(b.code);
     } catch { why('net'); }
     $('go').disabled = false;

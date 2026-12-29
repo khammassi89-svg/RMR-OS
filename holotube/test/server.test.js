@@ -353,10 +353,10 @@ test('a device reports how it is doing, and nobody else can', async (t) => {
   assert.equal(devices[0].status.extra, undefined);
 });
 
-test('a key opens the app on its number of devices, and the admin stops, extends and deletes them', async (t) => {
+test('a key opens the app on one device, and the admin stops, extends and deletes them', async (t) => {
   const { base, dir } = await start(t);
   assert.equal((await post(base, 'admin/keys', { name: 'x' }, {})).status, 401);
-  const { key } = await (await post(base, 'admin/keys', { name: 'Trial', days: 30, seats: 1 })).json();
+  const { key } = await (await post(base, 'admin/keys', { name: 'Trial', days: 30 })).json();
   assert.match(key, /^([0-9A-Z]{4}-){5}[0-9A-Z]{4}$/);
   const activate = async (id, k = key) => { const r = await post(base, 'activate', { key: k, device: id, name: 'Shop' }, {}); return { status: r.status, ...await r.json() }; };
   const flip = key.slice(0, -1) + (key.endsWith('0') ? '1' : '0');
@@ -394,10 +394,24 @@ test('a device that was stopped stays stopped after free hosting forgot its list
 test('a key ends on its day', async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holo-')); t.after(() => fs.rmSync(dir, { recursive: true }));
   let time = Date.UTC(2027, 0, 1, 12);
-  const d = openDevices(dir, 's', () => time), { key } = d.createKey({ name: 'a', days: 30, seats: 2 });
+  const d = openDevices(dir, 's', () => time), { key } = d.createKey({ name: 'a', days: 30 });
   const pass = d.activate({ key, device: 'phone-0001' });
   time += 29 * 86_400_000; assert.ok(d.byPass(pass));
   time += 2 * 86_400_000; assert.throws(() => d.byPass(pass), { code: 'expired' }); assert.throws(() => d.activate({ key, device: 'phone-0002' }), { code: 'expired' });
+});
+
+test('one key is for one device, also when free hosting forgot the first one', (t) => {
+  let time = Date.UTC(2027, 0, 1, 12);
+  const open = () => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holo-')); t.after(() => fs.rmSync(dir, { recursive: true })); return openDevices(dir, 's', () => time); };
+  let d = open(); const { key, id } = d.createKey({ name: 'a', days: 30 });
+  assert.equal(d.list().keys.find((k) => k.id === id).text, key);
+  const first = d.activate({ key, device: 'phone-0001' });
+  time += 1000; assert.ok(d.activate({ key, device: 'phone-0001' }), 'the same device may type it again');
+  assert.throws(() => d.activate({ key, device: 'phone-0002' }), { code: 'full' });
+  d = open(); // everything forgotten, and another device is quicker
+  const second = d.activate({ key, device: 'phone-0002' });
+  assert.ok(d.byPass(second)); assert.ok(d.byPass(first));
+  assert.throws(() => d.byPass(second), { code: 'full' });
 });
 
 test('voices and films are only for the admin and for devices that may run', async (t) => {
@@ -437,7 +451,7 @@ test('five wrong passwords close the sign-in, a session ends, and a phone code w
 test('a customer device cannot change the settings of the others', async (t) => {
   const { base, put } = await start(t);
   await put({ display: { startDistance: 2 } });
-  const { key } = await (await post(base, 'admin/keys', { name: 'a', seats: 1 })).json();
+  const { key } = await (await post(base, 'admin/keys', { name: 'a' })).json();
   const { pass } = await (await post(base, 'activate', { key, device: 'phone-0001' }, {})).json();
   const headers = { authorization: `Bearer ${pass}` }, { rev, display, answers, seal } = await (await fetch(`${base}/api/display`, { headers })).json();
   const mine = { rev, display, categories: answers.categories.map(({ id, on }) => ({ id, on })), seal };
