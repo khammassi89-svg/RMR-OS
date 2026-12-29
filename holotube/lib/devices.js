@@ -14,7 +14,7 @@ const decode = (text) => { let bits = 0n; for (const c of text) bits = (bits << 
 
 export class Refused extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
 
-export function openDevices(dir, secret, now = Date.now) {
+export function openDevices(dir, secret, now = Date.now, ledger = null) {
   const file = path.join(dir, 'devices.json');
   const mac = (kind, data) => crypto.createHmac('sha256', secret).update(`${kind}:`).update(data).digest();
   const equal = (a, b) => a.length === b.length && crypto.timingSafeEqual(a, b);
@@ -22,12 +22,32 @@ export function openDevices(dir, secret, now = Date.now) {
   try { kept = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* the first start */ }
   // Without a prototype, so a device cannot call itself "constructor".
   const state = Object.fromEntries(['keys', 'devices', 'removed'].map((k) => [k, Object.assign(Object.create(null), kept[k])]));
-  const save = () => {
+  let changes = 0, sent = 0, met = false; // met: this server has read the ledger since it started
+  const write = () => {
     clearTimeout(late); late = null;
     fs.writeFileSync(file + '.tmp', JSON.stringify(state));
     fs.renameSync(file + '.tmp', file);
   };
-  const saveSoon = () => { late ??= setTimeout(save, 60_000).unref(); }; // "last seen" is not worth a write each time
+  const tell = () => { if (!met) return; const at = changes; ledger?.set(JSON.stringify(state)).then(() => { sent = Math.max(sent, at); }, (e) => console.error('[ledger]', e.message)); };
+  const save = () => { changes++; write(); tell(); };
+  /** Takes over what the ledger knows. False: it could not be asked, so nobody can say whether a key is free. */
+  async function refresh() {
+    if (!ledger) return true;
+    const before = changes;
+    try {
+      const text = await ledger.get();
+      const known = JSON.parse(text || '{}'), first = !met;
+      met = true;
+      if (first) { // what it knows counts more than what this server guessed meanwhile
+        for (const k in state) Object.assign(state[k], known[k]);
+        for (const id in state.removed) delete state.devices[id];
+        if (!text || changes) tell();
+      } else if (!text || sent < changes) tell(); // the ledger was restarted, or missed something
+      else if (before === changes) for (const k in state) state[k] = Object.assign(Object.create(null), known[k]);
+      return true;
+    } catch (e) { console.error('[ledger]', e.message); return false; }
+  }
+  const saveSoon = () => { late ??= setTimeout(write, 60_000).unref(); }; // "last seen" is not worth a write each time
 
   function readKey(text) {
     const clean = String(text ?? '').toUpperCase().replace(/[IL]/g, '1').replace(/O/g, '0').replace(/[^0-9A-Z]/g, '');
@@ -64,6 +84,8 @@ export function openDevices(dir, secret, now = Date.now) {
   }
 
   return {
+    refresh,
+    knows: (text, id) => Boolean(state.devices[readPass(text)?.id ?? id]),
     createKey({ name, days }) {
       const until = Math.floor(now() / DAY) + 1 + Math.min(3650, Math.max(1, Math.round(Number(days)) || 30)), id = crypto.randomBytes(4).toString('hex');
       state.keys[id] = { name: nameOf(name), until: until * DAY, on: true, made: now() };

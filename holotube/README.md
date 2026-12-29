@@ -72,8 +72,9 @@ Pressing Back five times quickly opens the staff settings.
 
 **Devices and keys** in the admin page makes activation keys (one key for one device, with a number of days), shares them by WhatsApp or as a message, and lists every device that runs the app: start, stop,
 add 30 days, rename, delete. A device follows within half a minute, or at its next connection. The owner's display link has no end date, but its devices are in the list too.
-Keys are signed with `LICENCE_SECRET` (or `CONTENT_KEY` when that is not set): changing it ends every key. On free hosting the list is forgotten at each restart
-and fills itself again; a stopped key is then valid again, so selling keys needs hosting with a disk.
+Keys are signed with `LICENCE_SECRET` (or `CONTENT_KEY` when that is not set): changing it ends every key. Free hosting forgets its files at each restart, so the
+list is also kept in a free Render Key Value instance (`LEDGER_URL`, its internal address). That one is rarely restarted, but when it is, and the server
+is asleep at that moment, the list is lost: a stopped key is then valid again. Selling keys needs hosting with a disk.
 
 ## Security
 

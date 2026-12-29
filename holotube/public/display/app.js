@@ -464,6 +464,7 @@ const WHY = {
   stopped: ['هذا الجهاز موقوف من الإدارة', 'This device was stopped by the administrator'],
   removed: ['تم حذف هذا الجهاز، أدخل مفتاحًا جديدًا', 'This device was removed. Enter a new key'],
   wait: ['محاولات كثيرة، انتظر 15 دقيقة', 'Too many attempts. Wait 15 minutes'],
+  later: ['الخادم مشغول، حاول بعد دقيقة', 'The server is busy. Try again in a minute'],
   net: ['لا يوجد اتصال بالإنترنت', 'No internet connection'],
 };
 function askForKey(code) {

@@ -10,6 +10,7 @@ import { openStore, AVATARS, VOICES } from './lib/config.js';
 import { bridge } from './lib/live.js';
 import { rehearse, readBrochure } from './lib/gemini.js';
 import { openDevices, Refused } from './lib/devices.js';
+import { openLedger } from './lib/ledger.js';
 import { cookies, limiter, openLogin, same } from './lib/login.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -32,7 +33,7 @@ const RULES = [
 ];
 const ADMIN_RULES = RULES.map((r) => (r.startsWith('script-src') ? "script-src 'self'" : r.startsWith('connect-src') ? "connect-src 'self'" : r)).join('; ');
 
-export function createServer(env = process.env) {
+export function createServer(env = process.env, ledger = env.LEDGER_URL ? openLedger(env.LEDGER_URL) : null) {
   if (!env.DISPLAY_KEY) throw new Error('DISPLAY_KEY is not set. Copy .env.example to .env and fill it in.');
   // The two secrets only the owner knows may follow later: until then the admin page stays shut and the host cannot talk.
   for (const k of ['GEMINI_API_KEY', 'ADMIN_PASSWORD']) if (!env[k]) console.warn(`${k} is not set yet.`);
@@ -45,7 +46,7 @@ export function createServer(env = process.env) {
 
   // One secret signs licence keys, device passes and sessions. Changing it ends all of them.
   const secret = crypto.createHmac('sha256', env.LICENCE_SECRET || env.CONTENT_KEY || env.DISPLAY_KEY).update('licences').digest();
-  const devices = openDevices(path.resolve(root, env.DATA_DIR || 'data'), secret);
+  const devices = openDevices(path.resolve(root, env.DATA_DIR || 'data'), secret, Date.now, ledger);
   const login = openLogin({ password: env.ADMIN_PASSWORD || crypto.randomUUID(), secret, twoStep: env.ADMIN_2FA === '1' });
   const online = env.RENDER === 'true'; // behind Render's proxy: always https, and the proxy names the visitor
   const visitor = (req) => (online && req.headers['cf-connecting-ip']) || req.socket.remoteAddress;
@@ -75,14 +76,17 @@ export function createServer(env = process.env) {
     return { ...d, cookie: `o.${d.id ?? ''}.${ownerPass()}` };
   };
   const guessing = limiter(30);
-  const deviceOnly = (req, res, next) => {
+  const deviceOnly = async (req, res, next) => {
     const who = visitor(req);
     if (guessing.blocked(who)) return res.status(429).json({ error: 'Too many attempts', code: 'wait' });
-    try { req.device = deviceOf(req); next(); } catch (e) {
+    // After a restart, ask the ledger about this device. Without an answer it may run: its pass is signed, and an exhibition must go on.
+    if (!devices.knows((req.headers.authorization ?? '').slice(7), req.headers['x-device'])) await devices.refresh();
+    try { req.device = deviceOf(req); } catch (e) {
       if (!(e instanceof Refused)) throw e;
       if (e.code === 'wrong') guessing.fail(who);
       res.set('cache-control', 'no-store').status(e.status).json({ error: e.code === 'wrong' ? 'Wrong display key' : 'This device may not run', code: e.code });
     }
+    next();
   };
   // Voices, films and pictures only for the admin and for devices that may run.
   const mayWatch = (req) => {
@@ -137,9 +141,10 @@ export function createServer(env = process.env) {
   app.get('/api/contact', (_q, res) => res.json({ email: env.CONTACT_EMAIL ?? '' }));
 
   const activating = limiter(10);
-  app.post('/api/activate', express.json({ limit: '4kb' }), (req, res) => {
+  app.post('/api/activate', express.json({ limit: '4kb' }), async (req, res) => {
     const who = visitor(req);
     if (activating.blocked(who)) return res.status(429).json({ error: 'Too many attempts', code: 'wait' });
+    if (!await devices.refresh()) return res.status(503).json({ error: 'Try again in a minute', code: 'later' });
     try { res.set('cache-control', 'no-store').json({ pass: devices.activate(req.body ?? {}) }); } catch (e) {
       if (!(e instanceof Refused)) throw e;
       activating.fail(who);
@@ -173,7 +178,8 @@ export function createServer(env = process.env) {
   admin.post('/api/admin/logout', (_q, res) => { setCookie(res, 'admin', '', 0); res.json({ ok: true }); });
 
   const list = (v) => (Array.isArray(v) ? v : []).filter((x) => typeof x === 'string').slice(0, 500);
-  admin.get('/api/admin/devices', (_q, res) => res.json({ ...devices.list(), temporary: env.TEMPORARY_STORAGE === '1', twoStep: login.twoStep, phoneKey: login.twoStep ? undefined : login.phoneKey() }));
+  admin.use(['/api/admin/devices', '/api/admin/keys'], async (_q, res, next) => (await devices.refresh() ? next() : res.status(503).json({ error: 'The device list is not reachable. Try again in a minute. (حاول بعد دقيقة)' })));
+  admin.get('/api/admin/devices', (_q, res) => res.json({ ...devices.list(), temporary: env.TEMPORARY_STORAGE === '1' && !ledger, twoStep: login.twoStep, phoneKey: login.twoStep ? undefined : login.phoneKey() }));
   admin.post('/api/admin/devices', express.json({ limit: '64kb' }), (req, res) => { devices.changeDevices(list(req.body?.ids), req.body ?? {}); res.json(devices.list()); });
   admin.post('/api/admin/keys', express.json({ limit: '4kb' }), (req, res) => res.json(devices.createKey(req.body ?? {})));
   admin.post('/api/admin/keys/:id', express.json({ limit: '4kb' }), (req, res) => { devices.changeKey(req.params.id, req.body?.action); res.json(devices.list()); });
@@ -273,7 +279,7 @@ export function createServer(env = process.env) {
     t.alive = false;
     t.ping();
   }), 15_000);
-  server.on('close', () => clearInterval(beat));
+  server.on('close', () => { clearInterval(beat); ledger?.close?.(); });
   return server;
 }
 

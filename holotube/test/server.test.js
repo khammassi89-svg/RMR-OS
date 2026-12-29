@@ -423,6 +423,36 @@ test('two devices with passes from before the one-device rule: only one runs', (
   assert.deepEqual([runs(a), runs(b), runs(a)], [true, 'full', true]);
 });
 
+test('a used key stays used when the server restarts, and nothing opens while the ledger cannot be asked', async (t) => {
+  const stored = { text: null, down: false }, ledger = { get: async () => { if (stored.down) throw new Error('down'); return stored.text; }, set: async (s) => { if (stored.down) throw new Error('down'); stored.text = s; } };
+  const boot = async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holo-')), server = createServer({ ADMIN_PASSWORD: 'pw', DISPLAY_KEY: 'dk', DATA_DIR: dir }, ledger); server.listen(0); await once(server, 'listening');
+    t.after(() => { server.closeAllConnections(); server.close(); fs.rmSync(dir, { recursive: true }); });
+    return `http://127.0.0.1:${server.address().port}`;
+  };
+  const activate = async (base, key, id) => { const r = await post(base, 'activate', { key, device: id }, {}); return { status: r.status, ...await r.json() }; };
+  const one = await boot(), headers = { cookie: (await signIn(one)).headers.get('set-cookie').split(';')[0] };
+  const { key, id } = await (await post(one, 'admin/keys', { name: 'Friend' }, headers)).json(), { key: other } = await (await post(one, 'admin/keys', { name: 'Shop' }, headers)).json();
+  const { pass } = await activate(one, key, 'phone-0001');
+  assert.equal((await Promise.all(['phone-0011', 'phone-0012', 'phone-0013'].map((d) => activate(one, other, d)))).filter((r) => r.pass).length, 1);
+  const two = await boot(); // forgot its files
+  assert.equal((await activate(two, key, 'phone-0002')).code, 'full');
+  assert.equal((await device(two, 'phone-0001', pass)).status, 200);
+  await post(two, `admin/keys/${id}`, { action: 'stop' }, headers);
+  const three = await boot();
+  assert.equal((await device(three, 'phone-0001', pass)).status, 403);
+  stored.down = true;
+  assert.equal((await activate(await boot(), key, 'phone-0003')).status, 503);
+  const four = await boot(); // cannot ask: whoever has a pass runs, and that must not wipe the ledger
+  assert.equal((await device(four, 'phone-0001', pass)).status, 200);
+  stored.down = false;
+  assert.equal((await activate(four, key, 'phone-0003')).code, 'stopped');
+  assert.equal((await device(four, 'phone-0001', pass)).status, 403);
+  stored.text = null; // the ledger itself was restarted: the running server tells it again
+  assert.equal((await activate(three, key, 'phone-0003')).code, 'stopped');
+  assert.ok(stored.text.includes('Friend'));
+});
+
 test('voices and films are only for the admin and for devices that may run', async (t) => {
   const { base, dir } = await start(t);
   fs.mkdirSync(path.join(dir, 'media'), { recursive: true }); fs.writeFileSync(path.join(dir, 'media/a.mp3'), 'sound');
