@@ -9,7 +9,13 @@ Read `stories/RULES.md` first, then `stories/SETTINGS.md`. The rules win over ev
 
 This library is separate from the Siyar channel. Do not edit Siyar films, its settings or its skill for this work. Its rules on real footage and on AI figures belong to that channel; here the painted style is allowed within `stories/RULES.md`.
 
+## Every request
+
+Load `ultracave` first and keep chat replies short. Search and read only what the step needs. Questions to the user, scripts and saved files stay in full sentences.
+
 ## Order of work
+
+0. Pick the film from `stories/LIBRARY.md`.
 
 1. **Ask which version, every film.** Before the script or any generation, ask the user with two options and today's cost for this film's length (`python3 stories/tools/cost.py <minutes>`):
    - A: all shots are Seedance 2.0 Mini video at 480p.
