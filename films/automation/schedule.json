@@ -876,7 +876,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-02-15",
-   "status": "producing"
+   "status": "scheduled"
   },
   {
    "slot": 161,
@@ -888,7 +888,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-02-16",
-   "status": "planned"
+   "status": "scheduled"
   },
   {
    "slot": 162,
@@ -900,7 +900,7 @@
    "anchor": false,
    "warn": false,
    "produce_by": "2027-02-17",
-   "status": "planned"
+   "status": "scheduled"
   },
   {
    "slot": 163,

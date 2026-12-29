@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s03q.wav",
+ "duration": 40.98,
+ "surah": 27,
+ "surah_name": "النمل",
+ "from": 62,
+ "to": 62,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 38.43,
+ "verses": [
+  {
+   "n": 62,
+   "text": "أَمَّن يُجِيبُ ٱلۡمُضۡطَرَّ إِذَا دَعَاهُ وَيَكۡشِفُ ٱلسُّوٓءَ وَيَجۡعَلُكُمۡ خُلَفَآءَ ٱلۡأَرۡضِۗ أَءِلَٰهٞ مَّعَ ٱللَّهِۚ قَلِيلٗا مَّا تَذَكَّرُونَ"
+  }
+ ],
+ "reference": "سورة النمل: ٦٢",
+ "source_audio": "https://www.youtube.com/watch?v=GvUTl3dBVpM",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}

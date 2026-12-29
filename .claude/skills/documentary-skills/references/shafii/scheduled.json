@@ -1,0 +1,30 @@
+{
+ "facebook": {
+  "job_id": "5ceec124074648049acaf1d3ed63f20d",
+  "request_id": "538dccc468b8444798edfad475eedf31",
+  "scheduled": "2027-02-16T21:00:00+03:00"
+ },
+ "tiktok": {
+  "job_id": "c8e03be012bd4d5abac266678f29f3ad",
+  "request_id": "0b1afc2f007f49c3a0a9894b5863f1e0",
+  "scheduled": "2027-02-16T20:00:00+03:00"
+ },
+ "youtube_short": {
+  "job_id": "1f0f225227204ee9a9c0fbe99cbc7800",
+  "request_id": "78d1ffebb05c4dd7949c0fb65696ccc0",
+  "scheduled": "2027-02-17T13:00:00+03:00"
+ },
+ "drive": {
+  "film": "1qTB_M1NOpIJ4XTBsjiC5APQr_LChk6c3",
+  "tiktok": "1rKrWwFNR5W1Hx2zgg4sOEIV9-CG8Xdm6",
+  "short": "1sNGdjO4ReyBM1XI2x9DiPAiEKZ7Sv4RG"
+ },
+ "youtube_video": {
+  "job_id": "b76e5ebd4c6e44bfb3e96eb630ddd70b",
+  "request_id": "aa9a973eae854b908f2b7c8e05074bf3",
+  "upload": "2026-12-29T11:13:00+03:00",
+  "public_at": "2027-02-16T18:00:00+03:00",
+  "video_id": "Zp_0-DDU5Zw",
+  "link": "https://www.youtube.com/watch?v=Zp_0-DDU5Zw"
+ }
+}
