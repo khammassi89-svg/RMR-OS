@@ -82,3 +82,4 @@ body { font-family: system-ui, "Noto Sans", "Noto Sans Arabic", sans-serif; colo
 .asking #stage { display: none; }
 #contact { font-size: 16px; line-height: 1.7; }
 #contact a { color: #0a4fd6; user-select: text; overflow-wrap: anywhere; }
+#activate.refused :is(#why-ar, #why-en) { color: #c8102e; }

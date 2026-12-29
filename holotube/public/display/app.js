@@ -467,7 +467,7 @@ const WHY = {
   net: ['لا يوجد اتصال بالإنترنت', 'No internet connection'],
 };
 function askForKey(code) {
-  const why = (c) => { [$('why-ar').textContent, $('why-en').textContent] = WHY[c] ?? WHY.wrong; };
+  const why = (c) => { [$('why-ar').textContent, $('why-en').textContent] = WHY[c] ?? WHY.wrong; $('activate').classList.toggle('refused', c !== 'none'); };
   why(code);
   $('notice').textContent = '';
   $('activate').hidden = false;
