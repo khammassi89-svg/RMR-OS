@@ -202,3 +202,12 @@ api('config').then((r) => {
   $('temporary').hidden = !r.temporary;
   show();
 }).catch((e) => say(e.message));
+
+// How the tube itself is doing, as it last told the server.
+async function showTube() {
+  const t = await (await fetch('/api/admin/tube')).json().catch(() => null), ago = t && Math.round((Date.now() - t.at) / 1000);
+  document.getElementById('tube').textContent = !t || ago > 120 ? 'Tube: not connected (الجهاز غير متصل)'
+    : `Tube: connected (الجهاز متصل). ${t.english ? 'English: ready (الإنجليزي جاهز)' : `English: still loading (الإنجليزي قيد التحميل) ${t.trouble}`}${t.problem ? `. Problem: ${t.problem}` : ''}`;
+}
+showTube();
+setInterval(showTube, 15_000);

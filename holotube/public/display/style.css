@@ -67,3 +67,4 @@ body { font-family: system-ui, "Noto Sans", "Noto Sans Arabic", sans-serif; colo
 #camview { position: fixed; right: 8px; top: 8px; width: 280px; z-index: 9; }
 #debug[hidden], #camview[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { #avatar { transition: none; } #media, #invite h1 { animation: none; } }
+#invite.arabic-only .english { display: none; }

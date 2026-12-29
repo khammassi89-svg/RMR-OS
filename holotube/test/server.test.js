@@ -306,13 +306,15 @@ test('the host answers in the language the guest speaks', async () => {
   assert.deepEqual(questions, ['what is the price', 'how much is it', 'how much is a car']);
   let asked = 0;
   const hears = (text, ...best) => async () => { asked++; return { text, sure: -0.1, best: async () => best }; };
-  const arabic = await tell({ text: 'كم سعر الزهره', seconds: 1.2, listen: hears('Can see her Zara.') });
+  const arabic = await tell({ text: 'كم سعر الزهره', sure: -0.05, seconds: 1.2, listen: hears('Can see her Zara.') });
   assert.deepEqual([arabic.language, arabic.best.id, asked], ['ar', 'price', 0], 'clear Arabic does not wait for the English recognizer');
-  const english = await tell({ text: 'وتيست', seconds: 1.2, listen: hears('What is the price?', { i: 0, s: -0.01 }) });
+  const english = await tell({ text: 'وتيست', sure: -0.4, seconds: 1.2, listen: hears('What is the price?', { i: 0, s: -0.01 }) });
   assert.deepEqual([english.language, english.best.id], ['en', 'price']);
-  assert.equal((await tell({ text: '', seconds: 2, listen: hears('How much is a car?', { i: 2, s: 0 }) })).best.id, '', 'a known question that is not ours');
-  assert.equal((await tell({ text: '', seconds: 2, listen: hears('Let us go and eat.', { i: 0, s: -3 }) })).best.id, undefined);
-  assert.equal((await tell({ text: 'وتيست', seconds: 1.2, listen: null })).language, 'ar', 'until English is loaded everything is Arabic');
+  assert.equal((await tell({ text: '', sure: 0, seconds: 2, listen: hears('How much is a car?', { i: 2, s: 0 }) })).best.id, '', 'a known question that is not ours');
+  assert.equal((await tell({ text: '', sure: 0, seconds: 2, listen: hears('Let us go and eat.', { i: 0, s: -3 }) })).best.id, '', 'a clear sentence gets the apology');
+  assert.equal((await tell({ text: '', sure: 0, seconds: 2, listen: hears('Hm.', { i: 0, s: -3 }) })).best.id, undefined, 'a noise gets no answer');
+  const early = await tell({ text: 'وتيست', sure: -0.4, seconds: 1.2, listen: null });
+  assert.deepEqual([early.language, early.best.id], ['en', ''], 'until English is loaded he apologises in English, not in Arabic');
 });
 
 test('English questions are split into the pieces the recognizer knows', () => {
@@ -326,4 +328,15 @@ test('the admin chooses the person or the circle, and the words of the invitatio
   assert.match(d.invite, /مساعدك الذكي/);
   assert.deepEqual([cleanConfig({ display: { look: 'orb', invite: '' } }).display].map((x) => [x.look, x.invite]), [['orb', '']]);
   assert.equal(cleanConfig({ display: { look: 'ghost' } }).display.look, 'person');
+});
+
+test('the tube tells how it is doing, and nobody else can', async (t) => {
+  const { base: url } = await start(t), at = `${url}/api/display/status`;
+  assert.equal((await fetch(at)).status, 401);
+  const send = { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ english: true, ms: 900, text: 'private words' }) };
+  assert.equal((await fetch(`${at}?key=wrong`, send)).status, 401);
+  assert.equal((await fetch(`${at}?key=dk`, send)).status, 200);
+  const status = await (await fetch(`${at}?key=dk`)).json();
+  assert.equal(status.english, true);
+  assert.equal('text' in status, false);
 });

@@ -19,7 +19,7 @@ ort.env.logLevel = 'error';
 let loud = 0; // a voice must be at least this strong to count as the guest's; quieter voices are the hall
 let peak = 0, levels = [];
 let toRate, detector, recognize, state, context, rest, before, said, speech, silence, turn = 0;
-let inEnglish = null, guide, last; // English is ready later than Arabic; the guest's language, once known
+let inEnglish = null, guide; // English is ready later than Arabic
 let queue = Promise.resolve();
 
 function reset() {
@@ -70,9 +70,8 @@ async function hear(block) {
   const t = performance.now(), mine = turn;
   // The silence around the words says nothing about how fast somebody speaks.
   const seconds = Math.max(0.3, ((blocks.length - BEFORE - QUIET) * BLOCK) / RATE);
-  const { language, text, best } = await guide.tell({ text: await recognize(sound), seconds, last, listen: inEnglish && (() => inEnglish(sound)) });
+  const { language, text, best } = await guide.tell({ ...await recognize(sound), seconds, listen: inEnglish && (() => inEnglish(sound)) });
   if (mine !== turn) return;
-  if (best?.id) last = language;
   postMessage({ type: 'heard', language, text, best, level: level95, seconds: sound.length / RATE, ms: Math.round(performance.now() - t) });
 }
 
@@ -102,13 +101,12 @@ async function addEnglish() {
 onmessage = ({ data }) => {
   if (data.rate) return start(data).catch((e) => postMessage({ type: 'failed', text: e.message }));
   if (data.loud !== undefined) { loud = data.loud; return; }
-  if (data.english) return addEnglish().catch((e) => console.warn('[ears] no English:', e.message));
-  if (data.newGuest) last = undefined;
+  if (data.english) return addEnglish().catch((e) => postMessage({ type: 'noEnglish', text: e.message }));
   if (data.reset) turn++;
   const mine = turn;
   queue = queue.then(async () => {
     if (mine !== turn) return;
-    if (data.reset) return reset();
+    if (data.reset || data.pause) return reset(); // after a pause, a question that was already complete still gets its answer
     const x = toRate(new Int16Array(data.pcm)), all = new Float32Array(rest.length + x.length);
     all.set(rest);
     all.set(x, rest.length);

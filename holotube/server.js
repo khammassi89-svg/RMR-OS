@@ -51,6 +51,16 @@ export function createServer(env = process.env) {
     res.json({ rev: store.restore(req.body ?? {}).rev });
   });
 
+  // How the tube is doing: kept in memory only, and without what guests say.
+  let tube = null;
+  app.route('/api/display/status').all((req, res, next) => (same(req.query.key ?? '', env.DISPLAY_KEY) ? next() : res.status(401).json({ error: 'Wrong display key' })))
+    .get((_q, res) => res.set('cache-control', 'no-store').json(tube))
+    .post(express.json({ limit: '4kb' }), (req, res) => {
+      const b = req.body ?? {}, short = (v) => String(v ?? '').slice(0, 200);
+      tube = { at: Date.now(), english: b.english === true, trouble: short(b.trouble), language: short(b.language), answer: short(b.answer), ms: Number(b.ms) || 0, problem: short(b.problem) };
+      res.json({ ok: true });
+    });
+
   const admin = express.Router();
   admin.use((req, res, next) => {
     if (!env.ADMIN_PASSWORD) return res.status(503).send('Set ADMIN_PASSWORD in the settings of your hosting service first.');
@@ -70,6 +80,7 @@ export function createServer(env = process.env) {
   admin.get('/api/admin/config', (_q, res) =>
     res.json({ config: store.get(), voices: VOICES, avatars: AVATARS, temporary: env.TEMPORARY_STORAGE === '1', noKey: !apiKey, displayPath: `/display/?key=${encodeURIComponent(env.DISPLAY_KEY)}` }));
 
+  admin.get('/api/admin/tube', (_q, res) => res.set('cache-control', 'no-store').json(tube));
   admin.get('/api/admin/config.json', (_q, res) => res.attachment('config.json').send(JSON.stringify(store.get(), null, 2)));
 
   admin.put('/api/admin/config', express.json({ limit: '2mb' }), (req, res) => {

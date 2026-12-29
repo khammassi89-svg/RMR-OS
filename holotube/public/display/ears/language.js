@@ -1,28 +1,31 @@
 // Arabic or English? Both recognizers write down the same sound, and the one whose writing makes sense is right.
 import { buildMatcher } from '../match.js';
-const LEAN = 0.8, FITS = -1.2;
+const FITS = -1.6; // how badly the best prepared question may fit the sound
 
 /** arabic, english: [{ id, q: [phrasings] }]. Returns { questions, tell }.
- *  tell({ text, seconds, last, listen }) resolves to { language, text, best: { id, s } }. `text` is the Arabic writing, `last` the language
- *  this guest spoke before, and listen() the English recognizer on the same sound, which is only asked when it could matter. */
+ *  tell({ text, sure, seconds, listen }) resolves to { language, text, best: { id, s } }. `text` and `sure` come from the Arabic recognizer.
+ *  listen() is the English recognizer on the same sound; it is only asked when it could matter, and is missing while it still loads.
+ *  An id of '' means a clear sentence that is not on the list; no id means a noise. */
 export function languages(arabic, english) {
   const inArabic = buildMatcher(arabic), inEnglish = buildMatcher(english);
   const list = english.flatMap(({ id, q }) => q.map((text) => ({ id, text })));
   return {
     questions: list.map((x) => x.text),
-    async tell({ text, seconds, last, listen }) {
+    async tell({ text, sure, seconds, listen }) {
       const a = inArabic(text)[0], asArabic = { language: 'ar', text, best: a };
-      if (!listen) return asArabic;
-      // The Arabic recognizer writes little or nothing when it hears English. The weights were fitted on 560 recordings:
-      // English with 24 accents, and Arabic. Above zero means English.
-      const letters = text.replace(/[^\p{L}\p{N}]/gu, '').length / seconds;
-      const sofar = 3.97 - 0.35 * Math.min(letters, 14) - 7.94 * (a?.s ?? 0) + (last === 'en' ? LEAN : last === 'ar' ? -LEAN : 0);
-      if (sofar + 5.66 < 0) return asArabic;
-      const heard = await listen(), w = inEnglish(heard.text)[0], words = sofar + 5.66 * (w?.s ?? 0) + 0.33 * Math.max(heard.sure, -3);
-      if (words < 0) return asArabic;
+      // When the Arabic recognizer hears English it writes little or nothing, and it is unsure of what it writes.
+      // The weights were fitted on 400 recordings, half of them real people: Arabs and others speaking English, and Arabic.
+      // Above zero means English. What the guest spoke before does not count: people change language to try him.
+      const written = text.replace(/[^\p{L}\p{N}]/gu, ''), rate = Math.min(written.length / seconds, 14), doubt = -Math.max(sure, -2), nothing = written ? 0 : 1;
+      const first = -1.11 - 0.26 * rate - 2.08 * (a?.s ?? 0) + 13.5 * doubt + 4.96 * nothing;
+      if (!listen) return first < 0 ? asArabic : { language: 'en', text, best: { id: written ? '' : undefined, s: 0 } };
+      if (first < -3.5) return asArabic;
+      const heard = await listen(), w = inEnglish(heard.text)[0];
+      if (-1.28 - 0.25 * rate - 1.65 * (a?.s ?? 0) + 12.2 * doubt + 4.4 * nothing + 3.75 * (w?.s ?? 0) + 1.2 * Math.max(heard.sure, -3) < 0) return asArabic;
       const [fit] = await heard.best(), s = fit?.s ?? -9, id = list[fit?.i]?.id;
-      if (words + 0.33 * Math.max(-3, Math.min(0, s)) < 0) return asArabic;
-      return { language: 'en', text: heard.text, best: { id: s > FITS || (w?.s > 0.6 && w.id === id) ? id : undefined, s: Math.exp(Math.min(0, s)) } };
+      const known = s > FITS || (w?.s > 0.5 && w.id === id);
+      const clear = heard.sure > -0.7 && heard.text.split(/\s+/).length >= 3; // a sentence, not a noise
+      return { language: 'en', text: heard.text, best: { id: known ? id : clear ? '' : undefined, s: Math.exp(Math.min(0, s)) } };
     },
   };
 }

@@ -32,22 +32,31 @@ export async function openRecorded({ answers, arabic, audio, onLoading }) {
     });
   })]);
   ears.onerror = (e) => console.error('[ears]', e.message);
-  let understands = false; // English
-  ears.onmessage = ({ data }) => { if (data.type === 'heard') line?.heard(data); else if (data.type === 'english') understands = true; };
-  // He speaks Arabic as soon as he can. The English voices and the English recognizer (about 65 MB) follow behind.
-  if (english.size) (async () => { for (const a of english.values()) await decode(a.file); ears.postMessage({ english: true }); })().catch((e) => console.warn('[files] no English:', e.message));
+  let understands = false, trouble = '', tries = 0; // English
+  ears.onmessage = ({ data }) => { if (data.type === 'heard') line?.heard(data); else if (data.type === 'english') { understands = true; trouble = ''; } else if (data.type === 'noEnglish') again(data.text); };
+  // He speaks Arabic as soon as he can. The English recognizer (about 65 MB) and the English voices follow behind.
+  // One failed download must not cost the whole language, so everything is tried again, less often each time.
+  const later = () => new Promise((r) => setTimeout(r, Math.min(300, 5 * 2 ** tries++) * 1000));
+  const again = async (why) => { trouble = why; console.warn('[files] no English yet:', why); await later(); ears.postMessage({ english: true }); };
+  if (english.size) {
+    ears.postMessage({ english: true });
+    (async () => { for (const a of english.values()) while (!await keep(`/media/${a.file}`).catch((e) => console.warn('[files]', e.message))) await later(); })();
+  }
 
   return {
-    get last() { return { ...last, english: understands }; },
+    get last() { return { ...last, english: understands, trouble }; },
     /** How strong a voice must be to be the guest's. */
     set loud(level) { ears.postMessage({ loud: level }); },
     /** `welcome` is false when the same people are still there: he listens without greeting them again. */
     open({ welcome = true, canHear = () => true } = {}) {
       let misses = 0;
-      if (welcome) ears.postMessage({ newGuest: true });
       const tell = (m) => ws.readyState === 1 && ws.onmessage?.({ data: m instanceof ArrayBuffer ? m : JSON.stringify(m) });
-      const say = (id, language) => {
-        const { say: text, media, file } = (language === 'en' && english.get(id)) || items.get(id), pcm = voices.get(file);
+      const say = async (id, language) => {
+        ears.postMessage({ reset: true }); // what was said while he was thinking is over
+        const { say: text, media, file } = (language === 'en' && english.get(id)) || items.get(id);
+        if (!voices.has(file)) try { await decode(file); } catch (e) { console.warn('[files]', e.message); if (language === 'en') return say(id); return; }
+        const pcm = voices.get(file); // English voices are opened when they are needed: all of them at once would fill the memory
+
         // The film of an answer plays while he speaks. What belongs to the last answer goes away.
         tell(media ? { type: 'showMedia', id: media, now: true, seconds: pcm.length / audio.sampleRate } : { type: 'hideMedia' });
         // Voice and caption go out in small steps, so the words appear while they are spoken.
@@ -67,7 +76,7 @@ export async function openRecorded({ answers, arabic, audio, onLoading }) {
         readyState: 1,
         send(m) {
           if (m instanceof ArrayBuffer) return ears.postMessage({ pcm: m }, [m]);
-          if (JSON.parse(m).type === 'micOff') ears.postMessage({ reset: true });
+          if (JSON.parse(m).type === 'micOff') ears.postMessage({ pause: true });
         },
         close() {
           ws.readyState = 3;
@@ -78,12 +87,12 @@ export async function openRecorded({ answers, arabic, audio, onLoading }) {
           const best = language === 'en' && found.id !== undefined ? found : choose(language === 'en' ? [] : [found], text);
           if (best.id && off.has(items.get(best.id)?.category)) best.id = '';
           last = { text, language, ms, level, answer: best.id ?? '-', score: best.s };
-          if (!canHear()) { last.answer = '- (nobody near)'; return; }
+          if (!canHear(ms)) { last.answer = '- (nobody near)'; return; }
           if (best.id === undefined) return; // a noise, or words between other people
           tell({ type: 'heard', text });
           if (best.id) { misses = 0; return say(best.id, language); }
-          // Off the list. Once is enough: after that it is probably talk in the hall, and he waits for a question he knows.
-          if (++misses <= 1) say(pick(answers.sorry), language);
+          // Off the list. After a few in a row it is probably talk in the hall, and he waits for a question he knows.
+          if (++misses <= 3) say(pick(answers.sorry), language);
         },
       };
       line = ws;

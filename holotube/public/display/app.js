@@ -104,7 +104,8 @@ function measureHall(level) {
 }
 
 // With recorded answers, a question counts only while somebody stands close with the face to the tube.
-const someoneAsks = () => !recorded || !cameraWorks || now() - lastAsking < 2500;
+// `ago`: how long the recognizer needed; the guest may have looked away since.
+const someoneAsks = (ago = 0) => !recorded || !cameraWorks || now() - ago - lastAsking < 2500;
 
 // A camera or microphone that is not ready at power-on, or is lost later, is tried again by reloading.
 function deviceFailed(text) {
@@ -133,7 +134,7 @@ function startTalking({ welcome = true } = {}) {
   lastActive = now();
   hideMedia();
   if (welcome) host.greet();
-  const ws = (socket = recorded ? recorded.open({ welcome, canHear: someoneAsks })
+  const ws = (socket = recorded ? recorded.open({ welcome, canHear: (ago) => someoneAsks(ago) })
     : new WebSocket(`${location.origin.replace('http', 'ws')}/live?key=${encodeURIComponent(key)}&rate=${audio.sampleRate}`));
   ws.binaryType = 'arraybuffer';
   ws.onmessage = ({ data }) => {
@@ -210,7 +211,7 @@ function silence() {
 
 // The first line is the headline, the others stand under it.
 function drawInvite() {
-  $('invite').replaceChildren(...config.display.invite.split('\n').map((t) => t.trim()).filter(Boolean).map((text, i) => Object.assign(document.createElement(i ? 'p' : 'h1'), { textContent: text, dir: 'auto' })));
+  $('invite').replaceChildren(...config.display.invite.split('\n').map((t) => t.trim()).filter(Boolean).map((text, i) => Object.assign(document.createElement(i ? 'p' : 'h1'), { textContent: text, dir: 'auto', className: /\p{Script=Arabic}/u.test(text) ? '' : 'english' })));
 }
 
 // ---------- captions ----------
@@ -339,6 +340,7 @@ function tick() {
   if (!present && t - lastSeen > 3000) stayed = false;
 
   $('invite').classList.toggle('on', $('invite').hasChildNodes() && !speaking && !currentMedia && !$('caption').classList.contains('on') && !$('notice').textContent);
+  $('invite').classList.toggle('arabic-only', Boolean(recorded) && !recorded.last.english); // he invites in English once he understands it
   $('status').dataset.state = state !== 'talking' || speaking || currentMedia?.playing ? 'idle' : guestMaySpeak() ? 'listening' : 'connecting';
   if (!$('debug').hidden) {
     $('debug').textContent = [
@@ -347,7 +349,7 @@ function tick() {
       ...(recorded ? [`asking     ${someoneAsks() ? 'yes' : 'no'}  (face to the tube ${facing === Infinity ? '-' : facing.toFixed(1) + ' m'}, listens up to ${d.listenDistance} m)`, `hall       ${(hall * 1000).toFixed(1)}  (a guest must reach ${(Math.max(NOISE[d.noise][1], hall * NOISE[d.noise][0]) * 1000).toFixed(1)}, last ${((recorded.last.level ?? 0) * 1000).toFixed(1)})`] : []),
       `microphone ${micOpen ? 'open' : 'closed'}`,
       `voice      ${speaking ? 'speaking' : 'silent'}`,
-      ...(recorded ? [`heard      ${recorded.last.text ?? ''}  (${recorded.last.language ?? '-'}${recorded.last.english ? '' : ', English is still loading'})`, `answer     ${recorded.last.answer ?? ''}  (${(recorded.last.score ?? 0).toFixed(2)}, ${recorded.last.ms ?? 0} ms)`] : []),
+      ...(recorded ? [`heard      ${recorded.last.text ?? ''}  (${recorded.last.language ?? '-'}${recorded.last.english ? '' : `, English is still loading ${recorded.last.trouble}`})`, `answer     ${recorded.last.answer ?? ''}  (${(recorded.last.score ?? 0).toFixed(2)}, ${recorded.last.ms ?? 0} ms)`] : []),
       `problem    ${deviceProblem || problem || 'none'}`,
       'keys       space = start/stop, D = hide this',
     ].join('\n');
@@ -419,6 +421,13 @@ async function main() {
   if (params.has('debug')) toggleDebug();
   navigator.wakeLock?.request('screen').catch(() => {});
   setInterval(tick, 100);
+
+  // The admin page shows whether the tube is well. What guests say stays on the tube.
+  const report = () => recorded && fetch(`/api/display/status?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+    english: recorded.last.english, trouble: recorded.last.trouble, language: recorded.last.language, answer: recorded.last.answer, ms: recorded.last.ms, problem: deviceProblem || problem,
+  }) }).catch(() => {});
+  report();
+  setInterval(report, 30_000);
 
   // Pick up changes from the admin page, and new versions, while nobody is there.
   setInterval(async () => {
