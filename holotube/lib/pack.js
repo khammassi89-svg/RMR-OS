@@ -23,7 +23,7 @@ export function* pack(dir, hex, limit = 15e6) {
   const config = JSON.parse(fs.readFileSync(path.join(dir, 'config.json'), 'utf8'));
   const parts = [[]];
   let size = 0;
-  for (const { file } of [...config.media, ...(config.answers?.items ?? [])]) {
+  for (const { file } of [...config.media, ...(config.answers?.items ?? []).flatMap((i) => [i, ...(i.standard ? [i.standard] : [])])]) {
     const n = `media/${file}`, bytes = fs.statSync(path.join(dir, n)).size;
     if (size && size + bytes > limit) { parts.push([]); size = 0; }
     parts.at(-1).push(n);

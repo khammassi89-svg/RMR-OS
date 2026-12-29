@@ -6,13 +6,13 @@ import { keep } from './ears/keep.js';
 // open() returns something that looks like the WebSocket of the live host, so the rest of the page needs no second path.
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-export async function openRecorded({ answers, audio, onLoading }) {
-  const items = new Map(answers.items.map((a) => [a.id, a]));
+export async function openRecorded({ answers, arabic, audio, onLoading }) {
+  const items = new Map(answers.items.map((a) => [a.id, { ...a, ...(arabic === 'standard' && a.standard) }])); // not recorded in standard Arabic: the Qatari one
   const match = buildMatcher([...answers.items.filter((a) => a.q.length), { id: '', q: answers.offTopic }]);
   const off = new Set((answers.categories ?? []).filter((c) => !c.on).map((c) => c.id));
   const voices = new Map();
   let done = 0;
-  const voicesReady = Promise.all(answers.items.map(async (a) => {
+  const voicesReady = Promise.all([...items.values()].map(async (a) => {
     const sound = await audio.decodeAudioData(await (await keep(`/media/${a.file}`)).arrayBuffer());
     const x = sound.getChannelData(0), pcm = new Int16Array(x.length);
     for (let i = 0; i < x.length; i++) pcm[i] = Math.max(-1, Math.min(1, x[i])) * 32767;
@@ -42,7 +42,7 @@ export async function openRecorded({ answers, audio, onLoading }) {
       const say = (id) => {
         const { say: text, media } = items.get(id), pcm = voices.get(id);
         // The film of an answer plays while he speaks. What belongs to the last answer goes away.
-        tell(media ? { type: 'showMedia', id: media, now: true } : { type: 'hideMedia' });
+        tell(media ? { type: 'showMedia', id: media, now: true, seconds: pcm.length / audio.sampleRate } : { type: 'hideMedia' });
         // Voice and caption go out in small steps, so the words appear while they are spoken.
         const words = text.split(' ');
         let from = 0, chars = 0;

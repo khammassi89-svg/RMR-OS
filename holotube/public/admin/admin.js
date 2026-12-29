@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const FIELDS = ['host.name', 'host.voice', 'host.languages', 'host.greeting', 'host.manner', 'company', 'knowledge', 'answers.on',
-  'display.startDistance', 'display.listenDistance', 'display.noise', 'display.leaveSeconds', 'display.silentSeconds', 'display.maxMinutes',
+  'display.startDistance', 'display.listenDistance', 'display.noise', 'display.arabic', 'display.leaveSeconds', 'display.silentSeconds', 'display.maxMinutes',
   'display.rotation', 'display.cameraRotation', 'display.background', 'display.captions', 'display.allowInterrupt', 'display.attractMediaId'];
 let config, avatars = [], dirty = false;
 const history = [];
@@ -29,6 +29,7 @@ function setDirty(v) {
 function show() {
   drawMedia();
   drawCategories();
+  drawArabic();
   for (const f of FIELDS) {
     const el = $(f);
     if (el.type === 'checkbox') el.checked = at(f); else el.value = at(f);
@@ -70,12 +71,20 @@ function drawCategories() {
     label.append(box, c.title);
     list.append(Object.assign(document.createElement('summary'), { textContent: `${mine.length} ${mine.length === 1 ? 'answer' : 'answers'}` }), ...mine.map((i) => {
       const p = Object.assign(document.createElement('p'), { dir: 'auto' });
-      p.append(Object.assign(document.createElement('b'), { textContent: i.q[0] ?? i.id }), document.createElement('br'), i.say);
+      p.append(Object.assign(document.createElement('b'), { textContent: i.q[0] ?? i.id }), document.createElement('br'), (config.display.arabic === 'standard' && i.standard?.say) || i.say);
       return p;
     }));
     li.append(label, list);
     return li;
   }));
+}
+
+// Standard Arabic can be chosen as soon as it is recorded. An answer that lacks it is spoken in Qatari.
+function drawArabic() {
+  const { items } = config.answers, n = items.filter((i) => i.standard).length;
+  $('arabic-box').hidden = !items.length;
+  $('arabic-standard').disabled = !n;
+  $('arabic-note').textContent = n === items.length ? '' : n ? `${n} of ${items.length} answers are recorded in standard Arabic. The others are spoken in Qatari.` : 'Standard Arabic is not recorded yet.';
 }
 
 function drawMedia() {
@@ -112,6 +121,7 @@ for (const f of FIELDS) {
     setDirty(true);
   });
 }
+$('display.arabic').addEventListener('change', drawCategories);
 $('form').addEventListener('submit', (e) => e.preventDefault());
 
 async function save() {

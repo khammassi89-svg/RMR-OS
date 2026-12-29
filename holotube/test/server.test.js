@@ -275,6 +275,22 @@ test('categories switch off, and the tube gives the switches back after free hos
   assert.deepEqual([back.answers.categories[0].on, back.display.listenDistance, back.display.noise, back.company], [false, 0.9, 'loud', first.company]);
 });
 
+test('the admin chooses the kind of Arabic, and the tube remembers it', async (t) => {
+  const { base, put } = await start(t);
+  const [hi, sorry, price] = recorded.items;
+  const answers = { ...recorded, items: [hi, { ...sorry, standard: { file: '../x.mp3', say: 'x' } }, { ...price, standard: { file: 'voice-price-msa.mp3', say: 'السعر لدى زملائي', q: 'x' } }] };
+  await put({ media, answers });
+  const read = async () => (await fetch(`${base}/api/display?key=dk`)).json();
+  const first = await read();
+  assert.equal(first.display.arabic, 'qatari');
+  assert.deepEqual(first.answers.items.map((i) => i.standard), [undefined, undefined, { file: 'voice-price-msa.mp3', say: 'السعر لدى زملائي' }]);
+  await put({ media, answers, display: { arabic: 'klingon' } });
+  assert.equal((await read()).display.arabic, 'qatari');
+  const kept = { rev: 40, display: { ...first.display, arabic: 'standard' }, categories: [] };
+  await fetch(`${base}/api/display/restore?key=dk`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(kept) });
+  assert.equal((await read()).display.arabic, 'standard');
+});
+
 test('a face from the side is somebody walking past', () => {
   const face = (nose) => [{ x: 0.4, y: 0 }, { x: 0.6, y: 0 }, { x: nose, y: 0 }];
   assert.ok(facesUs(face(0.52)));

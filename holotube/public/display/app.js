@@ -164,7 +164,7 @@ function onEvent(m) {
     case 'interrupted': silence(); break;
     case 'showMedia':
       queuedMedia = config.media.find((x) => x.id === m.id);
-      if (m.now || !speaking) playQueued({ silent: Boolean(m.now) });
+      if (m.now || !speaking) playQueued({ silent: Boolean(m.now), seconds: m.seconds });
       break;
     case 'hideMedia': queuedMedia = null; hideMedia(); break;
     case 'end': stopTalking(m.reason === 'unavailable' ? 'The AI service is not answering' : ''); break;
@@ -238,8 +238,8 @@ function playQueued(how) {
   queuedMedia = null;
 }
 
-// `silent`: a film that plays while the host speaks. It stays on its last picture until the next answer.
-function showMedia(item, { attract = false, silent = false } = {}) {
+// `silent`: a film that plays while the host speaks for so many `seconds`. It stays on its last picture until the next answer.
+function showMedia(item, { attract = false, silent = false, seconds = 0 } = {}) {
   hideMedia();
   const isVideo = item.kind === 'video';
   currentMedia = { ...item, attract, silent, playing: isVideo && !attract && !silent };
@@ -254,7 +254,11 @@ function showMedia(item, { attract = false, silent = false } = {}) {
     stage.classList.toggle('film', isVideo && silent);
   };
   if (isVideo) {
-    video.onloadedmetadata = () => fit(video.videoWidth, video.videoHeight);
+    video.onloadedmetadata = () => {
+      // One film serves both ways of speaking Arabic: a little slower or faster, it ends just after the last word.
+      if (silent && seconds) video.playbackRate = Math.min(1.3, Math.max(0.75, video.duration / (seconds + 1.2)));
+      fit(video.videoWidth, video.videoHeight);
+    };
     video.loop = attract;
     video.muted = attract || silent;
     video.src = mediaUrl(item);
@@ -271,7 +275,7 @@ const mediaUrl = (item) => onDevice.get(item.file) ?? `/media/${item.file}`;
 
 async function keepMedia() {
   navigator.storage?.persist?.().catch(() => {});
-  await tidy([...config.media, ...config.answers.items].map((m) => `/media/${m.file}`));
+  await tidy([...config.media, ...config.answers.items, ...config.answers.items.flatMap((i) => i.standard ?? [])].map((m) => `/media/${m.file}`));
   for (const m of config.media) {
     try { onDevice.set(m.file, URL.createObjectURL(await (await keep(`/media/${m.file}`)).blob())); } catch (e) { console.warn('[files]', e.message); }
   }
@@ -371,7 +375,7 @@ async function main() {
   $('notice').textContent = 'Loading…';
   host = await openHost({ canvas: $('avatar'), audio, url: `/avatars/${config.host.avatar}`, sampleRate: VOICE_RATE, onVoiceEnd });
   if (config.answers.on) {
-    recorded = await openRecorded({ answers: config.answers, audio, onLoading: (n, of) => { $('notice').textContent = n < of ? `Loading… ${n}/${of}` : 'Preparing… The first time this takes a few minutes.'; } });
+    recorded = await openRecorded({ answers: config.answers, arabic: config.display.arabic, audio, onLoading: (n, of) => { $('notice').textContent = n < of ? `Loading… ${n}/${of}` : 'Preparing… The first time this takes a few minutes.'; } });
     keepMedia().catch((e) => console.warn('[files]', e.message));
   }
   $('notice').textContent = '';

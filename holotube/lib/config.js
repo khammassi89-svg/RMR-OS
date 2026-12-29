@@ -36,6 +36,7 @@ export const DEFAULTS = {
     startDistance: 1.5,
     listenDistance: 1.3,
     noise: 'hall',
+    arabic: 'qatari',
     cameraRotation: 0,
     leaveSeconds: 8,
     silentSeconds: 60,
@@ -48,6 +49,7 @@ const str = (v, max, fallback = '') => (typeof v === 'string' ? v.trim().slice(0
 const num = (v, min, max, fallback) =>
   Number.isFinite(Number(v)) && v !== '' && v !== null ? Math.min(max, Math.max(min, Number(v))) : fallback;
 const NOISE = ['quiet', 'hall', 'loud'];
+const ARABIC = ['qatari', 'standard'];
 const rot = (v) => ([0, 90, 180, 270].includes(Number(v)) ? Number(v) : 0);
 
 /** Turn anything the admin page (or a hand-edited file) sends into a valid config. */
@@ -87,6 +89,7 @@ export function cleanConfig(input = {}) {
       startDistance: num(d.startDistance, 0.5, 5, D.display.startDistance),
       listenDistance: num(d.listenDistance, 0.5, 5, D.display.listenDistance),
       noise: NOISE.includes(d.noise) ? d.noise : D.display.noise,
+      arabic: ARABIC.includes(d.arabic) ? d.arabic : D.display.arabic,
       cameraRotation: rot(d.cameraRotation),
       leaveSeconds: num(d.leaveSeconds, 3, 60, D.display.leaveSeconds),
       silentSeconds: num(d.silentSeconds, 20, 600, D.display.silentSeconds),
@@ -96,17 +99,20 @@ export function cleanConfig(input = {}) {
   };
 }
 
+const spoken = (v) => Boolean(v && /^[a-z0-9-]+\.(mp3|m4a|wav)$/.test(v.file) && str(v.say, 1000));
+
 function cleanAnswers(input, media) {
   const a = input ?? {}, list = (v) => (Array.isArray(v) ? v : []);
   const categories = list(a.categories).filter((c) => c && /^[a-z0-9-]{1,40}$/.test(c.id)).slice(0, 50)
     .map((c) => ({ id: c.id, title: str(c.title, 80) || c.id, on: c.on !== false }));
   const items = list(a.items)
-    .filter((i) => i && /^[a-z0-9-]{1,40}$/.test(i.id) && /^[a-z0-9-]+\.(mp3|m4a|wav)$/.test(i.file) && str(i.say, 1000))
+    .filter((i) => i && /^[a-z0-9-]{1,40}$/.test(i.id) && spoken(i))
     .slice(0, 500)
     .map((i) => ({
       id: i.id,
       file: i.file,
       say: str(i.say, 1000),
+      ...(spoken(i.standard) && { standard: { file: i.standard.file, say: str(i.standard.say, 1000) } }), // the same answer in standard Arabic
       category: categories.some((c) => c.id === i.category) ? i.category : '',
       media: media.some((m) => m.id === i.media) ? i.media : '',
       q: list(i.q).map((q) => str(q, 200)).filter(Boolean).slice(0, 60),
