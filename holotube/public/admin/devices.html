@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devices and keys</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <h1>Devices (الأجهزة)</h1>
+  <a href="./">Host settings (الإعدادات)</a>
+</header>
+<p id="message" role="status"></p>
+<p id="temporary" class="notice" hidden>Free hosting forgets this list when it restarts. Devices come back by themselves when they connect. A stopped key, and a new end date a device has not picked up yet, are lost.<br><span dir="rtl">الاستضافة المجانية تنسى القائمة عند إعادة التشغيل. الأجهزة ترجع وحدها، لكن إيقاف المفتاح يضيع.</span></p>
+<main class="narrow">
+  <section>
+    <h2>Devices that run the app (الأجهزة المشغّلة)</h2>
+    <div class="actions">
+      <label class="check"><input id="all" type="checkbox">All (الكل)</label>
+      <button data-do="start" disabled>Start (تشغيل)</button>
+      <button data-do="stop" disabled>Stop (إيقاف)</button>
+      <button data-do="extend" disabled>Add 30 days (زيادة 30 يوم)</button>
+      <button data-do="delete" class="danger" disabled>Delete (حذف)</button>
+    </div>
+    <ul id="devices" class="list"></ul>
+    <p>Stop keeps the device in the list but closes the app on it. Delete removes the device and frees its place on the key; it needs a key to come back.</p>
+  </section>
+  <section>
+    <h2>New key (مفتاح جديد)</h2>
+    <form id="new-key">
+      <div class="row">
+        <label>For whom (لمن)<input id="key-name" maxlength="60" dir="auto" required></label>
+        <label>Days (عدد الأيام)<input id="key-days" type="number" min="1" max="3650" value="30" required></label>
+        <label>Devices (عدد الأجهزة)<input id="key-seats" type="number" min="1" max="200" value="1" required></label>
+      </div>
+      <button class="main">Create key (إنشاء مفتاح)</button>
+    </form>
+    <p id="made" class="key" hidden><b></b><button type="button">Copy (نسخ)</button><span>Copy it now. It is shown only once. (انسخه الآن، يظهر مرة واحدة)</span></p>
+    <ul id="keys" class="list"></ul>
+  </section>
+  <section>
+    <h2>Sign-in with a code from your phone (التحقق بخطوتين)</h2>
+    <p id="two-on" hidden>On (مفعّل).</p>
+    <div id="two-off" hidden>
+      <p>Off. 1) In Google Authenticator choose "Enter a setup key" and type the key below. 2) Try the code here. 3) When it fits, set <b>ADMIN_2FA</b> to <b>1</b> in the settings of your hosting service.</p>
+      <details><summary>Show my key (عرض المفتاح)</summary><p class="key"><b id="phone-key"></b></p></details>
+      <form id="try" class="actions"><input id="try-code" inputmode="numeric" maxlength="7" aria-label="Code from your phone" placeholder="123456"><button>Try the code (جرّب الرمز)</button><span id="try-result" role="status"></span></form>
+    </div>
+  </section>
+</main>
+<script src="devices.js"></script>
+</body>
+</html>

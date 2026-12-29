@@ -46,9 +46,15 @@ a permanent disk at `/data` works too: build `Dockerfile` and set the same value
 ## 3. Install on the tube
 
     cd android
-    gradle assembleDebug -PdisplayUrl="https://YOUR-SERVER/display/?key=YOUR-DISPLAY-KEY"
+    gradle assembleTubeDebug -PdisplayUrl="https://YOUR-SERVER/display/?key=YOUR-DISPLAY-KEY"
 
-Copy `app/build/outputs/apk/debug/app-debug.apk` to a USB stick, plug it into the tube and open it.
+For a customer or any other Android device, build an app that holds no secret and asks for an activation key instead:
+
+    gradle assemblePhoneRelease -PdisplayUrl="https://YOUR-SERVER/display/" -PkeyFile=/path/holotube.jks -PkeyPass=PASSWORD
+
+Keep `holotube.jks` and its password safe: Android accepts an update only when it is signed with the same key.
+
+Copy `app/build/outputs/apk/tube/debug/app-tube-debug.apk` to a USB stick, plug it into the tube and open it.
 Allow camera and microphone, then choose **Hologram host** as the Home app so it starts at power-on.
 Pressing Back five times quickly opens the staff settings.
 
@@ -61,6 +67,20 @@ Pressing Back five times quickly opens the staff settings.
 5. Bring your own internet, wired or 5G. Without internet the host cannot talk.
 6. The LCD is see-through: white shows as clear glass. The thobe is graded a little darker than white so it stays solid. Check it
    on the tube itself.
+
+## Devices and keys
+
+**Devices and keys** in the admin page makes activation keys (days, number of devices) and lists every device that runs the app: start, stop,
+add 30 days, rename, delete. A device follows within half a minute, or at its next connection. The owner's display link has no end date, but its devices are in the list too.
+Keys are signed with `LICENCE_SECRET` (or `CONTENT_KEY` when that is not set): changing it ends every key. On free hosting the list is forgotten at each restart
+and fills itself again; a stopped key is then valid again, so selling keys needs hosting with a disk.
+
+## Security
+
+The admin signs in with `ADMIN_PASSWORD`: five wrong attempts close the sign-in for 15 minutes, and a session ends after 12 hours. `ADMIN_2FA=1` also asks
+for a code from the phone; set that up on the devices page first. Lost the phone? Remove `ADMIN_2FA` in the settings of the hosting service.
+Voices, films and pictures open only for the admin and for devices that may run. `AI_CALLS_PER_DAY` (100) limits what the admin page may ask Google;
+set a budget in Google Cloud as well.
 
 ## Recorded answers
 

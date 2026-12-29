@@ -8,6 +8,7 @@ const history = [];
 const say = (text) => { $('message').textContent = text; if (text) scrollTo({ top: 0 }); };
 async function api(path, options) {
   const r = await fetch(`/api/admin/${path}`, options);
+  if (r.status === 401) location = '/admin/login.html';
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(body.error || `The server answered ${r.status}`);
   return body;
@@ -203,11 +204,4 @@ api('config').then((r) => {
   show();
 }).catch((e) => say(e.message));
 
-// How the tube itself is doing, as it last told the server.
-async function showTube() {
-  const t = await (await fetch('/api/admin/tube')).json().catch(() => null), ago = t && Math.round((Date.now() - t.at) / 1000);
-  document.getElementById('tube').textContent = !t || ago > 120 ? 'Tube: not connected (الجهاز غير متصل)'
-    : `Tube: connected (الجهاز متصل). ${t.english ? 'English: ready (الإنجليزي جاهز)' : `English: still loading (الإنجليزي قيد التحميل) ${t.trouble}`}${t.problem ? `. Problem: ${t.problem}` : ''}`;
-}
-showTube();
-setInterval(showTube, 15_000);
+$('sign-out').onclick = async () => { await api('logout', { method: 'POST' }).catch(() => {}); location = '/admin/login.html'; };

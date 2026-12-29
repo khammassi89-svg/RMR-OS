@@ -20,9 +20,16 @@
   <div id="status" data-state="idle"><i></i><i></i><i></i></div>
   <div id="notice"></div>
 </div>
+<form id="activate" hidden>
+  <h1 dir="rtl" id="why-ar"></h1>
+  <p id="why-en"></p>
+  <label><span dir="rtl">مفتاح التفعيل</span> Activation key<input id="licence" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+  <label><span dir="rtl">اسم الجهاز (اختياري)</span> Device name (optional)<input id="device-name" maxlength="60" dir="auto" autocomplete="off"></label>
+  <button id="go"><span dir="rtl">تفعيل</span> Activate</button>
+</form>
 <pre id="debug" hidden></pre>
 <canvas id="camview" hidden></canvas>
-<script>setTimeout(() => window.hostLoaded || location.reload(), 60000); // a file failed to load: try again</script>
+<script src="again.js"></script>
 <script src="/lib/face/face_detection.js"></script>
 <script type="module" src="app.js"></script>
 </body>

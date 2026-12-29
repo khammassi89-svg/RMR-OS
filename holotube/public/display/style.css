@@ -68,3 +68,15 @@ body { font-family: system-ui, "Noto Sans", "Noto Sans Arabic", sans-serif; colo
 #debug[hidden], #camview[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { #avatar { transition: none; } #media, #invite h1 { animation: none; } }
 #invite.arabic-only .english { display: none; }
+
+#activate { position: absolute; inset: 0; margin: auto; width: min(86vw, 560px); height: fit-content; display: grid; gap: 18px; text-align: center; font: 700 17px "Plex Arabic", sans-serif; }
+#activate[hidden] { display: none; }
+#activate h1 { font: 600 30px/1.4 Alexandria, sans-serif; }
+#activate label { display: grid; gap: 6px; font-size: 15px; }
+#activate input { font: 700 20px "Plex Arabic", sans-serif; padding: 14px; text-align: center; border: 2px solid #8a94a0; border-radius: 12px; background: #fff; color: var(--ink); min-width: 0; }
+#licence { text-transform: uppercase; font-size: clamp(13px, 3.9vw, 22px) !important; }
+#activate button { font: 600 20px Alexandria, sans-serif; padding: 16px; border: 0; border-radius: 12px; background: #5b2be0; color: #fff; cursor: pointer; }
+#activate button:disabled { opacity: .5; }
+#activate :focus-visible { outline: 3px solid #0a5cff; outline-offset: 2px; }
+.asking { cursor: auto; }
+.asking #stage { display: none; }

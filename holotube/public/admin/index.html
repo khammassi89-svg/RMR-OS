@@ -9,6 +9,8 @@
 <body>
 <header>
   <h1>Hologram host</h1>
+  <a href="devices.html">Devices and keys (الأجهزة والمفاتيح)</a>
+  <button id="sign-out">Sign out</button>
   <a id="open-display" target="_blank" rel="noopener">Open the display</a>
   <button id="save" class="main" disabled>Saved</button>
 </header>
@@ -19,7 +21,6 @@
   <form id="form">
     <section>
       <h2>Your host</h2>
-      <p id="tube" role="status"></p>
       <label>What guests see (الشكل على الشاشة)<select id="display.look"><option value="person">Hamad, the person (شخصية حمد)</option><option value="orb">AI circle (دائرة الذكاء الاصطناعي)</option></select></label>
       <label>Invitation on the screen while he waits, first line large. Empty: no text (جملة الترحيب)<textarea id="display.invite" rows="3" maxlength="300" dir="auto"></textarea></label>
       <div id="avatars" role="radiogroup" aria-label="Avatar"></div>

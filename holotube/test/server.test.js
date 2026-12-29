@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
@@ -8,6 +9,8 @@ import { once } from 'node:events';
 import WebSocket from 'ws';
 import { createServer } from '../server.js';
 import { AVATARS, cleanConfig, openStore } from '../lib/config.js';
+import { openDevices } from '../lib/devices.js';
+import { codeAt, openLogin } from '../lib/login.js';
 import { pack } from '../lib/pack.js';
 import { mockLive } from './mock-live.js';
 import { facesUs } from '../public/display/presence.js';
@@ -16,7 +19,8 @@ import { features, resampler } from '../public/display/ears/sound.js';
 import { pieces } from '../public/display/ears/english.js';
 import { languages } from '../public/display/ears/language.js';
 
-const auth = { authorization: 'Basic ' + Buffer.from('admin:pw').toString('base64') };
+const signIn = (base, password = 'pw', more) => fetch(`${base}/api/admin/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password, ...more }) });
+let auth; // the admin's session, set by start()
 
 async function start(t, mockOptions) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holo-'));
@@ -27,6 +31,7 @@ async function start(t, mockOptions) {
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;
   t.after(() => { tubes.forEach((w) => w.terminate()); mock.close(); server.closeAllConnections(); server.close(); fs.rmSync(dir, { recursive: true }); });
+  auth = { cookie: (await signIn(base)).headers.get('set-cookie').split(';')[0] };
   const put = (config) => fetch(`${base}/api/admin/config`, { method: 'PUT', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify(config) });
   const tube = async () => {
     const ws = new WebSocket(`${base.replace('http', 'ws')}/live?key=dk&rate=24000`);
@@ -46,7 +51,8 @@ const media = [{ id: 'demo-1', file: 'demo-1.mp4', kind: 'video', title: 'Demo',
 
 test('admin and tube need their own secrets, and the knowledge stays on the server', async (t) => {
   const { base, put } = await start(t);
-  assert.equal((await fetch(`${base}/admin/`)).status, 401);
+  assert.equal((await fetch(`${base}/admin/`, { redirect: 'manual' })).status, 302);
+  assert.equal((await fetch(`${base}/admin/index.html`, { redirect: 'manual' })).status, 302);
   assert.equal((await fetch(`${base}/api/admin/config`)).status, 401);
   assert.equal((await fetch(`${base}/api/display?key=no`)).status, 401);
   assert.equal((await fetch(`${base}/api/admin/config`, { method: 'PUT', headers: { ...auth, 'sec-fetch-site': 'cross-site' } })).status, 403);
@@ -113,10 +119,13 @@ test('closes the paid connection as soon as the guest leaves', async (t) => {
 
 test('stores uploads under safe names and refuses other files', async (t) => {
   const { base, dir } = await start(t);
-  const up = (name) => fetch(`${base}/api/admin/media/${encodeURIComponent(name)}`, { method: 'PUT', headers: auth, body: 'data' });
+  const up = (name, body = '\0\0\0\x18ftypisom') => fetch(`${base}/api/admin/media/${encodeURIComponent(name)}`, { method: 'PUT', headers: auth, body });
   const ok = await (await up('../../My Film.MP4')).json();
   assert.match(ok.file, /^my-film-[0-9a-f]{6}\.mp4$/);
-  assert.equal(fs.readFileSync(path.join(dir, 'media', ok.file), 'utf8'), 'data');
+  assert.equal(fs.readFileSync(path.join(dir, 'media', ok.file), 'utf8'), '\0\0\0\x18ftypisom');
+  assert.equal((await up('film.mp4', '<script>alert(1)</script>')).status, 400);
+  assert.equal((await up('film.mp4', 'x')).status, 400);
+  assert.equal(fs.readdirSync(path.join(dir, 'media')).length, 1);
   assert.equal((await up('page.html')).status, 400);
   assert.equal((await up('x.svg')).status, 400);
 });
@@ -330,13 +339,118 @@ test('the admin chooses the person or the circle, and the words of the invitatio
   assert.equal(cleanConfig({ display: { look: 'ghost' } }).display.look, 'person');
 });
 
-test('the tube tells how it is doing, and nobody else can', async (t) => {
-  const { base: url } = await start(t), at = `${url}/api/display/status`;
-  assert.equal((await fetch(at)).status, 401);
-  const send = { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ english: true, ms: 900, text: 'private words' }) };
-  assert.equal((await fetch(`${at}?key=wrong`, send)).status, 401);
-  assert.equal((await fetch(`${at}?key=dk`, send)).status, 200);
-  const status = await (await fetch(`${at}?key=dk`)).json();
-  assert.equal(status.english, true);
-  assert.equal('text' in status, false);
+const device = (base, id, pass = 'dk', more) => fetch(`${base}/api/display`, { headers: { authorization: `Bearer ${pass}`, 'x-device': id, ...more } });
+const post = (base, p, body, headers = auth) => fetch(`${base}/api/${p}`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+
+test('a device reports how it is doing, and nobody else can', async (t) => {
+  const { base } = await start(t), headers = { authorization: 'Bearer dk', 'x-device': 'tube-0001' };
+  assert.equal((await post(base, 'display/status', {}, {})).status, 401);
+  await device(base, 'tube-0001');
+  await post(base, 'display/status', { english: true, language: 'en', extra: 'x' }, headers);
+  assert.equal((await fetch(`${base}/api/admin/devices`)).status, 401);
+  const { devices } = await (await fetch(`${base}/api/admin/devices`, { headers: auth })).json();
+  assert.equal(devices[0].status.english, true);
+  assert.equal(devices[0].status.extra, undefined);
+});
+
+test('a key opens the app on its number of devices, and the admin stops, extends and deletes them', async (t) => {
+  const { base, dir } = await start(t);
+  assert.equal((await post(base, 'admin/keys', { name: 'x' }, {})).status, 401);
+  const { key } = await (await post(base, 'admin/keys', { name: 'Trial', days: 30, seats: 1 })).json();
+  assert.match(key, /^([0-9A-Z]{4}-){5}[0-9A-Z]{4}$/);
+  const activate = async (id, k = key) => { const r = await post(base, 'activate', { key: k, device: id, name: 'Shop' }, {}); return { status: r.status, ...await r.json() }; };
+  const flip = key.slice(0, -1) + (key.endsWith('0') ? '1' : '0');
+  assert.equal((await activate('phone-0001', flip)).code, 'wrong');
+  const { pass } = await activate('phone-0001', ` ${key.toLowerCase()} `);
+  assert.equal((await activate('phone-0002')).code, 'full');
+  assert.equal((await activate('__proto__')).code, 'wrong');
+  assert.equal((await (await activate('constructor'))).code, 'full');
+  const run = async () => { const r = await device(base, 'phone-0001', pass); return r.ok ? 'ok' : (await r.json()).code; };
+  assert.equal(await run(), 'ok');
+  const change = (action, more) => post(base, 'admin/devices', { action, ids: ['phone-0001'], ...more });
+  await change('stop'); assert.equal(await run(), 'stopped');
+  await change('start'); assert.equal(await run(), 'ok');
+  const before = (await (await device(base, 'phone-0001', pass)).json()).licence.until;
+  await change('extend', { days: 30 });
+  const { licence } = await (await device(base, 'phone-0001', pass)).json();
+  assert.equal(licence.until - before, 30 * 86_400_000);
+  // The new date is inside the new pass, so it outlives a server that forgot everything.
+  fs.rmSync(path.join(dir, 'devices.json'));
+  const fresh = createServer({ ADMIN_PASSWORD: 'pw', DISPLAY_KEY: 'dk', DATA_DIR: dir }); fresh.listen(0); await once(fresh, 'listening');
+  t.after(() => { fresh.closeAllConnections(); fresh.close(); });
+  const again = `http://127.0.0.1:${fresh.address().port}`;
+  assert.equal((await (await device(again, 'phone-0001', licence.pass)).json()).licence.until, licence.until);
+  assert.equal((await device(again, 'phone-0009', pass, { 'x-stopped': '1' })).status, 200); // known as phone-0001, whatever it calls itself
+  await change('delete'); assert.equal(await run(), 'removed');
+  assert.ok((await activate('phone-0002')).pass, 'its place is free again');
+});
+
+test('a device that was stopped stays stopped after free hosting forgot its list', async (t) => {
+  const { base } = await start(t);
+  assert.equal((await device(base, 'tube-0002', 'dk', { 'x-stopped': '1' })).status, 403);
+  assert.equal((await device(base, 'tube-0003')).status, 200);
+});
+
+test('a key ends on its day', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holo-')); t.after(() => fs.rmSync(dir, { recursive: true }));
+  let time = Date.UTC(2027, 0, 1, 12);
+  const d = openDevices(dir, 's', () => time), { key } = d.createKey({ name: 'a', days: 30, seats: 2 });
+  const pass = d.activate({ key, device: 'phone-0001' });
+  time += 29 * 86_400_000; assert.ok(d.byPass(pass));
+  time += 2 * 86_400_000; assert.throws(() => d.byPass(pass), { code: 'expired' }); assert.throws(() => d.activate({ key, device: 'phone-0002' }), { code: 'expired' });
+});
+
+test('voices and films are only for the admin and for devices that may run', async (t) => {
+  const { base, dir } = await start(t);
+  fs.mkdirSync(path.join(dir, 'media'), { recursive: true }); fs.writeFileSync(path.join(dir, 'media/a.mp3'), 'sound');
+  const get = (cookie) => fetch(`${base}/media/a.mp3`, { headers: cookie ? { cookie } : {} });
+  assert.equal((await get()).status, 403);
+  assert.equal((await get('tube=o..x')).status, 403);
+  assert.equal((await get('tube=o.tube-0001.')).status, 403);
+  assert.equal((await get(auth.cookie)).status, 200);
+  const old = await fetch(`${base}/api/display?key=dk`); // a page from before this version
+  assert.equal((await get(old.headers.get('set-cookie').split(';')[0])).status, 200);
+  const mine = (await device(base, 'tube-0001')).headers.get('set-cookie').split(';')[0];
+  const part = await fetch(`${base}/media/a.mp3`, { headers: { cookie: mine, range: 'bytes=0-1' } });
+  assert.equal(part.status, 206);
+  await post(base, 'admin/devices', { action: 'stop', ids: ['tube-0001'] });
+  assert.equal((await get(mine)).status, 403);
+});
+
+test('five wrong passwords close the sign-in, a session ends, and a phone code works once', async (t) => {
+  const { base } = await start(t);
+  for (let i = 0; i < 5; i++) assert.equal((await signIn(base, 'no')).status, 401);
+  assert.equal((await signIn(base)).status, 429);
+  let time = 1_800_000_000_000;
+  const login = openLogin({ password: 'pw', secret: 's', twoStep: true }, () => time);
+  const secret = crypto.createHmac('sha256', 's').update('two-step').digest().subarray(0, 20), code = codeAt(secret, Math.floor(time / 30_000));
+  assert.equal(login.enter('a', { password: 'pw' }).status, 401);
+  const { session } = login.enter('a', { password: 'pw', code });
+  assert.ok(login.inside(session));
+  assert.equal(login.enter('a', { password: 'pw', code }).status, 401);
+  assert.equal(login.inside(session.replace(/^\d+/, (n) => n + 1)), false);
+  assert.equal(openLogin({ password: 'new', secret: 's' }, () => time).inside(session), false);
+  time += 13 * 3_600_000; assert.equal(login.inside(session), false);
+  assert.equal(codeAt(Buffer.from('12345678901234567890'), 1), '287082'); // RFC 4226
+});
+
+test('a customer device cannot change the settings of the others', async (t) => {
+  const { base, put } = await start(t);
+  await put({ display: { startDistance: 2 } });
+  const { key } = await (await post(base, 'admin/keys', { name: 'a', seats: 1 })).json();
+  const { pass } = await (await post(base, 'activate', { key, device: 'phone-0001' }, {})).json();
+  const headers = { authorization: `Bearer ${pass}` }, { rev, display, answers, seal } = await (await fetch(`${base}/api/display`, { headers })).json();
+  const mine = { rev, display, categories: answers.categories.map(({ id, on }) => ({ id, on })), seal };
+  assert.equal((await post(base, 'display/restore', mine, headers)).status, 200);
+  assert.equal((await post(base, 'display/restore', { ...mine, rev: rev + 9 }, headers)).status, 403);
+  assert.equal((await post(base, 'display/restore', { ...mine, rev: rev + 9, seal: undefined }, headers)).status, 403);
+});
+
+test('every answer carries the security headers', async (t) => {
+  const { base } = await start(t);
+  for (const p of ['/display/', '/admin/login.html', '/healthz']) {
+    const h = (await fetch(base + p)).headers;
+    assert.match(h.get('content-security-policy'), /frame-ancestors 'none'/); assert.equal(h.get('x-content-type-options'), 'nosniff');
+    assert.equal(h.get('access-control-allow-origin'), null);
+  }
 });

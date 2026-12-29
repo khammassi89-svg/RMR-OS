@@ -8,7 +8,13 @@ window.hostLoaded = true;
 const VOICE_RATE = 24000;
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const key = params.get('key') ?? '';
+const key = params.get('key') ?? '', kept = localStorage;
+if (!kept.getItem('device')) kept.setItem('device', crypto.randomUUID?.() ?? `d-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+// This device's own pass, or the owner's display link.
+const myPass = () => kept.getItem('pass') ?? key;
+const me = () => ({ authorization: `Bearer ${myPass()}`, 'x-device': kept.getItem('device'), ...(kept.getItem('stopped') && { 'x-stopped': '1' }) });
+class Blocked extends Error {}
+let until = 0; // when this device's key ends
 const stage = $('stage'), video = $('video'), image = $('image');
 
 let config, host, audio, socket;
@@ -33,19 +39,28 @@ const now = () => performance.now();
 // ---------- set up ----------
 
 async function getConfig() {
-  const r = await fetch(`/api/display?key=${encodeURIComponent(key)}`);
-  if (r.status === 401) throw new Error('This display link is not valid. Copy it again from the admin page.');
+  if (!myPass()) throw new Blocked(kept.getItem('stopped') ? 'removed' : 'none');
+  const r = await fetch('/api/display', { headers: me() });
+  if (r.status === 401 || r.status === 403) {
+    const { code = 'wrong' } = await r.json().catch(() => ({}));
+    if (code === 'removed' || code === 'wrong') kept.removeItem('pass');
+    if (code === 'stopped' || code === 'removed') kept.setItem('stopped', '1'); // remembered here too: free hosting forgets its list
+    throw new Blocked(code);
+  }
   if (!r.ok) throw new Error('The server is not answering.');
-  const fresh = await r.json();
+  const { licence, seal, ...fresh } = await r.json();
+  kept.removeItem('stopped');
+  if (licence?.pass) kept.setItem('pass', licence.pass); // the owner gave this device more time
+  until = licence?.until ?? 0;
   // Free hosting forgets the switches when it restarts. The tube remembers them and gives them back.
-  const kept = JSON.parse(localStorage.getItem('settings') ?? 'null');
-  if (kept?.rev > fresh.rev) {
-    const back = await fetch(`/api/display/restore?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(kept) }).catch(() => null);
+  const mine = JSON.parse(kept.getItem('settings') ?? 'null');
+  if (mine?.rev > fresh.rev) {
+    const back = await fetch('/api/display/restore', { method: 'POST', headers: { ...me(), 'content-type': 'application/json' }, body: JSON.stringify(mine) }).catch(() => null);
     if (!back) return fresh; // no internet
-    localStorage.removeItem('settings');
+    kept.removeItem('settings');
     if (back.ok) return getConfig();
   }
-  localStorage.setItem('settings', JSON.stringify({ rev: fresh.rev, display: fresh.display, categories: fresh.answers.categories.map(({ id, on }) => ({ id, on })) }));
+  kept.setItem('settings', JSON.stringify({ seal, rev: fresh.rev, display: fresh.display, categories: fresh.answers.categories.map(({ id, on }) => ({ id, on })) }));
   return fresh;
 }
 
@@ -135,7 +150,7 @@ function startTalking({ welcome = true } = {}) {
   hideMedia();
   if (welcome) host.greet();
   const ws = (socket = recorded ? recorded.open({ welcome, canHear: (ago) => someoneAsks(ago) })
-    : new WebSocket(`${location.origin.replace('http', 'ws')}/live?key=${encodeURIComponent(key)}&rate=${audio.sampleRate}`));
+    : new WebSocket(`${location.origin.replace('http', 'ws')}/live?key=${encodeURIComponent(myPass())}&rate=${audio.sampleRate}`));
   ws.binaryType = 'arraybuffer';
   ws.onmessage = ({ data }) => {
     if (ws !== socket) return;
@@ -423,7 +438,7 @@ async function main() {
   setInterval(tick, 100);
 
   // The admin page shows whether the tube is well. What guests say stays on the tube.
-  const report = () => recorded && fetch(`/api/display/status?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+  const report = () => recorded && fetch('/api/display/status', { method: 'POST', headers: { ...me(), 'content-type': 'application/json' }, body: JSON.stringify({
     english: recorded.last.english, trouble: recorded.last.trouble, language: recorded.last.language, answer: recorded.last.answer, ms: recorded.last.ms, problem: deviceProblem || problem,
   }) }).catch(() => {});
   report();
@@ -432,13 +447,48 @@ async function main() {
   // Pick up changes from the admin page, and new versions, while nobody is there.
   setInterval(async () => {
     if (state !== 'idle') return;
-    const fresh = await getConfig().catch(() => null);
+    if (until && until <= Date.now()) return location.reload(); // also without internet
+    const fresh = await getConfig().catch((e) => { if (e instanceof Blocked) location.reload(); });
     if (fresh && JSON.stringify(fresh) !== shown && state === 'idle') location.reload();
   }, 20_000);
   window.holotube = { get state() { return { state, ready, speaking, micOpen, media: currentMedia?.id, distance, problem: deviceProblem || problem }; }, get host() { return host; }, get recorded() { return recorded?.last; } };
 }
 
+// ---------- the key ----------
+
+const WHY = {
+  none: ['أدخل مفتاح التفعيل', 'Enter your activation key'],
+  wrong: ['المفتاح غير صحيح', 'This key is not valid'],
+  expired: ['انتهت مدة المفتاح', 'This key has expired'],
+  full: ['المفتاح مستخدم على كل الأجهزة المسموحة', 'This key is already used on all its devices'],
+  stopped: ['هذا الجهاز موقوف من الإدارة', 'This device was stopped by its owner'],
+  removed: ['تم حذف هذا الجهاز، أدخل مفتاحًا جديدًا', 'This device was removed. Enter a new key'],
+  wait: ['محاولات كثيرة، انتظر 15 دقيقة', 'Too many attempts. Wait 15 minutes'],
+  net: ['لا يوجد اتصال بالإنترنت', 'No internet connection'],
+};
+function askForKey(code) {
+  const why = (c) => { [$('why-ar').textContent, $('why-en').textContent] = WHY[c] ?? WHY.wrong; };
+  why(code);
+  $('notice').textContent = '';
+  $('activate').hidden = false;
+  document.body.classList.add('asking');
+  $('activate').onsubmit = async (e) => {
+    e.preventDefault();
+    $('go').disabled = true;
+    try {
+      const r = await fetch('/api/activate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: $('licence').value, name: $('device-name').value, device: kept.getItem('device') }) });
+      const b = await r.json().catch(() => ({}));
+      if (r.ok) { kept.setItem('pass', b.pass); kept.removeItem('stopped'); return location.reload(); }
+      why(b.code);
+    } catch { why('net'); }
+    $('go').disabled = false;
+  };
+  // Started again, or given more time, in the admin page: go on by itself.
+  if (myPass()) setInterval(() => getConfig().then(() => location.reload(), () => {}), 15_000);
+}
+
 main().catch((e) => {
+  if (e instanceof Blocked) return askForKey(e.message);
   console.error(e);
   $('notice').textContent = e.message;
   setTimeout(() => location.reload(), 15_000);

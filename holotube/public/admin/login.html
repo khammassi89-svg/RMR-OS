@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main class="narrow">
+  <form id="login">
+    <h2>Hologram host admin</h2>
+    <p dir="rtl">لوحة إدارة التطبيق</p>
+    <label>Password (كلمة المرور)<input id="password" type="password" autocomplete="current-password" required autofocus></label>
+    <label id="code-row" hidden>Code from your phone (الرمز من الجوال)<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
+    <button class="main">Sign in (دخول)</button>
+    <p id="message" role="alert"></p>
+  </form>
+</main>
+<script src="login.js"></script>
+</body>
+</html>

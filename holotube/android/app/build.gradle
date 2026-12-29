@@ -7,11 +7,26 @@ android {
         applicationId 'com.holotube.host'
         minSdk 26
         targetSdk 33
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
         // Optional: gradle assembleDebug -PdisplayUrl="https://.../display/?key=..."
         buildConfigField 'String', 'DISPLAY_URL', "\"${project.findProperty('displayUrl') ?: ''}\""
     }
+    // tube: starts at power-on as the Home app. phone: an ordinary app for any other Android device.
+    flavorDimensions 'device'
+    productFlavors {
+        tube { dimension 'device' }
+        phone { dimension 'device'; applicationIdSuffix '.app' }
+    }
+    // The signing key stays outside the repository: -PkeyFile=... -PkeyPass=... Every update needs the same key.
+    signingConfigs {
+        own {
+            if (project.hasProperty('keyFile')) {
+                storeFile file(keyFile); storePassword keyPass; keyAlias 'holotube'; keyPassword keyPass
+            }
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.own } }
     buildFeatures { buildConfig true }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
