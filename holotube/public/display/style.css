@@ -1,3 +1,7 @@
+@font-face { font-family: Alexandria; font-weight: 600; src: url(fonts/alexandria-arabic-600-normal.woff2); unicode-range: U+0600-06FF, U+FB50-FEFF; }
+@font-face { font-family: Alexandria; font-weight: 600; src: url(fonts/alexandria-latin-600-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Plex Arabic; font-weight: 700; src: url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2); unicode-range: U+0600-06FF, U+FB50-FEFF; }
+@font-face { font-family: Plex Arabic; font-weight: 700; src: url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
 :root { --bg: #ffffff; --ink: #16202b; --panel: rgba(22, 32, 43, .82); --panel-ink: #fff; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--bg); cursor: none; }
@@ -11,6 +15,24 @@ body { font-family: system-ui, "Noto Sans", "Noto Sans Arabic", sans-serif; colo
   transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
 .with-media #avatar { transform: scale(.66); }
 .tall-media #avatar { visibility: hidden; }
+
+/* The circle draws on clear glass, or on whatever background is chosen. */
+.orb #avatar { mix-blend-mode: normal; filter: none; }
+
+/* What the host is and what a guest can do. It steps aside while he speaks or shows a film. */
+#invite { position: absolute; left: 6%; right: 6%; bottom: 11%; margin: auto; width: fit-content; max-width: 88%; text-align: center;
+  padding: calc(2.6 * var(--u)) calc(4.6 * var(--u)); border-radius: calc(4 * var(--u)); background: var(--panel); color: var(--panel-ink);
+  opacity: 0; transform: translateY(calc(2 * var(--u))); transition: opacity .6s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+#invite.on { opacity: 1; transform: none; }
+#invite h1 { font: 600 calc(5.4 * var(--u))/1.35 Alexandria, sans-serif; background: linear-gradient(100deg, #7cc4ff, #c9a2ff 50%, #ff8cc6); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s ease-in-out infinite alternate; }
+#invite p { font: 700 calc(3.4 * var(--u))/1.6 "Plex Arabic", sans-serif; }
+#invite p + p { font-size: calc(2.7 * var(--u)); opacity: .82; }
+.orb #invite { bottom: 14%; left: 2%; right: 2%; max-width: 96%; padding: 0; background: none; color: var(--ink); }
+.orb #invite h1 { font-size: calc(6.6 * var(--u)); background-image: linear-gradient(100deg, #0a5cff, #7b24f5 50%, #ff1a87); }
+.orb #invite p { font-size: calc(4.5 * var(--u)); } .orb #invite p + p { font-size: calc(3.4 * var(--u)); }
+.orb.dark #invite { color: #fff; }
+@keyframes shine { to { background-position: 100% 0; } }
 
 #media { position: absolute; left: 4%; right: 4%; top: 4%; aspect-ratio: 16 / 9; background: #000;
   border-radius: calc(2 * var(--u)); overflow: hidden; animation: arrive .5s ease-out; }
@@ -44,4 +66,4 @@ body { font-family: system-ui, "Noto Sans", "Noto Sans Arabic", sans-serif; colo
 #debug { position: fixed; left: 8px; top: 8px; padding: 10px; background: #000c; color: #9f9; font: 13px/1.5 ui-monospace, monospace; z-index: 9; }
 #camview { position: fixed; right: 8px; top: 8px; width: 280px; z-index: 9; }
 #debug[hidden], #camview[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) { #avatar { transition: none; } #media { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #avatar { transition: none; } #media, #invite h1 { animation: none; } }

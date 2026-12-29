@@ -319,3 +319,11 @@ test('English questions are split into the pieces the recognizer knows', () => {
   const model = { vocab: { '▁': 1, a: 2, b: 3, ab: 4, '▁ab': 5 }, merges: ['a b', '▁ ab'] };
   assert.deepEqual(pieces(model)('ab a'), [5, 1, 2]);
 });
+
+test('the admin chooses the person or the circle, and the words of the invitation', () => {
+  const d = cleanConfig({}).display;
+  assert.equal(d.look, 'person');
+  assert.match(d.invite, /مساعدك الذكي/);
+  assert.deepEqual([cleanConfig({ display: { look: 'orb', invite: '' } }).display].map((x) => [x.look, x.invite]), [['orb', '']]);
+  assert.equal(cleanConfig({ display: { look: 'ghost' } }).display.look, 'person');
+});

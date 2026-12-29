@@ -111,3 +111,5 @@ Speech detection: Silero VAD (MIT). Speech recognition: Nawah-ASR-60M-Max-Arabic
 
 HeadAudio (MIT) hears the mouth shapes, MediaPipe (Apache-2.0) detects guests. The host's footage was generated with Google Gemini models
 and cut out with RobustVideoMatting (GPL-3.0, used only while making the clips, not part of the app).
+
+The tube shows the filmed host or a living circle of light (`display.look`, drawn in `display/orb.js`), and an invitation to ask while he waits (`display.invite`). Fonts: Alexandria and IBM Plex Sans Arabic (OFL).

@@ -1,4 +1,5 @@
 import { openHost } from './host.js';
+import { openOrb } from './orb.js';
 import { watchGuests } from './presence.js';
 import { keep, tidy } from './ears/keep.js';
 import { openRecorded } from './recorded.js';
@@ -85,7 +86,9 @@ async function openMic() {
     if (micOpen && !open) sendJson({ type: 'micOff' });
     micOpen = open;
     if (open) socket.send(data.pcm);
-    $('status').style.setProperty('--level', open ? Math.min(1, data.level * 12) : 0);
+    const level = open ? Math.min(1, data.level * 12) : 0;
+    $('status').style.setProperty('--level', level);
+    host.hear(level);
   };
 }
 
@@ -201,6 +204,13 @@ function silence() {
   host.stop();
   speaking = false;
   clearCaption();
+}
+
+// ---------- the invitation to ask ----------
+
+// The first line is the headline, the others stand under it.
+function drawInvite() {
+  $('invite').replaceChildren(...config.display.invite.split('\n').map((t) => t.trim()).filter(Boolean).map((text, i) => Object.assign(document.createElement(i ? 'p' : 'h1'), { textContent: text, dir: 'auto' })));
 }
 
 // ---------- captions ----------
@@ -328,6 +338,7 @@ function tick() {
   }
   if (!present && t - lastSeen > 3000) stayed = false;
 
+  $('invite').classList.toggle('on', $('invite').hasChildNodes() && !speaking && !currentMedia && !$('caption').classList.contains('on') && !$('notice').textContent);
   $('status').dataset.state = state !== 'talking' || speaking || currentMedia?.playing ? 'idle' : guestMaySpeak() ? 'listening' : 'connecting';
   if (!$('debug').hidden) {
     $('debug').textContent = [
@@ -373,7 +384,11 @@ async function main() {
     }
   }
   $('notice').textContent = 'Loading…';
-  host = await openHost({ canvas: $('avatar'), audio, url: `/avatars/${config.host.avatar}`, sampleRate: VOICE_RATE, onVoiceEnd });
+  const { look, background } = config.display, common = { canvas: $('avatar'), audio, sampleRate: VOICE_RATE, onVoiceEnd };
+  stage.classList.toggle('orb', look === 'orb');
+  host = look === 'orb' ? await openOrb({ ...common, background }) : await openHost({ ...common, url: `/avatars/${config.host.avatar}` });
+  stage.classList.toggle('dark', Boolean(host.dark));
+  drawInvite();
   if (config.answers.on) {
     recorded = await openRecorded({ answers: config.answers, arabic: config.display.arabic, audio, onLoading: (n, of) => { $('notice').textContent = n < of ? `Loading… ${n}/${of}` : 'Preparing… The first time this takes a few minutes.'; } });
     keepMedia().catch((e) => console.warn('[files]', e.message));

@@ -30,6 +30,8 @@ export const DEFAULTS = {
   answers: { on: false, categories: [], items: [], offTopic: [], offTopicEnglish: [], welcome: [], sorry: [] },
   display: {
     background: '#ffffff',
+    look: 'person',
+    invite: 'مساعدك الذكي في خدمتك\nتفضّل اطرح سؤالك، ونجاوبك بإذن الله\nYour AI assistant. Ask me in Arabic or English.',
     rotation: 0,
     captions: true,
     allowInterrupt: false,
@@ -49,6 +51,7 @@ const str = (v, max, fallback = '') => (typeof v === 'string' ? v.trim().slice(0
 const num = (v, min, max, fallback) =>
   Number.isFinite(Number(v)) && v !== '' && v !== null ? Math.min(max, Math.max(min, Number(v))) : fallback;
 const NOISE = ['quiet', 'hall', 'loud'];
+const LOOKS = ['person', 'orb']; // the filmed host, or a living circle of light
 const ARABIC = ['qatari', 'standard'];
 const rot = (v) => ([0, 90, 180, 270].includes(Number(v)) ? Number(v) : 0);
 
@@ -83,6 +86,8 @@ export function cleanConfig(input = {}) {
     answers,
     display: {
       background: /^#[0-9a-f]{6}$/i.test(d.background) ? d.background : D.display.background,
+      look: LOOKS.includes(d.look) ? d.look : D.display.look,
+      invite: str(d.invite, 300, D.display.invite),
       rotation: rot(d.rotation),
       captions: d.captions ?? D.display.captions ? true : false,
       allowInterrupt: Boolean(d.allowInterrupt),

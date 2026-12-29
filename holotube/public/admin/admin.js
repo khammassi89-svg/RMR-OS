@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const FIELDS = ['host.name', 'host.voice', 'host.languages', 'host.greeting', 'host.manner', 'company', 'knowledge', 'answers.on',
   'display.startDistance', 'display.listenDistance', 'display.noise', 'display.arabic', 'display.leaveSeconds', 'display.silentSeconds', 'display.maxMinutes',
-  'display.rotation', 'display.cameraRotation', 'display.background', 'display.captions', 'display.allowInterrupt', 'display.attractMediaId'];
+  'display.look', 'display.invite', 'display.rotation', 'display.cameraRotation', 'display.background', 'display.captions', 'display.allowInterrupt', 'display.attractMediaId'];
 let config, avatars = [], dirty = false;
 const history = [];
 
