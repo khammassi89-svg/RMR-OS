@@ -115,3 +115,5 @@ and cut out with RobustVideoMatting (GPL-3.0, used only while making the clips, 
 The tube shows the filmed host or a living circle of light (`display.look`, drawn in `display/orb.js`), and an invitation to ask while he waits (`display.invite`). Fonts: Alexandria and IBM Plex Sans Arabic (OFL).
 
 The tube reports every half minute whether English is loaded, how long the last answer took and any fault (`/api/display/status`, shown at the top of the admin page). It never sends what guests say.
+
+The avatar clips play at 60 frames a second. The in-between frames were computed from the 24 fps originals (optical flow, and RIFE for fast hands).

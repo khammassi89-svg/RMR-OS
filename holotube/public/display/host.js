@@ -5,7 +5,7 @@ import { openVoice } from './voice.js';
 // While a clip plays, the mouth is drawn live on top: the shape that fits the sound, moved with the head.
 // Files in /avatars/<id>/: host.json (head position per frame, mouth shapes), mouths.webp, and the clips.
 
-const FOOTAGE = 2; // raise it when the clips change, or a tube shows the old ones for a day
+const FOOTAGE = 3; // raise it when the clips change, or a tube shows the old ones for a day
 const REST = [0.004, 0.64]; // lips closed: [how open, how wide]
 const VISEMES = {
   aa: [0.21, 0.67], E: [0.15, 0.71], I: [0.09, 0.73], O: [0.16, 0.54], U: [0.07, 0.5],
