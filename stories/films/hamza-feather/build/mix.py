@@ -41,7 +41,7 @@ bed("campfire","n1","n4",-32,5); bed("wind_dark","n1","n4",-38,60); hit("rope","
 bed("wind_strong","f1","g4",-33,5); hit("horse_pass","f2",0,-29,2,8,lp=900); bed("flag","g1","g4",-39,20); bed("leather","g1","g4",-40)
 bed("wind_canyon","s1","h3",-34,5,fi=.3); hit("steps_sand","s1",0,-13,3,1.9); hit("leather","s1",0,-20,1,2); hit("steps_sand","s4",0,-13,10,1.8); hit("charge","s4",.2,-24,0,3,lp=1500)
 hit("unsheathe","h1",.2,-13); hit("clash","h1",2.6,-13,7,1.4); hit("water","h1",3.0,-15,0,2.6); hit("shield_drop","h3",.1,-13,0,2.4)
-bed("wind_canyon","i1","i5",-34,25); hit("steps_sand","i1",0,-19,4,11); hit("leather","i1",0,-25,6,10); hit("unsheathe","i5",.3,-14); hit("unsheathe","i5",1.7,-16); hit("unsheathe","i5",3.0,-15)
+bed("wind_canyon","i1","i5",-34,25); hit("steps_sand","i1",0,-19,4,9.5); hit("leather","i1",0,-25,6,10); hit("unsheathe","i5",.3,-14); hit("unsheathe","i5",1.7,-16); hit("unsheathe","i5",3.0,-15)
 bed("wind_canyon","q1","q5",-36,2); bed("wind_strong","q2","q3",-29,30,fi=1.2,fo=2.5); hit("shield_hit","q3",.02,-7,1,1); hit("wood_snap","q3",.05,-9); hit("clash","q3",0,-11,2,1.2); hit("thunder","q3",.1,-12); hit("shield_drop","q4",.1,-13,3,2.4)
 bed("wind_strong","w1","k4",-26,60,fi=.5,fo=.25); bed("battle","w1","k4",-31,8,fi=2,fo=.2); hit("charge","w1",.2,-14,0,8); hit("thunder","w1",2.2,-10); hit("thunder","w2",0,-10,0,4)
 hit("horse_pass","w3",-.6,-8,3,3.2); hit("shield_hit","k1",.3,-12,1,1); hit("wood_snap","k2",.35,-6); hit("clash","k2",.3,-13,4,1); hit("charge","k4",0,-13,1,3.6,fo=.8)
