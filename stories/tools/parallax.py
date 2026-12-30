@@ -4,6 +4,7 @@ python3 parallax.py shots.json outdir     writes one silent 1080p clip per shot
 
 shots.json is a list. Points are fractions of the 16:9 picture, 0 to 1.
   name, image, seconds
+  crop [x, y, w]       optional 16:9 part of the picture to use as the whole frame
   center [x, y]        point the camera moves towards
   zoom [start, end]    extra scale of the nearest layer, e.g. [0.05, 0.3]
   pan [start, end]     sideways camera move in pixels at the nearest layer
@@ -31,7 +32,7 @@ def remap(img, x, y):
                      borderMode=cv2.BORDER_REFLECT)
 
 
-def load(path):
+def load(path, crop=None):
     img = cv2.imread(str(path))
     if img is None:
         raise SystemExit(f"cannot read {path}")
@@ -42,7 +43,14 @@ def load(path):
     else:
         ch = w * 9 // 16
         img = img[(h - ch) // 2:(h - ch) // 2 + ch]
-    return cv2.resize(img, (IW, IH), interpolation=cv2.INTER_AREA)
+    if crop:
+        h, w = img.shape[:2]
+        x, y, k = crop
+        if x + k > 1.0001 or y + k > 1.0001:
+            raise SystemExit(f"crop {crop} leaves the picture")
+        img = img[int(y * h):int((y + k) * h), int(x * w):int((x + k) * w)]
+    big = img.shape[1] >= IW
+    return cv2.resize(img, (IW, IH), interpolation=cv2.INTER_AREA if big else cv2.INTER_LANCZOS4)
 
 
 def mask(poly, blur):
@@ -74,7 +82,7 @@ def render(job):
     shot, base, out = job
     cv2.setNumThreads(1)
     rng = np.random.default_rng(shot.get("seed", 7))
-    img, dep = load(Path(base) / shot["image"]), depth_map(shot)
+    img, dep = load(Path(base) / shot["image"], shot.get("crop")), depth_map(shot)
     gy, gx = np.mgrid[0:H, 0:W].astype(np.float32)
     u, v = gx / W * IW, gy / H * IH
     vig = (1 - 0.28 * np.clip(((gx / W - .5) ** 2 + (gy / H - .5) ** 2) * 2, 0, 1))[..., None]

@@ -2,9 +2,9 @@
  "slug": "hamza-feather",
  "title": "صاحب الريشة",
  "minutes": 5,
- "version": "",
- "version_chosen_by_user": false,
- "script_approved": false,
+ "version": "B",
+ "version_chosen_by_user": true,
+ "script_approved": true,
  "music": false,
  "people": [
   {
