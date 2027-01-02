@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s09q.wav",
+ "duration": 26.45,
+ "surah": 10,
+ "surah_name": "يونس",
+ "from": 57,
+ "to": 57,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 23.9,
+ "verses": [
+  {
+   "n": 57,
+   "text": "يَـٰٓأَيُّهَا ٱلنَّاسُ قَدۡ جَآءَتۡكُم مَّوۡعِظَةٞ مِّن رَّبِّكُمۡ وَشِفَآءٞ لِّمَا فِي ٱلصُّدُورِ وَهُدٗى وَرَحۡمَةٞ لِّلۡمُؤۡمِنِينَ"
+  }
+ ],
+ "reference": "سورة يونس: ٥٧",
+ "source_audio": "https://www.youtube.com/watch?v=WBVdD-pxKBo",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
