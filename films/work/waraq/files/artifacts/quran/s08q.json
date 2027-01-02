@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s08q.wav",
+ "duration": 34.78,
+ "surah": 35,
+ "surah_name": "فاطر",
+ "from": 32,
+ "to": 32,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 32.23,
+ "verses": [
+  {
+   "n": 32,
+   "text": "ثُمَّ أَوۡرَثۡنَا ٱلۡكِتَٰبَ ٱلَّذِينَ ٱصۡطَفَيۡنَا مِنۡ عِبَادِنَاۖ فَمِنۡهُمۡ ظَالِمٞ لِّنَفۡسِهِۦ وَمِنۡهُم مُّقۡتَصِدٞ وَمِنۡهُمۡ سَابِقُۢ بِٱلۡخَيۡرَٰتِ بِإِذۡنِ ٱللَّهِۚ ذَٰلِكَ هُوَ ٱلۡفَضۡلُ ٱلۡكَبِيرُ"
+  }
+ ],
+ "reference": "سورة فاطر: ٣٢",
+ "source_audio": "https://www.youtube.com/watch?v=HvzJKIQKJKs",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
