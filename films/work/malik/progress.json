@@ -1,0 +1,10 @@
+{
+ "slug": "malik",
+ "stages": {
+  "script": {
+   "at": "2027-01-02T21:52+03:00",
+   "note": "script and sources"
+  }
+ },
+ "project_dir": "/home/user/OpenMontage/projects/malik-doc"
+}
