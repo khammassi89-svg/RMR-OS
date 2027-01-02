@@ -1,0 +1,28 @@
+{
+ "out": "hf/assets/audio/s06q.wav",
+ "duration": 41.8,
+ "surah": 35,
+ "surah_name": "فاطر",
+ "from": 29,
+ "to": 30,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 39.25,
+ "verses": [
+  {
+   "n": 29,
+   "text": "إِنَّ ٱلَّذِينَ يَتۡلُونَ كِتَٰبَ ٱللَّهِ وَأَقَامُواْ ٱلصَّلَوٰةَ وَأَنفَقُواْ مِمَّا رَزَقۡنَٰهُمۡ سِرّٗا وَعَلَانِيَةٗ يَرۡجُونَ تِجَٰرَةٗ لَّن تَبُورَ"
+  },
+  {
+   "n": 30,
+   "text": "لِيُوَفِّيَهُمۡ أُجُورَهُمۡ وَيَزِيدَهُم مِّن فَضۡلِهِۦٓۚ إِنَّهُۥ غَفُورٞ شَكُورٞ"
+  }
+ ],
+ "reference": "سورة فاطر: ٢٩–٣٠",
+ "source_audio": "https://www.youtube.com/watch?v=HvzJKIQKJKs",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
