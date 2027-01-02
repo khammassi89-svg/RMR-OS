@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s07q.wav",
+ "duration": 23.75,
+ "surah": 36,
+ "surah_name": "يس",
+ "from": 12,
+ "to": 12,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 21.2,
+ "verses": [
+  {
+   "n": 12,
+   "text": "إِنَّا نَحۡنُ نُحۡيِ ٱلۡمَوۡتَىٰ وَنَكۡتُبُ مَا قَدَّمُواْ وَءَاثَٰرَهُمۡۚ وَكُلَّ شَيۡءٍ أَحۡصَيۡنَٰهُ فِيٓ إِمَامٖ مُّبِينٖ"
+  }
+ ],
+ "reference": "سورة يس: ١٢",
+ "source_audio": "https://www.youtube.com/watch?v=9eWeuJnRi4I",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
