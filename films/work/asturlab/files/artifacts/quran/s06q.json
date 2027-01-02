@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s06q.wav",
+ "duration": 42.45,
+ "surah": 2,
+ "surah_name": "البقرة",
+ "from": 189,
+ "to": 189,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 39.9,
+ "verses": [
+  {
+   "n": 189,
+   "text": "۞يَسۡـَٔلُونَكَ عَنِ ٱلۡأَهِلَّةِۖ قُلۡ هِيَ مَوَٰقِيتُ لِلنَّاسِ وَٱلۡحَجِّۗ وَلَيۡسَ ٱلۡبِرُّ بِأَن تَأۡتُواْ ٱلۡبُيُوتَ مِن ظُهُورِهَا وَلَٰكِنَّ ٱلۡبِرَّ مَنِ ٱتَّقَىٰۗ وَأۡتُواْ ٱلۡبُيُوتَ مِنۡ أَبۡوَٰبِهَاۚ وَٱتَّقُواْ ٱللَّهَ لَعَلَّكُمۡ تُفۡلِحُونَ"
+  }
+ ],
+ "reference": "سورة البقرة: ١٨٩",
+ "source_audio": "https://www.youtube.com/watch?v=jO8-F0LflJI",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
