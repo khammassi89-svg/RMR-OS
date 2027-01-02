@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s08q.wav",
+ "duration": 19.15,
+ "surah": 2,
+ "surah_name": "البقرة",
+ "from": 32,
+ "to": 32,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 16.6,
+ "verses": [
+  {
+   "n": 32,
+   "text": "قَالُواْ سُبۡحَٰنَكَ لَا عِلۡمَ لَنَآ إِلَّا مَا عَلَّمۡتَنَآۖ إِنَّكَ أَنتَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ"
+  }
+ ],
+ "reference": "سورة البقرة: ٣٢",
+ "source_audio": "https://www.youtube.com/watch?v=jO8-F0LflJI",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}

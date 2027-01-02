@@ -41,6 +41,8 @@ block('PLAN = {','\n}\n',open('plan.txt').read())
 amb={k:[(b,v)] for k,(b,v) in F.AMB.items()}
 block('AMB_SEC = {','\n}\n','AMB_SEC = '+repr(amb)[:-1]+'\n}\n')
 sub('<div class="ti-name">الكندي</div><div class="ti-rule"></div><div class="ti-sub">الرجل الذي عدّ الحروف</div>',f'<div class="ti-name">{F.TI[0]}</div><div class="ti-rule"></div><div class="ti-sub">{F.TI[1]}</div>')
+import soundfile as sf   # 99 as a quote's end = the end of its section
+F.QUOTES=[(s,a,round(sf.info(f'hf/assets/audio/{s}.wav').duration-.25,2) if b==99 else b,*r) for s,a,b,*r in F.QUOTES]
 block('QUOTES = [\n','\n]\n','QUOTES = [\n'+''.join(f'    {q!r},\n' for q in F.QUOTES)+']\n')
 block('KINETIC = [\n','\n]\n','KINETIC = [\n'+''.join(f'    {q!r},\n' for q in F.KIN)+']\n')
 last=[k for k in F.P if k[0]=='s'][-1]

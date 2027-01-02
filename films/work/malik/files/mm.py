@@ -1,0 +1,3 @@
+import re
+t=open('make_map.py').read();t=re.sub(r'PLACES = \{.*?\n\}','PLACES = '+repr({"madinah":(39.61,24.47),"makkah":(39.83,21.42),"baghdad":(44.4,33.31),"misr":(31.24,30.04),"qurtuba":(-4.78,37.89),"fas":(-5.0,34.06),"timbuktu":(-3.0,20.5)}),t,flags=re.S);t=re.sub(r'C = \(.*?\)','C = (19.0,30.0,5.45)',t,count=1);open('make_map.py','w').write(t)
+c='19.0,30.0,5.45'.split(',');z=float(c[2]);d=open('make_dive.py').read();d=re.sub(r'C = \(.*?\); Z0, Z1 = .*',f'C = ({c[0]},{c[1]}); Z0, Z1 = 3.0, {z}',d);d=re.sub(r'levels = .*',f'levels = {[3.0]+[x for x in(4.3,5.2,6.1,7.0) if x<z-.2]+[z]}',d);open('make_dive.py','w').write(d)
