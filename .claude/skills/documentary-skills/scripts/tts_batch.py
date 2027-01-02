@@ -48,7 +48,8 @@ def key():
 PENDING = [gi for gi, g in enumerate(GROUPS) if not all(
     os.path.exists(f"hf/assets/audio/{s['id']}.wav") and not os.path.exists(f"hf/assets/audio/{s['id']}.placeholder") for s in g)]
 paid_2026 = datetime.date.today() <= datetime.date(2026, 12, 31)
-P_IN, P_OUT = (0.50, 9.00) if paid_2026 else (1.00, 18.00)   # USD per 1M tokens, gemini-3.8-flash-tts paid tier
+LITE = "lite" in os.getenv("TTS_MODEL", "")                     # prices read on ai.google.dev/gemini-api/docs/pricing, 2027-01-02
+P_IN, P_OUT = (0.50, 6.00 if LITE else 9.00) if paid_2026 else (1.00, 12.00 if LITE else 18.00)   # USD per 1M tokens, paid tier of the model in use
 WPS = 1.67                                                    # Arabic narration, words per second (measured)
 tin = tout = 0
 for gi in PENDING:
