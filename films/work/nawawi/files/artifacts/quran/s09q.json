@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s09q.wav",
+ "duration": 31.4,
+ "surah": 3,
+ "surah_name": "آل عمران",
+ "from": 29,
+ "to": 29,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 28.85,
+ "verses": [
+  {
+   "n": 29,
+   "text": "قُلۡ إِن تُخۡفُواْ مَا فِي صُدُورِكُمۡ أَوۡ تُبۡدُوهُ يَعۡلَمۡهُ ٱللَّهُۗ وَيَعۡلَمُ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ وَٱللَّهُ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٞ"
+  }
+ ],
+ "reference": "سورة آل عمران: ٢٩",
+ "source_audio": "https://www.youtube.com/watch?v=We3Ffnn0R0M",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
