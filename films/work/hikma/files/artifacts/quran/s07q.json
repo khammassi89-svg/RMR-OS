@@ -1,0 +1,24 @@
+{
+ "out": "hf/assets/audio/s07q.wav",
+ "duration": 22.35,
+ "surah": 30,
+ "surah_name": "الروم",
+ "from": 22,
+ "to": 22,
+ "reciter": "luhaydan",
+ "reciter_ar": "محمد اللحيدان",
+ "basmala": true,
+ "basmala_by": "luhaydan",
+ "matched_words": "exact",
+ "sadaqa_start": 19.8,
+ "verses": [
+  {
+   "n": 22,
+   "text": "وَمِنۡ ءَايَٰتِهِۦ خَلۡقُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَٱخۡتِلَٰفُ أَلۡسِنَتِكُمۡ وَأَلۡوَٰنِكُمۡۚ إِنَّ فِي ذَٰلِكَ لَأٓيَٰتٖ لِّلۡعَٰلِمِينَ"
+  }
+ ],
+ "reference": "سورة الروم: ٢٢",
+ "source_audio": "https://www.youtube.com/watch?v=_YRtygXw48s",
+ "license": "CC BY (YouTube)",
+ "channel_url": "https://www.youtube.com/@Alluhaydan"
+}
